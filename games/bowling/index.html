@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bowling Practice</title>
+    <link rel="stylesheet" href="style.css" />
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/bowling/">
+<meta name="description" content="Pixel bowling — aim, throw, strike!">
+<meta property="og:title" content="Bowling Practice">
+<meta property="og:description" content="Pixel bowling — aim, throw, strike!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/bowling/">
+<!--/seo:games-->
+</head>
+  <body>
+    <canvas id="game" width="1200" height="800"></canvas>
+    <div id="hud"></div>
+    <div class="ui">
+      <label class="slider-label">
+        Gutter:
+        <input id="gutterRange" type="range" min="10" max="120" value="38" />
+        <span id="gutterValue">38</span>
+      </label>
+      <button id="newRollBtn">New Roll</button>
+    </div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
