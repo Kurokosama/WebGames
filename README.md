@@ -136,34 +136,37 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 109 | ⭐ Star Battle | Strategy | `games/star-battle` | Place stars in every row, column and region — no touching! |
 | 110 | ⛺ Tents | Strategy | `games/tents` | Pair each tent with a tree — and tents cannot touch! |
 | 111 | 🌉 Hashiwokakero | Strategy | `games/hashiwokakero` | Connect the islands with one or two bridges! |
-| 112 | 🌈 Flood Fill | Strategy | `games/flood-fill` | Flood the whole board with one colour before moves run out! |
-| 113 | 🔐 Mastermind | Strategy | `games/mastermind` | Crack the secret colour code using clever clue pegs! |
-| 114 | ➗ 24 Game | Strategy | `games/24-game` | Combine four numbers with + − × ÷ to make exactly 24! |
-| 115 | 🃏 Solitaire | Arcade | `games/solitaire` | Classic Klondike solitaire — build the piles A to K! |
-| 116 | 🕷️ Spider Solitaire | Arcade | `games/spider-solitaire` | Classic Spider Solitaire — clear all 104 cards! |
-| 117 | 🎴 Gin Rummy | Arcade | `games/gin-rummy` | Make runs and sets — classic Gin Rummy! |
-| 118 | 🂡 Blackjack | Arcade | `games/blackjack` | Hit, stand, double — beat the dealer to 21! |
-| 119 | 🎴 Fight the Landlord | Arcade | `games/doudizhu` | Classic three-player card game! |
-| 120 | 🎯 Pinball | Arcade | `games/pinball` | Flip the flippers and pop the bumpers! |
-| 121 | 🎮 Battle City | Arcade | `games/battle-city` | Classic FC tanks — defend your base! |
-| 122 | 🍉 Fruit Ninja | Arcade | `games/fruit-ninja` | Slice the fruit, dodge the bombs! |
-| 123 | 🏎️ Retro Racers | Arcade | `games/retro-racers` | Top-down two-player racing with drift and boost! |
-| 124 | 🎯 Darts | Arcade | `games/darts` | Classic 501 darts — reach zero first! |
-| 125 | 🎳 Bowling | Arcade | `games/bowling` | Pixel bowling — aim, throw, strike! |
-| 126 | 🎱 8-Ball Pool | Arcade | `games/8-ball-pool` | 8-ball pool with real physics — clear the table! |
-| 127 | ⚽ Penalty Kick | Arcade | `games/penalty-kick` | Aim for the corner and beat the diving goalkeeper! |
-| 128 | 🏌️ Mini Golf | Arcade | `games/mini-golf` | Nine tricky holes — putt, bounce and sink it in par! |
-| 129 | 🐛 Centipede | Arcade | `games/centipede` | Arcade classic — shoot the wiggly chain before it lands! |
-| 130 | 🫧 Bubble Wrap | Arcade | `games/bubble-wrap` | Pop every bubble on the sheet before the timer ends! |
-| 131 | 🏗️ Stack Tower | Arcade | `games/stack-tower` | Time your drops and stack the tallest tower ever! |
-| 132 | ⚔️ Dungeon Crawl | Arcade | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
-| 133 | 🗼 Tower Defense | Arcade | `games/tower-defense` | Build towers and stop the waves of enemies! |
-| 134 | 🏕️ A Dark Room | Arcade | `games/adarkroom` | A deep text adventure — start at a campfire! |
-| 135 | 🌻 Plants vs Zombies | Arcade | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
-| 136 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
-| 137 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
-| 138 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
-| 139 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
+| 112 | 🧪 Ball Sort | Strategy | `games/ball-sort` | Sort the coloured balls into their own tubes! |
+| 113 | 🔧 Pipe Puzzle | Strategy | `games/pipe-puzzle` | Rotate the pipes until every connection lines up! |
+| 114 | ⚪ Reversi | Strategy | `games/reversi` | Flip the discs and own the board! |
+| 115 | 🌈 Flood Fill | Strategy | `games/flood-fill` | Flood the whole board with one colour before moves run out! |
+| 116 | 🔐 Mastermind | Strategy | `games/mastermind` | Crack the secret colour code using clever clue pegs! |
+| 117 | ➗ 24 Game | Strategy | `games/24-game` | Combine four numbers with + − × ÷ to make exactly 24! |
+| 118 | 🃏 Solitaire | Arcade | `games/solitaire` | Classic Klondike solitaire — build the piles A to K! |
+| 119 | 🕷️ Spider Solitaire | Arcade | `games/spider-solitaire` | Classic Spider Solitaire — clear all 104 cards! |
+| 120 | 🎴 Gin Rummy | Arcade | `games/gin-rummy` | Make runs and sets — classic Gin Rummy! |
+| 121 | 🂡 Blackjack | Arcade | `games/blackjack` | Hit, stand, double — beat the dealer to 21! |
+| 122 | 🎴 Fight the Landlord | Arcade | `games/doudizhu` | Classic three-player card game! |
+| 123 | 🎯 Pinball | Arcade | `games/pinball` | Flip the flippers and pop the bumpers! |
+| 124 | 🎮 Battle City | Arcade | `games/battle-city` | Classic FC tanks — defend your base! |
+| 125 | 🍉 Fruit Ninja | Arcade | `games/fruit-ninja` | Slice the fruit, dodge the bombs! |
+| 126 | 🏎️ Retro Racers | Arcade | `games/retro-racers` | Top-down two-player racing with drift and boost! |
+| 127 | 🎯 Darts | Arcade | `games/darts` | Classic 501 darts — reach zero first! |
+| 128 | 🎳 Bowling | Arcade | `games/bowling` | Pixel bowling — aim, throw, strike! |
+| 129 | 🎱 8-Ball Pool | Arcade | `games/8-ball-pool` | 8-ball pool with real physics — clear the table! |
+| 130 | ⚽ Penalty Kick | Arcade | `games/penalty-kick` | Aim for the corner and beat the diving goalkeeper! |
+| 131 | 🏌️ Mini Golf | Arcade | `games/mini-golf` | Nine tricky holes — putt, bounce and sink it in par! |
+| 132 | 🐛 Centipede | Arcade | `games/centipede` | Arcade classic — shoot the wiggly chain before it lands! |
+| 133 | 🫧 Bubble Wrap | Arcade | `games/bubble-wrap` | Pop every bubble on the sheet before the timer ends! |
+| 134 | 🏗️ Stack Tower | Arcade | `games/stack-tower` | Time your drops and stack the tallest tower ever! |
+| 135 | ⚔️ Dungeon Crawl | Arcade | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
+| 136 | 🗼 Tower Defense | Arcade | `games/tower-defense` | Build towers and stop the waves of enemies! |
+| 137 | 🏕️ A Dark Room | Arcade | `games/adarkroom` | A deep text adventure — start at a campfire! |
+| 138 | 🌻 Plants vs Zombies | Arcade | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
+| 139 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
+| 140 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
+| 141 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
+| 142 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipe Puzzle · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/pipe-puzzle/">
+<meta name="description" content="Rotate the pipes until every connection lines up!">
+<meta property="og:title" content="Pipe Puzzle · Kids Game Land">
+<meta property="og:description" content="Rotate the pipes until every connection lines up!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/pipe-puzzle/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">← All Games</a>
+  <h1 class="game-title" id="game-title">🔧 Pipe Puzzle</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Turns <b id="moves">0</b></div>
+    <div class="stat">Leaks <b id="leaks">0</b></div>
+    <div class="stat">Best <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="pp-stage">
+      <canvas id="canvas" width="560" height="560" aria-label="Pipe puzzle board"></canvas>
+      <p class="pp-message" id="message" aria-live="polite">Tap a pipe to rotate it until the water can flow!</p>
+      <div class="pp-actions">
+        <button class="btn pp-btn" id="hint-btn" type="button">💡 Hint</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: every tile is a piece of pipe. Tap a tile to turn it a quarter turn. When every pipe lines up with its neighbours, the water flows and you win!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">💧 Water flows!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

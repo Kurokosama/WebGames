@@ -44,6 +44,10 @@ class FakeElement {
   set innerHTML(value) { this._innerHTML = value; if (value === '') this.children = []; }
   get innerHTML() { return this._innerHTML; }
   appendChild(child) { this.children.push(child); return child; }
+  get firstChild() {
+    if (!this.children.length) this.children.push(new FakeElement());
+    return this.children[0];
+  }
   addEventListener() {}
   focus() {}
   remove() {}
@@ -523,6 +527,41 @@ test('mini golf starts each hole on the tee with a live aim phase', () => {
   run(context, 'shoot(1, 0, 0.5)');
   assert.equal(run(context, 'state.phase'), 'rolling');
   assert.equal(run(context, 'state.strokes'), 1);
+});
+
+test('ball sort shuffles stay solvable and can be sorted', () => {
+  const { context } = makeHarness('ball-sort');
+  run(context, "init('easy')");
+  assert.equal(run(context, 'state.tubes.length'), 6);
+  assert.equal(run(context, 'isSolved(state.tubes)'), false);
+  const solution = run(context, 'state.solution');
+  assert.ok(Array.isArray(solution) && solution.length > 0);
+  run(context, `(() => {
+    for (const [from, to] of state.solution) applyMove(state.tubes, from, to);
+  })()`);
+  assert.equal(run(context, 'isSolved(state.tubes)'), true);
+});
+
+test('pipe puzzle starts scrambled, rotates tiles and solves on the solution layout', () => {
+  const { context } = makeHarness('pipe-puzzle');
+  run(context, "init('easy')");
+  assert.equal(run(context, 'state.base.length'), 25);
+  assert.ok(run(context, 'leaks()') > 0);
+  assert.equal(run(context, 'rotateMask(rotateMask(rotateMask(rotateMask(9,1),1),1),1)'), 9);
+  run(context, 'state.rotations = state.rotations.map(() => 0);');
+  assert.equal(run(context, 'leaks()'), 0);
+  assert.equal(run(context, 'isSolved()'), true);
+});
+
+test('reversi flips trapped discs and offers four opening moves', () => {
+  const { context } = makeHarness('reversi');
+  run(context, "init('easy')");
+  const moves = run(context, 'legalMoves(state.board, PLAYER)');
+  assert.equal(moves.length, 4);
+  const move = moves.find((m) => m.flips.length === 1);
+  const next = run(context, `applyMove(state.board, ${move.index}, PLAYER)`);
+  assert.equal(next[move.index], 'B');
+  assert.equal(next[move.flips[0]], 'B');
 });
 
 let failures = 0;
