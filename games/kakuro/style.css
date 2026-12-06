@@ -1,0 +1,107 @@
+/* Kakuro — board, clue cells, number pad, run info */
+.kakuro-board {
+  display: grid;
+  gap: 4px;
+  width: min(92vw, 460px);
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.kak-cell {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  font-size: 1.1rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--cream-light);
+  color: var(--ink);
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.kak-cell.white:hover { transform: scale(1.06); }
+
+/* Black clue cells: across clue top-right, down clue bottom-left */
+.kak-cell.black {
+  background: var(--ink);
+  color: var(--cream);
+  cursor: default;
+  border-radius: 6px;
+}
+.kak-cell.black .clue { position: absolute; font-size: 0.82rem; font-weight: 700; }
+.kak-cell.black .clue-across { top: 3px; right: 5px; }
+.kak-cell.black .clue-down { bottom: 3px; left: 5px; }
+.kak-cell.black.both-clues::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, transparent 49%, rgba(246, 196, 83, 0.35) 49%, rgba(246, 196, 83, 0.35) 51%, transparent 51%);
+}
+
+.kak-cell.in-run { background: var(--sky-light); }
+.kak-cell.selected {
+  background: var(--cream);
+  box-shadow: 0 0 0 3px var(--coral);
+}
+.kak-cell.happy-run { background: var(--mint-light); }
+.kak-cell.bad { color: var(--coral); }
+.kak-cell.given { background: var(--lavender-light); color: var(--lavender); cursor: default; }
+
+.kakuro-board.won .kak-cell.white { background: var(--mint-light); }
+
+/* Number pad */
+.numpad {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  max-width: 460px;
+}
+.pad-btn {
+  font-family: var(--font);
+  font-size: 1.1rem;
+  font-weight: 800;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--mint);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.pad-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.pad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12); }
+.pad-clear { background: var(--sky); width: 60px; }
+
+/* Run info for the selected cell */
+.run-info {
+  margin-top: 14px;
+  width: min(92vw, 460px);
+  background: var(--white);
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: var(--shadow);
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.run-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 4px 0; }
+.run-name { font-weight: 800; color: var(--ink); }
+.run-line.ok { color: #2f7d6b; font-weight: 700; }
+.run-check { background: var(--mint-light); color: #2f7d6b; border-radius: 999px; padding: 2px 10px; font-weight: 800; }
+
+@media (max-width: 680px) {
+  .kak-cell { font-size: 0.95rem; border-radius: 6px; }
+  .kak-cell.black .clue { font-size: 0.72rem; }
+  .pad-btn { width: 40px; height: 40px; font-size: 1rem; }
+  .pad-clear { width: 52px; }
+  .run-info { padding: 10px 14px; font-size: 0.92rem; }
+}

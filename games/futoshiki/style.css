@@ -1,0 +1,117 @@
+/* Futoshiki — number board with inequality signs */
+.fs-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.fs-board {
+  display: grid;
+  gap: 0;
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.fs-cell {
+  width: 54px;
+  height: 54px;
+  border: 3px solid var(--cream-light);
+  border-radius: 12px;
+  background: #f7fbf8;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--ink);
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.fs-cell:hover { transform: scale(1.06); }
+.fs-cell:active { transform: scale(0.94); }
+.fs-cell:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+/* The square the player is typing into. */
+.fs-cell.selected {
+  border-color: var(--sky);
+  background: var(--sky-light);
+  box-shadow: 0 0 10px rgba(74, 144, 196, 0.4);
+}
+
+/* A digit that breaks a row, a column, or an inequality. */
+.fs-cell.bad {
+  border-color: var(--coral);
+  background: var(--coral-light);
+  color: var(--coral);
+}
+
+.fs-cell.pop { animation: fs-pop 0.32s ease; }
+@keyframes fs-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* Gap slots between cells hold the inequality signs. */
+.fs-corner { width: 22px; height: 22px; }
+.fs-sign {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+}
+.fs-sign .glyph {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  transition: color 0.18s ease;
+}
+/* The point of the sign always faces the smaller number — happy when it matches. */
+.fs-sign.ok .glyph { color: var(--mint); }
+.fs-sign.bad .glyph { color: var(--coral); }
+
+.fs-board.won { animation: board-glow 0.6s ease; }
+@keyframes board-glow {
+  0% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 26px rgba(76, 175, 155, 0.6); }
+  100% { box-shadow: var(--shadow); }
+}
+
+/* On-screen number pad. */
+.fs-pad {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.pad-btn {
+  min-width: 52px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--sky);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  -webkit-user-select: none; user-select: none;
+}
+.pad-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12); filter: brightness(1.05); }
+.pad-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12); }
+.pad-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.pad-clear { background: var(--lavender); }
+
+@media (max-width: 680px) {
+  .fs-board { padding: 10px; }
+  .fs-cell { width: 40px; height: 40px; border-width: 2px; border-radius: 9px; font-size: 1.1rem; }
+  .fs-corner { width: 16px; height: 16px; }
+  .fs-sign { width: 16px; height: 16px; }
+  .fs-sign .glyph { font-size: 0.9rem; }
+  .pad-btn { min-width: 44px; padding: 8px 12px; font-size: 1.05rem; }
+}

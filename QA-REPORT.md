@@ -1,4 +1,25 @@
-# QA Report — Kids Game Land (36 games)
+# QA Report — Kids Game Land (139 games)
+
+## Latest verification — 2026-12-06
+
+**Scope:** the current 139-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 21 added/finished games, shared UI animations).
+
+| Check | Result |
+|-------|--------|
+| Lobby lists 139 games and search/filter/Surprise Me work | ✅ Pass |
+| Every game folder has the 3 shared assets / frame ids | ✅ Pass (139/139, `scripts/verify-games.mjs`) |
+| Lobby, retrofit menu and folders are in sync | ✅ Pass (139/36/36, `scripts/verify-index.mjs`) |
+| All game scripts initialize without runtime errors | ✅ Pass (139/139 regression smoke test) |
+| Targeted gameplay regressions | ✅ Pass (30/30, `scripts/regression-tests.mjs`) |
+| New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill |
+| SEO metadata / sitemap regenerated | ✅ Pass — 139 game pages, 141 sitemap URLs |
+| A real rules bug was found and fixed | ✅ Pente capture only scanned 4 of 8 directions; now captures pairs from either end |
+| Shared motion respects `prefers-reduced-motion` | ✅ Pass |
+
+New in this pass: Hitori, Masyu, Halma, Pente (completed from scaffolding), Mastermind, Stack Tower, 24 Game, Ultimate Tic-Tac-Toe, Penalty Kick, Mini Golf, Centipede, Bubble Wrap, Flood Fill — plus lobby search, difficulty filters, a Surprise Me random picker, NEW badges, staggered card reveal, and page entrance animations.
+
+The detailed 36-game table below is the historical 2026-08 report and is kept for reference.
+
 
 **Date:** 2026-08-07
 **Environment:** macOS · Chrome/Playwright hands-on runs (Rounds 1–2) · Node 22 regression harness and local HTTP route scan (Round 3)

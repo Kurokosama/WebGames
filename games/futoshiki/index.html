@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔢 Futoshiki · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/futoshiki/">
+<meta name="description" content="Fill the grid using inequality clues — no repeats!">
+<meta property="og:title" content="🔢 Futoshiki · Kids Game Land">
+<meta property="og:description" content="Fill the grid using inequality clues — no repeats!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/futoshiki/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🔢 Futoshiki</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Time: <b id="time">0.0s</b></div>
+    <div class="stat">Filled: <b id="filled">0</b>/<b id="cell-total">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="fs-wrap">
+      <div class="fs-board" id="board" role="grid" aria-label="Futoshiki number board"></div>
+      <div class="fs-pad" id="pad" role="group" aria-label="Number pad"></div>
+    </div>
+  </div>
+
+  <p class="how-to-play">🔢 How to play: Tap a square to select it, then press a digit on the number pad (or your keyboard). Every row and column must contain each digit exactly once, and every inequality sign must be happy — its point always faces the smaller number. When the whole grid is correct, you win! The fastest solve time is your best.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

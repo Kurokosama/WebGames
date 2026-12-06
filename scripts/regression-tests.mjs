@@ -382,6 +382,149 @@ test('every page ships exactly one title, description and canonical', () => {
   }
 });
 
+test('hitori generates a solvable board and validates the solution', () => {
+  const { context } = makeHarness('hitori');
+  run(context, "init('easy')");
+  assert.equal(run(context, 'state.n'), 4);
+  assert.equal(run(context, 'isSolved(state.numbers, state.shaded, state.n)'), true);
+  assert.equal(run(context, 'whiteConnected(state.shaded, state.n)'), true);
+});
+
+test('masyu builds a valid single loop and pearl set for every difficulty', () => {
+  const { context } = makeHarness('masyu');
+  for (const diff of ['easy', 'medium', 'hard']) {
+    for (let i = 0; i < 5; i++) {
+      run(context, `init('${diff}')`);
+      assert.equal(run(context, 'cycleIsValid(state.solution, state.size)'), true);
+      assert.ok(run(context, 'state.pearls.length') >= 4, 'pearls generated');
+    }
+  }
+});
+
+test('halma allows chained jumps over friendly frogs', () => {
+  const { context } = makeHarness('halma');
+  run(context, 'init()');
+  assert.equal(run(context, 'state.board.filter(Boolean).length'), 18);
+  assert.ok(run(context, 'legalMovesFor(state.board, "frog").length') > 0);
+  assert.equal(run(context, `(() => {
+    const b = makeBoard();
+    b[42] = null;
+    return jumpDestinations(b, 56, 6).some((d) => d.to === 42);
+  })()`), true);
+});
+
+test('pente captures exactly a sandwiched pair', () => {
+  const { context } = makeHarness('pente');
+  assert.equal(run(context, `(() => {
+    const b = newBoard(9);
+    b[idx(4, 4, 9)] = PLAYER;
+    b[idx(4, 5, 9)] = CPU;
+    b[idx(4, 6, 9)] = CPU;
+    const result = placeStone(b, idx(4, 7, 9), PLAYER, 9);
+    return result.pairs === 1 && result.captured.length === 2 &&
+      b[idx(4, 5, 9)] === 0 && b[idx(4, 6, 9)] === 0;
+  })()`), true);
+});
+
+test('ultimate tic-tac-toe claims small boards and routes the next move', () => {
+  const { context } = makeHarness('ultimate-ttt');
+  assert.equal(run(context, 'emptyBoard().length'), 9);
+  assert.equal(run(context, 'applyMove({ cells: new Array(81).fill(null), boards: new Array(9).fill(null), active: null, winner: null, over: false }, 40, HUMAN).active'), 4);
+  assert.equal(run(context, `(() => {
+    const s = { cells: new Array(81).fill(null), boards: new Array(9).fill(null), active: null, winner: null, over: false };
+    s.cells[0] = HUMAN; s.cells[1] = HUMAN;
+    const next = applyMove(s, 2, HUMAN);
+    return next.boards[0] === HUMAN;
+  })()`), true);
+});
+
+test('mastermind scores duplicate colours correctly', () => {
+  const { context } = makeHarness('mastermind');
+  assert.equal(run(context, 'evaluateGuess([0,0,1,2], [0,0,2,3]).blacks'), 2);
+  assert.equal(run(context, 'evaluateGuess([0,0,1,2], [0,0,2,3]).whites'), 1);
+  assert.equal(run(context, 'evaluateGuess([4,4,4,4], [4,4,4,4]).blacks'), 4);
+});
+
+test('24 game solver accepts solvable cards and rejects the impossible ones', () => {
+  const { context } = makeHarness('24-game');
+  assert.ok(run(context, 'solve([6,6,6,6])'));
+  assert.equal(run(context, 'solve([1,1,1,1])'), null);
+  assert.ok(run(context, 'solve([1,2,3,4]).length') > 0);
+  assert.ok(run(context, 'solveValues([{n:1,d:1},{n:2,d:1},{n:3,d:1},{n:4,d:1}])'));
+});
+
+test('flood fill measures the connected region and ends on a full board', () => {
+  const { context } = makeHarness('flood-fill');
+  run(context, "init('easy')");
+  assert.equal(run(context, 'state.cells.length'), 8);
+  assert.ok(run(context, 'countFilled(DIFFS.easy)') < 0.1, 'only the corner starts flooded');
+  run(context, `(() => {
+    const s = state;
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+      const cell = s.cells[r][c];
+      if (r === 0 && c === 0) continue;
+      cell.color = 1;
+    }
+    s.cells[0][0].color = 0;
+  })()`);
+  run(context, 'chooseColor(1)');
+  assert.equal(run(context, 'state.over'), true);
+  assert.equal(run(context, 'isFull(DIFFS.easy)'), true);
+});
+
+test('bubble wrap pops bubbles and tracks the cleared sheet', () => {
+  const { context, elements } = makeHarness('bubble-wrap');
+  run(context, "init('easy')");
+  assert.equal(run(context, 'state.total'), 130);
+  run(context, "popBubble($('#wrap').children[0])");
+  assert.equal(run(context, 'state.popped'), 1);
+  assert.ok(run(context, 'state.score') >= 1);
+});
+
+test('stack tower keeps full width on a perfect drop', () => {
+  const { context } = makeHarness('stack-tower');
+  run(context, 'init()');
+  assert.equal(run(context, 'state.blocks.length'), 1);
+  run(context, `(() => {
+    const top = state.blocks[state.blocks.length - 1];
+    drop();
+    state.falling.x = top.x;
+    state.falling.w = top.w;
+    settle();
+  })()`);
+  assert.equal(run(context, 'state.blocks.length'), 2);
+  assert.ok(run(context, 'state.combo') >= 1);
+});
+
+test('centipede splits a chain when shot in the middle', () => {
+  const { context } = makeHarness('centipede');
+  run(context, 'init()');
+  const before = run(context, 'state.chains.reduce((n, chain) => n + chain.segments.length, 0)');
+  run(context, 'shootSegment(0, 2)');
+  const after = run(context, 'state.chains.reduce((n, chain) => n + chain.segments.length, 0)');
+  assert.equal(after, before - 1);
+  assert.ok(run(context, 'state.chains.length') >= 2);
+});
+
+test('penalty kick classifies goals, saves, wides and high shots', () => {
+  const { context } = makeHarness('penalty-kick');
+  assert.equal(run(context, 'classifyShot(380, 260, 120, 30)'), 'goal');
+  assert.equal(run(context, 'classifyShot(380, 260, 380, 30)'), 'saved');
+  assert.equal(run(context, 'classifyShot(60, 260, 380, 30)'), 'wide');
+  assert.equal(run(context, 'classifyShot(380, 152, 380, 30)'), 'high');
+});
+
+test('mini golf starts each hole on the tee with a live aim phase', () => {
+  const { context } = makeHarness('mini-golf');
+  run(context, 'init()');
+  assert.equal(run(context, 'HOLES.length'), 9);
+  assert.equal(run(context, 'state.phase'), 'aim');
+  assert.equal(run(context, 'state.strokes'), 0);
+  run(context, 'shoot(1, 0, 0.5)');
+  assert.equal(run(context, 'state.phase'), 'rolling');
+  assert.equal(run(context, 'state.strokes'), 1);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

@@ -1,0 +1,86 @@
+/* Shikaku — rectangle board */
+.shikaku-board {
+  display: grid;
+  gap: 6px;
+  width: min(560px, 100%);
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.shikaku-cell {
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(76, 111, 128, 0.14);
+  border-radius: 10px;
+  background: var(--cream-light);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+  transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.shikaku-cell:hover { transform: scale(1.05); }
+.shikaku-cell:active { transform: scale(0.94); }
+.shikaku-cell:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+/* Numbers stand out on a clean card */
+.shikaku-cell.num {
+  background: var(--white);
+  box-shadow: 0 3px 8px rgba(76, 111, 128, 0.16);
+}
+.shikaku-cell.selected {
+  background: var(--cream);
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--cream), 0 4px 12px rgba(246, 196, 83, 0.5);
+  transform: scale(1.06);
+}
+
+/* A drawn rectangle: pastel fill + dark outline on its outer edges */
+.shikaku-cell.covered { border-color: transparent; }
+.shikaku-cell.edge-t { border-top: 3px solid var(--ink-soft); }
+.shikaku-cell.edge-r { border-right: 3px solid var(--ink-soft); }
+.shikaku-cell.edge-b { border-bottom: 3px solid var(--ink-soft); }
+.shikaku-cell.edge-l { border-left: 3px solid var(--ink-soft); }
+
+.shikaku-cell.pop { animation: cell-pop 0.32s ease; }
+@keyframes cell-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+.shikaku-cell.bad { animation: cell-shake 0.35s ease; }
+@keyframes cell-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.shikaku-board.won { animation: board-glow 0.6s ease; }
+@keyframes board-glow {
+  0% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 26px rgba(76, 175, 155, 0.6); }
+  100% { box-shadow: var(--shadow); }
+}
+
+@media (max-width: 680px) {
+  .shikaku-board {
+    gap: 4px;
+    padding: 10px;
+    width: 100%;
+  }
+  .shikaku-cell {
+    font-size: 0.85rem;
+    border-radius: 8px;
+  }
+  .shikaku-cell.edge-t,
+  .shikaku-cell.edge-r,
+  .shikaku-cell.edge-b,
+  .shikaku-cell.edge-l { border-width: 2px; }
+}

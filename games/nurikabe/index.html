@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏝️ Nurikabe · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/nurikabe/">
+<meta name="description" content="Build island walls in this flowing-water logic puzzle!">
+<meta property="og:title" content="🏝️ Nurikabe · Kids Game Land">
+<meta property="og:description" content="Build island walls in this flowing-water logic puzzle!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/nurikabe/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏝️ Nurikabe</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 New Puzzle</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Time: <b id="timer">0:00</b></div>
+    <div class="stat">Best time: <b id="best">—</b></div>
+    <div class="stat">Islands: <b id="islands-ok">0</b>/<b id="clue-total">0</b></div>
+    <div class="stat">Sea cells: <b id="sea-count">0</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="nurikabe-board" id="board" role="grid" aria-label="Nurikabe puzzle board"></div>
+  </div>
+
+  <p class="how-to-play">🌊 How to play: Tap a square to make it sea (blue), tap again to make it land. Every number must be an island of <b>exactly that many</b> land squares, all joined up. The sea must be <b>one connected ocean</b>, and no 2×2 block may be all sea. When every rule holds, you win — beat your best time!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

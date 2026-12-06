@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centipede · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/centipede/">
+<meta name="description" content="Arcade classic — shoot the wiggly chain before it lands!">
+<meta property="og:title" content="Centipede · Kids Game Land">
+<meta property="og:description" content="Arcade classic — shoot the wiggly chain before it lands!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/centipede/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">← All Games</a>
+  <h1 class="game-title" id="game-title">🐛 Centipede</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score <b id="score">0</b></div>
+    <div class="stat">Wave <b id="wave">1</b></div>
+    <div class="stat">Lives <b id="lives">❤️❤️❤️</b></div>
+    <div class="stat">Best <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="cp-cabinet">
+      <canvas id="canvas" width="640" height="700" aria-label="Centipede playfield"></canvas>
+      <div class="cp-banner" id="banner">Move to aim · click or SPACE to shoot!</div>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: move your mouse (or arrow keys) along the bottom, and click or press Space to fire. Shoot every segment of the centipede before it reaches you — mushrooms make it zigzag and drop down. Shooting the middle splits it into two! Survive as many waves as you can.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🐛 Game over!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

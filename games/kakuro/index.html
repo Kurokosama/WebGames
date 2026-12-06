@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧮 Kakuro · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/kakuro/">
+<meta name="description" content="Cross-sum number puzzle — fill digits that add up!">
+<meta property="og:title" content="🧮 Kakuro · Kids Game Land">
+<meta property="og:description" content="Cross-sum number puzzle — fill digits that add up!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/kakuro/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🧮 Kakuro</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 New Puzzle</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Time: <b id="time">0.0s</b></div>
+    <div class="stat">Best time: <b id="best">—</b></div>
+    <div class="stat">Clues solved: <b id="clues-done">0 / 0</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="kakuro-board" id="board" role="grid" aria-label="Kakuro puzzle grid"></div>
+  </div>
+
+  <div class="numpad" id="numpad" role="group" aria-label="Number pad"></div>
+
+  <div class="run-info" id="run-info">Tap a white cell, then press a number key or a number pad button.</div>
+
+  <p class="how-to-play">🧮 How to play: Tap a white cell and type a digit 1–9 (or use the number pad). Every row and column run must add up to its clue, and no digit may repeat inside a run. Any arrangement that satisfies all clues wins — beat your best time!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* Penalty Kick — stadium card and HUD */
+
+.game-main {
+  max-width: 900px;
+}
+
+.pk-stadium {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #1b2a55;
+  box-shadow: 0 20px 44px rgba(27, 42, 85, 0.35), inset 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.pk-stadium canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pk-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 28px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(17, 26, 48, 0.82);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pk-banner.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
+  pointer-events: none;
+}
+
+.status-bar .stat b {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 620px) {
+  .pk-stadium { border-radius: 16px; }
+  .pk-banner { font-size: 0.82rem; bottom: 10px; padding: 7px 13px; }
+}

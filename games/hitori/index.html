@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧩 Hitori · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/hitori/">
+<meta name="description" content="Shade duplicates so no number repeats in any row or column!">
+<meta property="og:title" content="🧩 Hitori · Kids Game Land">
+<meta property="og:description" content="Shade duplicates so no number repeats in any row or column!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/hitori/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🧩 Hitori</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 New Puzzle</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Shaded: <b id="shaded">0</b></div>
+    <div class="stat">Time: <b id="timer">0:00</b></div>
+    <div class="stat">Best time: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="hitori-board" id="board" role="grid" aria-label="Hitori number grid"></div>
+  </div>
+
+  <p class="how-to-play">🧩 How to play: Tap a number to shade it out. Shaded cells are not counted. Every row and column must show each number only once, no two shaded cells may touch, and every number must stay unshaded — so each number stands alone. The puzzle has exactly one solution, and the board wins itself when you find it. Beat your best time!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* Tents — tree & tent board */
+.tent-board {
+  display: grid;
+  gap: 10px;
+  width: min(560px, 100%);
+  padding: 16px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tent-cell {
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--cream-light);
+  border-radius: 12px;
+  background: #f7fbf8;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.tent-cell::after {
+  content: '';
+  font-size: 1.15rem;
+}
+.tent-cell:hover:not(:disabled) { transform: scale(1.06); }
+.tent-cell:active:not(:disabled) { transform: scale(0.94); }
+.tent-cell:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+/* Trees are shown; tents are what the player places. */
+.tent-cell.tree {
+  background: var(--mint-light);
+  border-color: #bfe6da;
+  cursor: default;
+}
+.tent-cell.tree::after { content: '🌲'; }
+
+.tent-cell.tent {
+  background: var(--cream-light);
+  border-color: var(--cream);
+}
+.tent-cell.tent::after { content: '⛺'; }
+
+/* A tree with exactly one tent, or a tent that touches no other tent. */
+.tent-cell.happy {
+  border-color: var(--mint);
+  box-shadow: 0 0 10px rgba(76, 175, 155, 0.45);
+}
+
+.tent-cell.pop { animation: tent-pop 0.32s ease; }
+@keyframes tent-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.tent-board.won { animation: board-glow 0.6s ease; }
+@keyframes board-glow {
+  0% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 26px rgba(76, 175, 155, 0.6); }
+  100% { box-shadow: var(--shadow); }
+}
+
+@media (max-width: 680px) {
+  .tent-board {
+    gap: 6px;
+    padding: 10px;
+    width: 100%;
+  }
+  .tent-cell { border-width: 2px; border-radius: 9px; }
+  .tent-cell::after { font-size: 0.9rem; }
+}

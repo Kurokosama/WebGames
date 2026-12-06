@@ -1,0 +1,46 @@
+/* Masyu Pearls — loop-drawing board */
+.masyu-stage {
+  position: relative;
+  padding: 6px;
+}
+
+.game-area canvas#canvas {
+  display: block;
+  width: auto;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(51, 80, 94, 0.16);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.2s ease;
+}
+.game-area canvas#canvas:hover {
+  box-shadow: 0 14px 36px rgba(76, 175, 155, 0.28);
+}
+
+.hint-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.hint-btn {
+  background: linear-gradient(160deg, var(--cream), #f3b53c);
+  color: var(--ink);
+}
+.clear-btn {
+  background: linear-gradient(160deg, var(--sky-light), var(--sky));
+  color: var(--ink);
+}
+
+/* A gentle nudge on the pearls in the how-to card. */
+.how-to-play b {
+  color: var(--mint-dark, #2f8f7c);
+}
+
+@media (max-width: 680px) {
+  .hint-row { gap: 10px; margin-top: 14px; }
+  .game-area canvas#canvas { border-radius: 16px; }
+}

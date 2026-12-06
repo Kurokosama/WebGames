@@ -1,0 +1,106 @@
+/* Halma — frog family vs robots */
+.halma-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 4px;
+  width: min(520px, 100%);
+  aspect-ratio: 1 / 1;
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  touch-action: manipulation;
+}
+
+.hcell {
+  border: 0;
+  padding: 0;
+  border-radius: 12px;
+  background: #f0f6f4;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font-size: clamp(1.1rem, 3.2vw, 1.75rem);
+  line-height: 1;
+  transition: background 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.hcell:hover { transform: scale(1.06); }
+.hcell:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+
+.goal-frog { background: rgba(76, 175, 155, 0.18); }
+.goal-robot { background: rgba(74, 144, 196, 0.16); }
+
+.hcell.selected {
+  background: rgba(246, 196, 83, 0.5);
+  box-shadow: inset 0 0 0 3px var(--cream);
+}
+
+.hcell.move-step::after {
+  content: '';
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 5px rgba(76, 175, 155, 0.22);
+  animation: dot-pulse 1.3s ease-in-out infinite;
+}
+.hcell.move-jump::after {
+  content: '';
+  position: absolute;
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  border: 3px dashed var(--sky);
+  animation: spin-dash 7s linear infinite;
+}
+
+.piece {
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.16));
+  animation: piece-pop 0.22s ease;
+}
+.piece.robot { animation: robot-bob 2.4s ease-in-out infinite; }
+.ai-thinking .piece.robot { animation: robot-think 0.5s ease-in-out infinite alternate; }
+.piece.home { animation: home-glow 0.9s ease-in-out infinite alternate; }
+
+.hcell.hop .piece { animation: hop-jump 0.4s ease; }
+.hcell.hop-robot .piece { animation: hop-jump 0.28s ease; }
+
+@keyframes piece-pop {
+  from { transform: scale(0.5); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes hop-jump {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-14px) scale(1.18); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes robot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes robot-think {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-4px) rotate(4deg); }
+}
+@keyframes home-glow {
+  from { filter: drop-shadow(0 0 2px rgba(246, 196, 83, 0.6)); }
+  to { filter: drop-shadow(0 0 10px rgba(246, 196, 83, 0.95)); }
+}
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.75; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+@keyframes spin-dash {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 680px) {
+  .halma-board { gap: 3px; padding: 9px; border-radius: 14px; }
+  .hcell { border-radius: 8px; font-size: 1.15rem; }
+}

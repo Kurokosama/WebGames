@@ -1,0 +1,62 @@
+/* Akari (Light Up) — board styles */
+.akari-board {
+  display: grid;
+  grid-template-columns: repeat(var(--bs, 6), minmax(28px, 1fr));
+  gap: 6px;
+  width: min(92vw, 560px);
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 2px solid var(--cream);
+  border-radius: 10px;
+  background: var(--cream-light);
+  font-family: var(--font);
+  font-size: clamp(14px, 2.4vw, 22px);
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+.cell:hover { transform: translateY(-2px); }
+
+/* Cells touched by a bulb's light glow softly. */
+.cell.lit { background: #fff8c9; box-shadow: inset 0 0 10px rgba(246, 196, 83, 0.45); }
+
+/* Walls block light and cannot be tapped. */
+.cell.wall {
+  background: var(--ink);
+  border-color: var(--ink);
+  cursor: default;
+}
+
+/* Bulbs sit on lit cells and show the emoji. */
+.cell.bulb { background: var(--cream); border-color: var(--cream); }
+.cell.bulb.pop { animation: bulb-pop 0.3s ease; }
+@keyframes bulb-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Two bulbs shining at each other — a conflict. */
+.cell.conflict {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px var(--coral-light), inset 0 0 10px rgba(255, 126, 103, 0.4);
+}
+
+/* Everything is lit and no bulbs clash: celebrate the board. */
+.akari-board.won .cell:not(.wall) {
+  background: var(--mint-light);
+  border-color: var(--mint);
+}
+
+@media (max-width: 680px) {
+  .akari-board { width: 96vw; padding: 10px; gap: 4px; }
+  .cell { border-radius: 8px; }
+}

@@ -1,0 +1,50 @@
+/* Mini Golf — course card, HUD and banner */
+
+.game-main {
+  max-width: 900px;
+}
+
+.mg-course {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #4fae74;
+  box-shadow: 0 20px 44px rgba(38, 103, 65, 0.3), inset 0 0 0 4px rgba(255, 255, 255, 0.14);
+}
+
+.mg-course canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.mg-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 26px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(16, 55, 33, 0.82);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.status-bar {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 620px) {
+  .mg-course { border-radius: 16px; }
+  .mg-banner { font-size: 0.8rem; bottom: 8px; padding: 7px 12px; }
+}

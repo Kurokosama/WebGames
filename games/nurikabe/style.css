@@ -1,0 +1,64 @@
+/* Nurikabe — island & sea board */
+.nurikabe-board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), 1fr);
+  gap: 6px;
+  width: min(560px, 100%);
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--cream);
+  border-radius: 10px;
+  background: var(--cream-light);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.cell:hover { transform: scale(1.06); }
+.cell:active { transform: scale(0.94); }
+.cell:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+/* Sea: painted blue */
+.cell.sea {
+  background: linear-gradient(160deg, var(--sky-light), var(--sky));
+  border-color: var(--sky);
+  color: #fff;
+}
+
+/* Land: sandy island */
+.cell.land {
+  background: var(--mint-light);
+  border-color: var(--mint);
+}
+
+/* A numbered clue that is correctly sized gets a happy glow */
+.cell.land.ok {
+  border-color: var(--coral);
+  box-shadow: 0 0 10px rgba(255, 126, 103, 0.45);
+}
+
+.nurikabe-board.won { animation: board-glow 0.6s ease; }
+@keyframes board-glow {
+  0% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 26px rgba(74, 144, 196, 0.6); }
+  100% { box-shadow: var(--shadow); }
+}
+
+@media (max-width: 680px) {
+  .nurikabe-board {
+    gap: 4px;
+    padding: 10px;
+    width: 100%;
+  }
+  .cell { border-width: 2px; border-radius: 8px; font-size: 0.9rem; }
+}

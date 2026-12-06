@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>24 Game · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/24-game/">
+<meta name="description" content="Combine four numbers with + − × ÷ to make exactly 24!">
+<meta property="og:title" content="24 Game · Kids Game Land">
+<meta property="og:description" content="Combine four numbers with + − × ÷ to make exactly 24!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/24-game/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">← All Games</a>
+  <h1 class="game-title" id="game-title">🔢 24 Game</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Target <b>24</b></div>
+    <div class="stat">Streak <b id="streak">0</b></div>
+    <div class="stat">Best streak <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="tf-panel">
+      <div class="tf-target" aria-hidden="true">24</div>
+      <div class="tf-cards" id="cards" aria-label="Number cards"></div>
+      <div class="tf-ops" id="ops" role="group" aria-label="Choose an operator">
+        <button class="tf-op" type="button" data-op="+">+</button>
+        <button class="tf-op" type="button" data-op="−">−</button>
+        <button class="tf-op" type="button" data-op="×">×</button>
+        <button class="tf-op" type="button" data-op="÷">÷</button>
+      </div>
+      <div class="tf-controls">
+        <button class="btn tf-undo" id="undo-btn" type="button">↩️ Undo</button>
+        <button class="btn tf-hint" id="hint-btn" type="button">💡 Hint</button>
+        <button class="btn tf-new" id="new-btn" type="button">🎲 New puzzle</button>
+      </div>
+      <p class="tf-message" id="message" aria-live="polite">Pick a card, pick an operator, then pick another card!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: combine two cards with + − × ÷ to make a new card. Merge all four numbers into one card and make it equal exactly 24. You can use any order and fractions are allowed. Press Undo if you get stuck!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Twenty-four!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Next Puzzle</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

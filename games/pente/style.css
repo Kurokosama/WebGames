@@ -1,0 +1,109 @@
+/* Pente — warm wooden board with glossy stones */
+.pente-board {
+  --cols: 9;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 2px;
+  width: min(560px, 100%);
+  padding: 14px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.5), transparent 42%),
+    linear-gradient(150deg, #f6dfb0, #e9c98e 55%, #dcb87a);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), inset 0 0 0 6px rgba(255, 255, 255, 0.16);
+  touch-action: manipulation;
+}
+
+.pcell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease;
+}
+.pcell:hover { background: rgba(255, 255, 255, 0.42); }
+.pcell:focus-visible { outline: 3px solid var(--sky); outline-offset: -2px; }
+
+.stone {
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  display: block;
+  animation: stone-drop 0.26s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.stone.dark {
+  background: radial-gradient(circle at 32% 26%, #7c8f9c, #31414d 58%, #131d24);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.35), inset -2px -3px 6px rgba(0, 0, 0, 0.5);
+}
+.stone.light {
+  background: radial-gradient(circle at 32% 26%, #ffffff, #eef2f4 55%, #b8c6cc);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.28), inset -2px -3px 6px rgba(0, 0, 0, 0.14);
+}
+
+.pcell.last::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 126, 103, 0.95);
+  animation: marker-spin 6s linear infinite;
+  pointer-events: none;
+}
+
+.pcell.win-line {
+  background: rgba(255, 255, 255, 0.6);
+  animation: win-glow 0.7s ease-in-out infinite alternate;
+}
+
+.capture-flash {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 12px rgba(255, 126, 103, 0.8);
+  animation: capture-pop 0.6s ease forwards;
+  pointer-events: none;
+}
+
+#player-pairs.pulse,
+#cpu-pairs.pulse {
+  color: var(--coral);
+  animation: stat-pulse 0.55s ease;
+}
+
+.pente-thinking .status-bar { opacity: 0.92; }
+.pente-thinking .pcell { cursor: progress; }
+
+@keyframes stone-drop {
+  0% { transform: scale(1.5); opacity: 0.2; }
+  70% { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes marker-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes win-glow {
+  from { box-shadow: inset 0 0 0 0 rgba(246, 196, 83, 0.15); }
+  to { box-shadow: inset 0 0 0 4px rgba(246, 196, 83, 0.7); }
+}
+@keyframes capture-pop {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes stat-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+@media (max-width: 680px) {
+  .pente-board { gap: 1px; padding: 8px; border-radius: 14px; }
+  .pcell { border-radius: 3px; }
+}

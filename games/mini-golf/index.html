@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Golf · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/mini-golf/">
+<meta name="description" content="Nine tricky holes — putt, bounce and sink it in par!">
+<meta property="og:title" content="Mini Golf · Kids Game Land">
+<meta property="og:description" content="Nine tricky holes — putt, bounce and sink it in par!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/mini-golf/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">← All Games</a>
+  <h1 class="game-title" id="game-title">🏌️ Mini Golf</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Hole <b id="hole">1 / 9</b></div>
+    <div class="stat">Par <b id="par">2</b></div>
+    <div class="stat">Strokes <b id="strokes">0</b></div>
+    <div class="stat">Total <b id="total">0</b></div>
+    <div class="stat">Best <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="mg-course">
+      <canvas id="canvas" width="760" height="520" aria-label="Mini golf course"></canvas>
+      <div class="mg-banner" id="banner" aria-live="polite">Click where you want to aim, then click again to putt!</div>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: move the mouse to aim — the dotted line shows direction and the ring shows power. Click to putt! Bounce off the wooden walls, avoid the sand, and sink the ball in the cup in as few strokes as possible. Nine holes await!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏌️ Round complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* Ultimate Tic-Tac-Toe */
+
+.game-main {
+  max-width: 780px;
+}
+
+.game-area {
+  padding: 8px 0 4px;
+}
+
+.utt-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.utt-boards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(94vw, 580px);
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(150deg, #eef9f4, #dff0fb);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 18px 38px rgba(51, 92, 103, 0.16);
+}
+
+.utt-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  aspect-ratio: 1;
+  padding: 7px;
+  border: 2px solid rgba(76, 175, 155, 0.2);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(51, 92, 103, 0.09);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.utt-board.active {
+  border-color: #4caf9b;
+  box-shadow: 0 0 0 4px rgba(76, 175, 155, 0.25), 0 8px 18px rgba(76, 175, 155, 0.22);
+  animation: board-pulse 1.6s ease-in-out infinite;
+}
+
+.utt-board.finished {
+  background: linear-gradient(150deg, #fffdf5, #fff4dc);
+}
+
+.utt-board.finished .utt-cell {
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.utt-board.won-x {
+  border-color: #4caf9b;
+  background: linear-gradient(150deg, #e3f8f0, #d2f0e6);
+}
+
+.utt-board.won-o {
+  border-color: #f47ba1;
+  background: linear-gradient(150deg, #ffeaf1, #ffd9e5);
+}
+
+.utt-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 8px;
+  background: #f7fbfd;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.utt-cell.playable:hover {
+  background: #e8f6ef;
+  transform: scale(1.05);
+}
+
+.utt-cell.playable:active {
+  transform: scale(0.96);
+}
+
+.utt-cell:disabled {
+  cursor: default;
+}
+
+.utt-cell-mark {
+  display: grid;
+  place-items: center;
+  font-size: clamp(0.8rem, 2.4vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1;
+  animation: mark-pop 0.28s ease backwards;
+}
+
+.utt-x {
+  color: #2f9e83;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.utt-o {
+  color: #e95d8a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.utt-d {
+  color: #9fb4bf;
+}
+
+.utt-board-result {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.utt-board-result .utt-mark {
+  font-size: clamp(2.5rem, 9vw, 4.2rem);
+  opacity: 0.28;
+  animation: result-in 0.4s ease backwards;
+}
+
+.utt-board.won-x .utt-board-result .utt-mark,
+.utt-board.won-o .utt-board-result .utt-mark {
+  opacity: 0.85;
+}
+
+.utt-turn {
+  min-height: 24px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+body.ai-thinking .utt-turn {
+  color: #e95d8a;
+}
+
+body.ai-thinking .utt-turn::after {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  text-align: left;
+  animation: thinking-dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes board-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(76, 175, 155, 0.18), 0 8px 18px rgba(76, 175, 155, 0.18); }
+  50% { box-shadow: 0 0 0 6px rgba(76, 175, 155, 0.3), 0 10px 22px rgba(76, 175, 155, 0.26); }
+}
+
+@keyframes mark-pop {
+  from { opacity: 0; transform: scale(0.3) rotate(-14deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes result-in {
+  from { opacity: 0; transform: scale(1.7); }
+  to { opacity: 0.28; transform: scale(1); }
+}
+
+@keyframes thinking-dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
+@media (max-width: 560px) {
+  .utt-boards { gap: 6px; padding: 9px; border-radius: 20px; }
+  .utt-board { gap: 3px; padding: 5px; border-radius: 12px; }
+  .utt-cell { border-radius: 6px; }
+}

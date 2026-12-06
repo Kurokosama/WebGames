@@ -1,15 +1,15 @@
 # 🎮 Kids Game Land
 
-A little collection of **118 browser games** — 118 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **139 browser games** — 139 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-118-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-139-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 113 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 134 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -34,25 +34,25 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 7 | 🙈 Hangman | Arcade | `games/hangman` | Guess the secret word before you lose your hearts! |
 | 8 | ⚡ Reaction Test | Arcade | `games/reaction-test` | Click as fast as you can when the light turns green! |
 | 9 | 🐍 Snake | Arcade | `games/snake` | Eat the food, grow long, and do not bump into yourself! |
-| 10 | 🧩 Tetris | Strategy | `games/tetris` | Stack the blocks and clear full lines! |
+| 10 | 🧩 Tetris | Arcade | `games/tetris` | Stack the blocks and clear full lines! |
 | 11 | 🎯 2048 | Arcade | `games/2048` | Merge the tiles and reach the number 2048! |
-| 12 | 🍎 Pair Link | Strategy | `games/pair-link` | Connect matching pairs with a path to clear them! |
+| 12 | 🍎 Pair Link | Arcade | `games/pair-link` | Connect matching pairs with a path to clear them! |
 | 13 | 🔨 Whack-a-Mole | Arcade | `games/whack-a-mole` | Whack the moles before they disappear! |
-| 14 | 🗼 Tower of Hanoi | Strategy | `games/tower-of-hanoi` | Move all the disks to the last peg — one at a time! |
-| 15 | 🧊 Sliding Puzzle | Strategy | `games/sliding-puzzle` | Slide the tiles and put the numbers in order! |
+| 14 | 🗼 Tower of Hanoi | Arcade | `games/tower-of-hanoi` | Move all the disks to the last peg — one at a time! |
+| 15 | 🧊 Sliding Puzzle | Arcade | `games/sliding-puzzle` | Slide the tiles and put the numbers in order! |
 | 16 | 🍓 Fruit Catch | Arcade | `games/fruit-catch` | Move your basket and catch the falling fruit! |
 | 17 | 🎵 Simon Says | Arcade | `games/simon-says` | Watch the colors, then repeat the pattern! |
 | 18 | 🎈 Balloon Pop | Arcade | `games/balloon-pop` | Pop as many balloons as you can before time runs out! |
 | 19 | 🌈 Color Match | Arcade | `games/color-match` | Read the word and click the matching color! |
-| 20 | 🌀 Maze | Strategy | `games/maze` | Find your way through the maze to reach the flag! |
-| 21 | 🎱 Gomoku | Strategy | `games/gomoku` | Five in a row wins! Can you beat the computer? |
+| 20 | 🌀 Maze | Arcade | `games/maze` | Find your way through the maze to reach the flag! |
+| 21 | 🎱 Gomoku | Arcade | `games/gomoku` | Five in a row wins! Can you beat the computer? |
 | 22 | 🧱 Breakout | Arcade | `games/breakout` | Bounce the ball and smash every brick! |
 | 23 | 🏓 Pong | Arcade | `games/pong` | Classic ping-pong — first to 5 points wins! |
-| 24 | 💣 Minesweeper | Strategy | `games/minesweeper` | Find the safe tiles and avoid the bombs! |
+| 24 | 💣 Minesweeper | Arcade | `games/minesweeper` | Find the safe tiles and avoid the bombs! |
 | 25 | 🔴 Connect Four | Arcade | `games/connect-four` | Drop the discs and get four in a row! |
-| 26 | 📦 Sokoban | Strategy | `games/sokoban` | Push the boxes onto the targets! |
+| 26 | 📦 Sokoban | Arcade | `games/sokoban` | Push the boxes onto the targets! |
 | 27 | 🐦 Flappy Bird | Arcade | `games/flappy-bird` | Tap to flap through the gaps — don’t fall! |
-| 28 | ✏️ Dots & Boxes | Arcade | `games/dots-and-boxes` | Draw lines to make more boxes than the computer! |
+| 28 | ✏️ Dots &amp; Boxes | Arcade | `games/dots-and-boxes` | Draw lines to make more boxes than the computer! |
 | 29 | ⌨️ Typing Race | Arcade | `games/typing-race` | Type the falling words before they reach the ground! |
 | 30 | 🍬 Match Three | Arcade | `games/match-three` | Swap the treats to match three in a row! |
 | 31 | 🫧 Bubble Shooter | Arcade | `games/bubble-shooter` | Aim and shoot to pop 3 matching bubbles! |
@@ -60,10 +60,10 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 33 | 👻 Pac-Man | Arcade | `games/pac-man` | Eat all the dots and dodge the ghosts! |
 | 34 | 👾 Space Invaders | Arcade | `games/space-invaders` | Stop the invaders before they reach you! |
 | 35 | 🟩 Wordle | Arcade | `games/wordle` | Guess the secret 5-letter word in 6 tries! |
-| 36 | ♟️ Chess | Strategy | `games/chess` | Classic chess with full rules — beat the computer! |
-| 37 | 💡 Lights Out | Strategy | `games/lights-out` | Turn off every bulb — each click flips its neighbors! |
+| 36 | ♟️ Chess | Arcade | `games/chess` | Classic chess with full rules — beat the computer! |
+| 37 | 💡 Lights Out | Arcade | `games/lights-out` | Turn off every bulb — each click flips its neighbors! |
 | 38 | ⭐ SameGame | Arcade | `games/samegame` | Pop groups of same-colored blocks and clear the board! |
-| 39 | 🎨 Nonogram | Strategy | `games/nonogram` | Logic picture puzzles — solve the number clues! |
+| 39 | 🎨 Nonogram | Arcade | `games/nonogram` | Logic picture puzzles — solve the number clues! |
 | 40 | 🔍 Word Search | Arcade | `games/word-search` | Find the hidden words in the letter grid! |
 | 41 | 📝 Crossword | Arcade | `games/crossword` | A small kid crossword — fill in all the words! |
 | 42 | 🔎 Spot the Difference | Arcade | `games/spot-the-difference` | Find the 5 differences between the two pictures! |
@@ -78,71 +78,92 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 51 | ⚔️ War (Card Game) | Arcade | `games/war-card` | Classic card game War — win more tricks than the computer! |
 | 52 | 👻 Old Maid | Arcade | `games/old-maid` | Don’t be the one stuck holding the Queen! |
 | 53 | 🐟 Go Fish | Arcade | `games/go-fish` | Ask for cards, collect books — classic Go Fish! |
-| 54 | 🃏 FreeCell | Strategy | `games/freecell` | Classic FreeCell solitaire — every deal can be solved! |
+| 54 | 🃏 FreeCell | Arcade | `games/freecell` | Classic FreeCell solitaire — every deal can be solved! |
 | 55 | 🎉 Bingo | Arcade | `games/bingo` | Mark your BINGO card and get three lines! |
-| 56 | 🐍 Snakes & Ladders | Arcade | `games/snakes-and-ladders` | Roll the dice, climb ladders, dodge the snakes! |
-| 57 | 🎯 Yahtzee | Strategy | `games/yahtzee` | Roll five dice and fill your scorecard! |
-| 58 | 🪨 Nim | Strategy | `games/nim` | Take stones — the player who takes the last one loses! |
-| 59 | 🥣 Mancala | Strategy | `games/mancala` | Classic seed-sowing game — capture more stones! |
-| 60 | ⚫ Othello | Strategy | `games/othello` | Classic Reversi — flip your opponent’s stones! |
-| 61 | ⚪ Go (9×9) | Deep | `games/go` | Surround territory and capture stones on a small Go board! |
+| 56 | 🐍 Snakes &amp; Ladders | Arcade | `games/snakes-and-ladders` | Roll the dice, climb ladders, dodge the snakes! |
+| 57 | 🎯 Yahtzee | Arcade | `games/yahtzee` | Roll five dice and fill your scorecard! |
+| 58 | 🪨 Nim | Arcade | `games/nim` | Take stones — the player who takes the last one loses! |
+| 59 | 🥣 Mancala | Arcade | `games/mancala` | Classic seed-sowing game — capture more stones! |
+| 60 | ⚫ Othello | Arcade | `games/othello` | Classic Reversi — flip your opponent’s stones! |
+| 61 | ⚪ Go (9×9) | Arcade | `games/go` | Surround territory and capture stones on a small Go board! |
 | 62 | 🏒 Air Hockey | Arcade | `games/air-hockey` | Air hockey vs the computer — first to 7 goals! |
-| 63 | 🚀 Asteroids | Strategy | `games/asteroids` | Classic arcade — shoot the asteroids, don’t get hit! |
+| 63 | 🚀 Asteroids | Arcade | `games/asteroids` | Classic arcade — shoot the asteroids, don’t get hit! |
 | 64 | 🐸 Frogger | Arcade | `games/frogger` | Hop across the busy road to the safe pads! |
-| 65 | 🚀 Missile Command | Strategy | `games/missile-command` | Defend your cities from the falling missiles! |
-| 66 | 💣 Bomberman | Strategy | `games/bomberman` | Place bombs, break bricks, find the exit! |
-| 67 | 🧊 Rubik's Cube | Strategy | `games/rubiks-cube` | Twist the faces and solve the classic puzzle cube! |
+| 65 | 🚀 Missile Command | Arcade | `games/missile-command` | Defend your cities from the falling missiles! |
+| 66 | 💣 Bomberman | Arcade | `games/bomberman` | Place bombs, break bricks, find the exit! |
+| 67 | 🧊 Rubik&apos;s Cube | Strategy | `games/rubiks-cube` | Twist the faces and solve the classic puzzle cube! |
 | 68 | 📕 Peg Solitaire | Strategy | `games/peg-solitaire` | Hop the pegs until only one is left on the board! |
 | 69 | ⬡ Hex | Strategy | `games/hex` | Connect your two sides of the board before the computer! |
-| 70 | 🎌 Shogi | Deep | `games/shogi` | The game of the samurai — Japanese chess vs the computer! |
+| 70 | 🎌 Shogi | Strategy | `games/shogi` | The game of the samurai — Japanese chess vs the computer! |
 | 71 | 🔢 Slitherlink | Strategy | `games/slitherlink` | Draw one closed loop that matches all the numbers! |
 | 72 | 🁣 Dominoes | Arcade | `games/dominoes` | Match the pips and empty your hand before the computer! |
-| 73 | 🃓 Durak | Strategy | `games/durak` | The classic Russian card game — attack and defend! |
+| 73 | 🃓 Durak | Arcade | `games/durak` | The classic Russian card game — attack and defend! |
 | 74 | 8️⃣ Crazy Eights | Arcade | `games/crazy-eights` | Match the suit or number — an 8 is wild! |
-| 75 | 🌱 Cribbage | Strategy | `games/cribbage` | Score 15s, pairs and runs — first to 61 points! |
-| 76 | 🔺 Pyramid Solitaire | Strategy | `games/pyramid-solitaire` | Remove pairs of free cards that add up to 13! |
-| 77 | ⛰️ TriPeaks | Strategy | `games/tripeaks` | Clear three peaks by picking the next card up or down! |
+| 75 | 🌱 Cribbage | Arcade | `games/cribbage` | Score 15s, pairs and runs — first to 61 points! |
+| 76 | 🔺 Pyramid Solitaire | Arcade | `games/pyramid-solitaire` | Remove pairs of free cards that add up to 13! |
+| 77 | ⛰️ TriPeaks | Arcade | `games/tripeaks` | Clear three peaks by picking the next card up or down! |
 | 78 | 🦆 Duck Hunt | Arcade | `games/duck-hunt` | Shoot the flying ducks before they escape! |
-| 79 | 🐍 Zuma | Strategy | `games/zuma` | Shoot marbles to pop groups of three! |
+| 79 | 🐍 Zuma | Arcade | `games/zuma` | Shoot marbles to pop groups of three! |
 | 80 | 🐦 Slingshot Birds | Arcade | `games/angry-birds` | Launch the bird and pop all the pigs! |
 | 81 | 🏀 Basketball Shoot | Arcade | `games/basketball` | Set the angle and power — sink the baskets! |
-| 82 | 🎲 Farkle | Strategy | `games/farkle` | Roll the dice and race to 1000 points! |
+| 82 | 🎲 Farkle | Arcade | `games/farkle` | Roll the dice and race to 1000 points! |
 | 83 | 🀄 Mahjong Tiles | Arcade | `games/mahjong` | Match and clear all the free mahjong tiles! |
-| 84 | ⚫ Checkers | Strategy | `games/checkers` | Classic checkers — jump, capture, and crown your pieces! |
-| 85 | 🎲 Backgammon | Strategy | `games/backgammon` | Roll, move, and bear off against the computer! |
-| 86 | 🚢 Battleship | Strategy | `games/battleship` | Place your fleet and battle the computer at sea! |
-| 87 | 🔍 Cluedo | Strategy | `games/cluedo` | Who did it? With what? Where? Detective game! |
+| 84 | ⚫ Checkers | Arcade | `games/checkers` | Classic checkers — jump, capture, and crown your pieces! |
+| 85 | 🎲 Backgammon | Arcade | `games/backgammon` | Roll, move, and bear off against the computer! |
+| 86 | 🚢 Battleship | Arcade | `games/battleship` | Place your fleet and battle the computer at sea! |
+| 87 | 🔍 Cluedo | Arcade | `games/cluedo` | Who did it? With what? Where? Detective game! |
 | 88 | 🎲 Ludo | Arcade | `games/ludo` | Roll the dice and race your tokens home! |
 | 89 | ⭐ Chinese Checkers | Arcade | `games/chinese-checkers` | Hop your marbles across the star board! |
-| 90 | 🏠 Monopoly | Strategy | `games/monopoly` | Buy land, build houses — classic board game fun! |
-| 91 | 🐉 Chinese Chess | Strategy | `games/xiangqi` | Cross the river and checkmate the general! |
-| 92 | 🔢 Sudoku | Strategy | `games/sudoku` | Classic Sudoku with six difficulty levels! |
-| 93 | 💣 Minesweeper Classic | Strategy | `games/minesweeper-classic` | The classic Windows Minesweeper — flag the mines! |
-| 94 | 🧩 Klotski | Strategy | `games/klotski` | Slide the blocks and let Cao Cao escape! |
-| 95 | ⚫ Gomoku Classic | Strategy | `games/gomoku-classic` | Black vs white — five in a row wins! |
-| 96 | 📦 Sokoban Classic | Strategy | `games/sokoban-classic` | The classic warehouse-worker puzzle! |
-| 97 | 🐍 Snake Classic | Arcade | `games/snake-classic` | The original Snake — eat apples, don’t hit walls! |
-| 98 | 🧱 Tetris Classic | Strategy | `games/tetris-classic` | Classic Tetris — clear lines as the speed rises! |
-| 99 | 🃏 Solitaire | Strategy | `games/solitaire` | Classic Klondike solitaire — build the piles A to K! |
-| 100 | 🕷️ Spider Solitaire | Strategy | `games/spider-solitaire` | Classic Spider Solitaire — clear all 104 cards! |
-| 101 | 🎴 Gin Rummy | Strategy | `games/gin-rummy` | Make runs and sets — classic Gin Rummy! |
-| 102 | 🂡 Blackjack | Strategy | `games/blackjack` | Hit, stand, double — beat the dealer to 21! |
-| 103 | 🎴 Fight the Landlord | Strategy | `games/doudizhu` | Classic three-player card game! |
-| 104 | 🎯 Pinball | Strategy | `games/pinball` | Flip the flippers and pop the bumpers! |
-| 105 | 🎮 Battle City | Strategy | `games/battle-city` | Classic FC tanks — defend your base! |
-| 106 | 🍉 Fruit Ninja | Arcade | `games/fruit-ninja` | Slice the fruit, dodge the bombs! |
-| 107 | 🏎️ Retro Racers | Strategy | `games/retro-racers` | Top-down two-player racing with drift and boost! |
-| 108 | 🎯 Darts | Strategy | `games/darts` | Classic 501 darts — reach zero first! |
-| 109 | 🎳 Bowling | Arcade | `games/bowling` | Pixel bowling — aim, throw, strike! |
-| 110 | 🎱 8-Ball Pool | Strategy | `games/8-ball-pool` | 8-ball pool with real physics — clear the table! |
-| 111 | ⚔️ Dungeon Crawl | Strategy | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
-| 112 | 🗼 Tower Defense | Strategy | `games/tower-defense` | Build towers and stop the waves of enemies! |
-| 113 | 🏕️ A Dark Room | Strategy | `games/adarkroom` | A deep text adventure — start at a campfire! |
-| 114 | 🌻 Plants vs Zombies | Strategy | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
-| 115 | 🌊 Crimson Tide | Deep | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
-| 116 | 🟫 Minecraft | Deep | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
-| 117 | 📼 NES Emulator | Strategy | `games/nes-emulator` | Upload a NES ROM and play classic games! |
-| 118 | 🦔 Genesis Emulator | Strategy | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
+| 90 | 🐸 Halma | Arcade | `games/halma` | Hop your nine frogs across the board into the opposite corner! |
+| 91 | 🏠 Monopoly | Arcade | `games/monopoly` | Buy land, build houses — classic board game fun! |
+| 92 | 🐉 Chinese Chess | Arcade | `games/xiangqi` | Cross the river and checkmate the general! |
+| 93 | 🔢 Sudoku | Strategy | `games/sudoku` | Classic Sudoku with six difficulty levels! |
+| 94 | 💣 Minesweeper Classic | Strategy | `games/minesweeper-classic` | The classic Windows Minesweeper — flag the mines! |
+| 95 | 🧩 Klotski | Strategy | `games/klotski` | Slide the blocks and let Cao Cao escape! |
+| 96 | ⚫ Gomoku Classic | Strategy | `games/gomoku-classic` | Black vs white — five in a row wins! |
+| 97 | ⚫ Pente | Strategy | `games/pente` | Five in a row — or capture five pairs — to beat the computer! |
+| 98 | ❌ Ultimate Tic-Tac-Toe | Strategy | `games/ultimate-ttt` | Win small boards to claim the big board — ultimate strategy! |
+| 99 | 📦 Sokoban Classic | Strategy | `games/sokoban-classic` | The classic warehouse-worker puzzle! |
+| 100 | 🐍 Snake Classic | Strategy | `games/snake-classic` | The original Snake — eat apples, don’t hit walls! |
+| 101 | 🧱 Tetris Classic | Strategy | `games/tetris-classic` | Classic Tetris — clear lines as the speed rises! |
+| 102 | 🔆 Akari (Light Up) | Strategy | `games/akari` | Place bulbs to light every floor tile — light must not overlap! |
+| 103 | 🔢 Futoshiki | Strategy | `games/futoshiki` | Fill the grid using inequality clues — no repeats! |
+| 104 | 🧩 Hitori | Strategy | `games/hitori` | Shade duplicates so no number repeats in any row or column! |
+| 105 | 🧮 Kakuro | Strategy | `games/kakuro` | Cross-sum number puzzle — fill digits that add up! |
+| 106 | 🔮 Masyu Pearls | Strategy | `games/masyu` | Draw one loop through the pearls — white straight, black turning! |
+| 107 | 🏝️ Nurikabe | Strategy | `games/nurikabe` | Build island walls in this flowing-water logic puzzle! |
+| 108 | 🧩 Shikaku | Strategy | `games/shikaku` | Divide the grid into rectangles that match each number! |
+| 109 | ⭐ Star Battle | Strategy | `games/star-battle` | Place stars in every row, column and region — no touching! |
+| 110 | ⛺ Tents | Strategy | `games/tents` | Pair each tent with a tree — and tents cannot touch! |
+| 111 | 🌉 Hashiwokakero | Strategy | `games/hashiwokakero` | Connect the islands with one or two bridges! |
+| 112 | 🌈 Flood Fill | Strategy | `games/flood-fill` | Flood the whole board with one colour before moves run out! |
+| 113 | 🔐 Mastermind | Strategy | `games/mastermind` | Crack the secret colour code using clever clue pegs! |
+| 114 | ➗ 24 Game | Strategy | `games/24-game` | Combine four numbers with + − × ÷ to make exactly 24! |
+| 115 | 🃏 Solitaire | Arcade | `games/solitaire` | Classic Klondike solitaire — build the piles A to K! |
+| 116 | 🕷️ Spider Solitaire | Arcade | `games/spider-solitaire` | Classic Spider Solitaire — clear all 104 cards! |
+| 117 | 🎴 Gin Rummy | Arcade | `games/gin-rummy` | Make runs and sets — classic Gin Rummy! |
+| 118 | 🂡 Blackjack | Arcade | `games/blackjack` | Hit, stand, double — beat the dealer to 21! |
+| 119 | 🎴 Fight the Landlord | Arcade | `games/doudizhu` | Classic three-player card game! |
+| 120 | 🎯 Pinball | Arcade | `games/pinball` | Flip the flippers and pop the bumpers! |
+| 121 | 🎮 Battle City | Arcade | `games/battle-city` | Classic FC tanks — defend your base! |
+| 122 | 🍉 Fruit Ninja | Arcade | `games/fruit-ninja` | Slice the fruit, dodge the bombs! |
+| 123 | 🏎️ Retro Racers | Arcade | `games/retro-racers` | Top-down two-player racing with drift and boost! |
+| 124 | 🎯 Darts | Arcade | `games/darts` | Classic 501 darts — reach zero first! |
+| 125 | 🎳 Bowling | Arcade | `games/bowling` | Pixel bowling — aim, throw, strike! |
+| 126 | 🎱 8-Ball Pool | Arcade | `games/8-ball-pool` | 8-ball pool with real physics — clear the table! |
+| 127 | ⚽ Penalty Kick | Arcade | `games/penalty-kick` | Aim for the corner and beat the diving goalkeeper! |
+| 128 | 🏌️ Mini Golf | Arcade | `games/mini-golf` | Nine tricky holes — putt, bounce and sink it in par! |
+| 129 | 🐛 Centipede | Arcade | `games/centipede` | Arcade classic — shoot the wiggly chain before it lands! |
+| 130 | 🫧 Bubble Wrap | Arcade | `games/bubble-wrap` | Pop every bubble on the sheet before the timer ends! |
+| 131 | 🏗️ Stack Tower | Arcade | `games/stack-tower` | Time your drops and stack the tallest tower ever! |
+| 132 | ⚔️ Dungeon Crawl | Arcade | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
+| 133 | 🗼 Tower Defense | Arcade | `games/tower-defense` | Build towers and stop the waves of enemies! |
+| 134 | 🏕️ A Dark Room | Arcade | `games/adarkroom` | A deep text adventure — start at a campfire! |
+| 135 | 🌻 Plants vs Zombies | Arcade | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
+| 136 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
+| 137 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
+| 138 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
+| 139 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -208,7 +229,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 118 games
+├── index.html        # The lobby — lists all 139 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

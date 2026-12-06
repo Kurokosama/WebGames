@@ -21,3 +21,6 @@ yarn-error.log*
 .dev.vars
 
 # Keep everything else — this is a zero-build static site.
+
+# DeepSeek Harness local state
+.dsh/

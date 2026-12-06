@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masyu Pearls · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/masyu/">
+<meta name="description" content="Draw one loop through the pearls — white straight, black turning!">
+<meta property="og:title" content="Masyu Pearls · Kids Game Land">
+<meta property="og:description" content="Draw one loop through the pearls — white straight, black turning!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/masyu/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🔮 Masyu Pearls</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Time: <b id="time">0s</b></div>
+    <div class="stat">Best time: <b id="best">—</b></div>
+    <div class="stat">Pearls happy: <b id="happy">0</b> / <b id="pearl-count">0</b></div>
+  </div>
+
+  <div class="game-area">
+    <canvas id="canvas" role="img" aria-label="Masyu pearl grid — click two neighbour cells to draw a line"></canvas>
+  </div>
+
+  <p class="how-to-play">🟢 How to play: click a cell, then click a neighbour to draw a line (click the pair again to erase it). Your loop must pass through every cell and close into one big circle. White pearls: the line goes straight through, then turns in the next cell. Black pearls: the line turns right there and goes straight on both sides. Beat your best time!</p>
+
+  <div class="hint-row">
+    <button class="btn hint-btn" id="hint-btn">💡 Hint</button>
+    <button class="btn clear-btn" id="clear-btn">🧹 Clear lines</button>
+  </div>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

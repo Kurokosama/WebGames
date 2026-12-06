@@ -1,0 +1,79 @@
+/* Star Battle — region board */
+.star-board {
+  display: grid;
+  gap: 10px;
+  width: min(560px, 100%);
+  padding: 16px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.star-cell {
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(51, 80, 94, 0.18);
+  border-radius: 10px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  transition: transform 0.12s ease, box-shadow 0.18s ease;
+}
+.star-cell::after {
+  content: '';
+  font-size: 1.15rem;
+}
+.star-cell:hover { transform: scale(1.06); }
+.star-cell:active { transform: scale(0.94); }
+.star-cell:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+/* Regions are shown as pastel areas; thick edges separate neighbouring regions. */
+.star-cell.region-0 { background: var(--mint-light); }
+.star-cell.region-1 { background: var(--sky-light); }
+.star-cell.region-2 { background: var(--cream-light); }
+.star-cell.region-3 { background: var(--coral-light); }
+.star-cell.region-4 { background: var(--lavender-light); }
+.star-cell.region-5 { background: var(--pink-light); }
+.star-cell.edge-right { border-right-width: 4px; border-right-color: rgba(51, 80, 94, 0.45); }
+.star-cell.edge-bottom { border-bottom-width: 4px; border-bottom-color: rgba(51, 80, 94, 0.45); }
+
+/* Stars are what the player places. */
+.star-cell.star::after { content: '⭐'; }
+
+/* A star whose row, column and region are all happy. */
+.star-cell.good {
+  box-shadow: 0 0 10px rgba(76, 175, 155, 0.55);
+  border-color: var(--mint);
+}
+
+/* A star that breaks a rule (shared row, column, region, or touching). */
+.star-cell.bad {
+  box-shadow: 0 0 10px rgba(255, 126, 103, 0.5);
+  border-color: var(--coral);
+}
+
+.star-cell.pop { animation: star-pop 0.32s ease; }
+@keyframes star-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.star-board.won { animation: board-glow 0.6s ease; }
+@keyframes board-glow {
+  0% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 26px rgba(76, 175, 155, 0.6); }
+  100% { box-shadow: var(--shadow); }
+}
+
+@media (max-width: 680px) {
+  .star-board {
+    gap: 6px;
+    padding: 10px;
+    width: 100%;
+  }
+  .star-cell { border-width: 1px; border-radius: 8px; }
+  .star-cell.edge-right { border-right-width: 3px; }
+  .star-cell.edge-bottom { border-bottom-width: 3px; }
+  .star-cell::after { font-size: 0.9rem; }
+}
