@@ -225,19 +225,26 @@ async function checkBrowser() {
     }
   });
 
-  const waitLoad = (timeout = 7000) => new Promise((resolve) => {
+  const LOAD_TIMEOUT = 15000;
+  const waitLoad = (timeout = LOAD_TIMEOUT) => new Promise((resolve) => {
     loadWaiter = resolve;
     setTimeout(() => { if (loadWaiter === resolve) { loadWaiter = null; resolve('timeout'); } }, timeout);
   });
 
   // The dialogs in Cluedo/Darts are intentional name-entry prompts.
+  // External font/CDN hiccups can delay the load event, so a timed-out page gets
+  // one retry before it is reported as a real failure.
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
     current = page;
-    const loaded = waitLoad();
-    const nav = await send('Page.navigate', { url: BASE + page }, 7000);
-    if (nav.__timeout) issues.push({ page, type: 'navigate.timeout', text: 'Page.navigate did not answer in 7s' });
-    if ((await loaded) === 'timeout') issues.push({ page, type: 'load.timeout', text: 'load event > 7s' });
+    let ok = false;
+    for (let attempt = 0; attempt < 2 && !ok; attempt++) {
+      const loaded = waitLoad();
+      const nav = await send('Page.navigate', { url: BASE + page }, LOAD_TIMEOUT);
+      if (nav.__timeout) issues.push({ page, type: 'navigate.timeout', text: 'Page.navigate did not answer in ' + LOAD_TIMEOUT + 'ms' });
+      else if ((await loaded) !== 'timeout') ok = true;
+    }
+    if (!ok) issues.push({ page, type: 'load.timeout', text: 'load event > ' + LOAD_TIMEOUT + 'ms after retry' });
     await sleep(350);
   }
 
