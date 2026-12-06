@@ -118,6 +118,8 @@ function makeHarness(slug) {
       createElement: () => new FakeElement(),
       createElementNS: (_ns, tag) => { const el = new FakeElement(); el.tagName = tag; return el; },
       getElementById: (id) => getElement(id),
+      querySelector: () => new FakeElement(),
+      querySelectorAll: () => [],
       addEventListener() {},
       body: new FakeElement()
     },
@@ -611,6 +613,45 @@ test('snakes and ladders maps ladders, snakes and exact finishes', () => {
   const c = run(context, 'cellCenter(11)');
   assert.equal(c.x, 95);
   assert.equal(c.y, 85);
+});
+
+test('traffic jam slides cars and solves the medium board', () => {
+  const { context, elements } = makeHarness('traffic-jam');
+  assert.equal(run(context, 'state.cars.length'), 11);
+  assert.equal(run(context, 'state.par'), 7);
+  assert.equal(run(context, 'state.diff'), 'medium');
+  assert.equal(elements.get('cells').children.length, 36);
+  assert.equal(elements.get('cars').children.length, 11);
+  assert.ok(run(context, 'movesFrom(state.cars.map((car) => [car.r, car.c])).length') > 0);
+  const solution = run(context, 'solveFirst()');
+  assert.ok(solution && typeof solution.i === 'number');
+  context.__sol = solution;
+  run(context, 'slideTo(__sol.i, __sol.r, __sol.c)');
+  assert.equal(run(context, 'state.moves'), 1);
+  assert.equal(run(context, 'state.cars[__sol.i].r'), solution.r);
+  assert.equal(run(context, 'state.cars[__sol.i].c'), solution.c);
+  assert.equal(run(context, 'state.cars[0].r'), 2);
+  run(context, 'loadPuzzle("hard", 0)');
+  assert.equal(run(context, 'state.cars.length'), 12);
+  assert.ok(run(context, 'state.par') >= 9);
+});
+
+test('snow slalom steers, crashes and saves the best score', () => {
+  const { context } = makeHarness('snow-slalom');
+  assert.equal(run(context, 'state.status'), 'idle');
+  run(context, 'startRun()');
+  assert.equal(run(context, 'state.status'), 'running');
+  assert.equal(run(context, 'state.speed'), 210);
+  const startX = run(context, 'state.x');
+  run(context, 'onKeyDown({ key: "ArrowRight", preventDefault() {} })');
+  run(context, 'update(0.2)');
+  assert.ok(run(context, 'state.x') > startX);
+  run(context, 'state.distance = 3000; update(0.016)');
+  assert.ok(run(context, 'state.speed') > 210);
+  run(context, 'state.distance = 900; state.obstacles = [{ type: "tree", x: state.x, y: PLAYER_Y, w: 46, h: 56 }]; update(0.016)');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'state.best'), 30);
+  assert.equal(run(context, 'localStorage.getItem(BEST_KEY)'), '30');
 });
 
 let failures = 0;

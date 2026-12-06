@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Jam · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/traffic-jam/">
+<meta name="description" content="Slide the cars out of the jam and drive the red one to the exit!">
+<meta property="og:title" content="Traffic Jam · Kids Game Land">
+<meta property="og:description" content="Slide the cars out of the jam and drive the red one to the exit!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/traffic-jam/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">← All Games</a>
+  <h1 class="game-title" id="game-title">🚗 Traffic Jam</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Moves <b id="moves">0</b></div>
+    <div class="stat">Par <b id="par">—</b></div>
+    <div class="stat">Best <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="tj-stage">
+      <div class="tj-board-wrap">
+        <div class="tj-board" id="board">
+          <div class="tj-cells" id="cells"></div>
+          <div class="tj-cars" id="cars"></div>
+        </div>
+        <div class="tj-exit" aria-hidden="true"><span>EXIT</span><b>➜</b></div>
+      </div>
+      <div class="tj-actions">
+        <button class="tj-btn" id="hint-btn">💡 Hint</button>
+        <button class="tj-btn" id="undo-btn">↩️ Undo</button>
+      </div>
+      <p class="tj-message" id="message" aria-live="polite">Tap the red car, then tap a glowing spot to slide it!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: cars can only slide forwards and backwards along their own lane. Tap a car to select it, then tap one of the glowing outlines to slide it. Clear the path so the red car can roll out of the EXIT on the right — in as few moves as you can!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🚗 Cleared!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Next Puzzle</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

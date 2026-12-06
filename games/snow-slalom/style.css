@@ -1,0 +1,72 @@
+/* Snow Slalom — page styling */
+
+.ss-stage {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(51, 80, 94, 0.18), 0 2px 0 rgba(255, 255, 255, 0.7) inset;
+  background: #cde9f9;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ss-message {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: rgba(47, 79, 111, 0.82);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px rgba(30, 54, 78, 0.28);
+  animation: ss-bob 2.4s ease-in-out infinite;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ss-message.hidden {
+  display: none;
+}
+
+@keyframes ss-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -6px); }
+}
+
+.game-area {
+  align-items: center;
+}
+
+@media (max-width: 680px) {
+  .ss-stage {
+    border-radius: 18px;
+  }
+
+  .ss-message {
+    font-size: 0.88rem;
+    padding: 10px 16px;
+    white-space: normal;
+    width: max-content;
+    max-width: 86%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-message {
+    animation: none;
+  }
+}

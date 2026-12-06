@@ -38,6 +38,28 @@ const STANDALONE_GAMES = ['adarkroom', 'tower-defense', 'battle-city', 'xiangqi'
 
 const errors = [];
 
+// Guard against gitlink/submodule entries: a game committed as a gitlink is an
+// empty directory in a fresh clone, which breaks CI checkout with
+// "No url found for submodule path ... in .gitmodules". Games must be vendored
+// as regular files. (This caught six third-party games on 2026-12-06.)
+try {
+  const { execFileSync } = await import('node:child_process');
+  const staged = execFileSync('git', ['-C', root, 'ls-files', '-s'], { encoding: 'utf8' });
+  const gitlinks = staged
+    .split('\n')
+    .filter((line) => line.startsWith('160000 '))
+    .map((line) => line.split('\t')[1]);
+  if (gitlinks.length) {
+    errors.push(
+      'Gitlink/submodule entries found (games must be committed as regular files):\n' +
+      gitlinks.map((path) => '  ' + path).join('\n') +
+      '\nFix: git rm --cached <path> && git add -f <path>'
+    );
+  }
+} catch {
+  // Not a git checkout (e.g. a downloaded tarball) — nothing to inspect.
+}
+
 // 1. Shared assets
 for (const file of SHARED_FILES) {
   if (!existsSync(join(root, file))) {
