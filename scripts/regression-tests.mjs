@@ -598,6 +598,21 @@ test('car racer changes lanes, grabs coins and crashes into traffic', () => {
   assert.equal(run(context, 'state.status'), 'over');
 });
 
+test('snakes and ladders maps ladders, snakes and exact finishes', () => {
+  const { context } = makeHarness('snakes-and-ladders');
+  assert.equal(run(context, 'state.positions[0]'), 1);
+  assert.equal(run(context, 'cellsEl.children.length'), 100);
+  assert.equal(run(context, 'landing(2, 2)'), 14);
+  assert.equal(run(context, 'landing(26, 2)'), 84);
+  assert.equal(run(context, 'landing(15, 2)'), 7);
+  assert.equal(run(context, 'landing(96, 2)'), 79);
+  assert.equal(run(context, 'landing(99, 4)'), 99);
+  assert.equal(run(context, 'landing(98, 2)'), 100);
+  const c = run(context, 'cellCenter(11)');
+  assert.equal(c.x, 95);
+  assert.equal(c.y, 85);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

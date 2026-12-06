@@ -1,181 +1,160 @@
-/* Snakes & Ladders — game-specific visuals */
+/* Snakes and Ladders — a sunny board-game table */
+.sn-layout { flex-direction: column; align-items: center; gap: 16px; }
 
-.board-wrap {
-  position: relative;
-  width: min(92vw, 520px);
-  margin: 0 auto;
+.sn-layout .status-bar { margin-bottom: 0; }
+
+.sn-card {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1040px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #fffdf4 0%, #fdf1d8 55%, #ffe8c7 100%);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.board {
+.sn-board {
+  position: relative;
+  width: min(86vw, 560px);
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #7f5a3d, #5c3f2b 70%, #4a3222);
+  box-shadow: 0 18px 34px rgba(80, 52, 30, 0.32), inset 0 2px 2px rgba(255, 255, 255, 0.35);
+}
+
+.sn-cells {
+  position: absolute;
+  inset: 10px;
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  aspect-ratio: 1;
-  border-radius: var(--radius);
+  grid-template-rows: repeat(10, 1fr);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: var(--shadow);
-  background: var(--white);
 }
 
-.cell {
+.sn-cell {
   position: relative;
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
-  padding: 4px 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  background: color-mix(in srgb, var(--cream) 60%, var(--white));
-  border: 2px solid var(--white);
+  padding: 3px 5px;
+  font-size: clamp(8px, 1.4vw, 12px);
+  font-weight: 700;
+  color: #8a6a4b;
+  border-right: 1px solid rgba(120, 86, 55, 0.22);
+  border-bottom: 1px solid rgba(120, 86, 55, 0.22);
+}
+.sn-cell.tone-a { background: #fff7e6; }
+.sn-cell.tone-b { background: #ffeccd; }
+.sn-cell.finish { background: linear-gradient(135deg, #ffd166, #ffb347); color: #7a4a13; box-shadow: inset 0 0 0 2px #f5a623; }
+.sn-cell.placed { animation: sn-land 0.35s ease-out; }
+
+@keyframes sn-land {
+  0% { transform: scale(0.86); filter: brightness(1.2); }
+  100% { transform: scale(1); filter: none; }
 }
 
-.cell.alt {
-  background: color-mix(in srgb, var(--mint) 25%, var(--white));
-}
-
-.cell.ladder-cell {
-  background: color-mix(in srgb, var(--mint) 45%, var(--white));
-}
-
-.cell.snake-cell {
-  background: color-mix(in srgb, var(--coral) 30%, var(--white));
-}
-
-.cell.win-cell {
-  background: color-mix(in srgb, var(--lavender) 45%, var(--white));
-}
-
-.cell .jump-mark {
-  margin-left: auto;
-  font-size: 14px;
-}
-
-.board-overlay {
+.sn-overlay {
   position: absolute;
-  inset: 0;
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  pointer-events: none;
+  z-index: 2;
+}
+.sn-overlay .ladder-rail { stroke: #d99a4e; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.sn-overlay .ladder-rung { stroke: #b97b32; stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.sn-overlay .snake-body { fill: none; stroke-linecap: round; stroke-width: 3.4; vector-effect: non-scaling-stroke; }
+.sn-overlay .snake-head { stroke: rgba(255,255,255,0.55); stroke-width: 0.6; }
+
+.sn-token {
+  position: absolute;
+  z-index: 4;
+  width: 4.9%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(12px, 2.2vw, 21px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.16s ease-out, top 0.16s ease-out;
+  filter: drop-shadow(0 3px 3px rgba(60, 40, 20, 0.35));
   pointer-events: none;
 }
+.sn-token-player { background: radial-gradient(circle at 35% 30%, #fff, #ffd9d0 55%, #ffb4a0); box-shadow: 0 0 0 2px #ff7e67; }
+.sn-token-robot { background: radial-gradient(circle at 35% 30%, #fff, #d7ecfb 55%, #9ecdf0); box-shadow: 0 0 0 2px #4a90c4; }
+.sn-token.hop { animation: sn-hop 0.28s ease; }
 
-.board-overlay line {
-  stroke-linecap: round;
+@keyframes sn-hop {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -62%) scale(1.14); }
 }
 
-.board-overlay .ladder-line {
-  stroke: #2eaf6f;
-  stroke-width: 0.16;
-  opacity: 0.75;
-}
-
-.board-overlay .snake-line {
-  stroke: var(--coral);
-  stroke-width: 0.16;
-  opacity: 0.75;
-}
-
-.token {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  line-height: 1;
-}
-
-.cell .token {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  animation: token-pop 0.25s ease;
-}
-
-@keyframes token-pop {
-  from { transform: scale(0.5); }
-  to { transform: scale(1); }
-}
-
-.cell.token-two .token:nth-of-type(2) {
-  bottom: 18px;
-}
-
-.side-panel {
+.sn-controls {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   align-items: center;
-  max-width: 520px;
-  margin: 16px auto 0;
+  gap: 14px;
+  min-width: 210px;
 }
 
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  font-size: 14px;
-  color: var(--ink-soft);
+.die {
+  width: 92px;
+  height: 92px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #ffffff, #ffe9c9);
+  box-shadow: 0 10px 0 #e0bb87, 0 16px 22px rgba(120, 80, 30, 0.25), inset 0 2px 2px #fff;
+  transition: transform 0.2s;
+}
+.die i { border-radius: 50%; background: transparent; }
+.die.rolling { animation: die-shake 0.32s linear infinite; }
+.die.show-1 i:nth-child(5),
+.die.show-2 i:nth-child(1), .die.show-2 i:nth-child(9),
+.die.show-3 i:nth-child(1), .die.show-3 i:nth-child(5), .die.show-3 i:nth-child(9),
+.die.show-4 i:nth-child(1), .die.show-4 i:nth-child(3), .die.show-4 i:nth-child(7), .die.show-4 i:nth-child(9),
+.die.show-5 i:nth-child(1), .die.show-5 i:nth-child(3), .die.show-5 i:nth-child(5), .die.show-5 i:nth-child(7), .die.show-5 i:nth-child(9),
+.die.show-6 i:nth-child(1), .die.show-6 i:nth-child(3), .die.show-6 i:nth-child(4), .die.show-6 i:nth-child(6), .die.show-6 i:nth-child(7), .die.show-6 i:nth-child(9) {
+  background: radial-gradient(circle at 35% 30%, #55707f, #22333d);
 }
 
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 6px 12px;
-  box-shadow: var(--shadow);
+@keyframes die-shake {
+  0% { transform: rotate(-7deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(-5px); }
+  100% { transform: rotate(-4deg) translateY(0); }
 }
 
-.dice-display {
-  width: 72px;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 34px;
-  font-weight: 800;
-  color: var(--ink);
-  background: var(--white);
-  border: 3px solid var(--lavender);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+.sn-roll {
+  background: linear-gradient(160deg, #ffd166, #f5a623);
+  color: #6f4310;
+  font-size: 1.05rem;
+  padding: 13px 26px;
+  box-shadow: 0 6px 0 #c9871a;
 }
+.sn-roll:disabled { opacity: 0.55; cursor: default; transform: none; }
 
-.dice-display.rolling {
-  animation: dice-shake 0.4s ease;
-}
-
-@keyframes dice-shake {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-12deg) scale(1.08); }
-  75% { transform: rotate(12deg) scale(1.08); }
-}
-
-.roll-btn {
-  font-size: 18px;
-  padding: 12px 26px;
-  background: var(--sky);
-  color: var(--white);
-  border-radius: var(--radius);
-}
-
-.roll-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.message {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
+.sn-message {
+  min-height: 46px;
+  max-width: 240px;
   text-align: center;
-  min-height: 24px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
-@media (max-width: 600px) {
-  .cell {
-    font-size: 9px;
-    padding: 2px 3px;
-  }
-  .cell .jump-mark { font-size: 11px; }
-  .cell .token { font-size: 14px; }
-  .cell.token-two .token:nth-of-type(2) { bottom: 14px; }
+@media (max-width: 680px) {
+  .sn-card { padding: 12px; gap: 14px; }
+  .sn-board { width: min(94vw, 520px); }
+  .sn-controls { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .sn-message { flex-basis: 100%; min-height: 30px; }
+  .die { width: 68px; height: 68px; padding: 9px; gap: 3px; }
 }

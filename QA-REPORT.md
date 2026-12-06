@@ -10,8 +10,8 @@
 | Every game folder has the 3 shared assets / frame ids | ✅ Pass (144/144, `scripts/verify-games.mjs`) |
 | Lobby, retrofit menu and folders are in sync | ✅ Pass (144/36/36, `scripts/verify-index.mjs`) |
 | All game scripts initialize without runtime errors | ✅ Pass (144/144 regression smoke test) |
-| Targeted gameplay regressions | ✅ Pass (35/35, `scripts/regression-tests.mjs`) |
-| New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer |
+| Targeted gameplay regressions | ✅ Pass (36/36, `scripts/regression-tests.mjs`) |
+| New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer — and a rebuilt animated Snakes & Ladders |
 | SEO metadata / sitemap regenerated | ✅ Pass — 144 game pages, 146 sitemap URLs |
 | A real rules bug was found and fixed | ✅ Pente capture only scanned 4 of 8 directions; now captures pairs from either end |
 | Shared motion respects `prefers-reduced-motion` | ✅ Pass |

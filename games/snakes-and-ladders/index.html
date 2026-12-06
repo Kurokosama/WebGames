@@ -1,67 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snakes &amp; Ladders · Kids Game Land</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400,600,700,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/common.css">
-<link rel="stylesheet" href="/css/games.css">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snakes and Ladders · Kids Game Land</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
 <!--seo:games-->
 <link rel="canonical" href="https://kurokosama.github.io/WebGames/games/snakes-and-ladders/">
 <meta name="description" content="Roll the dice, climb ladders, dodge the snakes!">
-<meta property="og:title" content="Snakes &amp;amp; Ladders · Kids Game Land">
+<meta property="og:title" content="Snakes and Ladders · Kids Game Land">
 <meta property="og:description" content="Roll the dice, climb ladders, dodge the snakes!">
 <meta property="og:url" content="https://kurokosama.github.io/WebGames/games/snakes-and-ladders/">
 <!--/seo:games-->
 </head>
 <body class="game-page">
-<header class="game-header">
-  <a class="btn back-btn" href="/">🏠 Home</a>
-  <h1 class="game-title" id="game-title">🐍 Snakes &amp; Ladders</h1>
-  <div class="header-controls">
-    <div id="difficulty-wrap"></div>
-    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
-  </div>
-</header>
-<main class="game-main">
-  <div class="status-bar">
-    <div class="stat">Turn: <b id="turn">You</b></div>
-    <div class="stat">Dice: <b id="dice">—</b></div>
-    <div class="stat">Your square: <b id="player-square">Start</b></div>
-    <div class="stat">Computer square: <b id="computer-square">Start</b></div>
-    <div class="stat">Best rolls: <b id="best">—</b></div>
-  </div>
-  <div class="game-area">
-    <div class="board-wrap">
-      <div class="board" id="board"></div>
-      <svg class="board-overlay" id="overlay" viewBox="0 0 10 10" aria-hidden="true"></svg>
+  <header class="game-header">
+    <a href="/" class="btn back-btn">← All Games</a>
+    <h1 id="game-title">🎲 Snakes and Ladders</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="btn restart-btn">↻ Restart</button>
     </div>
-    <div class="side-panel">
-      <div class="legend">
-        <div class="legend-item"><span class="token you-token">🐵</span> You</div>
-        <div class="legend-item"><span class="token cpu-token">🤖</span> Computer</div>
-        <div class="legend-item">🪜 Ladder — climb up!</div>
-        <div class="legend-item">🐍 Snake — slide down!</div>
+  </header>
+
+  <main class="game-area sn-layout">
+    <div class="status-bar">
+      <span class="stat">Rolls <b id="rolls">0</b></span>
+      <span class="stat">Best <b id="best">—</b></span>
+      <span class="stat" id="whose-turn">Your turn</span>
+    </div>
+
+    <div class="sn-card">
+      <div class="sn-board" id="board" aria-label="Snakes and Ladders board">
+        <div class="sn-cells" id="cells"></div>
+        <svg class="sn-overlay" id="overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="sn-token sn-token-player" id="token-player">🧒</div>
+        <div class="sn-token sn-token-robot" id="token-robot">🤖</div>
       </div>
-      <div class="dice-display" id="dice-display">🎲</div>
-      <button class="btn roll-btn" id="roll-btn">Roll the dice!</button>
-      <p class="message" id="message">Your turn — tap Roll to move!</p>
+      <div class="sn-controls">
+        <div class="die rolling" id="dice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button id="roll-btn" class="btn sn-roll">🎲 Roll Dice</button>
+        <p id="message" class="sn-message">Roll the dice to start your climb!</p>
+      </div>
+    </div>
+
+    <div class="how-to-play">
+      <p>🎲 <b>How to play:</b> Roll the dice and race to square 100. Ladders lift you up, snakes slide you down — landing exactly on 100 wins! Roll a 6 to go again.</p>
+    </div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button id="modal-btn" class="btn"></button>
     </div>
   </div>
-  <p class="how-to-play">💡 How to play: Take turns rolling the dice with the computer. Ladders 🪜 carry you up, snakes 🐍 slide you down! You must land exactly on square 100 to win — rolling too far bounces you back. Fewest rolls wins, and your best is saved.</p>
-</main>
-<div class="modal hidden" id="modal">
-  <div class="modal-box">
-    <h2 id="modal-title">🎉 You Win!</h2>
-    <p id="modal-text"></p>
-    <button class="btn play-btn" id="modal-btn">Play Again</button>
-  </div>
-</div>
-<script src="/js/common.js"></script>
-<script src="game.js"></script>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
