@@ -1,22 +1,22 @@
-# QA Report — Kids Game Land (142 games)
+# QA Report — Kids Game Land (144 games)
 
 ## Latest verification — 2026-12-06
 
-**Scope:** the current 142-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 21 added/finished games, shared UI animations).
+**Scope:** the current 144-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 21 added/finished games, shared UI animations).
 
 | Check | Result |
 |-------|--------|
-| Lobby lists 142 games and search/filter/Surprise Me work | ✅ Pass |
-| Every game folder has the 3 shared assets / frame ids | ✅ Pass (142/142, `scripts/verify-games.mjs`) |
-| Lobby, retrofit menu and folders are in sync | ✅ Pass (142/36/36, `scripts/verify-index.mjs`) |
-| All game scripts initialize without runtime errors | ✅ Pass (142/142 regression smoke test) |
-| Targeted gameplay regressions | ✅ Pass (33/33, `scripts/regression-tests.mjs`) |
-| New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi |
-| SEO metadata / sitemap regenerated | ✅ Pass — 142 game pages, 144 sitemap URLs |
+| Lobby lists 144 games and search/filter/Surprise Me work | ✅ Pass |
+| Every game folder has the 3 shared assets / frame ids | ✅ Pass (144/144, `scripts/verify-games.mjs`) |
+| Lobby, retrofit menu and folders are in sync | ✅ Pass (144/36/36, `scripts/verify-index.mjs`) |
+| All game scripts initialize without runtime errors | ✅ Pass (144/144 regression smoke test) |
+| Targeted gameplay regressions | ✅ Pass (35/35, `scripts/regression-tests.mjs`) |
+| New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer |
+| SEO metadata / sitemap regenerated | ✅ Pass — 144 game pages, 146 sitemap URLs |
 | A real rules bug was found and fixed | ✅ Pente capture only scanned 4 of 8 directions; now captures pairs from either end |
 | Shared motion respects `prefers-reduced-motion` | ✅ Pass |
 
-New in this pass: Hitori, Masyu, Halma, Pente (completed from scaffolding), Mastermind, Stack Tower, 24 Game, Ultimate Tic-Tac-Toe, Penalty Kick, Mini Golf, Centipede, Bubble Wrap, Flood Fill, Ball Sort, Pipe Puzzle, Reversi — plus lobby search, difficulty filters, a Surprise Me random picker, NEW badges, staggered card reveal, and page entrance animations.
+New in this pass: Hitori, Masyu, Halma, Pente (completed from scaffolding), Mastermind, Stack Tower, 24 Game, Ultimate Tic-Tac-Toe, Penalty Kick, Mini Golf, Centipede, Bubble Wrap, Flood Fill, Ball Sort, Pipe Puzzle, Reversi, Dino Runner, Car Racer — plus lobby search, difficulty filters, a Surprise Me random picker, NEW badges, staggered card reveal, and page entrance animations.
 
 The detailed 36-game table below is the historical 2026-08 report and is kept for reference.
 

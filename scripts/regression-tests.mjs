@@ -117,6 +117,7 @@ function makeHarness(slug) {
     document: {
       createElement: () => new FakeElement(),
       createElementNS: (_ns, tag) => { const el = new FakeElement(); el.tagName = tag; return el; },
+      getElementById: (id) => getElement(id),
       addEventListener() {},
       body: new FakeElement()
     },
@@ -562,6 +563,39 @@ test('reversi flips trapped discs and offers four opening moves', () => {
   const next = run(context, `applyMove(state.board, ${move.index}, PLAYER)`);
   assert.equal(next[move.index], 'B');
   assert.equal(next[move.flips[0]], 'B');
+});
+
+test('dino runner jumps, ducks and crashes on a cactus', () => {
+  const { context } = makeHarness('dino-runner');
+  run(context, 'init("medium")');
+  assert.equal(run(context, 'state.status'), 'idle');
+  run(context, 'startRun()');
+  assert.equal(run(context, 'state.status'), 'running');
+  run(context, 'jump()');
+  assert.ok(run(context, 'state.player.vy') < 0);
+  assert.equal(run(context, 'playerHeight()'), 46);
+  run(context, 'setDuck(true)');
+  assert.equal(run(context, 'playerHeight()'), 26);
+  run(context, 'state.obstacles=[{type:"cactus", x: PLAYER_X + 10, y: GROUND, w: 26, h: 50, variant: 0}]; setDuck(false);');
+  run(context, 'update(0.016)');
+  assert.equal(run(context, 'state.status'), 'over');
+});
+
+test('car racer changes lanes, grabs coins and crashes into traffic', () => {
+  const { context } = makeHarness('car-racer');
+  run(context, 'init("medium")');
+  assert.equal(run(context, 'LANES'), 3);
+  assert.equal(run(context, 'state.status'), 'idle');
+  run(context, 'startRun(); state.lane=0; moveLane(-1);');
+  assert.equal(run(context, 'state.lane'), 0);
+  run(context, 'state.distance=120;');
+  run(context, 'state.targets=[{lane:1, x: laneCenter(1), y: PLAYER_Y, phase: 0}];');
+  run(context, 'update(0.016)');
+  assert.equal(run(context, 'state.coins'), 1);
+  assert.ok(run(context, 'state.score') >= 25);
+  run(context, 'state.lane=1; state.x=laneCenter(1); state.enemies=[{lane:1, x: laneCenter(1), y: PLAYER_Y, w: CAR_W, h: CAR_H, color:"#fff", speed:100}];');
+  run(context, 'update(0.016)');
+  assert.equal(run(context, 'state.status'), 'over');
 });
 
 let failures = 0;

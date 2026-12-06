@@ -1,15 +1,15 @@
 # 🎮 Kids Game Land
 
-A little collection of **139 browser games** — 139 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **144 browser games** — 144 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-139-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-144-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 134 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 139 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -158,15 +158,17 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 131 | 🏌️ Mini Golf | Arcade | `games/mini-golf` | Nine tricky holes — putt, bounce and sink it in par! |
 | 132 | 🐛 Centipede | Arcade | `games/centipede` | Arcade classic — shoot the wiggly chain before it lands! |
 | 133 | 🫧 Bubble Wrap | Arcade | `games/bubble-wrap` | Pop every bubble on the sheet before the timer ends! |
-| 134 | 🏗️ Stack Tower | Arcade | `games/stack-tower` | Time your drops and stack the tallest tower ever! |
-| 135 | ⚔️ Dungeon Crawl | Arcade | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
-| 136 | 🗼 Tower Defense | Arcade | `games/tower-defense` | Build towers and stop the waves of enemies! |
-| 137 | 🏕️ A Dark Room | Arcade | `games/adarkroom` | A deep text adventure — start at a campfire! |
-| 138 | 🌻 Plants vs Zombies | Arcade | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
-| 139 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
-| 140 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
-| 141 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
-| 142 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
+| 134 | 🦖 Dino Runner | Arcade | `games/dino-runner` | Jump the cacti and duck the birds — how far can you run? |
+| 135 | 🏎️ Car Racer | Arcade | `games/car-racer` | Dodge traffic and grab coins on a sunny highway! |
+| 136 | 🏗️ Stack Tower | Arcade | `games/stack-tower` | Time your drops and stack the tallest tower ever! |
+| 137 | ⚔️ Dungeon Crawl | Arcade | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
+| 138 | 🗼 Tower Defense | Arcade | `games/tower-defense` | Build towers and stop the waves of enemies! |
+| 139 | 🏕️ A Dark Room | Arcade | `games/adarkroom` | A deep text adventure — start at a campfire! |
+| 140 | 🌻 Plants vs Zombies | Arcade | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
+| 141 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
+| 142 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
+| 143 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
+| 144 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -232,7 +234,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 139 games
+├── index.html        # The lobby — lists all 144 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
