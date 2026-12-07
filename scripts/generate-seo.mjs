@@ -125,6 +125,12 @@ lobby = lobby.replace(
   /(<p class="lobby-subtitle">)[^<]*(<\/p>)/,
   `$1${n} classic games for kids &amp; grown-ups — pick one and play!$2`
 );
+// The subtitle embeds <span id="game-count">, so the regex above cannot reach
+// the number; keep the visible count in sync explicitly.
+lobby = lobby.replace(
+  /(<span id="game-count">)\d+(<\/span>)/,
+  `$1${n}$2`
+);
 if (!lobby.includes('sr-only')) {
   lobby = lobby.replace(
     '<body class="lobby-page">',
