@@ -373,6 +373,55 @@ test('farkle scores the standard combinations', () => {
   }
 });
 
+test('arkanoid clears a level and advances when every brick is gone', () => {
+  const { context } = makeHarness('arkanoid');
+  for (const diff of ['easy', 'medium', 'hard']) {
+    run(context, `init('${diff}')`);
+    const brickCount = run(context, 'state.bricks.length');
+    assert.ok(brickCount >= 36, `${diff} should generate at least 36 bricks`);
+    run(context, 'state.bricks.forEach(function (b) { b.alive = false; });');
+    run(context, 'hitBrick({ x: 100, y: 100 }, state.bricks[0])');
+    assert.equal(run(context, 'state.status'), 'levelclear');
+    run(context, 'update(2)');
+    assert.equal(run(context, 'state.level'), 2);
+  }
+});
+
+test('galaga spawns a wave, shoots and sends enemies diving', () => {
+  const { context } = makeHarness('galaga');
+  run(context, "init('medium')");
+  assert.equal(run(context, 'state.lives'), 3);
+  assert.ok(run(context, 'state.enemies.length') >= 28);
+  const bullets = run(context, 'state.bullets.length');
+  run(context, 'shoot()');
+  assert.ok(run(context, 'state.bullets.length') > bullets);
+  run(context, 'launchDive()');
+  assert.ok(run(context, "state.enemies.some(function (e) { return e.phase === 'dive'; })"));
+});
+
+test('shut the box shuts the tiles that add up to the roll', () => {
+  const { context } = makeHarness('shut-the-box');
+  run(context, "init('medium')");
+  run(context, "state.phase = 'choosing'; state.total = 6;");
+  run(context, 'toggleTile(1); toggleTile(5);');
+  assert.equal(run(context, "state.closed.slice().sort(function (a, b) { return a - b; }).join(',')"), '1,5');
+  assert.equal(run(context, 'state.rolls'), 1);
+  assert.equal(run(context, 'state.phase'), 'ready');
+});
+
+test('word ladder rejects words that differ by more than one letter', () => {
+  const { context } = makeHarness('word-ladder');
+  run(context, "init('easy')");
+  assert.equal(run(context, 'state.path.length'), 1);
+  const start = run(context, 'state.start');
+  const bad = start.slice(0, 3) + (start[3] === 'x' ? 'y' : 'x');
+  const input = run(context, "document.getElementById('wl-input')");
+  input.value = bad;
+  run(context, 'submitLadder()');
+  assert.equal(run(context, 'state.path.length'), 1);
+  assert.equal(run(context, 'state.moves'), 0);
+});
+
 test('every page ships exactly one title, description and canonical', () => {
   const pages = ['index.html', 'retro-games.html'];
   for (const dir of readdirSync(join(root, 'games'), { withFileTypes: true })) {

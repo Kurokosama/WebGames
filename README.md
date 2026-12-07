@@ -1,15 +1,15 @@
 # 🎮 Kids Game Land
 
-A little collection of **153 browser games** — 153 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **173 browser games** — 173 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-153-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-173-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 148 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 168 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -178,6 +178,26 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 151 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
 | 152 | 🐸 Q*bert | Arcade | `games/qbert` | Hop the pyramid, paint every cube gold and dodge the bouncing baddies! |
 | 153 | 🗑️ Paper Toss | Arcade | `games/paper-toss` | Flick the crumpled paper into the bin — mind the wind and sink ten shots! |
+| 154 | 🧱 Arkanoid | Arcade | `games/arkanoid` | Bounce the ball, smash every brick and catch the power-ups! |
+| 155 | 🚀 Galaga | Arcade | `games/galaga` | Dodge the diving aliens and shoot for a new high score! |
+| 156 | 🦍 Donkey Kong | Arcade | `games/donkey-kong` | Climb the ladders, dodge rolling barrels and rescue the princess! |
+| 157 | ⛏️ Dig Dug | Arcade | `games/dig-dug` | Dig through the dirt, pop the ghosts and collect every gem! |
+| 158 | 🪽 Joust | Arcade | `games/joust` | Flap into the sky and knock rival knights off their birds! |
+| 159 | 🛸 Defender | Arcade | `games/defender` | Defend the humans from waves of alien invaders! |
+| 160 | 💎 Boulder Dash | Puzzle | `games/boulder-dash` | Collect diamonds, dodge falling rocks and reach the exit! |
+| 161 | 🟪 Columns | Puzzle | `games/columns` | Drop gem columns, line up three and set off chain reactions! |
+| 162 | 💊 Dr. Mario | Puzzle | `games/dr-mario` | Match vitamin capsules and clear out every virus! |
+| 163 | 🏹 Archery | Sports | `games/archery` | Draw the bow, beat the wind and aim for the gold! |
+| 164 | 🎾 Tennis | Sports | `games/tennis` | Return the ball, outplay the CPU and win the match! |
+| 165 | 🔮 Marble Madness | Arcade | `games/marble-madness` | Roll the marble, grab every gem and avoid the holes! |
+| 166 | 🔺 Tangram | Puzzle | `games/tangram` | Rotate and slide the seven shapes to fill the square! |
+| 167 | 🧩 Pentomino | Puzzle | `games/pentomino` | Fit all six pentominoes into the 6×6 board! |
+| 168 | ♥️ Hearts | Cards | `games/hearts` | Dodge the Queen of Spades and keep your hearts score low! |
+| 169 | ♠️ Spades | Cards | `games/spades` | Bid your tricks, take them with spades and beat the rival team! |
+| 170 | 🔳 Quarto | Strategy | `games/quarto` | Give your rival pieces and line up four with a shared feature! |
+| 171 | 🎲 Shut the Box | Dice | `games/shut-the-box` | Roll the dice and shut all nine numbered tiles! |
+| 172 | 🔤 Boggle | Word | `games/boggle` | Link neighbouring letters into words before time runs out! |
+| 173 | 🪜 Word Ladder | Word | `games/word-ladder` | Change one letter at a time and climb to the target word! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -243,7 +263,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 153 games
+├── index.html        # The lobby — lists all 173 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

@@ -29,7 +29,7 @@ function init(diff) {
   state = {
     diff: DIFFS[diff] ? diff : 'medium', cfg: cfg,
     score: 0, lines: 0, level: 1, best: readBest(),
-    board: [], piece: null, dropT: 0, moveCd: 0,
+    board: [], piece: null, keys: {}, dropT: 0, moveCd: 0,
     status: 'playing', flash: '', flashT: 0, clears: 0, particles: []
   };
   state.board = [];

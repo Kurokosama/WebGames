@@ -28,11 +28,12 @@ function init(diff) {
   if (raf) cancelAnimationFrame(raf);
   raf = null; lastTime = 0;
   var cfg = DIFFS[diff] || DIFFS.medium;
+  var startWind = (Math.random() * 2 - 1) * cfg.wind;
   state = {
     diff: DIFFS[diff] ? diff : 'medium', cfg: cfg,
     score: 0, best: readBest(), arrowsLeft: cfg.arrows,
     arrow: null, trail: [], dragging: false, dragStart: null, dragNow: null,
-    wind: randWind(), last: 0, status: 'aiming',
+    wind: startWind, last: 0, status: 'aiming',
     flash: '', flashT: 0, particles: [], shots: 0
   };
   updateStats();

@@ -30,7 +30,7 @@ function init(diff) {
     diff: DIFFS[diff] ? diff : 'medium', cfg: cfg,
     score: 0, level: 1, best: readBest(),
     board: [], viruses: [], piece: null, next: null,
-    dropT: 0, moveCd: 0, status: 'playing',
+    dropT: 0, moveCd: 0, keys: {}, status: 'playing',
     flash: '', flashT: 0, particles: []
   };
   for (var r = 0; r < ROWS; r++) state.board.push(new Array(COLS).fill(null));
