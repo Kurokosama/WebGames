@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **249 browser games** — 213 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **251 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-249-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-251-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -276,6 +276,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 247 | 🤺 Fencing | Sports | `games/fencing` | Parry lunges, riposte and land five touches to win the piste duel! |
 | 248 | 💫 Hula Hoop | Casual | `games/hula-hoop` | Alternate left and right pumps to keep the hula hoop spinning for the whole routine! |
 | 249 | 🪀 Tetherball | Sports | `games/tetherball` | Hit the circling ball in your zone and wrap the rope first to five points! |
+| 250 | 🎀 Dress-Up Studio | Creative | `games/dress-up-studio` | Style the model to match each challenge — right outfit, right colors, big score! |
+| 251 | 🍼 Baby Care | Casual | `games/baby-care` | Keep the baby fed, rested and clean through the shift — happy baby, happy nanny! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -341,7 +343,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 249 games
+├── index.html        # The lobby — lists all 251 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

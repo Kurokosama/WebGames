@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Baby Care — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Baby Care — Family-Friendly Playtime" />
+  <meta property="og:description" content="Keep the baby fed, rested and clean until the shift ends!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍼</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/baby-care/">
+<meta name="description" content="Keep the baby fed, rested and clean while the shift timer runs — happy baby, happy nanny!">
+<meta property="og:title" content="Baby Care — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Keep the baby fed, rested and clean while the shift timer runs — happy baby, happy nanny!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/baby-care/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🍼 Baby Care</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">0</b></span>
+      <span class="stat">Happy: <b id="stat-happy">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="baby-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="game-hint">Keep the baby happy — feed, burp and bathe before the needs drop too low!</p>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-card">
+      <h2 id="modal-title">Well done!</h2>
+      <p id="modal-text"></p>
+      <button class="btn modal-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <section class="how-to-play">
+    <h2>How to Play</h2>
+    <ul>
+        <li>The baby has three needs: Food, Rest and Clean. Each one drains slowly.</li>
+        <li>Click Feed, Burp or Bathe to raise the matching need.</li>
+        <li>A baby whose need empties cries and loses happiness — watch the bars!</li>
+        <li>Click Play for a small boost to all needs when the baby is calm.</li>
+        <li>Keep it happy until the shift timer ends to earn your nanny badge.</li>
+    </ul>
+  </section>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

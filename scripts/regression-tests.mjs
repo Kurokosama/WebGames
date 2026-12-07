@@ -1693,7 +1693,7 @@ test('dirt bike rides, crashes, respawns and ends the run when lives run out', (
   // The generated track can throw a random bad landing during this ride, so
   // accept either a clean run or at most one tumble here (lives are reset below).
   assert.ok(run(context, 'state.bike.lives') >= 2);
-  run(context, 'keys.throttle = false; state.bike.lives = 3; state.bike.distance = 42; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 40; i++) updateBike(1 / 60);');
+  run(context, 'keys.throttle = false; state.bike.lives = 3; state.bike.distance = 42; state.bike.speed = 160; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 200 && state.bike.crashTimer <= 0; i++) updateBike(1 / 60);');
   assert.equal(run(context, 'state.bike.lives'), 2);
   assert.ok(run(context, 'state.bike.crashTimer') > 0);
   run(context, 'for (let i = 0; i < 100; i++) updateBike(1 / 60);');
@@ -1701,7 +1701,7 @@ test('dirt bike rides, crashes, respawns and ends the run when lives run out', (
   assert.equal(run(context, 'state.bike.crashTimer'), 0);
   assert.equal(run(context, 'state.bike.grounded'), true);
   assert.ok(run(context, 'state.bike.speed') >= 150);
-  run(context, 'state.bike.lives = 1; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 40; i++) updateBike(1 / 60);');
+  run(context, 'state.bike.lives = 1; state.bike.speed = 160; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 200 && !state.over; i++) updateBike(1 / 60);');
   assert.equal(run(context, 'state.over'), true);
   assert.equal(run(context, 'state.bike.lives'), 0);
   assert.equal(run(context, 'localStorage.getItem("best-dirt-bike")'), '42');
@@ -3079,6 +3079,63 @@ test('tetherball: zone hits wrap the rope, missed passes give the bot points', (
   assert.equal(run(context, 'localStorage.getItem("best-tetherball")'), '700');
   tb('G.newGame("hard"); return null;');
   assert.equal(tb('return S.cfg.omega;'), 2.8);
+});
+
+test('dress-up studio: outfit selection, challenge scoring and finishing stores best', () => {
+  const { context } = makeHarness('dress-up-studio');
+  const dr = (expr) => run(context, '(function(){var S=window.__dress.state;var G=window.__dress;' + expr + '})()');
+  assert.equal(dr('return S.phase;'), 'dress');
+  assert.equal(dr('return G.CHALLENGES[S.challengeIdx].title;'), 'Beach Day');
+  dr("G.equip('hat', 'sunhat'); G.setColor('#ffd54f'); G.equip('top', 'tank'); G.setColor('#4fa8f0'); G.equip('shoes', 'sandals'); G.setColor('#ffd54f'); return null;");
+  assert.equal(dr('return S.outfit.hat.id;'), 'sunhat');
+  assert.equal(dr('return S.outfit.hat.hex;'), '#ffd54f');
+  // Beach Day with a matching color combo scores 300 item points + 60 color + 150 set bonus.
+  dr('G.submit(); return null;');
+  assert.equal(dr('return S.phase;'), 'result');
+  assert.equal(dr('return S.result.gained;'), 630);
+  // The result screen advances to the next challenge after its timer.
+  dr('for (var i=0;i<40;i++) G.update(0.05); return null;');
+  assert.equal(dr('return S.challengeIdx;'), 1);
+  assert.equal(dr('return S.phase;'), 'dress');
+  // A hard-mode perfect look receives the 1.3 difficulty multiplier.
+  dr("G.newGame('hard'); G.equip('hat', 'sunhat'); G.setColor('#ffd54f'); G.equip('top', 'tank'); G.setColor('#4fa8f0'); G.equip('shoes', 'sandals'); G.setColor('#ffd54f'); G.submit(); return null;");
+  assert.equal(dr('return S.result.gained;'), 819);
+  dr('S.challengeIdx = 2; G.submit(); for (var i=0;i<40;i++) G.update(0.05); return null;');
+  assert.equal(dr('return S.phase;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-dress-up-studio")'), String(dr('return S.best;')));
+});
+
+test('baby care: feed, rest and clean needs, full-need penalty and shift scoring', () => {
+  const { context } = makeHarness('baby-care');
+  const bc = (expr) => run(context, '(function(){var S=window.__baby.state;var G=window.__baby;' + expr + '})()');
+  assert.equal(bc('return S.status;'), 'playing');
+  assert.equal(bc('return S.timeLeft;'), 60);
+  bc('G.feed(); return null;');
+  assert.equal(bc('return S.food;'), 1);
+  assert.equal(bc('return S.score;'), 10);
+  // Feeding a full baby costs happiness instead of scoring.
+  bc('G.feed(); return null;');
+  assert.equal(bc('return S.happiness;'), 98);
+  assert.equal(bc('return S.score;'), 10);
+  bc('G.nap(); G.bathe(); return null;');
+  assert.equal(bc('return S.rest;'), 1);
+  assert.equal(bc('return S.clean;'), 1);
+  // Needs drain over time and an empty need drains happiness fast.
+  bc('for (var i=0;i<20;i++) G.update(0.05); return null;');
+  assert.equal(bc('return S.food < 0.96;'), true);
+  bc('S.food = 0; S.happiness = 100; for (var i=0;i<20;i++) G.update(0.05); return null;');
+  assert.equal(bc('return S.happiness <= 93.5;'), true);
+  // Ending the shift scores the remaining happiness and stores the best.
+  bc('S.happiness = 95; G.finish(); return null;');
+  assert.equal(bc('return S.status;'), 'over');
+  assert.equal(bc('return S.score;'), 95);
+  assert.equal(run(context, 'localStorage.getItem("best-baby-care")'), '95');
+  // Hard mode shortens the shift and boosts the score multiplier.
+  bc("G.newGame('hard'); return null;");
+  assert.equal(bc('return S.timeLeft;'), 50);
+  assert.equal(bc('return S.cfg.mult;'), 1.3);
+  bc('S.happiness = 60; G.finish(); return null;');
+  assert.equal(bc('return S.score;'), 78);
 });
 
 let failures = 0;

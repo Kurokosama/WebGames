@@ -1,0 +1,5 @@
+body.game-page { background: radial-gradient(circle at 50% 0%, #3a2a4d 0%, #1c1530 45%, #120d20 100%); color: #eadfff; }
+.game-header h1 { color: #f7f0ff; }
+.dress-frame { background: #241a38; border: 10px solid #120c1d; border-radius: 20px; box-shadow: 0 20px 44px rgba(0,0,0,.55); max-width: 960px; }
+.dress-frame canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
+.game-hint { color: #cdbdf0; }

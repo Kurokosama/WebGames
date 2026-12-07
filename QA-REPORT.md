@@ -1,20 +1,20 @@
-# QA Report — Kids Game Land (249 games)
+# QA Report — Kids Game Land (251 games)
 
 ## Latest verification — 2026-12-07
 
-**Scope:** the current 249-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 121 added/finished games, shared UI animations).
+**Scope:** the current 251-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 121 added/finished games, shared UI animations).
 
 | Check | Result |
 |-------|--------|
-| Lobby lists 249 games and search/filter/Surprise Me work | ✅ Pass |
-| Every game folder has the 3 shared assets / frame ids | ✅ Pass (249/249, `scripts/verify-games.mjs`) |
-| Lobby, retro menu and folders are in sync | ✅ Pass (249/36/36, `scripts/verify-index.mjs`) |
+| Lobby lists 251 games and search/filter/Surprise Me work | ✅ Pass |
+| Every game folder has the 3 shared assets / frame ids | ✅ Pass (251/251, `scripts/verify-games.mjs`) |
+| Lobby, retro menu and folders are in sync | ✅ Pass (251/36/36, `scripts/verify-index.mjs`) |
 | All game scripts initialize without runtime errors | ✅ Pass (all non-standalone game scripts, regression smoke test) |
-| Targeted gameplay regressions | ✅ Pass (127/127, `scripts/regression-tests.mjs`) |
+| Targeted gameplay regressions | ✅ Pass (131/131, `scripts/regression-tests.mjs`) |
 | New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer, snow-slalom, traffic-jam, nine-mens-morris, aces-up, kenken, light-cycles, qbert, paper-toss, Arkanoid, Galaga, Donkey Kong, Dig Dug, Joust, Defender, Boulder Dash, Columns, Dr. Mario, Archery, Tennis, Marble Madness, Tangram, Pentomino, Hearts, Spades, Quarto, Shut the Box, Boggle, Word Ladder, Kaboom!, Skyscrapers, Moon Patrol, Snap, Curling, Skee-Ball, Slot Machine, Roulette, Uno, Mahjong Solitaire, Qix, Burger Time, Volleyball, Galaxian, Jetpack, Typing Speed, Bubble Bobble, Missile Defense, SkiFree, Golf Solitaire, Tempest, Home Run Derby, Popeye, Tri-Peaks Solitaire, Punch-Out!!, Cookie Clicker, Mahjong Connect, Copter Cave, Spelling Bee, Cannon Duel, Puyo Pop, Dirt Bike, Pizza Maker, Fireworks, Pocket Fishing, Soccer Rush, Trivia Quiz, Piano Tiles, Virtual Pet, Spin the Wheel, Flags Quiz, Pixel Painter, Drum Kit, Hurdles, Fish Tank, a rebuilt Word Scramble, President, Pickleball, Bocce, Marbles, laser-maze, crane-grabber, dodgeball and shuffleboard — and a rebuilt animated Snakes & Ladders |
-| SEO metadata / sitemap regenerated | ✅ Pass — 249 game pages, 251 sitemap URLs |
-| Static link integrity (lobby, retro menu, 249 game pages) | ✅ Pass — 252 HTML pages, 596 local assets, 251 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
-| Live full-site browser crawl (headless Chrome) | ✅ Pass — 251 pages loaded with 0 JS exceptions, 0 console errors, 0 HTTP 4xx/5xx and 0 failed requests; only the expected name-entry `prompt()` dialogs in Cluedo and Darts (`node scripts/full-qa.mjs`) |
+| SEO metadata / sitemap regenerated | ✅ Pass — 251 game pages, 253 sitemap URLs |
+| Static link integrity (lobby, retro menu, 251 game pages) | ✅ Pass — 256 HTML pages, 602 local assets, 253 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
+| Live full-site browser crawl (headless Chrome) | ✅ Pass — 253 pages loaded with 0 JS exceptions, 0 console errors, 0 HTTP 4xx/5xx and 0 failed requests; only the expected name-entry `prompt()` dialogs in Cluedo and Darts (`node scripts/full-qa.mjs`) |
 | QA-found asset 404s fixed | Bingo/Mancala/Yahtzee Google Fonts URLs corrected, Snakes & Ladders favicon corrected, Spider Solitaire manifest added |
 | A real rules bug was found and fixed | ✅ Pente capture only scanned 4 of 8 directions; now captures pairs from either end |
 | Full-site crawl caught runtime bugs before push | ✅ Boggle global `shuffle` clash, missing `keys` state in Columns/Dr. Mario and missing `particles` in Marble Madness were fixed, then the crawl passed 199/199 |
@@ -40,6 +40,7 @@
 | New round-37 additions pass desktop + mobile visual checks | ✅ Pass — Jump Rope (swinging rope timing) and Jacks (bouncing-ball jack pickup), 390px mobile, 0 console errors |
 | New round-38 additions pass desktop + mobile visual checks | ✅ Pass — Red Light, Green Light (canvas traffic-light sprint) and Fencing (canvas piste duel), 390px mobile, 0 console errors |
 | New round-39 additions pass desktop + mobile visual checks | ✅ Pass — Hula Hoop (canvas rhythm hoop) and Tetherball (canvas top-down pole rally), 390px mobile, 0 console errors |
+| New round-40 additions pass desktop + mobile visual checks | ✅ Pass — Dress-Up Studio (canvas styling studio) and Baby Care (nursery care sim), 390px mobile, 0 console errors |
 | Shared motion respects `prefers-reduced-motion` | ✅ Pass |
 | QA infrastructure is resilient | ✅ Pass — stale headless Chrome helpers from earlier screenshot runs were cleaned up after three transient load-timeout failures; a clean re-run passed 243/243 pages |
 
