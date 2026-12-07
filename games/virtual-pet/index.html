@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Pet · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/virtual-pet/">
+<meta name="description" content="Look after Mochi the puppy — feed, play, nap and keep every meter happy!">
+<meta property="og:title" content="Virtual Pet · Kids Game Land">
+<meta property="og:description" content="Look after Mochi the puppy — feed, play, nap and keep every meter happy!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/virtual-pet/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🐾 Virtual Pet</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Time: <b id="time">100</b></div>
+    <div class="stat">Mood: <b id="mood">Happy</b></div>
+    <div class="stat">Best: <b id="best">0</b></div>
+  </div>
+
+  <div class="pet-stage" id="stage">
+    <div class="room-window"></div>
+    <div class="room-shelf">🧸 🪴 🎈</div>
+    <div class="pet-area">
+      <div class="pet" id="pet">🐶</div>
+      <div class="pet-z" id="pet-z">💤</div>
+    </div>
+    <div class="bubble" id="bubble">Hi! Take good care of me!</div>
+    <div class="rug"></div>
+  </div>
+
+  <div class="meters" id="meters">
+    <div class="meter hunger">
+      <span class="meter-icon">🍖</span>
+      <span class="meter-track"><span class="meter-fill" id="hunger-fill"></span></span>
+      <span class="meter-name">Fullness</span>
+    </div>
+    <div class="meter happy">
+      <span class="meter-icon">💖</span>
+      <span class="meter-track"><span class="meter-fill" id="happy-fill"></span></span>
+      <span class="meter-name">Happiness</span>
+    </div>
+    <div class="meter energy">
+      <span class="meter-icon">⚡</span>
+      <span class="meter-track"><span class="meter-fill" id="energy-fill"></span></span>
+      <span class="meter-name">Energy</span>
+    </div>
+  </div>
+
+  <div class="actions" id="actions">
+    <button class="action-btn feed" id="feed-btn" type="button"><span class="action-emoji">🍖</span><span class="action-label">Feed</span></button>
+    <button class="action-btn play" id="play-btn" type="button"><span class="action-emoji">🎾</span><span class="action-label">Play</span></button>
+    <button class="action-btn sleep" id="sleep-btn" type="button"><span class="action-emoji">😴</span><span class="action-label">Sleep</span></button>
+    <button class="action-btn clean" id="clean-btn" type="button"><span class="action-emoji">🧼</span><span class="action-label">Clean</span></button>
+  </div>
+
+  <p class="how-to-play">💡 How to play: Your puppy's meters slowly drop — tap Feed, Play, Sleep and Clean to keep them happy. A perfect day earns bonus points; watch out, a neglected pup loses points!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🐾 Day complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

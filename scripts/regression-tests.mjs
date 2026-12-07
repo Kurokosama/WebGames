@@ -1831,6 +1831,49 @@ test('piano tiles scores perfect hits and ends after the last life', () => {
   assert.equal(run(context, 'state.lives'), 3);
 });
 
+test('virtual pet decays, reacts to care and saves the best score', () => {
+  const { context } = makeHarness('virtual-pet');
+  assert.equal(run(context, 'state.status'), 'playing');
+  const time0 = run(context, 'state.time');
+  run(context, 'tick()');
+  assert.ok(run(context, 'state.time') < time0);
+  assert.ok(run(context, 'state.stats.hunger') < 70);
+  run(context, 'state.stats.hunger = 40');
+  run(context, 'doAction("feed")');
+  assert.ok(run(context, 'state.stats.hunger') > 40);
+  assert.ok(run(context, 'state.score') > 0);
+  assert.ok(run(context, 'state.cooldowns.feed') > 0);
+  const scoreAfter = run(context, 'state.score');
+  run(context, 'doAction("feed")');
+  assert.equal(run(context, 'state.score'), scoreAfter);
+  run(context, 'doAction("sleep")');
+  assert.ok(run(context, 'state.sleeping') > 0);
+  assert.equal(run(context, 'doAction("clean")'), false);
+  run(context, 'state.sleeping = 0; state.cooldowns.clean = 0');
+  run(context, 'state.score = 120; finish()');
+  assert.ok(Number(run(context, 'localStorage.getItem("best-virtual-pet")')) >= 120);
+});
+
+test('spin wheel brakes, lands, doubles and detonates segments', () => {
+  const { context } = makeHarness('spin-wheel');
+  assert.equal(run(context, 'state.layout.length'), 12);
+  assert.equal(run(context, 'state.spinsLeft'), 10);
+  run(context, 'startSpin()');
+  assert.equal(run(context, 'state.status'), 'spinning');
+  run(context, 'stopSpin()');
+  assert.equal(run(context, 'state.status'), 'braking');
+  run(context, 'for (let i = 0; i < 500 && state.status === "braking"; i++) update(0.016);');
+  assert.equal(run(context, 'state.status'), 'resolved');
+  assert.equal(run(context, 'state.spinsLeft'), 9);
+  run(context, 'init("easy")');
+  run(context, '(() => { const i = state.layout.findIndex((s) => s.type === "bomb"); state.score = 500; state.angle = normalize(POINTER_ANGLE - (i * STEP + STEP / 2)); land(); })()');
+  assert.equal(run(context, 'state.score'), 350);
+  run(context, '(() => { const i = state.layout.findIndex((s) => s.type === "x2"); state.score = 300; state.angle = normalize(POINTER_ANGLE - (i * STEP + STEP / 2)); land(); })()');
+  assert.equal(run(context, 'state.score'), 600);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.layout.filter((s) => s.type === "bomb").length'), 3);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

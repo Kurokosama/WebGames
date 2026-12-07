@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **213 browser games** — 177 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **215 browser games** — 179 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-213-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-215-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -240,6 +240,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 211 | ⚽ Soccer Rush | Sports | `games/soccer` | Dribble past defenders and fire the ball past the keeper before full time! |
 | 212 | 🧠 Trivia Quiz | Quiz | `games/trivia-quiz` | Answer fun questions on animals, space and more — speed and streaks earn bonus points! |
 | 213 | 🎹 Piano Tiles | Music | `games/piano-tiles` | Tap the glowing tiles as they cross the line, chain combos and keep the rhythm alive! |
+| 214 | 🐾 Virtual Pet | Casual | `games/virtual-pet` | Look after Mochi the puppy — feed, play, nap and keep every meter happy! |
+| 215 | 🎡 Spin the Wheel | Party | `games/spin-wheel` | Spin the carnival wheel, time your brake and grab the prizes — but dodge the bombs! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -305,7 +307,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 213 games
+├── index.html        # The lobby — lists all 215 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
