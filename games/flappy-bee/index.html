@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flappy Bee · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/flappy-bee/">
+<meta name="description" content="Tap to flap the little bee through flower-stalk gaps — grab honey and keep flying!">
+<meta property="og:title" content="Flappy Bee · Kids Game Land">
+<meta property="og:description" content="Tap to flap the little bee through flower-stalk gaps — grab honey and keep flying!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/flappy-bee/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🐝 Flappy Bee</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <section class="status-bar" id="status-bar">
+    <span class="stat">Pipes: <b id="stat-pipes">0</b></span>
+    <span class="stat">Honey: <b id="stat-honey">0</b></span>
+    <span class="stat">Lives: <b id="stat-lives">❤️❤️❤️</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </section>
+
+  <div class="fb-area">
+    <div class="fb-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="fb-hint" id="hint">Tap, click or press Space to flap. Fly through the gaps and catch the honey jars!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>▶ How to play</summary>
+    <ul>
+      <li>Tap the screen, click, or press <b>Space</b> to flap upward.</li>
+      <li>Fly through the gaps between the flower stalks — each pass is worth points.</li>
+      <li>Collect 🍯 honey jars for bonus points. Honey jars sit in the middle of some gaps.</li>
+      <li>You have 3 hearts. Hit a stalk, the ground or the top of the sky and you lose one.</li>
+      <li>Difficulty changes the gap size, pipe speed and how fast the wind picks up.</li>
+    </ul>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+<script>window.KGL_SEO = window.KGL_SEO || {}; window.KGL_SEO.slug = 'flappy-bee';</script>
+</body>
+</html>

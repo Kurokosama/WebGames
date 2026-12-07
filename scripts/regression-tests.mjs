@@ -2424,6 +2424,107 @@ test('surfing jumps obstacles, collects shells and saves the best score', () => 
   assert.equal(context.localStorage.getItem('best-surfing'), '3000');
 });
 
+
+test('flappy-bee flaps through gaps, grabs honey and saves the best score', () => {
+  const { context } = makeHarness('flappy-bee');
+  const fb = (expr) => run(context, `window.__fb.${expr}`);
+  assert.equal(fb('state.status'), 'playing');
+  assert.equal(fb('state.lives'), 3);
+  assert.equal(fb('state.started'), false);
+  assert.equal(fb('state.pipes.length'), 1);
+  fb('flap()');
+  assert.equal(fb('state.started'), true);
+  assert.equal(fb('state.bee.vy'), -430);
+  run(context, `(function () { var s = window.__fb.state; s.started = true; s.bee.vy = 0; })()`);
+  const y0 = fb('state.bee.y');
+  fb('update(0.05)');
+  assert.ok(fb('state.bee.vy') > 0, 'gravity should pull the bee down');
+  assert.ok(fb('state.bee.y') > y0, 'the bee should fall');
+  run(context, `(function () {
+    var s = window.__fb.state;
+    s.started = true;
+    s.pipes = [{ x: s.bee.x - 200, center: 300, gap: 200, scored: false, passed: false }];
+    s.honey = [];
+    s.spawnTimer = 999;
+    s.score = 0;
+    s.pipesCleared = 0;
+  })()`);
+  fb('update(0.016)');
+  assert.equal(fb('state.pipesCleared'), 1);
+  assert.equal(fb('state.score'), 50);
+  run(context, `(function () {
+    var s = window.__fb.state;
+    s.pipes = [];
+    s.honey = [{ x: s.bee.x, y: s.bee.y, taken: false, bob: 0 }];
+    s.spawnTimer = 999;
+    s.score = 0;
+    s.honeyCollected = 0;
+  })()`);
+  fb('update(0.016)');
+  assert.equal(fb('state.honeyCollected'), 1);
+  assert.equal(fb('state.score'), 25);
+  run(context, `(function () {
+    var s = window.__fb.state;
+    s.started = true;
+    s.pipes = [{ x: 220, center: 430, gap: 100, scored: true, passed: true }];
+    s.honey = [];
+    s.spawnTimer = 999;
+    s.invuln = 0;
+    s.bee.y = 150;
+    s.bee.vy = 0;
+    s.lives = 3;
+  })()`);
+  fb('update(0.016)');
+  assert.equal(fb('state.lives'), 2);
+  assert.ok(fb('state.invuln') > 0, 'a hit should grant invulnerability');
+  run(context, `window.__fb.state.score = 2400`);
+  fb('finish()');
+  assert.equal(fb('state.status'), 'over');
+  assert.equal(context.localStorage.getItem('best-flappy-bee'), '2400');
+});
+
+test('whack-a-mole spawns moles, scores hits and avoids bombs', () => {
+  const { context } = makeHarness('whack-a-mole');
+  const wm = (expr) => run(context, `window.__wm.${expr}`);
+  assert.equal(wm('state.status'), 'running');
+  assert.equal(wm('state.moles.length'), 9);
+  assert.equal(wm('state.domHoles.length'), 9);
+  assert.equal(wm('state.timeLeft'), 60);
+  const idx = wm('spawnMole()');
+  assert.ok(typeof idx === 'number' && idx >= 0 && idx < 9, 'spawnMole returns a hole index');
+  assert.ok(wm('state.moles[' + idx + '].ttl') > 0, 'a spawned mole should be up');
+  run(context, `window.__wm.state.moles[0] = { type: 'mole', ttl: 1 }`);
+  assert.equal(wm('whack(0)'), true);
+  assert.equal(wm('state.moles[0]'), null);
+  assert.equal(wm('state.hits'), 1);
+  assert.equal(wm('state.combo'), 1);
+  assert.ok(wm('state.score') >= 50, 'a normal mole scores at least 50');
+  run(context, `window.__wm.state.moles[1] = { type: 'golden', ttl: 1 }`);
+  wm('whack(1)');
+  assert.ok(wm('state.score') >= 200, 'golden mole plus combo should score big');
+  run(context, `(function () {
+    var s = window.__wm.state;
+    s.score = 200;
+    s.combo = 4;
+    s.moles[2] = { type: 'bomb', ttl: 1 };
+  })()`);
+  assert.equal(wm('whack(2)'), true);
+  assert.equal(wm('state.score'), 125);
+  assert.equal(wm('state.combo'), 0);
+  run(context, `window.__wm.state.moles[3] = { type: 'mole', ttl: 0.01 }`);
+  wm('update(0.02)');
+  assert.equal(wm('state.moles[3]'), null);
+  assert.equal(wm('state.escapes'), 1);
+  run(context, `(function () {
+    var s = window.__wm.state;
+    s.score = 2600;
+    s.timeLeft = 0.01;
+  })()`);
+  wm('update(0.05)');
+  assert.equal(wm('state.status'), 'over');
+  assert.equal(context.localStorage.getItem('best-whack-a-mole'), '2600');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

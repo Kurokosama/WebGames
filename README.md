@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **230 browser games** — 194 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **231 browser games** — 195 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-230-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-231-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -39,7 +39,7 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 10 | 🧩 Tetris | Arcade | `games/tetris` | Stack the blocks and clear full lines! |
 | 11 | 🎯 2048 | Arcade | `games/2048` | Merge the tiles and reach the number 2048! |
 | 12 | 🍎 Pair Link | Arcade | `games/pair-link` | Connect matching pairs with a path to clear them! |
-| 13 | 🔨 Whack-a-Mole | Arcade | `games/whack-a-mole` | Whack the moles before they disappear! |
+| 13 | 🔨 Whack-a-Mole | Arcade | `games/whack-a-mole` | Whack the popping moles, grab golden moles and dodge the bombs in 60 frantic seconds! |
 | 14 | 🗼 Tower of Hanoi | Arcade | `games/tower-of-hanoi` | Move all the disks to the last peg — one at a time! |
 | 15 | 🧊 Sliding Puzzle | Arcade | `games/sliding-puzzle` | Slide the tiles and put the numbers in order! |
 | 16 | 🍓 Fruit Catch | Arcade | `games/fruit-catch` | Move your basket and catch the falling fruit! |
@@ -257,6 +257,7 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 228 | 🏖️ Sandbox | Casual | `games/sandbox` | Pour sand, splash water, build with stone and grow plants in your own chill play box! |
 | 229 | 🔪 Knife Hit | Arcade | `games/knife-hit` | Throw knives into the spinning log — miss every knife already stuck in the wood! |
 | 230 | 🏄 Surfing | Sports | `games/surfing` | Ride the endless wave, jump over logs and buoys and grab floating shells! |
+| 231 | 🐝 Flappy Bee | Arcade | `games/flappy-bee` | Tap to flap the little bee through flower-stalk gaps — grab honey and keep flying! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -322,7 +323,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 230 games
+├── index.html        # The lobby — lists all 231 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

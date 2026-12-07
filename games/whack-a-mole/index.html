@@ -6,15 +6,15 @@
 <title>Whack-a-Mole · Kids Game Land</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/common.css">
 <link rel="stylesheet" href="/css/games.css">
 <link rel="stylesheet" href="style.css">
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/whack-a-mole/">
-<meta name="description" content="Whack the moles before they disappear!">
+<meta name="description" content="Whack the popping moles, grab golden moles and dodge the bombs in 60 frantic seconds!">
 <meta property="og:title" content="Whack-a-Mole · Kids Game Land">
-<meta property="og:description" content="Whack the moles before they disappear!">
+<meta property="og:description" content="Whack the popping moles, grab golden moles and dodge the bombs in 60 frantic seconds!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/whack-a-mole/">
 <!--/seo:games-->
 </head>
@@ -29,26 +29,42 @@
 </header>
 
 <main class="game-main">
-  <div class="status-bar">
-    <div class="stat">Score: <b id="score">0</b></div>
-    <div class="stat">Time: <b id="time">30s</b></div>
-    <div class="stat">Best: <b id="best">0</b></div>
+  <section class="status-bar" id="status-bar">
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Combo: <b id="stat-combo">x1</b></span>
+    <span class="stat">Time: <b id="stat-time">60s</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </section>
+
+  <div class="wm-area">
+    <div class="wm-board-wrap">
+      <div class="wm-board" id="board"></div>
+      <div class="wm-message" id="message" aria-live="polite"></div>
+    </div>
+    <p class="wm-hint" id="hint">Tap a mole the moment it pops! Golden moles score big, and bombs cost you points — leave them alone.</p>
   </div>
 
-  <div class="board" id="board"></div>
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
 
-  <p class="how-to-play">💡 How to play: Click the moles while they pop up! You have 30 seconds. Whack as many as you can!</p>
+  <details class="how-to-play">
+    <summary>▶ How to play</summary>
+    <ul>
+      <li>Moles pop out of the holes — tap or click them before they duck back down.</li>
+      <li>Every mole hit scores points; hit several in a row to build a combo multiplier.</li>
+      <li>🌟 Golden moles are worth much more. 💣 Bombs will cost you points if you whack them!</li>
+      <li>You have 60 seconds — the harder difficulties pop moles faster.</li>
+    </ul>
+  </details>
 </main>
-
-<div class="modal hidden" id="modal">
-  <div class="modal-box">
-    <h2 id="modal-title">⏰ Time’s Up!</h2>
-    <p id="modal-text"></p>
-    <button class="btn play-btn" id="modal-btn">Play Again</button>
-  </div>
-</div>
 
 <script src="/js/common.js"></script>
 <script src="game.js"></script>
+<script>window.KGL_SEO = window.KGL_SEO || {}; window.KGL_SEO.slug = 'whack-a-mole';</script>
 </body>
 </html>
