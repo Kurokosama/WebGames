@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kite Flying — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪁</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/kite/">
+<meta name="description" content="Hold to pull the string and climb — grab stars, thread rings and dodge crows!">
+<meta property="og:title" content="Kite Flying — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Hold to pull the string and climb — grab stars, thread rings and dodge crows!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/kite/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🪁 Kite Flying</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">55</b>s</span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Height: <b id="stat-distance">0</b>m</span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="kite-area">
+      <div class="kite-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Hold to pull the string and climb — let go to glide down!</p>
+      <button class="btn k-hold" id="kite-hold">🪁 Hold to Climb</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to fly?</h2>
+        <p id="modal-text">Catch the stars and thread the rings before the wind dies down!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li><b>Hold</b> the button (or the canvas, or Space) to pull the string — the kite climbs. Let go to glide down.</li>
+        <li>Grab the golden stars for points and fly through the glowing rings for a bigger bonus.</li>
+        <li>Watch out for cheeky crows — clipping one costs a heart. You have three hearts.</li>
+        <li>Stay airborne until the wind timer runs out — the higher and steadier you fly, the better your score.</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/snowball-fight/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

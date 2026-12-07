@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snowball Fight — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/snowball-fight/">
+<meta name="description" content="Drag to throw snowballs at the rival kids — duck their throws and score before the snow settles!">
+<meta property="og:title" content="Snowball Fight — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Drag to throw snowballs at the rival kids — duck their throws and score before the snow settles!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/snowball-fight/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">❄️ Snowball Fight</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">55</b>s</span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Hits: <b id="stat-hits">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="snow-area">
+      <div class="snow-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Drag from your kid to aim, release to throw — hold Duck when a snowball flies at you!</p>
+      <button class="btn s-duck" id="snow-duck">🛡️ Duck!</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready for the snow fight?</h2>
+        <p id="modal-text">Throw snowballs at the rival kids and duck their throws — three hearts, one snowy yard!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li><b>Drag</b> from your kid toward a rival, then release to throw a snowball. Longer drags throw harder.</li>
+        <li>Rivals pop up behind their snow forts — hit them while they are up for points and streak bonuses.</li>
+        <li>When a rival winds up, a snowball flies at you: <b>hold Duck</b> (button, ↓ or Space) to dodge it.</li>
+        <li>You have three hearts. Missing a dodge costs one — how many hits can you land before the timer ends?</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/kite/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

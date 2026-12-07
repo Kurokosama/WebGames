@@ -3582,6 +3582,75 @@ test('karaoke: timing windows, combos, missed notes and legend finish', () => {
   assert.equal(run(context, 'localStorage.getItem("best-karaoke")'), '6500');
 });
 
+
+test('kite flying: climbing, collectibles, crows and master finish', () => {
+  const { context } = makeHarness('kite');
+  const kt = (expr) => run(context, '(function(){var S=window.__kite.state;var G=window.__kite;' + expr + '})()');
+  assert.equal(kt('return S.phase;'), 'playing');
+  assert.equal(kt('return Math.round(S.timeLeft);'), 55);
+  assert.equal(kt('return S.lives;'), 3);
+
+  // Holding the string climbs; the kite gains height.
+  kt('G.setHolding(true); for (var i = 0; i < 40; i++) G.update(0.05); return null;');
+  assert.ok(kt('return S.altitude;') > 5);
+  assert.ok(kt('return S.ky;') < 392);
+
+  // Golden stars and glowing rings score points.
+  kt('G.setHolding(false); S.score = 0; S.stars = [{ x: S.kx, y: S.ky, r: 17, spin: 0, got: false }]; G.update(0.016); return null;');
+  assert.equal(kt('return S.score;'), 40);
+  kt('S.score = 0; S.gates = [{ x: S.kx - 8, y: S.ky, r: 46, got: false }]; G.update(0.016); return null;');
+  assert.equal(kt('return S.score;'), 100);
+
+  // Crows cost a heart and grant brief invulnerability.
+  kt('S.invuln = 0; S.crows = [{ x: S.kx, y: S.ky, flap: 0, wob: 0, vx: -200 }]; G.update(0.016); return null;');
+  assert.equal(kt('return S.lives;'), 2);
+  assert.ok(kt('return S.invuln;') > 0);
+
+  // A strong hard-mode finish applies the multiplier and crowns a master.
+  kt('G.newGame("hard"); S.score = 1300; S.altitude = 30; S.timeLeft = 0; G.finish(true); return null;');
+  assert.equal(kt('return S.phase;'), 'over');
+  assert.equal(kt('return S.result.score;'), 1768);
+  assert.ok(kt('return S.modal.title;').indexOf('Sky Kite Master') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-kite")'), '1768');
+});
+
+test('snowball fight: throws, streak hits, dodges and champion finish', () => {
+  const { context } = makeHarness('snowball-fight');
+  const sn = (expr) => run(context, '(function(){var S=window.__snow.state;var G=window.__snow;' + expr + '})()');
+  assert.equal(sn('return S.phase;'), 'playing');
+  assert.equal(sn('return S.opponents.length;'), 3);
+  assert.equal(sn('return S.lives;'), 3);
+
+  // Direct hits score and build a streak.
+  sn('S.opponents[0].up = true; S.snowballs = [{ x: S.opponents[0].x, y: G.OPP_Y - 6, vx: 0, vy: 0, life: 2 }]; G.update(0.016); return null;');
+  assert.equal(sn('return S.hits;'), 1);
+  assert.equal(sn('return S.score;'), 120);
+  sn('S.opponents[1].up = true; S.snowballs = [{ x: S.opponents[1].x, y: G.OPP_Y - 6, vx: 0, vy: 0, life: 2 }]; G.update(0.016); return null;');
+  assert.equal(sn('return S.score;'), 265);
+
+  // Throwing starts a snowball and the cooldown blocks spam.
+  sn('G.newGame("easy"); return null;');
+  assert.equal(sn('return G.throwBall(0, -240);'), true);
+  assert.equal(sn('return G.throwBall(0, -240);'), false);
+
+  // Ducking under an incoming ball scores a dodge and keeps the hearts.
+  sn('G.newGame("easy"); G.setDucking(true); S.player.duck = 1; S.incoming = { sx: 160, sy: G.OPP_Y - 16, tx: G.PX, ty: G.PY - 50, t: 1.0, dur: 1.0 }; G.update(0.016); return null;');
+  assert.equal(sn('return S.dodges;'), 1);
+  assert.equal(sn('return S.lives;'), 3);
+  assert.ok(sn('return S.score;') >= 40);
+
+  // Standing still costs a heart.
+  sn('G.newGame("easy"); G.setDucking(false); S.player.duck = 0; S.incoming = { sx: 160, sy: G.OPP_Y - 16, tx: G.PX, ty: G.PY - 50, t: 1.0, dur: 1.0 }; G.update(0.016); return null;');
+  assert.equal(sn('return S.lives;'), 2);
+
+  // A big hard-mode finish applies the multiplier and crowns a champion.
+  sn('G.newGame("hard"); S.score = 1500; S.timeLeft = 6; G.finish(true); return null;');
+  assert.equal(sn('return S.phase;'), 'over');
+  assert.equal(sn('return S.result.score;'), 1989);
+  assert.ok(sn('return S.modal.title;').indexOf('Snowball Champion') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-snowball-fight")'), '1989');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

@@ -1,0 +1,32 @@
+/* Kite Flying — breezy blue-sky theme */
+.game-page { background: linear-gradient(180deg, #7ec8f2 0%, #a8dcf7 42%, #cdeaf3 72%, #e9f7e3 100%); }
+.kite-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.kite-frame {
+  width: min(100%, 900px);
+  background: linear-gradient(180deg, #eaf8ff, #ffffff);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 18px 40px rgba(38, 96, 140, 0.28), inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+.kite-frame canvas { width: 100%; height: auto; display: block; border-radius: 14px; }
+.k-hold {
+  width: min(100%, 900px);
+  background: linear-gradient(180deg, #ffd76b, #f7b733);
+  color: #5c3a06;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 12px;
+  font-weight: 800;
+  font-size: 19px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  box-shadow: 0 6px 0 #c98d17, 0 10px 22px rgba(90, 60, 10, 0.25);
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.k-hold:hover { filter: brightness(1.04); }
+.k-hold.active, .k-hold:active { transform: translateY(4px); box-shadow: 0 2px 0 #c98d17; filter: brightness(0.98); }
+@media (max-width: 680px) {
+  .k-hold { padding: 16px 10px; font-size: 17px; }
+}

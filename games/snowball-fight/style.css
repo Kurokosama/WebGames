@@ -1,0 +1,32 @@
+/* Snowball Fight — wintry dusk yard theme */
+.game-page { background: linear-gradient(180deg, #24304f 0%, #3c4f7d 45%, #9fb9dd 100%); }
+.snow-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.snow-frame {
+  width: min(100%, 900px);
+  background: linear-gradient(180deg, #dfeaf7, #ffffff);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 18px 40px rgba(15, 26, 48, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+.snow-frame canvas { width: 100%; height: auto; display: block; border-radius: 14px; touch-action: none; }
+.s-duck {
+  width: min(100%, 900px);
+  background: linear-gradient(180deg, #9fd0ff, #5aa8ef);
+  color: #0c2c4a;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 12px;
+  font-weight: 800;
+  font-size: 19px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  box-shadow: 0 6px 0 #2f6ea8, 0 10px 22px rgba(10, 40, 70, 0.3);
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+.s-duck:hover { filter: brightness(1.05); }
+.s-duck.active, .s-duck:active { transform: translateY(4px); box-shadow: 0 2px 0 #2f6ea8; filter: brightness(0.96); }
+@media (max-width: 680px) {
+  .s-duck { padding: 16px 10px; font-size: 17px; }
+}

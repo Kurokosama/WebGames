@@ -47,7 +47,15 @@ function burstConfetti() {
  */
 function initGameFrame(options = {}) {
   const { title, emoji = '', difficulties = [], difficulty = [], defaultDifficulty, onDifficulty, onRestart } = options;
-  const diffs = difficulties.length ? difficulties : difficulty;
+  const diffs = (difficulties.length ? difficulties : difficulty).map((d) => (
+    typeof d === 'string'
+      ? { value: d, label: d.charAt(0).toUpperCase() + d.slice(1) }
+      : {
+        value: d.value !== undefined ? d.value : d.key,
+        label: d.label || d.value || d.key,
+        default: !!d.default
+      }
+  ));
 
   document.title = (emoji ? emoji + ' ' : '') + title + ' · Kids Game Land';
   const titleEl = $('#game-title');
