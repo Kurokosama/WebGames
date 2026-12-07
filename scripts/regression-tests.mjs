@@ -87,7 +87,7 @@ class FakeElement {
   }
 }
 
-function makeHarness(slug) {
+function makeHarness(slug, prepare) {
   const elements = new Map();
   const getElement = (id) => {
     if (!elements.has(id)) elements.set(id, new FakeElement());
@@ -153,6 +153,7 @@ function makeHarness(slug) {
     showModal() {},
     hideModal() {}
   };
+  if (prepare) prepare(getElement);
   context.Math.random = random;
   context.window = context;
   context.matchMedia = () => ({ matches: false, addEventListener() {}, addListener() {} });
@@ -1796,6 +1797,38 @@ test('soccer shoots, scores, gets tackled and stores the best total', () => {
   run(context, 'init("easy"); state.tackle = 0; state.defenders[0].x = state.player.x; state.defenders[0].y = state.player.y; update(0.02);');
   assert.equal(run(context, 'state.ball.carried'), false);
   assert.equal(run(context, 'state.msg'), 'TACKLED!');
+});
+
+test('trivia quiz scores answers and stores the best score', () => {
+  const { context } = makeHarness('trivia-quiz');
+  assert.equal(run(context, 'state.questions.length'), 10);
+  assert.equal(run(context, 'state.current.length'), 4);
+  run(context, 'resolveAnswer(state.current.findIndex(function (p) { return p.ok; }))');
+  assert.equal(run(context, 'state.streak'), 1);
+  assert.ok(run(context, 'state.score') >= 250);
+  run(context, 'state.score = 1800; state.correct = 8; finish();');
+  assert.equal(run(context, 'localStorage.getItem("best-trivia-quiz")'), '1800');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.timeLeft'), 8);
+});
+
+test('piano tiles scores perfect hits and ends after the last life', () => {
+  const { context } = makeHarness('piano-tiles', (el) => {
+    const canvas = el('canvas');
+    canvas.width = 900;
+    canvas.height = 560;
+  });
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'W'), 900);
+  assert.equal(run(context, 'LANE_W'), 225);
+  run(context, 'spawnTile(); state.tiles[0].lane = 1; state.tiles[0].y = 470 - 112; hitLane(1);');
+  assert.equal(run(context, 'state.score'), 150);
+  assert.equal(run(context, 'state.combo'), 1);
+  run(context, 'state.lives = 1; spawnTile(); state.tiles[1].y = 600; update(0.02);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-piano-tiles")'), '150');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.lives'), 3);
 });
 
 let failures = 0;

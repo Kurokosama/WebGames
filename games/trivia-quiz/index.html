@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia Quiz · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/trivia-quiz/">
+<meta name="description" content="Answer fun questions about animals, space, food and more — speed and streaks earn bonus points!">
+<meta property="og:title" content="Trivia Quiz · Kids Game Land">
+<meta property="og:description" content="Answer fun questions about animals, space, food and more — speed and streaks earn bonus points!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/trivia-quiz/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🧠 Trivia Quiz</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Question: <b id="progress">1/10</b></div>
+    <div class="stat">Streak: <b id="streak">0</b></div>
+    <div class="stat">Best: <b id="best">0</b></div>
+  </div>
+
+  <div class="quiz-area" id="quiz">
+    <div class="quiz-meta">
+      <span class="quiz-category" id="category">Animals</span>
+      <span class="quiz-timer"><span id="timer-fill"></span></span>
+    </div>
+    <div class="question-card" id="question-card">
+      <p id="question-text">Loading question…</p>
+    </div>
+    <div class="answers" id="answers"></div>
+    <p class="feedback" id="feedback">&nbsp;</p>
+  </div>
+
+  <p class="how-to-play">💡 How to play: Pick the answer you think is right before the timer runs out. Speed and streaks earn bonus points — answer all 10 questions!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Quiz Complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
