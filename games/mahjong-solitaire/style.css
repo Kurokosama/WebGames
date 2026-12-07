@@ -1,0 +1,209 @@
+/* Mahjong Solitaire — layered tile-matching puzzle */
+
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mahjong-solitaire-stage {
+  width: 100%;
+  max-width: 760px;
+  padding: 18px 12px 14px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 50% 120%, rgba(0, 0, 0, 0.35), transparent 60%),
+    linear-gradient(180deg, #1e6b4c, #14503a 70%, #0f3d2d);
+  border: 4px solid #0a2f22;
+  box-shadow: 0 14px 28px rgba(10, 40, 30, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.16);
+}
+
+.mahjong-frame {
+  position: relative;
+  width: 100%;
+  min-height: 240px;
+  margin: 0 auto 6px;
+}
+
+.mahjong-board {
+  position: absolute;
+  top: 0;
+}
+
+/* ---------- tiles ---------- */
+.mj-tile {
+  position: absolute;
+  width: 44px;
+  height: 54px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 1px solid #c9b891;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f6eed8 55%, #eadfc2 100%);
+  box-shadow: 0 3px 0 #ab9265, 0 5px 7px rgba(0, 0, 0, 0.3);
+  color: #3d3323;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  font-family: 'Baloo 2', 'Trebuchet MS', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mj-tile.z1 {
+  transform: translate(-3px, -3px);
+  box-shadow: 0 5px 0 #ab9265, 0 9px 12px rgba(0, 0, 0, 0.4);
+  border-color: #b8a06f;
+}
+
+.mj-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #ab9265, 0 8px 12px rgba(0, 0, 0, 0.35);
+}
+
+.mj-tile.z1:hover {
+  transform: translate(-3px, -5px);
+}
+
+.mj-tile:focus-visible {
+  outline: 3px solid #f6c453;
+  outline-offset: 2px;
+}
+
+.mj-num {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mj-suit {
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.mj-big {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.suit-char .mj-suit { color: #b03a2e; }
+.suit-bamboo .mj-suit { color: #1e8449; }
+.suit-circle .mj-suit { color: #1f5f9e; }
+
+.wind .mj-big { color: #1b4b7a; }
+
+.dragon-red .mj-big { color: #c0392b; }
+.dragon-green .mj-big { color: #1e8449; }
+.dragon-white .mj-big {
+  color: #ffffff;
+  text-shadow: 0 0 1px #333, 0 0 2px #333;
+}
+
+.flower .mj-big,
+.season .mj-big {
+  font-size: 24px;
+}
+
+/* ---------- states ---------- */
+.mj-tile.mj-selected {
+  outline: 3px solid #f6c453;
+  outline-offset: 2px;
+  background: linear-gradient(180deg, #fff8d9, #ffe9a8);
+  box-shadow: 0 3px 0 #b9932a, 0 0 18px rgba(246, 196, 83, 0.65);
+}
+
+.mj-tile.mj-hint {
+  animation: mj-hint-pulse 0.75s ease-in-out infinite;
+}
+
+.mj-tile.mj-wrong {
+  animation: mj-shake 0.4s ease;
+}
+
+.mj-tile.gone {
+  animation: mj-flip-out 0.26s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes mj-hint-pulse {
+  0%, 100% { outline: 3px dashed rgba(76, 175, 155, 0.9); outline-offset: 2px; }
+  50% { outline: 3px solid #7cf6d8; outline-offset: 4px; }
+}
+
+@keyframes mj-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes mj-flip-out {
+  0% { opacity: 1; transform: scale(1); }
+  55% { opacity: 0.85; transform: scale(1.08) rotate(6deg); }
+  100% { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+}
+
+/* ---------- message + controls ---------- */
+.mahjong-solitaire-stage .game-message {
+  margin: 8px auto 0;
+  color: #f3ffe6;
+  font-weight: 600;
+  text-align: center;
+  max-width: 90%;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.mahjong-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mahjong-controls .btn {
+  min-width: 128px;
+}
+
+.mahjong-hint-btn {
+  background: linear-gradient(180deg, #ffe9a0, #f6c453);
+  color: #4a3500;
+  box-shadow: 0 4px 0 #b9932a;
+}
+
+.mahjong-shuffle-btn {
+  background: linear-gradient(180deg, #b2e6f0, #7ecfe0);
+  color: #0a3f4a;
+  box-shadow: 0 4px 0 #4f9aa8;
+}
+
+.mahjong-hint-btn:active,
+.mahjong-shuffle-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 680px) {
+  .mahjong-solitaire-stage {
+    padding: 12px 8px 10px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+
+  .mahjong-controls .btn {
+    min-width: 104px;
+    padding: 9px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-tile.mj-hint,
+  .mj-tile.mj-wrong,
+  .mj-tile.gone {
+    animation-duration: 0.001s !important;
+  }
+}

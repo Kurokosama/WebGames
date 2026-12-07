@@ -1035,6 +1035,64 @@ test('roulette tracks bets, spins the wheel and pays 35:1 straight numbers', () 
 });
 
 
+test('uno deals seven cards, plays a matching card and scores the round', () => {
+  const { context } = makeHarness('uno');
+  assert.equal(run(context, 'state.player.length'), 7);
+  assert.equal(run(context, 'state.cpu.length'), 7);
+  assert.equal(run(context, 'state.discard.length'), 1);
+  assert.equal(run(context, 'state.turn'), 'player');
+  run(context, `(function () {
+    const idx = state.player.findIndex(function (c) { return canPlay(c) && c.color !== 'wild'; });
+    if (idx >= 0) { playerPlay(idx); return; }
+    playerPlay(state.player.findIndex(function (c) { return canPlay(c); }));
+    chooseColor('red');
+  })();`);
+  assert.equal(run(context, 'state.discard.length'), 2);
+  assert.equal(run(context, 'state.player.length'), 6);
+  run(context, `state.player = [{ kind: 'num', color: 'red', value: 4 }, { kind: 'num', color: 'red', value: 5 }];
+    state.discard = [{ kind: 'num', color: 'red', value: 9 }];
+    state.color = 'red';
+    state.turn = 'player';
+    playerPlay(0);`);
+  assert.equal(run(context, 'state.player.length'), 1);
+  assert.equal(run(context, 'state.unoPending'), true);
+  run(context, `state.cpu = [{ kind: 'num', color: 'red', value: 5 }, { kind: 'skip', color: 'blue' }];
+    finishRound('player');`);
+  assert.equal(run(context, 'state.score'), 25);
+  assert.equal(run(context, "localStorage.getItem('best-uno')"), '25');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.player.length'), 7);
+  assert.equal(run(context, 'state.status'), 'playing');
+});
+
+test('mahjong solitaire deals solvable boards and clears free pairs', () => {
+  const { context } = makeHarness('mahjong-solitaire');
+  assert.equal(run(context, 'state.tiles.length'), 72);
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, '!!findFreePair()'), true);
+  run(context, `(function () { const pair = findFreePair(); tileClick(pair[0].id); tileClick(pair[1].id); })()`);
+  assert.equal(run(context, 'state.matched'), 1);
+  assert.equal(run(context, 'state.tiles.filter(function (t) { return t.alive; }).length'), 70);
+  run(context, `(function () {
+    let guard = 0;
+    while (guard++ < 400) {
+      const pair = findFreePair();
+      if (!pair) {
+        if (state.tiles.every(function (t) { return !t.alive; })) return;
+        shuffleRemaining();
+        continue;
+      }
+      matchPair(pair[0], pair[1]);
+    }
+  })()`);
+  assert.equal(run(context, 'state.status'), 'won');
+  assert.equal(run(context, 'state.tiles.filter(function (t) { return t.alive; }).length'), 0);
+  assert.equal(run(context, "(function () { const b = JSON.parse(localStorage.getItem('best-mahjong-solitaire') || '{}'); return typeof b.medium === 'number'; })()"), true);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.tiles.length'), 144);
+  assert.equal(run(context, 'state.status'), 'playing');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

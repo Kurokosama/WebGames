@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🀄 Mahjong Solitaire · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/mahjong-solitaire/">
+<meta name="description" content="Clear every tile by matching free pairs before the board locks up!">
+<meta property="og:title" content="🀄 Mahjong Solitaire · Kids Game Land">
+<meta property="og:description" content="Clear every tile by matching free pairs before the board locks up!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/mahjong-solitaire/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🀄 Mahjong Solitaire</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Tiles left: <b id="tiles">144</b></div>
+    <div class="stat">Time: <b id="time">0:00</b></div>
+    <div class="stat">Matches: <b id="moves">0</b></div>
+    <div class="stat">Best time: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="mahjong-solitaire-stage">
+<div class="mahjong-frame" id="mahjong-frame"><div class="mahjong-board" id="board"></div></div><p class="game-message" id="message">Clear every tile by matching free pairs!</p>
+    </div>
+    <div class="mahjong-controls"><button class="btn mahjong-hint-btn" id="hint-btn">💡 Hint</button><button class="btn mahjong-shuffle-btn" id="shuffle-btn">🔀 Shuffle</button></div>
+  </div>
+
+  <p class="how-to-play">Tap two identical tiles that are free — nothing piled on top of them, and at least one side open. Clear the whole board to win. Stuck? Use a hint or shuffle the remaining tiles. Three layouts get bigger and trickier on harder difficulties.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
