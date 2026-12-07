@@ -3651,6 +3651,84 @@ test('snowball fight: throws, streak hits, dodges and champion finish', () => {
   assert.equal(run(context, 'localStorage.getItem("best-snowball-fight")'), '1989');
 });
 
+test('cake decorating: topping placement, perfect serve and cake boss finish', () => {
+  const { context } = makeHarness('cake-decorating');
+  const ck = (expr) => run(context, '(function(){var S=window.__cake.state;var G=window.__cake;' + expr + '})()');
+  assert.equal(ck('return S.phase;'), 'design');
+  assert.equal(ck('return S.timeLeft;'), 80);
+  assert.equal(ck('return S.order.items.length;'), 2);
+
+  // A topping that is not on the order costs points and shakes the cake.
+  assert.equal(ck('var key = G.DECOR.map(function(d){return d.key;}).filter(function(k){return !S.order.items.some(function(it){return it.key===k;});})[0]; G.selectDecor(key); return G.placeAt(500, 300);'), false);
+  assert.equal(ck('return S.wrong;'), 1);
+
+  // Placing the required toppings fills the order and scores 40 each.
+  ck('G.newGame("easy"); return null;');
+  assert.equal(ck('var it = S.order.items[0]; G.selectDecor(it.key); G.placeAt(500, 300); return S.order.items[0].placed;'), 1);
+  assert.equal(ck('return S.score;'), 40);
+
+  // Completing the order and serving yields the 150 serve bonus plus a 100 perfect tip.
+  ck('G.newGame("easy"); S.order.items.forEach(function(it){ G.selectDecor(it.key); for (var i=0;i<it.count;i++) G.placeAt(500, 300); }); return null;');
+  assert.equal(ck('return G.orderDone();'), true);
+  assert.equal(ck('return G.serve();'), true);
+  assert.ok(ck('return S.score;') >= 150 + 100);
+  assert.equal(ck('return S.orderIdx;'), 1);
+  ck('S.serveTimer = 0.01; G.update(0.02); return null;');
+  assert.equal(ck('return S.phase;'), 'design');
+  assert.equal(ck('return S.orderIdx;'), 1);
+
+  // A hard-mode finish applies the multiplier and crowns a Cake Boss.
+  ck('G.newGame("hard"); S.score = 1300; S.timeLeft = 10; G.finish(true); return null;');
+  assert.equal(ck('return S.phase;'), 'over');
+  assert.equal(ck('return S.result.score;'), 1716);
+  assert.ok(ck('return S.modal.title;').indexOf('Cake Boss') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-cake-decorating")'), '1716');
+});
+
+test('pinata party: sweet-spot swings, burst chain and champion finish', () => {
+  const { context } = makeHarness('pinata');
+  const pn = (expr) => run(context, '(function(){var S=window.__pinata.state;var G=window.__pinata;' + expr + '})()');
+  assert.equal(pn('return S.phase;'), 'swing');
+  assert.equal(pn('return S.timeLeft;'), 70);
+  assert.equal(pn('return S.cfg.pinatas;'), 3);
+
+  // Centering the piñata is a whack worth 100 points.
+  assert.equal(pn('S.angleT = 0; return G.inSweetSpot();'), true);
+  assert.equal(pn('return G.swing();'), true);
+  assert.equal(pn('return S.cracks;'), 1);
+  assert.equal(pn('return S.score;'), 100);
+
+  // Swings are rate limited, then the next whack builds a combo.
+  assert.equal(pn('return G.swing();'), false);
+  assert.equal(pn('S.cooldown = 0; S.angleT = 0; return G.swing();'), true);
+  assert.equal(pn('return S.combo;'), 2);
+  assert.equal(pn('return S.score;'), 215);
+
+  // Swinging when the piñata is far from the spot misses.
+  assert.equal(pn('S.cooldown = 0; S.angleT = Math.PI/2; return G.swing();'), false);
+  assert.equal(pn('return S.score;'), 195);
+
+  // The fifth crack bursts the piñata, then a fresh one takes its place.
+  pn('G.newGame("easy"); S.cracks = 4; S.angleT = 0; G.swing(); return null;');
+  assert.equal(pn('return S.phase;'), 'burst');
+  assert.ok(pn('return S.score;') >= 300);
+  pn('for (var i = 0; i < 30; i++) G.update(0.05); return null;');
+  assert.equal(pn('return S.piñataIdx;'), 1);
+  assert.equal(pn('return S.cracks;'), 0);
+
+  // A hard-mode champion finish persists the best score.
+  pn('G.newGame("hard"); S.score = 2000; S.timeLeft = 10; G.finish(true); return null;');
+  assert.equal(pn('return S.phase;'), 'over');
+  assert.equal(pn('return S.result.score;'), 2626);
+  assert.ok(pn('return S.modal.title;').indexOf('Piñata Champion') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-pinata")'), '2626');
+
+  // Running out of time ends the party.
+  pn('G.newGame("easy"); S.timeLeft = 0.01; G.update(0.02); return null;');
+  assert.equal(pn('return S.phase;'), 'over');
+  assert.equal(pn('return S.result.won;'), false);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

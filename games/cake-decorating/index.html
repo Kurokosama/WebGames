@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cake Decorating — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/cake-decorating/">
+<meta name="description" content="Bake and decorate cakes to match each order — place every topping and serve on time!">
+<meta property="og:title" content="Cake Decorating — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Bake and decorate cakes to match each order — place every topping and serve on time!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/cake-decorating/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🎂 Cake Decorating</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">80</b>s</span>
+      <span class="stat">Order: <b id="stat-order">1/3</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="cake-area">
+      <div class="cake-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+
+      <div class="cake-decor" id="cake-decor">
+        <button class="c-decor" data-decor="strawberry" title="Strawberry">🍓 <b>0</b></button>
+        <button class="c-decor" data-decor="candle" title="Candle">🕯️ <b>0</b></button>
+        <button class="c-decor" data-decor="flower" title="Flower">🌸 <b>0</b></button>
+        <button class="c-decor" data-decor="cherry" title="Cherry">🍒 <b>0</b></button>
+        <button class="c-decor" data-decor="star" title="Star">⭐ <b>0</b></button>
+      </div>
+
+      <p class="hint" id="hint">Pick a topping, then tap the cake to place it — match the order card!</p>
+      <button class="btn cake-serve" id="cake-serve">🎂 Serve Order</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to bake?</h2>
+        <p id="modal-text">Decorate the cake exactly like the order card, then serve it before time runs out!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Read the <b>order card</b> to see which toppings the customer wants — each row shows how many are needed.</li>
+        <li><b>Pick a topping</b> from the tray (or press 1–5), then <b>click the cake</b> to place it. A correct topping is worth 40 points.</li>
+        <li>When every row is ticked, press <b>Serve Order</b> for a big bonus. A flawless cake earns an extra tip!</li>
+        <li>Finish all the orders before the shift timer runs out — cake monsters beware: wrong toppings cost points.</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/pinata/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Piñata Party — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪅</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pinata/">
+<meta name="description" content="Swing at the piñata in the sweet spot — crack it open for combo bonuses and grab the candy!">
+<meta property="og:title" content="Piñata Party — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Swing at the piñata in the sweet spot — crack it open for combo bonuses and grab the candy!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pinata/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🪅 Piñata Party</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">70</b>s</span>
+      <span class="stat">Piñata: <b id="stat-pinata">1/3</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="pinata-area">
+      <div class="pinata-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Press Swing when the piñata crosses the glowing sweet spot!</p>
+      <button class="btn pinata-swing" id="pinata-swing">🪅 Swing!</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Party time!</h2>
+        <p id="modal-text">Wait for the piñata to cross the sweet spot, then swing — five good hits burst it open!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Watch the piñata swing along the rope — a glowing <b>sweet spot</b> marks the middle of its arc.</li>
+        <li>Press <b>Swing</b> (or Space) when the piñata is inside the sweet spot. A hit scores points and builds your combo.</li>
+        <li>Five solid whacks burst a piñata for a big candy bonus — then the next one drops in!</li>
+        <li>Mistimed swings cost a little score and reset the combo, so keep your eye on the piñata. Three piñatas await.</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/cake-decorating/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
