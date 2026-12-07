@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **235 browser games** — 199 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **237 browser games** — 201 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-235-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-237-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -262,6 +262,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 233 | 🍦 Ice Cream Stacker | Casual | `games/ice-cream-stacker` | Stack scoops and toppings exactly how the customer asks — serve fast for combos! |
 | 234 | 🪂 Skydiving | Sports | `games/skydiving` | Jump from the plane, steer through golden rings and nail the landing target! |
 | 235 | 💪 Strongman Striker | Sports | `games/strongman` | Time your swing on the power meter and slam the high striker — ring the bell! |
+| 236 | 🏂 Snowboard Slalom | Sports | `games/snowboard-slalom` | Carve down the slalom course, thread every flag gate and beat the clock! |
+| 237 | 🥞 Pancake Catcher | Casual | `games/pancake-catcher` | Slide the frying pan to catch falling pancakes — dodge the burnt ones and stack combos! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -327,7 +329,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 235 games
+├── index.html        # The lobby — lists all 237 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snowboard Slalom · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/snowboard-slalom/">
+<meta name="description" content="Carve down the slalom course, thread every flag gate and beat the clock!">
+<meta property="og:title" content="Snowboard Slalom · Kids Game Land">
+<meta property="og:description" content="Carve down the slalom course, thread every flag gate and beat the clock!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/snowboard-slalom/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏂 Snowboard Slalom</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <section class="status-bar" id="status-bar">
+    <span class="stat">Distance: <b id="stat-distance">0m</b></span>
+    <span class="stat">Gates: <b id="stat-gates">0/10</b></span>
+    <span class="stat">Time: <b id="stat-time">60s</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </section>
+
+  <div class="sb-area">
+    <div class="sb-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="sb-hint" id="hint">Steer with the pointer, arrow keys or A/D — thread every gate before the clock runs out!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>▶ How to play</summary>
+    <ul>
+      <li>You are racing down a slalom course. Steer side to side with the pointer, arrow keys or A/D.</li>
+      <li>Pass through the middle of every pair of flag gates — missing one costs you time.</li>
+      <li>Reach the bottom before the timer hits zero. Faster runs score more points!</li>
+      <li>Harder difficulty means more gates, a tighter course and a shorter clock.</li>
+    </ul>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+<script>window.KGL_SEO = window.KGL_SEO || {}; window.KGL_SEO.slug = 'snowboard-slalom';</script>
+</body>
+</html>

@@ -2665,6 +2665,69 @@ test('strongman times the meter, rings the bell and finishes', () => {
   assert.equal(sm('state.cfg.meterSpeed'), 1.3);
 });
 
+test('snowboard slalom carves gates, takes penalties and finishes', () => {
+  const { context } = makeHarness('snowboard-slalom');
+  const sb = (expr) => run(context, `window.__sb.${expr}`);
+  assert.equal(sb('state.status'), 'riding');
+  assert.equal(sb('state.gates.length'), 11);
+  assert.ok(sb('state.speed') > 0);
+  sb('steerTo(10)');
+  assert.equal(sb('state.targetX'), 96);
+  run(context, 'window.__sb.passGate(window.__sb.state.gates[0])');
+  assert.equal(sb('state.gatesPassed'), 1);
+  assert.equal(sb('state.score'), 100);
+  run(context, `(function () {
+    var s = window.__sb.state;
+    var g = s.gates[2];
+    s.distance = g.z - 4;
+    s.playerX = g.x + g.gap;
+    g.passed = false; g.missed = false;
+    window.__sb.update(0.05);
+  })()`);
+  assert.equal(sb('state.gates[2].missed'), true);
+  assert.equal(sb('state.gatesMissed'), 1);
+  run(context, `(function () {
+    window.__sb.state.distance = 790;
+    window.__sb.update(0.5);
+  })()`);
+  assert.equal(sb('state.status'), 'over');
+  assert.ok(Number(run(context, 'localStorage.getItem("best-snowboard-slalom")')) > 0);
+  run(context, 'window.__sb.newGame("hard")');
+  assert.equal(sb('state.cfg.gates'), 18);
+  assert.equal(sb('state.cfg.runTime'), 52);
+});
+
+test('pancake catcher slides the pan, combos and loses lives', () => {
+  const { context } = makeHarness('pancake-catcher');
+  const pc = (expr) => run(context, `window.__pc.${expr}`);
+  assert.equal(pc('state.status'), 'playing');
+  assert.equal(pc('state.lives'), 3);
+  assert.equal(pc('state.timeLeft'), 60);
+  pc('steerTo(0)');
+  assert.equal(pc('state.targetX'), 125);
+  run(context, `(function () {
+    var s = window.__pc.state;
+    s.items = []; s.combo = 0; s.caught = 0; s.score = 0;
+    s.items.push({ kind: 'pancake', x: 450, y: 432, vy: 200, spin: 0, angle: 0, r: 28, wobble: 0, caught: false });
+    window.__pc.update(0.05);
+  })()`);
+  assert.equal(pc('state.caught'), 1);
+  assert.equal(pc('state.combo'), 1);
+  assert.equal(pc('state.score'), 60);
+  run(context, `(function () {
+    var s = window.__pc.state;
+    s.items.push({ kind: 'burnt', x: 450, y: 432, vy: 200, spin: 0, angle: 0, r: 28, wobble: 0, caught: false });
+    window.__pc.update(0.05);
+  })()`);
+  assert.equal(pc('state.lives'), 2);
+  assert.equal(pc('state.combo'), 0);
+  run(context, 'window.__pc.state.score = 1700; window.__pc.finish();');
+  assert.equal(pc('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-pancake-catcher")'), '1700');
+  run(context, 'window.__pc.newGame("hard")');
+  assert.equal(pc('state.cfg.fall'), 240);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
