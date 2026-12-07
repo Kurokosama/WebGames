@@ -1,19 +1,19 @@
-# QA Report — Kids Game Land (148 games)
+# QA Report — Kids Game Land (149 games)
 
 ## Latest verification — 2026-12-06
 
-**Scope:** the current 148-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 25 added/finished games, shared UI animations).
+**Scope:** the current 149-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 27 added/finished games, shared UI animations).
 
 | Check | Result |
 |-------|--------|
-| Lobby lists 148 games and search/filter/Surprise Me work | ✅ Pass |
-| Every game folder has the 3 shared assets / frame ids | ✅ Pass (148/148, `scripts/verify-games.mjs`) |
-| Lobby, retro menu and folders are in sync | ✅ Pass (148/36/36, `scripts/verify-index.mjs`) |
-| All game scripts initialize without runtime errors | ✅ Pass (148/148 regression smoke test) |
-| Targeted gameplay regressions | ✅ Pass (40/40, `scripts/regression-tests.mjs`) |
+| Lobby lists 149 games and search/filter/Surprise Me work | ✅ Pass |
+| Every game folder has the 3 shared assets / frame ids | ✅ Pass (149/149, `scripts/verify-games.mjs`) |
+| Lobby, retro menu and folders are in sync | ✅ Pass (149/36/36, `scripts/verify-index.mjs`) |
+| All game scripts initialize without runtime errors | ✅ Pass (149/149 regression smoke test) |
+| Targeted gameplay regressions | ✅ Pass (41/41, `scripts/regression-tests.mjs`) |
 | New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer, snow-slalom, traffic-jam, nine-mens-morris, aces-up — and a rebuilt animated Snakes & Ladders |
-| SEO metadata / sitemap regenerated | ✅ Pass — 148 game pages, 150 sitemap URLs |
-| Static link integrity (lobby, retro menu, 148 game pages) | ✅ Pass — 151 HTML pages, 394 local assets, 150 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
+| SEO metadata / sitemap regenerated | ✅ Pass — 149 game pages, 151 sitemap URLs |
+| Static link integrity (lobby, retro menu, 149 game pages) | ✅ Pass — 152 HTML pages, 396 local assets, 151 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
 | Live full-site browser crawl (headless Chrome) | ✅ Pass — 150 pages loaded with 0 JS exceptions, 0 console errors, 0 HTTP 4xx/5xx and 0 failed requests; only the expected name-entry `prompt()` dialogs in Cluedo and Darts (`node scripts/full-qa.mjs`) |
 | QA-found asset 404s fixed | Bingo/Mancala/Yahtzee Google Fonts URLs corrected, Snakes & Ladders favicon corrected, Spider Solitaire manifest added |
 | A real rules bug was found and fixed | ✅ Pente capture only scanned 4 of 8 directions; now captures pairs from either end |

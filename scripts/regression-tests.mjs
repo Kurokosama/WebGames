@@ -654,6 +654,33 @@ test('snow slalom steers, crashes and saves the best score', () => {
   assert.equal(run(context, 'localStorage.getItem(BEST_KEY)'), '30');
 });
 
+test('lunar lander flies, burns fuel and lands safely', () => {
+  const { context } = makeHarness('lunar-lander');
+  assert.equal(run(context, 'state.status'), 'falling');
+  assert.equal(run(context, 'state.level'), 1);
+  assert.equal(run(context, 'state.fuel'), 780);
+  assert.equal(run(context, 'state.pads.length'), 2);
+  assert.equal(run(context, 'state.pads.map((pad) => pad.mult).join(",")'), '2,3');
+  assert.ok(run(context, 'state.terrain.length') > 80);
+  const flat = run(context, 'Math.abs(terrainAt(state.pads[0].x - state.pads[0].w / 2 + 2) - terrainAt(state.pads[0].x))');
+  assert.ok(flat < 2, 'pads should be flat');
+  run(context, 'state.x = 300; state.y = 100; state.vx = 0; state.vy = 0; update(0.1)');
+  assert.ok(Math.abs(run(context, 'state.vy') - 2.6) < 0.001);
+  run(context, 'state.x = 300; state.y = 100; state.vx = 0; state.vy = 0; state.angle = 0; state.fuel = 780; state.holdingThrust = true; update(0.1)');
+  assert.ok(Math.abs(run(context, 'state.fuel') - 776) < 0.001);
+  run(context, 'state.holdingThrust = false; state.holdingLeft = true; update(0.1)');
+  assert.ok(run(context, 'state.angle') < 0);
+  run(context, 'state.holdingLeft = false; state.holdingRight = false; state.status = "falling"; state.angle = 0; state.vx = 0; state.vy = 0; state.x = state.pads[0].x; state.y = terrainAt(state.x) - 20; update(0.016)');
+  assert.equal(run(context, 'state.status'), 'landed');
+  assert.ok(run(context, 'state.score') >= 300);
+  assert.equal(run(context, "localStorage.getItem('best-lunar-lander')"), String(run(context, 'state.best')));
+  run(context, 'init("easy"); state.x = 400; state.y = terrainAt(400) - 20; state.vx = 20; state.vy = 300; state.angle = 0; update(0.016)');
+  assert.equal(run(context, 'state.status'), 'crashed');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.fuel'), 600);
+  assert.equal(run(context, 'state.cfg.safeVy'), 56);
+});
+
 test('nine men\'s morris forms mills and captures stones', () => {
   const { context, elements } = makeHarness('nine-mens-morris');
   assert.equal(run(context, 'state.board.length'), 24);

@@ -1,15 +1,15 @@
 # 🎮 Kids Game Land
 
-A little collection of **148 browser games** — 148 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **149 browser games** — 149 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-148-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-149-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 143 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 144 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -172,7 +172,7 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 145 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
 | 146 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
 | 147 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
-| 148 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
+| 149 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -238,7 +238,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 148 games
+├── index.html        # The lobby — lists all 149 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
