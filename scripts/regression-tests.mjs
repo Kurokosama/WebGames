@@ -1757,6 +1757,47 @@ test('fireworks launches, bursts, builds combos and runs the grand finale', () =
   assert.equal(run(context, 'localStorage.getItem("best-fireworks")'), String(run(context, 'state.score')));
 });
 
+test('pocket fishing casts, hooks, reels and records the catch', () => {
+  const { context } = makeHarness('pocket-fishing');
+  assert.equal(run(context, 'state.status'), 'idle');
+  run(context, 'castAt(430, 400); for (let i = 0; i < 40; i++) update(0.02);');
+  assert.equal(run(context, 'state.status'), 'waiting');
+  run(context, 'state.waitTimer = 0.01; for (let i = 0; i < 80; i++) update(0.02);');
+  assert.equal(run(context, 'state.status'), 'bite');
+  assert.ok(run(context, 'state.fish && state.fish.name.length') > 0);
+  run(context, 'tapAction();');
+  assert.equal(run(context, 'state.status'), 'reeling');
+  run(context, 'for (let i = 0; i < 20 && state.status === "reeling"; i++) reelTap();');
+  assert.equal(run(context, 'state.status'), 'caught');
+  assert.ok(run(context, 'state.score') > 0);
+  assert.equal(run(context, 'state.caught'), 1);
+  run(context, 'for (let i = 0; i < 90; i++) update(0.02);');
+  assert.equal(run(context, 'state.caught'), 1);
+  run(context, 'state.time = 0.02; update(0.05);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-pocket-fishing")'), String(run(context, 'state.score')));
+});
+
+test('soccer shoots, scores, gets tackled and stores the best total', () => {
+  const { context } = makeHarness('soccer');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.defenders.length'), 1);
+  assert.equal(run(context, 'state.ball.carried'), true);
+  run(context, 'for (let i = 0; i < 30; i++) update(0.02);');
+  run(context, 'state.keeper.x = 520; state.player.x = 430; state.player.y = 400; state.ball.x = 430; state.ball.y = 376; state.ball.carried = true; state.ball.shot = false; state.cooldown = 0; shoot(392);');
+  assert.equal(run(context, 'state.ball.shot'), true);
+  assert.ok(run(context, 'state.ball.vy') < 0);
+  run(context, "for (let i = 0; i < 80 && state.status === 'playing'; i++) update(0.02);");
+  assert.equal(run(context, 'state.goals'), 1);
+  assert.equal(run(context, 'state.status'), 'celebrate');
+  run(context, "init('easy'); state.goals = 3; state.timeLeft = 0.01; update(0.02);");
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-soccer")'), '3');
+  run(context, 'init("easy"); state.tackle = 0; state.defenders[0].x = state.player.x; state.defenders[0].y = state.player.y; update(0.02);');
+  assert.equal(run(context, 'state.ball.carried'), false);
+  assert.equal(run(context, 'state.msg'), 'TACKLED!');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

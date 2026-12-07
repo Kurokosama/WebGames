@@ -334,6 +334,7 @@ initGameFrame({
     { value: 'medium', label: 'Medium · 22s patience' },
     { value: 'hard', label: 'Hard · 15s patience' }
   ],
+  onDifficulty: function (d) { init(d); },
   onRestart: init
 });
 

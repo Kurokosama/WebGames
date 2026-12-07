@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **209 browser games** — 173 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **211 browser games** — 175 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-209-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-211-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -236,6 +236,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 207 | 🏍️ Dirt Bike | Racing | `games/dirt-bike` | Hold the throttle, fly off dusty ramps and stick the landing for the longest ride! |
 | 208 | 🍕 Pizza Maker | Cooking | `games/pizza-maker` | Read the order, stack the toppings and bake the perfect pizza before patience runs out! |
 | 209 | 🎆 Fireworks | Casual | `games/fireworks` | Tap the sky to launch rockets, chain colourful bursts and build combo multipliers! |
+| 210 | 🎣 Pocket Fishing | Casual | `games/pocket-fishing` | Cast into the sunset lake, tap at the bite and reel in a record catch! |
+| 211 | ⚽ Soccer Rush | Sports | `games/soccer` | Dribble past defenders and fire the ball past the keeper before full time! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -301,7 +303,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 209 games
+├── index.html        # The lobby — lists all 211 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

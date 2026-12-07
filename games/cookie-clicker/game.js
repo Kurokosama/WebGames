@@ -317,6 +317,7 @@ initGameFrame({
     { value: 'medium', label: 'Medium (2.6K)' },
     { value: 'hard', label: 'Hard (7K)' }
   ],
+  onDifficulty: function (d) { init(d); },
   onRestart: function () { init(state ? state.diff : 'medium'); }
 });
 

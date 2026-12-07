@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎣 Pocket Fishing · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pocket-fishing/">
+<meta name="description" content="Cast your line into the sunset lake, tap at the bite and reel in a record catch!">
+<meta property="og:title" content="🎣 Pocket Fishing · Kids Game Land">
+<meta property="og:description" content="Cast your line into the sunset lake, tap at the bite and reel in a record catch!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pocket-fishing/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎣 Pocket Fishing</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Time: <b id="time">1:15</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="fishing-stage">
+      <canvas id="canvas" width="900" height="560"></canvas>
+      <div class="cast-hint" id="hint">Tap the water to cast your line!</div>
+      <div class="fish-pop" id="fish-pop"></div>
+    </div>
+  </div>
+
+  <p class="how-to-play">Tap the water to cast — the deeper the water, the bigger the fish. Wait for the bobber to dip, then tap fast to hook it. While reeling, tap as quickly as you can to pull the fish in before the timer runs out. Chain catches for combo bonuses!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎣 Great Catch!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
