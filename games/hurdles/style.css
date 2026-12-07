@@ -1,0 +1,118 @@
+/* ============================================================
+   Hurdles — sunny stadium canvas, race hints and step buttons
+   ============================================================ */
+
+.race-area {
+  width: min(100%, 940px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.race-stage {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  background: #cdeafe;
+  line-height: 0;
+}
+
+.race-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.race-hint {
+  margin: 0;
+  min-height: 24px;
+  font-weight: 700;
+  color: #35697f;
+  text-align: center;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.race-hint.urgent { color: #c1452e; }
+
+.race-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.start-btn {
+  padding: 13px 30px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #4fc79a, #2aa8c9);
+  box-shadow: 0 5px 0 #1c7f99;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.start-btn:hover { transform: translateY(-1px); }
+.start-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #1c7f99; }
+
+.mobile-controls {
+  display: none;
+  width: 100%;
+  max-width: 520px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.race-btn {
+  padding: 16px 8px;
+  border: none;
+  border-radius: 16px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(135deg, #ff9c6e, #f2738f);
+  box-shadow: 0 5px 0 #c04a66;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.race-btn.jump {
+  background: linear-gradient(135deg, #8fd3ff, #5f9ef0);
+  box-shadow: 0 5px 0 #3568b5;
+}
+
+.race-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #c04a66;
+}
+
+.race-btn.jump:active { box-shadow: 0 1px 0 #3568b5; }
+
+.key-hint {
+  font-size: 0.82rem;
+  color: #5b7a88;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 720px), (hover: none) {
+  .mobile-controls { display: grid; }
+  .key-hint { display: none; }
+  .race-hint { font-size: 0.88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-btn, .race-btn { transition: none; }
+}

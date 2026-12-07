@@ -1906,6 +1906,53 @@ test('pixel painter matches pixels and saves a perfect score', () => {
   assert.equal(run(context, 'cfg().time'), 70);
 });
 
+test('drum kit copies beats, spends lives and saves the best score', () => {
+  const { context } = makeHarness('drum-kit');
+  assert.equal(run(context, 'PADS.length'), 6);
+  assert.equal(run(context, 'state.status'), 'idle');
+  run(context, 'start()');
+  assert.equal(run(context, 'state.status'), 'listening');
+  assert.equal(run(context, 'state.sequence.length'), 3);
+  run(context, 'beginTurn()');
+  assert.equal(run(context, 'state.status'), 'turn');
+  for (const note of run(context, 'state.sequence.slice()')) run(context, 'tapPad(' + JSON.stringify(note) + ')');
+  assert.equal(run(context, 'state.score'), 330);
+  assert.equal(run(context, 'state.round'), 2);
+  assert.equal(run(context, 'state.sequence.length'), 4);
+  run(context, 'beginTurn()');
+  const wrong = run(context, 'PADS.map(function (p) { return p.id; }).filter(function (id) { return id !== state.sequence[0]; })[0]');
+  run(context, 'tapPad(' + JSON.stringify(wrong) + ')');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.status'), 'listening');
+  run(context, 'state.score = 900; state.lives = 1');
+  run(context, 'beginTurn(); missTurn()');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-drum-kit")'), '900');
+});
+
+test('hurdles builds speed, jumps and finishes with a saved score', () => {
+  const { context } = makeHarness('hurdles');
+  assert.equal(run(context, 'state.status'), 'idle');
+  assert.equal(run(context, 'cfg().distance'), 60);
+  assert.equal(run(context, 'state.hurdles.length'), 4);
+  run(context, 'startRace()');
+  assert.equal(run(context, 'state.status'), 'running');
+  run(context, 'pressStep("L"); pressStep("R")');
+  assert.ok(run(context, 'state.speed') > run(context, '0'));
+  run(context, 'jump()');
+  assert.equal(run(context, 'state.vy'), 5);
+  run(context, 'update(0.05)');
+  assert.ok(run(context, 'state.y') > 0.1);
+  run(context, 'state.dist = state.hurdles[0].x - 0.5; state.speed = 8; state.y = 0; state.vy = 0; update(0.2)');
+  assert.equal(run(context, 'state.stumbles'), 1);
+  run(context, 'state.dist = cfg().distance - 0.2; state.speed = 9; state.time = 7.5; update(0.1)');
+  assert.equal(run(context, 'state.status'), 'finished');
+  assert.ok(Number(run(context, 'localStorage.getItem("best-hurdles")')) >= 100);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'cfg().distance'), 100);
+  assert.equal(run(context, 'state.hurdles.length'), 6);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

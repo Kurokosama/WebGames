@@ -1,0 +1,151 @@
+/* ============================================================
+   Drum Kit — colorful pads, beat challenge banner and controls
+   ============================================================ */
+
+.drum-area {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.challenge-status {
+  margin: 0;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff8e6, #ffecc2);
+  border: 2px solid rgba(255, 178, 46, 0.45);
+  color: #7a5a12;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(214, 159, 44, 0.25);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.challenge-status.listen {
+  background: linear-gradient(135deg, #e8f1ff, #d3e5ff);
+  border-color: rgba(76, 150, 235, 0.4);
+  color: #27548f;
+}
+
+.challenge-status.turn {
+  background: linear-gradient(135deg, #ffe3ef, #ffcfe2);
+  border-color: rgba(240, 106, 160, 0.4);
+  color: #a42a62;
+}
+
+.pad-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 18px 10px 14px;
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+  color: #fff;
+  font-family: inherit;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(155deg, var(--pad-a), var(--pad-b));
+  box-shadow: 0 8px 0 var(--pad-shadow), 0 12px 20px rgba(51, 80, 94, 0.18);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+
+.pad:hover { filter: brightness(1.06); }
+
+.pad.hit {
+  transform: translateY(7px) scale(0.985);
+  box-shadow: 0 1px 0 var(--pad-shadow), 0 4px 10px rgba(51, 80, 94, 0.15);
+}
+
+.pad .pad-emoji { font-size: 2.1rem; line-height: 1; }
+
+.pad .pad-name {
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+}
+
+.pad .pad-key {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.25);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.pad[data-pad="kick"]  { --pad-a: #ff9c6e; --pad-b: #ff6f91; --pad-shadow: #d8496c; }
+.pad[data-pad="snare"] { --pad-a: #ffd774; --pad-b: #ffb347; --pad-shadow: #d68d1f; }
+.pad[data-pad="hihat"] { --pad-a: #86e8c0; --pad-b: #4bd0a0; --pad-shadow: #2c9c76; }
+.pad[data-pad="tom"]   { --pad-a: #8fd3ff; --pad-b: #57b6f0; --pad-shadow: #2f88c4; }
+.pad[data-pad="crash"] { --pad-a: #c7b3ff; --pad-b: #9e7dff; --pad-shadow: #6c4bd6; }
+.pad[data-pad="clap"]  { --pad-a: #ffa8dc; --pad-b: #f56fbe; --pad-shadow: #c74a94; }
+
+.pad.shake { animation: pad-shake 0.4s ease; }
+
+@keyframes pad-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.drum-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-btn {
+  padding: 14px 30px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8f6b, #f2598a);
+  box-shadow: 0 5px 0 #c13a67;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.start-btn:hover { transform: translateY(-1px); }
+.start-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #c13a67; }
+
+.key-help {
+  font-size: 0.82rem;
+  color: #5b7a88;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .pad-grid { gap: 10px; }
+  .pad { padding: 13px 6px 10px; border-radius: 16px; }
+  .pad .pad-emoji { font-size: 1.55rem; }
+  .pad .pad-name { font-size: 0.82rem; }
+  .pad .pad-key { font-size: 0.64rem; padding: 0 6px; }
+  .challenge-status { font-size: 0.9rem; padding: 8px 14px; }
+  .start-btn { width: 100%; max-width: 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pad, .pad.hit { transition: none; }
+  .pad.shake { animation: none; }
+}

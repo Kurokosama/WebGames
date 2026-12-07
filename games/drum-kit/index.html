@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drum Kit · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/drum-kit/">
+<meta name="description" content="Bang the pads, copy the beat — a rhythm challenge with six silly drum sounds!">
+<meta property="og:title" content="Drum Kit · Kids Game Land">
+<meta property="og:description" content="Bang the pads, copy the beat — a rhythm challenge with six silly drum sounds!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/drum-kit/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🥁 Drum Kit</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Round: <b id="round">0/6</b></div>
+    <div class="stat">Lives: <b id="lives">❤️❤️❤️</b></div>
+    <div class="stat">Best: <b id="best">0</b></div>
+  </div>
+
+  <div class="drum-area">
+    <p class="challenge-status" id="mode-status">Tap Start Beat Challenge, then copy the beat!</p>
+
+    <div class="pad-grid" id="pads"></div>
+
+    <div class="drum-controls">
+      <button class="btn start-btn" id="start-btn">▶️ Start Beat Challenge</button>
+      <span class="key-help">Keys: A S D F G H · tap the pads to free-play any time</span>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: the laptop plays a beat and the pads light up — repeat it exactly. Each round adds one more beat. Three wrong taps and the beat takes over!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🥁 Rhythm Master!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

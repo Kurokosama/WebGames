@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hurdles · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/hurdles/">
+<meta name="description" content="Sprint, tap, jump! Alternate steps to build speed and leap over every hurdle.">
+<meta property="og:title" content="Hurdles · Kids Game Land">
+<meta property="og:description" content="Sprint, tap, jump! Alternate steps to build speed and leap over every hurdle.">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/hurdles/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏇 Hurdles</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Distance: <b id="dist">0</b>m</div>
+    <div class="stat">Speed: <b id="speed">0.0</b></div>
+    <div class="stat">Time: <b id="time">0.0</b>s</div>
+    <div class="stat">Best: <b id="best">0</b></div>
+  </div>
+
+  <div class="race-area">
+    <div class="race-stage" id="race-stage">
+      <canvas id="track" width="900" height="420" aria-label="Hurdles race track"></canvas>
+    </div>
+
+    <p class="race-hint" id="race-hint">Press Start Race — then alternate STEP ◀ and STEP ▶ to sprint!</p>
+
+    <div class="race-controls">
+      <button class="btn start-btn" id="start-btn">🏁 Start Race</button>
+      <div class="mobile-controls" id="mobile-controls">
+        <button class="race-btn" id="step-left" type="button" aria-label="Step left">◀ STEP</button>
+        <button class="race-btn jump" id="jump-btn" type="button" aria-label="Jump">⤒ JUMP</button>
+        <button class="race-btn" id="step-right" type="button" aria-label="Step right">STEP ▶</button>
+      </div>
+      <span class="key-hint">Keyboard: alternate ← → (or A / D) to run · Space / ↑ to jump</span>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: alternate left and right steps to build speed, then jump (Space or the JUMP button) before each hurdle. Hit a hurdle and you slow right down — beat the clock to score big!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏆 Hurdle Hero!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Race Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
