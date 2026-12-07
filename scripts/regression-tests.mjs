@@ -1524,6 +1524,63 @@ test('tri-peaks plays adjacent uncovered cards and re-deals', () => {
   assert.equal(run(context, 'state.redeals'), 1);
 });
 
+
+test('punch-out dodges, blocks and counters the champ', () => {
+  const { context } = makeHarness('punch-out');
+  assert.equal(run(context, 'state.status'), 'fight');
+  assert.equal(run(context, 'state.playerHP'), 100);
+  assert.equal(run(context, 'state.cpuHP'), 100);
+  run(context, 'dodge(-1); update(0.05);');
+  assert.ok(run(context, 'state.player.offset') < -10);
+  run(context, 'state.cpu.phase = "windup"; state.cpu.timer = 0; update(0.02);');
+  assert.equal(run(context, 'state.stars'), 1);
+  assert.equal(run(context, 'state.playerHP'), 100);
+  run(context, 'setBlock(true); state.cpu.phase = "windup"; state.cpu.timer = 0; update(0.02);');
+  assert.equal(run(context, 'state.playerHP'), 97);
+  run(context, 'setBlock(false); state.player.stun = 0; state.cpu.phase = "windup"; state.cpu.timer = 0; update(0.02);');
+  assert.equal(run(context, 'state.playerHP'), 85);
+  run(context, 'state.player.stun = 0; state.cpu.phase = "recover"; state.player.punchCooldown = 0; playerPunch();');
+  assert.equal(run(context, 'state.cpuHP'), 88);
+  run(context, 'state.stars = 3; state.player.punchCooldown = 0; playerPunch();');
+  assert.equal(run(context, 'state.cpuHP'), 68);
+  assert.equal(run(context, 'state.stars'), 0);
+  run(context, 'init("medium"); state.cpuHP = 10; state.cpu.phase = "recover"; state.player.punchCooldown = 0; playerPunch();');
+  assert.equal(run(context, 'state.status'), 'between');
+  assert.equal(run(context, 'state.round'), 2);
+  run(context, 'state.status = "fight"; state.round = 3; state.cpuHP = 10; state.cpu.phase = "recover"; state.player.punchCooldown = 0; playerPunch();');
+  assert.equal(run(context, 'state.status'), 'won');
+  assert.ok(run(context, 'localStorage.getItem("best-punch-out")') !== null);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cpuMaxHP'), 120);
+});
+
+test('cookie clicker bakes, buys upgrades and reaches the goal', () => {
+  const { context } = makeHarness('cookie-clicker');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.cookies'), 0);
+  run(context, 'clickCookie(); clickCookie();');
+  assert.equal(run(context, 'state.cookies'), 2);
+  run(context, 'state.cookies = 1000;');
+  run(context, 'buy(0);');
+  assert.equal(run(context, 'state.owned.finger'), 1);
+  assert.equal(run(context, 'state.clickPower'), 2);
+  assert.equal(run(context, 'state.cookies'), 975);
+  run(context, 'buy(1); buy(1);');
+  assert.equal(run(context, 'state.owned.cursor'), 2);
+  assert.equal(run(context, 'state.cps'), 2);
+  run(context, 'state.cookies = 0; tick(3);');
+  assert.equal(run(context, 'state.cookies'), 6);
+  run(context, 'state.golden.nextIn = 0; tick(0.1);');
+  assert.equal(run(context, 'state.golden.active'), true);
+  run(context, 'state.cookies = 0; collectGolden();');
+  assert.ok(run(context, 'state.cookies') > 0);
+  run(context, 'state.goal = 50; state.cookies = 49; clickCookie();');
+  assert.equal(run(context, 'state.status'), 'won');
+  assert.ok(run(context, 'localStorage.getItem("best-cookie-clicker")') !== null);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.goal'), 7000);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

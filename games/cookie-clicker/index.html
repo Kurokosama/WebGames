@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍪 Cookie Clicker · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/cookie-clicker/">
+<meta name="description" content="Tap the giant cookie, buy sweet upgrades and bake your way to the goal!">
+<meta property="og:title" content="🍪 Cookie Clicker · Kids Game Land">
+<meta property="og:description" content="Tap the giant cookie, buy sweet upgrades and bake your way to the goal!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/cookie-clicker/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🍪 Cookie Clicker</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Cookies: <b id="cookies">0</b></div>
+    <div class="stat">Per second: <b id="cps">0</b></div>
+    <div class="stat">Goal: <b id="goal">800</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="cookie-clicker-stage">
+      <div class="game-board" id="board"></div>
+      <p class="game-message" id="message"></p>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">Tap the big cookie to bake. Spend cookies on upgrades to bake faster, and grab the golden cookie whenever it pops up. Reach the goal to win!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
