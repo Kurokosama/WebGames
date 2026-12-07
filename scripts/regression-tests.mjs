@@ -1265,6 +1265,48 @@ test('galaxian spawns a wave, fires and clears the swarm', () => {
   assert.equal(run(context, 'state.status'), 'over');
 });
 
+test('jetpack thrusts, collects coins and loses hearts on zappers', () => {
+  const { context } = makeHarness('jetpack');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.lives'), 3);
+  assert.equal(run(context, 'state.distance'), 0);
+  const vy0 = run(context, 'state.player.vy');
+  run(context, 'setHolding(true); update(0.1);');
+  assert.ok(run(context, 'state.player.vy') < vy0);
+  run(context, 'state.spawnTimer = 0; update(0.02);');
+  assert.ok(run(context, 'state.obstacles.length') > 0);
+  run(context, "state.obstacles.push({ type: 'coin', x: PLAYER_X, y: state.player.y, r: 11, spin: 0 }); update(0.02);");
+  assert.equal(run(context, 'state.coins'), 1);
+  run(context, 'state.obstacles = [{ type: "zapper", x: PLAYER_X, w: 30, gapTop: 0, gapBottom: 10 }]; state.invuln = 0; update(0.02);');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'state.lives = 1; state.invuln = 0; state.obstacles = [{ type: "zapper", x: PLAYER_X, w: 30, gapTop: 0, gapBottom: 10 }]; update(0.02);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.ok(run(context, 'localStorage.getItem("best-jetpack")') !== null);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.gap'), 118);
+});
+
+test('typing speed spawns words, zaps typed words and saves the best', () => {
+  const { context } = makeHarness('typing-speed');
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, 'state.spawnTimer = 0; update(0.02);');
+  assert.equal(run(context, 'state.words.length'), 1);
+  const text = run(context, 'state.words[0].text');
+  assert.ok(text.length >= 3 && text.length <= 6);
+  for (const ch of text) run(context, `handleChar('${ch}')`);
+  assert.equal(run(context, 'state.words.length'), 0);
+  assert.ok(run(context, 'state.score') > 0);
+  assert.equal(run(context, 'state.typedChars'), text.length);
+  run(context, 'state.spawnTimer = 0; update(0.02);');
+  run(context, 'state.words[0].y = state.board.h; update(0.02);');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'state.lives = 1; state.words = [{ text: "abcd", x: 10, y: state.board.h, speed: 10, el: null }]; update(0.02);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.ok(run(context, 'localStorage.getItem("best-typing-speed")') !== null);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.maxLen'), 10);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

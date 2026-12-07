@@ -1,0 +1,161 @@
+/* ⌨️ Typing Speed — Kids Game Land game styles */
+.game-page .typing-speed-stage {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg,#1b2a3a,#243b53);
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(51, 80, 94, 0.18);
+}
+
+.typing-speed-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #0f0c22;
+  touch-action: none;
+}
+
+.game-message {
+  margin: 8px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #7cf6d8;
+}
+
+.typing-speed-pads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.typing-speed-pads button {
+  min-width: 96px;
+  height: 56px;
+  padding: 0 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #7cf6d8, rgba(0, 0, 0, 0.25));
+  background-blend-mode: multiply;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 9px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.typing-speed-pads button:hover { transform: translateY(-2px); }
+.typing-speed-pads button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.typing-speed-pads button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+.typing-speed-stage .game-board {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: transparent;
+}
+
+@media (max-width: 680px) {
+  .game-message { font-size: 0.95rem; }
+  .typing-speed-pads button { min-width: 78px; height: 52px; font-size: 1.1rem; }
+}
+
+/* --- typing board ---------------------------------------------------- */
+.typing-speed-stage { width: min(94vw, 660px); }
+
+.typing-frame {
+  position: relative;
+  width: 100%;
+  background: #101c2e;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.typing-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.game-page .game-area { flex-direction: column; align-items: center; gap: 12px; }
+
+.game-board#board {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 420px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: transparent;
+  touch-action: manipulation;
+}
+
+.typing-input {
+  position: absolute;
+  opacity: 0.01;
+  width: 2px;
+  height: 2px;
+  left: 50%;
+  bottom: 0;
+  border: 0;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.typing-word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffd166, #f0b429);
+  box-shadow: 0 4px 0 #b98e1f, 0 8px 18px rgba(0, 0, 0, 0.3);
+  color: #3b2f23;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  will-change: transform;
+  transition: opacity 0.2s ease, scale 0.2s ease;
+}
+.typing-word .rest-part { color: #6b5424; }
+.typing-word .typed-part { color: #0f766e; text-decoration: underline; text-underline-offset: 3px; }
+
+.typing-word.zapped {
+  opacity: 0;
+  scale: 1.35;
+}
+
+.typing-beam {
+  position: absolute;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #7cf6d8, transparent);
+  box-shadow: 0 0 12px #7cf6d8;
+  pointer-events: none;
+  animation: typing-beam-fade 0.24s ease-out forwards;
+}
+
+@keyframes typing-beam-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (max-width: 680px) {
+  .game-board#board { height: 360px; }
+  .typing-word { font-size: 1.05rem; padding: 7px 10px; }
+}
