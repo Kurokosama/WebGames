@@ -2728,6 +2728,101 @@ test('pancake catcher slides the pan, combos and loses lives', () => {
   assert.equal(pc('state.cfg.fall'), 240);
 });
 
+test('laser maze: puzzles are solvable and solving scores', () => {
+  const { context } = makeHarness('laser-maze');
+  const lm = (expr) => run(context, '(function(){var s=window.__lm.state,g=window.__lm;' + expr + '})()');
+  assert.equal(lm('return s.status;'), 'playing');
+  assert.equal(lm('return s.grid.length;'), 6);
+  assert.ok(lm('return s.grid.flat().filter(function(c){return c.type==="mirror";}).length;') >= 2);
+  // Restoring the designed solution orientations must light the target.
+  run(context, `(function () {
+    var s = window.__lm.state;
+    var sol = s.solutionOrients;
+    for (var i = 0; i < sol.length; i++) s.grid[sol[i].y][sol[i].x].orient = sol[i].orient;
+    window.__lm.traceBeam();
+  })()`);
+  assert.equal(lm('return s.beamSolved;'), true);
+  // Scramble one mirror, then rotate it back with the public API.
+  run(context, `(function () {
+    var s = window.__lm.state;
+    window.__lm.newGame('easy');
+    var sol = s.solutionOrients;
+    for (var i = 0; i < sol.length; i++) s.grid[sol[i].y][sol[i].x].orient = sol[i].orient;
+    var m = sol[0];
+    s.grid[m.y][m.x].orient = (m.orient === '/') ? '\\\\' : '/';
+  })()`);
+  run(context, `(function () {
+    var s = window.__lm.state;
+    var m = s.solutionOrients[0];
+    window.__lm.rotateMirror(m.x, m.y);
+  })()`);
+  assert.equal(lm('return s.beamSolved;'), true);
+  assert.equal(lm('return s.status;'), 'solved');
+  assert.ok(lm('return s.score;') >= 200);
+  lm('g.update(1.2); return null;');
+  assert.equal(lm('return s.level;'), 2);
+  assert.equal(lm('return s.status;'), 'playing');
+  run(context, `(function () {
+    window.__lm.newGame('easy');
+    window.__lm.state.score = 600;
+    window.__lm.state.timeLeft = 0.05;
+    window.__lm.update(0.1);
+  })()`);
+  assert.equal(lm('return s.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-laser-maze")'), '600');
+  run(context, `window.__lm.newGame('hard')`);
+  assert.equal(lm('return s.cfg.n;'), 8);
+  assert.equal(lm('return s.timeLeft;'), 70);
+});
+
+test('crane grabber: claws grab plush and deliver to the chute', () => {
+  const { context } = makeHarness('crane-grabber');
+  const cg = (expr) => run(context, '(function(){var s=window.__cg.state,g=window.__cg;' + expr + '})()');
+  assert.equal(cg('return s.status;'), 'playing');
+  assert.equal(cg('return s.phase;'), 'aim');
+  assert.equal(cg('return s.prizes.length;'), 14);
+  cg('g.setTarget(0); return null;');
+  assert.equal(cg('return s.targetX;'), 118);
+  cg('g.setTarget(2000); return null;');
+  assert.equal(cg('return s.targetX;'), 824);
+  // Drop next to a plush: descent should grab it.
+  run(context, `(function () {
+    var s = window.__cg.state;
+    s.prizes = [{x: 400, y: 422, kind: 'gold', value: 250, wobble: 0, tilt: 0, grabbed: false}];
+    s.targetX = 400; s.clawX = 400;
+    window.__cg.drop();
+    window.__cg.update(1.5);
+  })()`);
+  assert.equal(cg('return s.grabbed !== null;'), true);
+  assert.equal(cg('return s.grabbed.kind;'), 'gold');
+  // Far plush is missed.
+  run(context, `(function () {
+    var s = window.__cg.state;
+    s.phase = 'down'; s.clawX = 200; s.clawY = 400;
+    s.prizes = [{x: 700, y: 430, kind: 'duck', value: 100, wobble: 0, tilt: 0, grabbed: false}];
+    s.grabbed = null;
+    window.__cg.attemptGrab();
+  })()`);
+  assert.equal(cg('return s.grabbed;'), null);
+  // Delivering a plush scores it and clears the claw.
+  run(context, `(function () {
+    var s = window.__cg.state;
+    window.__cg.newGame('easy');
+    s.prizes = [{x: 300, y: 440, kind: 'bunny', value: 80, wobble: 0, tilt: 0, grabbed: true}];
+    s.grabbed = s.prizes[0];
+  })()`);
+  assert.equal(cg('return g.deliverPrize();'), 80);
+  assert.equal(cg('return s.score;'), 80);
+  assert.equal(cg('return s.prizesCaught;'), 1);
+  assert.equal(cg('return s.grabbed;'), null);
+  run(context, `window.__cg.state.score = 1300; window.__cg.finish();`);
+  assert.equal(cg('return s.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-crane-grabber")'), '1300');
+  run(context, `window.__cg.newGame('hard')`);
+  assert.equal(cg('return s.cfg.time;'), 50);
+  assert.equal(cg('return s.cfg.radius;'), 31);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

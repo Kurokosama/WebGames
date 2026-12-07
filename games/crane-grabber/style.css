@@ -1,0 +1,90 @@
+/* Crane Grabber — arcade claw machine theme */
+
+body.game-page {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 209, 102, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(255, 126, 103, 0.14), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(158, 127, 219, 0.18), transparent 55%),
+    linear-gradient(180deg, #241536 0%, #1a1030 55%, #150c26 100%);
+  min-height: 100vh;
+  color: #f3ecff;
+}
+
+.crane-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.crane-frame {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #3d2354, #2a1740);
+  border: 2px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 10px;
+}
+
+.crane-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+#game-title {
+  color: #ffe9c2;
+  text-shadow: 0 2px 18px rgba(255, 209, 102, 0.35);
+}
+
+.status-bar {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 10px 16px;
+  color: #e9defc;
+}
+
+.stat { color: #cbb9e8; }
+
+.stat b { color: #ffd166; }
+
+.hint { color: #cbb9e8; }
+
+.how-to-play {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  color: #e9defc;
+}
+
+.how-to-play h2 { color: #ffd166; }
+
+.how-to-play li { color: #d8c9f2; }
+
+.back-btn,
+.restart-btn { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+
+.modal-card {
+  background: linear-gradient(180deg, #3a2452, #241433);
+  border: 1px solid rgba(255, 209, 102, 0.4);
+  color: #f3ecff;
+}
+
+.modal-card h2 { color: #ffd166; }
+
+@media (max-width: 640px) {
+  .status-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+  }
+  .stat { white-space: nowrap; }
+  .crane-frame { border-radius: 14px; padding: 6px; }
+  .hint { font-size: 0.82rem; padding: 0 10px; text-align: center; }
+}

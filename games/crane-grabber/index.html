@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Crane Grabber — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Crane Grabber — Family-Friendly Claw Machine Game" />
+  <meta property="og:description" content="Steer the claw, grab plush prizes and rack up points. Golden plush toys are worth the most!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/crane-grabber/">
+<meta name="description" content="Steer the claw, grab cute plush toys and drop them in the prize chute before time runs out!">
+<meta property="og:title" content="Crane Grabber — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Steer the claw, grab cute plush toys and drop them in the prize chute before time runs out!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/crane-grabber/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🧸 Crane Grabber</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">65</b>s</span>
+      <span class="stat">Prizes: <b id="stat-prizes">0</b></span>
+      <span class="stat">Drops: <b id="stat-drops">0</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="crane-area">
+      <div class="crane-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Move the pointer or arrow keys to aim the claw, then click or press Space to drop it. Grab plush toys and drop them in the chute!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Time's up!</h2>
+        <p id="modal-text">Nice haul!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Move the pointer, use the arrow keys or A/D to slide the claw along the rail.</li>
+        <li>Click the machine or press Space to drop the claw and try to grab a plush toy.</li>
+        <li>Every grabbed plush is carried to the prize chute and added to your score.</li>
+        <li>Gold plush toys are worth the most — and faster modes make every grab count for more!</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

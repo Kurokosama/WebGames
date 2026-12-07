@@ -1,0 +1,22 @@
+/* Laser Maze — neon puzzle room */
+.game-page {
+  background: radial-gradient(circle at 50% 0%, #1b2340 0%, #12172a 55%, #0b0e17 100%);
+}
+.game-header { background: rgba(21, 27, 48, 0.85); border-bottom: 1px solid #33406b; }
+.game-header h1 { color: #e8f1ff; text-shadow: 0 0 18px rgba(110, 160, 255, 0.35); }
+.laser-frame {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 4px solid #3d4f82;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(255, 255, 255, 0.05);
+  background: #0d1220;
+}
+#game-canvas { display: block; width: 100%; height: auto; aspect-ratio: 900 / 560; touch-action: none; cursor: pointer; }
+.laser-area .hint { color: #9fb3d8; }
+.stat b { color: #9fd4ff; }
+@media (max-width: 720px) {
+  .laser-frame { border-radius: 18px; border-width: 3px; }
+  .status-bar { flex-wrap: wrap; gap: 8px; }
+}

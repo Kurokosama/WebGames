@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Laser Maze — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Laser Maze — Family-Friendly Puzzle Game" />
+  <meta property="og:description" content="Rotate mirrors to route the laser beam to the target. Solve each puzzle before the clock runs out!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔋</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/laser-maze/">
+<meta name="description" content="Rotate mirrors to bounce the laser beam around walls and light up the glowing target!">
+<meta property="og:title" content="Laser Maze — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Rotate mirrors to bounce the laser beam around walls and light up the glowing target!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/laser-maze/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🔋 Laser Maze</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Puzzle: <b id="stat-level">1</b></span>
+      <span class="stat">Moves: <b id="stat-moves">0</b></span>
+      <span class="stat">Time: <b id="stat-time">90</b>s</span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="laser-area">
+      <div class="laser-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Click any mirror to rotate it — the laser updates live. Light up the target!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Time's up!</h2>
+        <p id="modal-text">Nice light show!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Click or tap a mirror to rotate it 90°.</li>
+        <li>Bounce the laser beam around the walls until it hits the glowing target.</li>
+        <li>Each solved puzzle adds points — fewer moves means a bigger bonus.</li>
+        <li>Three difficulties: bigger grids and more mirrors await!</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
