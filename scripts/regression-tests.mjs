@@ -2012,6 +2012,82 @@ test('word scramble fills letters, hints and saves the best score', () => {
   assert.equal(run(context, 'state.cfg.timer'), 55);
 });
 
+test('president deals a full table and scores a finished match', () => {
+  const { context } = makeHarness('president');
+  const access = (expr) => run(context, `window.__pr.${expr}`);
+  assert.equal(access('state.status'), 'playing');
+  assert.equal(access('state.hands[0].length'), 13);
+  assert.equal(access('state.hands.reduce(function (n, h) { return n + h.length; }, 0)'), 52);
+  const leader = access('state.turn');
+  assert.ok(run(context, `window.__pr.state.hands[${leader}].some(function (c) { return c.r === 0 && c.s === 3; })`));
+  run(context, `(function () {
+    var s = window.__pr.state;
+    s.turn = 0; s.lastPlay = null; s.passes = 0;
+    s.selected = [s.hands[0][0].id];
+    window.__pr.playSelected();
+  })()`);
+  assert.equal(access('state.hands[0].length'), 12);
+  assert.equal(access('state.lastPlay.by'), 0);
+  assert.equal(access('state.turn'), 1);
+  run(context, `(function () {
+    var s = window.__pr.state;
+    s.hands[1] = [{ id: 'x1', r: 4, s: 0 }];
+    s.lastPlay = { rank: 5, count: 1, by: 0 };
+    s.turn = 1; s.passes = 0;
+    window.__pr.botTurn();
+  })()`);
+  assert.equal(access('state.hands[1].length'), 1);
+  run(context, `(function () {
+    var s = window.__pr.state;
+    s.finishOrder = [0, 1, 2];
+    s.hands[0] = []; s.hands[1] = []; s.hands[2] = [];
+    s.hands[3] = [{ id: 'z', r: 7, s: 0 }];
+    s.score = 0;
+    window.__pr.finishGame();
+  })()`);
+  assert.equal(access('state.status'), 'over');
+  assert.equal(access('state.score'), 600);
+  assert.equal(run(context, 'localStorage.getItem("best-president")'), '600');
+});
+
+test('pickleball rallies, scores points and finishes a match', () => {
+  const { context } = makeHarness('pickleball');
+  assert.equal(run(context, 'window.__pb.state.status'), 'playing');
+  assert.equal(run(context, 'window.__pb.state.score[0]'), 0);
+  assert.equal(run(context, 'window.__pb.state.score[1]'), 0);
+  assert.ok(run(context, 'window.__pb.state.ball.vx') > 0);
+  const startX = run(context, 'window.__pb.state.ball.x');
+  run(context, 'window.__pb.update(0.05)');
+  assert.ok(run(context, 'window.__pb.state.ball.x') > startX);
+  run(context, `(function () {
+    var s = window.__pb.state;
+    s.ball = { x: 118, y: s.playerY, vx: -320, vy: 0 };
+    window.__pb.update(0.016);
+  })()`);
+  assert.ok(run(context, 'window.__pb.state.ball.vx') > 0);
+  assert.equal(run(context, 'window.__pb.state.rally'), 1);
+  run(context, `(function () {
+    var s = window.__pb.state;
+    s.score = [0, 0]; s.status = 'playing';
+    s.ball = { x: 895, y: 220, vx: 320, vy: 0 };
+    window.__pb.update(0.016);
+  })()`);
+  assert.equal(run(context, 'window.__pb.state.score[0]'), 1);
+  assert.equal(run(context, 'window.__pb.state.score[1]'), 0);
+  assert.equal(run(context, 'window.__pb.state.status'), 'point');
+  run(context, `(function () {
+    var s = window.__pb.state;
+    s.score = [6, 0]; s.status = 'playing';
+    s.ball = { x: 895, y: 220, vx: 320, vy: 0 };
+    window.__pb.update(0.016);
+  })()`);
+  assert.equal(run(context, 'window.__pb.state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-pickleball")'), '1020');
+  run(context, 'window.__pb.init("hard")');
+  assert.equal(run(context, 'window.__pb.state.cfg.aiSpeed'), 430);
+  assert.equal(run(context, 'Math.abs(window.__pb.state.ball.vx)'), 380);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>President · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/president/">
+<meta name="description" content="Shed your cards, beat the trick and climb from last place to President!">
+<meta property="og:title" content="President · Kids Game Land">
+<meta property="og:description" content="Shed your cards, beat the trick and climb from last place to President!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/president/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🃏 President</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Your cards: <b id="stat-cards">13</b></span>
+    <span class="stat">Trick: <b id="stat-trick">Any</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="president-area">
+    <div class="opponents" id="opponents"></div>
+
+    <div class="table-area" id="table-area">
+      <div class="turn-label" id="turn-label">Play any cards</div>
+      <div class="played-row" id="played-row"></div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="hand-wrap">
+      <div class="hand" id="hand"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn play-btn" id="play-btn" disabled>Play selected</button>
+      <button class="btn pass-btn" id="pass-btn" disabled>Pass</button>
+    </div>
+    <p class="president-hint" id="hint">Pick cards of one rank that beat the trick — or pass and let the others sweat.</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>You and three bot friends try to empty your hands first. On your turn play one or more cards of the same rank that are <b>higher</b> than the trick on the table (3 is low, 2 is high). Pass if you can't beat it. When everyone else passes, the trick resets and the last player leads again.</p>
+    <p>Finish 1st for 600 points, 2nd for 350, 3rd for 150, last for 50. Harder bots multiply your points!</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pickleball · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pickleball/">
+<meta name="description" content="Volley the ball past the bot — first to seven points wins the match!">
+<meta property="og:title" content="Pickleball · Kids Game Land">
+<meta property="og:description" content="Volley the ball past the bot — first to seven points wins the match!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pickleball/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🥒 Pickleball</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">You: <b id="stat-you">0</b></span>
+    <span class="stat">Bot: <b id="stat-ai">0</b></span>
+    <span class="stat">Rally: <b id="stat-rally">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="pb-area">
+    <div class="pb-frame">
+      <canvas id="game-canvas" width="900" height="540"></canvas>
+    </div>
+    <p class="pb-hint" id="hint">Move the paddle with your mouse, finger, ↑/↓ or W/S — first to 7 points wins!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>Keep the yellow ball in play and hit it past the bot. Slide your paddle to meet the ball — hitting it near the paddle's edge sends it at a sharper angle. Every rally hit makes the ball a little faster.</p>
+    <p>First to <b>7 points</b> wins the match. Watch the bot's paddle speed as the difficulty rises!</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
