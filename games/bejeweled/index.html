@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bejeweled · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/bejeweled/">
+<meta name="description" content="Swap sparkling gems to line up three or more — chain cascades for bonus points!">
+<meta property="og:title" content="Bejeweled · Kids Game Land">
+<meta property="og:description" content="Swap sparkling gems to line up three or more — chain cascades for bonus points!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/bejeweled/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">💎 Bejeweled</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Gems: <b id="stat-gems">0</b></span>
+    <span class="stat">Time: <b id="stat-time">90s</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="gem-area">
+    <div class="gem-frame">
+      <div class="gem-board" id="board"></div>
+    </div>
+    <p class="gem-hint" id="hint">Tap a gem, then tap a neighbour to swap. Line up 3 or more of the same colour!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>Swap two neighbouring gems to line up <b>3 or more of the same colour</b> in a row or column, and they vanish. New gems fall in and can make even bigger chain reactions!</p>
+    <p>Every gem is worth points, and cascading chains multiply your score. Match as many as you can before the timer runs out.</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

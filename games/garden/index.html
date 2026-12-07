@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/garden/">
+<meta name="description" content="Plant, water and harvest flowers to fill every customer order before time runs out!">
+<meta property="og:title" content="Garden · Kids Game Land">
+<meta property="og:description" content="Plant, water and harvest flowers to fill every customer order before time runs out!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/garden/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🌻 Garden</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Time: <b id="stat-time">90</b></span>
+    <span class="stat">Orders: <b id="stat-orders">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="garden-area">
+    <div class="orders-panel">
+      <div class="orders-title">📋 Orders</div>
+      <div class="orders" id="orders"></div>
+      <div class="inventory" id="inventory"></div>
+    </div>
+
+    <div class="garden-scene">
+      <div class="garden-sky">
+        <span class="sun">☀️</span>
+        <span class="cloud c1">☁️</span>
+        <span class="cloud c2">☁️</span>
+        <span class="bird">🐦</span>
+      </div>
+      <div class="garden-tools" id="tools">
+        <span class="tools-label">Plant:</span>
+        <button class="tool selected" data-type="tulip" type="button">🌷 Tulip</button>
+        <button class="tool" data-type="sunflower" type="button">🌻 Sunflower</button>
+        <button class="tool" data-type="daisy" type="button">🌼 Daisy</button>
+      </div>
+      <div class="plots" id="plots"></div>
+    </div>
+
+    <p class="garden-hint" id="hint">Tap a soil plot to plant the selected flower, tap growing plants to water them, then harvest blooms to fill orders!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>You have a little garden with <b>12 plots</b>. Pick a flower, tap an empty plot to plant it, then tap the sprout to water it — watered plants grow faster!</p>
+    <p>When a flower blooms, tap it to harvest. Fill the <b>3 customer orders</b> before the timer runs out. Every bloom and every completed order earns points!</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

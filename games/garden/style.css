@@ -1,0 +1,182 @@
+/* ============================================================
+   Garden — cozy plot-growing game
+   ============================================================ */
+.garden-area {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orders-panel {
+  background: #fffaf0;
+  border: 2px solid #ffe0b5;
+  border-radius: 18px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 20px rgba(120, 84, 32, 0.12);
+}
+.orders-title {
+  font-weight: 800;
+  color: #8a5a22;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.orders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.order {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 2px solid #ffe8c9;
+  border-radius: 14px;
+  padding: 8px 10px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.order.bump { border-color: #ffc94d; background: #fff9e6; animation: orderPop 0.4s ease; }
+.order.done { border-color: #7ed957; background: #f0ffee; }
+.order-emoji { font-size: 1.7rem; line-height: 1; }
+.order-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.order-name { display: block; font-weight: 800; color: #6b4a1c; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.order-count { display: block; font-weight: 800; color: #b8860b; font-size: 0.78rem; }
+.order-bar { height: 7px; border-radius: 4px; background: #f1e3c8; overflow: hidden; margin-top: 3px; }
+.order-bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd166, #f7a83c); border-radius: 4px; transition: width 0.25s ease; }
+@keyframes orderPop { 0% { transform: scale(0.96); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+.inventory {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #7a5a2e;
+}
+.inv-chip {
+  background: #fff0d9;
+  border: 1px solid #ffd9a3;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 700;
+}
+
+.garden-scene {
+  position: relative;
+  background: linear-gradient(180deg, #d9f2ff 0%, #eafbe4 46%, #c9f0b4 100%);
+  border: 2px solid #cbe9c2;
+  border-radius: 22px;
+  padding: 14px 18px 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(78, 130, 62, 0.16);
+}
+.garden-sky {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 70px;
+  pointer-events: none;
+}
+.sun { position: absolute; right: 22px; top: 8px; font-size: 2rem; filter: drop-shadow(0 4px 6px rgba(255, 190, 40, 0.35)); animation: sunPulse 4s ease-in-out infinite; }
+.cloud { position: absolute; font-size: 1.5rem; opacity: 0.85; animation: drift 16s linear infinite; }
+.cloud.c1 { top: 8px; left: -40px; animation-delay: 0s; }
+.cloud.c2 { top: 28px; left: -120px; animation-delay: 6s; font-size: 1.15rem; }
+.bird { position: absolute; top: 12px; left: 44%; font-size: 1rem; animation: birdBob 3.2s ease-in-out infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(1100px); } }
+@keyframes sunPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes birdBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.plots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.plot {
+  aspect-ratio: 1 / 0.78;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #a9714b 0%, #7c4c2c 70%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.18), inset 0 -5px 0 rgba(0, 0, 0, 0.18), 0 5px 0 #5c3720;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  position: relative;
+}
+.plot:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.plot:active { transform: translateY(1px); }
+.plot-plant { font-size: 2.1rem; line-height: 1; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25)); }
+.plot.bloom .plot-plant { animation: bloomBounce 0.5s ease; }
+.plot.bloom { background: linear-gradient(180deg, #b98157 0%, #8a5733 70%); }
+.plot.seed .plot-plant { opacity: 0.9; }
+.plot.ready { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.22), 0 0 0 3px #ffd166, 0 5px 0 #5c3720; }
+@keyframes bloomBounce { 0% { transform: scale(0.6); } 55% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+.plot-grow {
+  width: 64%;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+.plot-grow > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #b6f0b0, #57d879);
+  border-radius: 4px;
+}
+.plot.bloom .plot-grow { visibility: hidden; }
+
+.garden-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 46px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.tools-label { font-weight: 800; color: #4d7a3c; }
+.tool {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #6b4a1c;
+  border: 3px solid transparent;
+  background: #fffef9;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(90, 130, 70, 0.25);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.tool:hover { transform: translateY(-2px); }
+.tool.selected { border-color: #ffb703; background: #fff7e0; transform: scale(1.05); }
+.tool:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.garden-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .orders { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .order { padding: 6px; gap: 5px; }
+  .order-emoji { font-size: 1.25rem; }
+  .order-name { font-size: 0.72rem; }
+  .plots { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .plot-plant { font-size: 1.5rem; }
+  .tool { font-size: 0.82rem; padding: 6px 10px; }
+  .garden-tools { margin-top: 40px; }
+  .garden-scene { padding: 10px 10px 14px; border-radius: 16px; }
+  .garden-hint { font-size: 0.8rem; }
+}

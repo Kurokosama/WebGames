@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandbox · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/sandbox/">
+<meta name="description" content="Pour sand, splash water, build with stone and grow plants in your own chill play box!">
+<meta property="og:title" content="Sandbox · Kids Game Land">
+<meta property="og:description" content="Pour sand, splash water, build with stone and grow plants in your own chill play box!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/sandbox/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏖️ Sandbox</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">Time: <b id="stat-time">90s</b></span>
+    <span class="stat">Grains: <b id="stat-grains">0</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="sandbox-area">
+    <div class="sandbox-frame">
+      <canvas id="game-canvas" width="900" height="540"></canvas>
+    </div>
+    <div class="tool-palette" id="palette"></div>
+    <p class="sandbox-hint" id="hint">Pick a material and draw! Sand tumbles, water flows and plants grow — shape the whole box your way.</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>Pour <b>sand</b> and watch it pile up, splash <b>water</b> and watch it flow, build with <b>stone</b>, and make <b>plants</b> grow by keeping them next to water.</p>
+    <p>There is no way to lose — this is a chill play box! But every grain you place earns points, and the timer adds a little challenge.</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

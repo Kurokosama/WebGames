@@ -75,6 +75,9 @@ class FakeElement {
       createLinearGradient: () => gradient,
       createRadialGradient: () => gradient,
       createPattern: () => ({ setTransform() {} }),
+      createImageData: (width, height) => ({ data: new Uint8ClampedArray(width * height * 4), width: width, height: height }),
+      getImageData: (x, y, width, height) => ({ data: new Uint8ClampedArray(width * height * 4), width: width, height: height }),
+      putImageData() {},
       measureText: () => ({ width: 10 })
     };
     return new Proxy(target, {
@@ -117,6 +120,7 @@ function makeHarness(slug, prepare) {
     document: {
       createElement: () => new FakeElement(),
       createElementNS: (_ns, tag) => { const el = new FakeElement(); el.tagName = tag; return el; },
+      createDocumentFragment: () => new FakeElement(),
       getElementById: (id) => getElement(id),
       querySelector: () => new FakeElement(),
       querySelectorAll: () => [],
@@ -2185,6 +2189,151 @@ test('marbles flicks the shooter, clears the ring and saves the best score', () 
   assert.equal(mb('state.marbles.length'), 13);
   assert.equal(mb('state.shotsLeft'), 7);
   assert.equal(mb('state.marbles.filter(function (m) { return m.gold; }).length'), 2);
+});
+
+
+test('croquet whacks through hoops, finishes rounds and saves the best score', () => {
+  const { context } = makeHarness('croquet');
+  const cq = (expr) => run(context, `window.__cq.${expr}`);
+  assert.equal(cq('state.status'), 'aim');
+  assert.equal(cq('state.round'), 1);
+  assert.equal(cq('state.gates.length'), 4);
+  assert.equal(cq('state.gates.every(function (g) { return !g.passed; })'), true);
+  assert.equal(cq('dist(window.__cq.state.ball, window.__cq.TEE)'), 0);
+  run(context, `(function () {
+    var s = window.__cq.state;
+    s.dragging = true;
+    s.dragStart = { x: 450, y: 300 };
+    s.dragEnd = { x: 450, y: 450 };
+    window.__cq.release();
+  })()`);
+  assert.equal(cq('state.status'), 'rolling');
+  assert.equal(cq('state.strokes'), 1);
+  assert.ok(cq('state.ball.vy') < 0, 'a downward slingshot must launch the ball up the lawn');
+  run(context, `(function () {
+    var s = window.__cq.state;
+    var gate = s.gates[0];
+    s.ball.x = gate.x;
+    window.__cq.crossPassGates({ x: gate.x, y: gate.y - 30 });
+  })()`);
+  assert.equal(cq('state.gates[0].passed'), true);
+  assert.equal(cq('state.gateIndex'), 1);
+  run(context, `(function () {
+    var s = window.__cq.state;
+    s.gates.forEach(function (g) { g.passed = true; });
+    s.roundStrokes = 0;
+    s.score = 0;
+    window.__cq.finishRound(true);
+  })()`);
+  assert.equal(cq('state.status'), 'roundEnd');
+  assert.equal(cq('state.score'), 800);
+  run(context, `(function () {
+    var s = window.__cq.state;
+    s.score = 2500;
+    window.__cq.finish();
+  })()`);
+  assert.equal(cq('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-croquet")'), '2500');
+});
+
+test('garden grows flowers, fills order and saves the best garden', () => {
+  const { context } = makeHarness('garden');
+  const gd = (expr) => run(context, `window.__gd.${expr}`);
+  assert.equal(gd('state.status'), 'running');
+  assert.equal(gd('state.plots.length'), 12);
+  assert.equal(gd('state.orders.length'), 3);
+  run(context, `window.__gd.selectTool('tulip')`);
+  gd('plantAt(0)');
+  assert.equal(gd('state.plots[0].type'), 'tulip');
+  for (let i = 0; i < 4; i++) gd('waterAt(0)');
+  assert.equal(gd('state.plots[0].bloomed'), true);
+  gd('harvestAt(0)');
+  assert.equal(gd('state.inventory.tulip'), 1);
+  assert.ok(gd('state.score') >= 10);
+  run(context, `(function () {
+    var s = window.__gd.state;
+    s.orders = [{ id: 1, type: 'tulip', qty: 1, done: false, bump: false }];
+    s.inventory = { tulip: 1, sunflower: 0, daisy: 0 };
+    s.score = 0;
+    s.delivered = 0;
+    window.__gd.checkOrders();
+  })()`);
+  assert.equal(gd('state.orders[0].done'), true);
+  assert.equal(gd('state.delivered'), 1);
+  assert.ok(gd('state.score') >= 140);
+  run(context, `(function () { var s = window.__gd.state; s.score = 2000; window.__gd.finish(); })()`);
+  assert.equal(gd('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-garden")'), '2000');
+});
+
+test('bejeweled swaps gems, resolves matches and saves the best score', () => {
+  const { context } = makeHarness('bejeweled');
+  const bj = (expr) => run(context, `window.__bj.${expr}`);
+  const fill = (rows) => run(context, `(function () {
+    var s = window.__bj.state;
+    s.board = [];
+    for (var i = 0; i < 64; i++) s.board.push(i % 6);
+    var rows = ${JSON.stringify(rows)};
+    for (var key in rows) s.board[Number(key)] = rows[key];
+    s.score = 0;
+    s.gemsCleared = 0;
+    s.busy = false;
+    s.status = 'playing';
+  })()`);
+  assert.equal(bj('state.status'), 'playing');
+  assert.equal(bj('state.board.length'), 64);
+  assert.equal(bj('findMatches().size'), 0);
+  assert.equal(bj('hasPossibleMove()'), true);
+  fill({ 40: 1, 41: 1, 42: 2, 43: 1 });
+  assert.equal(bj('findMatches().size'), 0);
+  assert.equal(bj('trySwap(42, 43)'), true);
+  assert.ok(bj('state.score') > 0);
+  assert.ok(bj('state.gemsCleared') >= 3);
+  assert.equal(bj('state.board.length'), 64);
+  fill({});
+  assert.equal(bj('trySwap(0, 1)'), false);
+  assert.equal(bj('state.score'), 0);
+  run(context, `(function () { var s = window.__bj.state; s.score = 1000; window.__bj.finish(); })()`);
+  assert.equal(bj('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-bejeweled")'), '1000');
+});
+
+test('sandbox drops sand, flows water, holds stone and saves the best score', () => {
+  const { context } = makeHarness('sandbox');
+  const sb = (expr) => run(context, `window.__sb.${expr}`);
+  const count = (type) => run(context, `(function () {
+    var s = window.__sb.state;
+    var n = 0;
+    for (var i = 0; i < s.cells.length; i++) if (s.cells[i] === window.__sb.${type}) n += 1;
+    return n;
+  })()`);
+  assert.equal(sb('state.status'), 'running');
+  assert.equal(sb('state.cells.length > 0'), true);
+  sb('clearBoard()');
+  assert.equal(count('SAND'), 0);
+  sb('setMaterial(window.__sb.SAND)');
+  sb('placeAt(90, 30)');
+  assert.ok(count('SAND') > 0);
+  assert.ok(sb('state.score') > 0);
+  sb('clearBoard()');
+  run(context, `(function () { var s = window.__sb.state; s.material = window.__sb.SAND; s.cells[5 * window.__sb.COLS + 50] = window.__sb.SAND; })()`);
+  sb('step()');
+  assert.equal(run(context, 'window.__sb.state.cells[6 * window.__sb.COLS + 50]'), 1);
+  sb('clearBoard()');
+  run(context, `(function () { var s = window.__sb.state; s.cells[10 * window.__sb.COLS + 20] = window.__sb.WATER; window.__sb.step(); })()`);
+  assert.equal(count('WATER') >= 1, true);
+  sb('clearBoard()');
+  sb('setMaterial(window.__sb.STONE)');
+  sb('placeAt(60, 60)');
+  const stoneBefore = count('STONE');
+  sb('step()');
+  assert.equal(count('STONE'), stoneBefore);
+  sb('setMaterial(window.__sb.ERASER)');
+  sb('placeAt(60, 60)');
+  assert.equal(count('STONE'), 0);
+  run(context, `(function () { var s = window.__sb.state; s.score = 1000; s.status = 'running'; window.__sb.finish(); })()`);
+  assert.equal(sb('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-sandbox")'), '1000');
 });
 
 let failures = 0;
