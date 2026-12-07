@@ -3888,6 +3888,102 @@ test('sandcastle: perfect placement, off-target points and completion bonus', ()
   assert.equal(sc('return S.cfg.perfect;'), 36);
 });
 
+
+test('kickball: timing quality, caught vs gap hit and best-score finish', () => {
+  const { context } = makeHarness('kickball');
+  const kb = (expr) => run(context, '(function(){var S=window.__kick.state;var G=window.__kick;' + expr + '})()');
+
+  assert.equal(kb('return S.phase;'), 'roll');
+  assert.equal(kb('return S.cfg.kicks;'), 8);
+  assert.equal(kb('return S.fielders.length;'), 4);
+  assert.equal(kb('return S.kickIdx;'), 0);
+
+  // Kicking before the ball reaches the plate is a foul.
+  assert.equal(kb('S.ballY = 400; return G.kick().early;'), true);
+  assert.equal(kb('return S.phase;'), 'result');
+  assert.ok(kb('return S.resultText;').indexOf('Too early') >= 0);
+
+  // A perfect-height kick with no fielders nearby is a home run.
+  assert.equal(kb('G.newGame("easy"); S.fielders = []; S.ballY = G.PERFECT_Y; return G.kick().runs;'), 4);
+  assert.equal(kb('return S.perfects;'), 1);
+  assert.ok(kb('return S.resultText;').indexOf('HOME RUN') >= 0);
+  assert.equal(kb('return S.phase;'), 'fly');
+
+  // A fielder standing on the landing spot catches it for an out.
+  kb('G.newGame("easy"); S.fielders = [{x: 450}]; S.aim = 0; S.ballY = G.PERFECT_Y; return null;');
+  assert.equal(kb('return G.kick().caught;'), true);
+  assert.ok(kb('return S.resultText;').indexOf('Caught') >= 0);
+  assert.equal(kb('return S.runs;'), 0);
+
+  // Aiming away from the only fielder clears the bases.
+  kb('G.newGame("easy"); S.fielders = [{x: 100}]; S.aim = 1; S.ballY = G.PERFECT_Y; return null;');
+  assert.equal(kb('return G.kick().runs;'), 4);
+
+  // The final score combines runs and perfect contacts, then saves a best.
+  kb('G.newGame("easy"); S.runs = 11; S.perfects = 3; return G.finish(true);');
+  assert.equal(kb('return S.phase;'), 'over');
+  assert.equal(kb('return S.result.score;'), 1175);
+  assert.equal(kb('return S.modal.title;'), '⚽ Rookie Season!');
+  assert.equal(run(context, 'localStorage.getItem("best-kickball")'), '1175');
+});
+
+test('pottery: raise/rim bands, perfect fire points and order progression', () => {
+  const { context } = makeHarness('pottery');
+  const pt = (expr) => run(context, '(function(){var S=window.__pot.state;var G=window.__pot;' + expr + '})()');
+  assert.equal(pt('return S.phase;'), 'shape');
+  assert.equal(pt('return S.cfg.orders;'), 3);
+  assert.equal(pt('return S.timeLeft;'), 75);
+
+  const mug = '{"name":"Cozy Mug","emoji":"☕","hMin":0.3,"hMax":0.46,"wMin":0.44,"wMax":0.6}';
+  const bowl = '{"name":"Wide Bowl","emoji":"🥣","hMin":0.14,"hMax":0.3,"wMin":0.62,"wMax":0.82}';
+  pt('G.newGame("easy"); S.orders = [' + mug + ',' + bowl + ',' + mug + ']; return null;');
+
+  // Height and rim both inside the order bands scores a perfect fire.
+  assert.equal(pt('S.h = 0.38; S.w = 0.52; return G.fire().inside;'), true);
+  assert.equal(pt('return S.score;'), 260);
+  assert.equal(pt('return S.phase;'), 'result');
+
+  // The result timer advances to the next order and resets the clay.
+  pt('for (var i = 0; i < 26; i++) G.update(0.05); return null;');
+  assert.equal(pt('return S.phase;'), 'shape');
+  assert.equal(pt('return S.orderIdx;'), 1);
+  assert.equal(pt('return S.h;'), 0.12);
+
+  // Holding raise grows the walls; widen/narrow adjust the rim.
+  assert.equal(pt('return G.startRaise();'), true);
+  pt('for (var i = 0; i < 20; i++) G.update(0.05); return null;');
+  assert.ok(pt('return S.h;') > 0.6);
+  pt('G.endRaise(); return null;');
+  assert.equal(pt('return S.raising;'), false);
+  pt('G.widen(); return null;');
+  assert.equal(pt('return S.w;'), 0.6);
+
+  // A wild shape only earns the base points.
+  assert.equal(pt('S.h = 0.9; S.w = 0.9; return G.fire().pts;'), 96);
+  pt('for (var i = 0; i < 26; i++) G.update(0.05); return null;');
+
+  // Finishing the last order ends the round with a modal and a saved best.
+  assert.equal(pt('return S.orderIdx;'), 2);
+  pt('S.h = 0.38; S.w = 0.52; S.timeLeft = 100; G.fire(); for (var i = 0; i < 30 && S.phase !== "over"; i++) G.update(0.05); return null;');
+  assert.equal(pt('return S.phase;'), 'over');
+  assert.equal(pt('return S.result.orders;'), 3);
+  assert.equal(pt('return S.result.won;'), true);
+  assert.ok(pt('return S.result.score;') >= 900);
+  assert.ok(pt('return S.modal.title;').indexOf('Master Potter') >= 0);
+  assert.ok(parseInt(run(context, 'localStorage.getItem("best-pottery")'), 10) > 0);
+
+  // Running out of time ends the round without the bonus.
+  pt('G.newGame("easy"); S.timeLeft = 0.01; G.update(0.02); return null;');
+  assert.equal(pt('return S.phase;'), 'over');
+  assert.equal(pt('return S.result.won;'), false);
+
+  // Hard mode needs four orders.
+  pt('G.newGame("hard"); return null;');
+  assert.equal(pt('return S.totalOrders;'), 4);
+  assert.equal(pt('return S.timeLeft;'), 58);
+  assert.equal(pt('return S.cfg.mult;'), 1.3);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

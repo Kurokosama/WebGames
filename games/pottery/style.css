@@ -1,0 +1,165 @@
+/* Pottery — wheel shaping game */
+body.pottery-page {
+  background: linear-gradient(180deg, #f6ede1 0%, #ead9c3 100%);
+}
+
+.pot-area {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.pot-frame {
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 900 / 560;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #3e2723;
+  box-shadow: 0 18px 40px rgba(62, 39, 35, 0.28);
+}
+
+.pot-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hint {
+  text-align: center;
+  margin: 10px 0 4px;
+  color: #6d4c41;
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hint kbd {
+  background: #fff;
+  border: 2px solid #d7c3ab;
+  border-bottom-width: 3px;
+  border-radius: 8px;
+  padding: 1px 7px;
+  font-size: 12px;
+  color: #4e342e;
+}
+
+.pot-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  margin: 10px auto 0;
+  flex-wrap: wrap;
+}
+
+.pot-controls .btn {
+  flex: 1;
+  min-width: 120px;
+  min-height: 56px;
+  border: none;
+  border-radius: 16px;
+  font-family: "Nunito", sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.pot-raise {
+  background: linear-gradient(180deg, #c68b59, #9c5f2f);
+  box-shadow: 0 6px 0 #7b4a24, 0 14px 26px rgba(0, 0, 0, 0.18);
+  flex: 1.4 !important;
+}
+
+.pot-raise:active,
+.pot-raise.holding {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #7b4a24, 0 8px 16px rgba(0, 0, 0, 0.16);
+}
+
+.pot-width {
+  background: linear-gradient(180deg, #8fb8a1, #5c8e73);
+  box-shadow: 0 6px 0 #3f6b51, 0 14px 26px rgba(0, 0, 0, 0.16);
+}
+
+.pot-width:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #3f6b51, 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+.pot-fire {
+  background: linear-gradient(180deg, #ff9a5c, #e35d1c);
+  box-shadow: 0 6px 0 #b3400d, 0 14px 26px rgba(0, 0, 0, 0.2);
+}
+
+.pot-fire:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b3400d, 0 8px 16px rgba(0, 0, 0, 0.16);
+}
+
+#pot-howto {
+  display: block;
+  margin: 12px auto 0;
+  min-height: 44px;
+  padding: 8px 26px;
+  border: 2px solid #cbb8a3;
+  border-radius: 14px;
+  background: #fff8ef;
+  color: #6d4c41;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.how-to {
+  width: 100%;
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 14px 20px;
+  background: #fffdf9;
+  border-radius: 18px;
+  border: 1px solid #ead9c3;
+  color: #5d4037;
+  font-family: "Nunito", sans-serif;
+}
+
+.how-to h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.how-to ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.how-to.hidden {
+  display: none;
+}
+
+/* modal tweaks inside pottery */
+#modal .modal-card {
+  border-radius: 22px;
+  border: 3px solid #c68b59;
+}
+
+@media (max-width: 680px) {
+  .pot-controls {
+    gap: 8px;
+  }
+  .pot-controls .btn {
+    min-width: 0;
+    font-size: 15px;
+  }
+  .pot-raise {
+    flex-basis: 100%;
+  }
+}

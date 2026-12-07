@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kickball — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/kickball/">
+<meta name="description" content="Time your kick as the ball rolls in, aim between the fielders and score runs — deep gaps can clear the bases!">
+<meta property="og:title" content="Kickball — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Time your kick as the ball rolls in, aim between the fielders and score runs — deep gaps can clear the bases!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/kickball/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">⚽ Kickball</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Kick: <b id="stat-kick">1</b>/8</span>
+      <span class="stat">Runs: <b id="stat-runs">0</b></span>
+      <span class="stat">Aim: <b id="stat-aim">Center</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="kick-area">
+      <div class="kick-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+
+      <p class="hint" id="hint">Kick when the ball reaches home plate — hold ← or → to aim between the fielders!</p>
+      <div class="kick-controls">
+        <button class="btn aim-btn" id="aim-left" type="button">⬅️ Aim</button>
+        <button class="btn kick-btn" id="kick-btn">⚽ KICK!</button>
+        <button class="btn aim-btn" id="aim-right" type="button">Aim ➡️</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to kick?</h2>
+        <p id="modal-text">Time your kick as the ball rolls in and place it between the fielders!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Hold ← or → (or use the aim arrows) to pick a <b>direction</b> before you kick.</li>
+        <li>Tap <b>KICK!</b> (or Space) when the ball reaches <b>home plate</b> — perfect timing means a deeper hit.</li>
+        <li>Land <b>between the fielders</b> to score runs. A fielder catching it is an out.</li>
+        <li>You get <b>eight kicks</b>. Deep shots past everyone can score 4 runs!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/pottery/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

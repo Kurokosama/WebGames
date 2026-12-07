@@ -1,0 +1,102 @@
+/* Kickball — page-specific styles. */
+body.kickball-page {
+  background: radial-gradient(circle at 50% 0%, #1d5c34 0%, #143f25 60%, #0b2416 100%);
+}
+
+.kick-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.kick-frame {
+  width: 900px;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  background: #1a4a2d;
+}
+
+.kick-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kick-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 900px;
+  max-width: 100%;
+}
+
+.kick-controls .kick-btn {
+  flex: 1;
+}
+
+.aim-btn {
+  min-width: 96px;
+  min-height: 56px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #7bdff2, #3aa9c9);
+  color: #08323f;
+  font-family: "Nunito", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #217d95, 0 16px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.aim-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #217d95, 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.kick-btn {
+  max-width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffd166, #f2a01c);
+  color: #40260a;
+  font-family: "Nunito", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #b06e0a, 0 16px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
+}
+
+.kick-btn:hover {
+  filter: brightness(1.05);
+}
+
+.kick-btn:active,
+.kick-btn.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b06e0a, 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 680px) {
+  .kick-controls {
+    gap: 8px;
+  }
+  .aim-btn {
+    min-width: 64px;
+    font-size: 13px;
+  }
+  .kick-frame {
+    border-radius: 14px;
+  }
+  .kick-btn {
+    min-height: 54px;
+    font-size: 18px;
+  }
+}
