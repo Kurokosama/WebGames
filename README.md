@@ -1,17 +1,17 @@
 # 🎮 Kids Game Land
 
-A little collection of **193 browser games** — 189 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **195 browser games** — 191 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-193-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-195-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 180 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 190 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -220,6 +220,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 191 | ⌨️ Typing Speed | Educational | `games/typing-speed` | Type the falling words before they hit the danger floor! |
 | 192 | 🫧 Bubble Bobble | Arcade | `games/bubble-bobble` | Trap the bouncy monsters in bubbles and pop them before they escape! |
 | 193 | 🛡️ Missile Defense | Arcade | `games/missile-defense` | Click the sky to launch interceptors and save the city from incoming missiles! |
+| 194 | ⛷️ SkiFree | Sports | `games/ski-free` | Schuss down the slopes, thread the gates and outrun the yeti! |
+| 195 | ⛳ Golf Solitaire | Cards | `games/golf-solitaire` | Play cards one rank above or below the pile and clear every column! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -285,7 +287,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 193 games
+├── index.html        # The lobby — lists all 195 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

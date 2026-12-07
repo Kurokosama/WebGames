@@ -1351,6 +1351,59 @@ test('missile defense intercepts missiles and protects the city', () => {
   assert.equal(run(context, 'state.cfg.speed'), 180);
 });
 
+
+test('ski free steers, threads gates, crashes and escapes the yeti', () => {
+  const { context } = makeHarness('ski-free');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.lives'), 3);
+  const mid = run(context, 'state.x');
+  run(context, 'state.keys.right = true; update(0.2); state.keys.right = false;');
+  assert.ok(run(context, 'state.yeti === null'));
+  assert.ok(run(context, 'state.x > ' + mid));
+  assert.equal(run(context, 'state.gates'), 0);
+  run(context, "state.yeti = null; state.crashT = 0; state.invuln = 0; state.objects = [{ type: 'gate', x: state.x, y: PLAYER_Y - 5, gap: 140, passed: false }]; update(0.02);");
+  assert.equal(run(context, 'state.gates'), 1);
+  run(context, "state.crashT = 0; state.invuln = 0; state.objects = [{ type: 'tree', x: state.x, y: PLAYER_Y + 1, r: 26, scale: 1, seed: 1 }]; state.yeti = null; update(0.02);");
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.ok(run(context, 'state.crashT') > 0);
+  run(context, 'state.invuln = 0; state.crashT = 0; state.scroll = state.nextYetiAt * 10 + 10; state.yeti = null; update(0.02);');
+  assert.ok(run(context, 'state.yeti && state.yeti.active'));
+  run(context, "state.lives = 1; state.crashT = 0; state.invuln = 0; state.scroll = 4995; state.yeti = null; state.objects = [{ type: 'rock', x: state.x, y: PLAYER_Y + 1, r: 16, scale: 1, seed: 1 }]; update(0.02);");
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.ok(run(context, 'Number(localStorage.getItem("best-ski-free"))') >= 500);
+  run(context, "init('hard')");
+  assert.equal(run(context, 'state.cfg.speed'), 262);
+});
+
+test('golf solitaire deals, plays adjacent ranks, re-deals and wins holes', () => {
+  const { context } = makeHarness('golf-solitaire');
+  assert.equal(run(context, 'state.phase'), 'playing');
+  assert.equal(run(context, 'state.columns.length'), 7);
+  assert.equal(run(context, 'state.columns.every(c => c.length === 5)'), true);
+  assert.equal(run(context, 'state.stock.length'), 17);
+  assert.equal(run(context, 'state.redeals'), 2);
+  run(context, 'state.waste = [{ rank: 5, suit: 0 }];');
+  assert.equal(run(context, "canPlay({ rank: 6, suit: 1 })"), true);
+  assert.equal(run(context, "canPlay({ rank: 4, suit: 2 })"), true);
+  assert.equal(run(context, "canPlay({ rank: 9, suit: 1 })"), false);
+  run(context, 'state.score = 0; state.columns = [[{ rank: 8, suit: 0 }], [], [], [], [], [], [{ rank: 6, suit: 1 }]]; playColumn(6);');
+  assert.equal(run(context, 'state.score'), 10);
+  assert.equal(run(context, 'state.waste.length'), 2);
+  run(context, 'state.columns[0] = [{ rank: 9, suit: 0 }]; playColumn(0);');
+  assert.equal(run(context, 'state.score'), 10);
+  run(context, 'state.stock = []; state.redeals = 1; state.waste = [{ rank: 4, suit: 0 }, { rank: 5, suit: 1 }]; drawCard();');
+  assert.equal(run(context, 'state.redeals'), 0);
+  assert.equal(run(context, 'state.stock.length'), 1);
+  assert.equal(run(context, 'state.waste.length'), 1);
+  run(context, "state.phase = 'playing'; state.stock = []; state.redeals = 0; state.waste = [{ rank: 9, suit: 0 }]; state.columns = [[{ rank: 2, suit: 1 }], [], [], [], [], [], []]; drawCard();");
+  assert.equal(run(context, 'state.phase'), 'over');
+  run(context, "init('medium'); state.stock = []; state.redeals = 0; state.waste = [{ rank: 5, suit: 0 }]; state.columns = [[], [], [], [], [], [], [{ rank: 6, suit: 1 }]]; playColumn(6);");
+  assert.equal(run(context, 'state.phase'), 'won');
+  assert.ok(run(context, 'state.score') >= 110);
+  run(context, "init('hard')");
+  assert.equal(run(context, 'state.redeals'), 0);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
