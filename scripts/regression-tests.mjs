@@ -1150,6 +1150,78 @@ test('burger time drops ingredients onto the plate and squashes chefs', () => {
   assert.equal(run(context, 'state.status'), 'playing');
 });
 
+
+test('lode runner collects gold, digs traps and clears the level', () => {
+  const { context } = makeHarness('lode-runner');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.lives'), 3);
+  assert.equal(run(context, 'state.grid.length'), 15);
+  assert.equal(run(context, 'state.golds.length'), 9);
+  assert.equal(run(context, 'state.guards.length'), 2);
+  assert.equal(run(context, 'supported(state.player.r, state.player.c)'), true);
+  run(context, `(function(){
+    var p = state.player;
+    for (var r = 2; r < 14; r++) {
+      for (var c = 2; c < 18; c++) {
+        if (state.grid[r][c] === 0 && state.grid[r + 1][c] === 1 && state.grid[r + 1][c - 1] === 1) {
+          p.r = r; p.c = c; p.spawn = { r: r, c: c };
+          dig(-1);
+          return;
+        }
+      }
+    }
+  })()`);
+  assert.equal(run(context, 'state.holes.length'), 1);
+  assert.equal(run(context, 'state.grid[state.holes[0].r][state.holes[0].c]'), 4);
+  run(context, 'update(5)');
+  assert.equal(run(context, 'state.holes.length'), 0);
+  run(context, `state.golds.forEach(function(g){ g.taken = false; });
+    var g = state.golds[0];
+    state.player.r = g.r; state.player.c = g.c;
+    state.player.spawn = { r: g.r, c: g.c };
+    collectGold();`);
+  assert.equal(run(context, 'state.score'), 100);
+  assert.equal(run(context, 'state.golds[0].taken'), true);
+  run(context, `state.golds.forEach(function(g, i){ g.taken = i !== state.golds.length - 1; });
+    var g = state.golds[state.golds.length - 1];
+    state.player.r = g.r; state.player.c = g.c;
+    collectGold();`);
+  assert.equal(run(context, 'state.status'), 'cleared');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.guards.length'), 3);
+  assert.equal(run(context, 'state.golds.length'), 11);
+});
+
+test('paperboy delivers papers, crashes and finishes a route', () => {
+  const { context } = makeHarness('paperboy');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.homes.length'), 8);
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, 'throwPaper()');
+  assert.equal(run(context, 'state.papers.length'), 1);
+  assert.equal(run(context, 'state.throwTimer > 0'), true);
+  run(context, `(function(){
+    var h = state.homes[0];
+    var x = h.worldX - state.scroll;
+    state.papers = [{ x: x + h.w / 2, y: 300, vx: 0, vy: 0, spin: 0, angle: 0, dead: false }];
+    checkThrowHits(state.papers[0]);
+  })()`);
+  assert.equal(run(context, 'state.homes[0].delivered'), true);
+  assert.equal(run(context, 'state.delivered'), 1);
+  assert.equal(run(context, 'state.score >= 100'), true);
+  run(context, `state.invuln = 0;
+    state.obstacles = [{ worldX: state.scroll + PLAYER_X + 6, y: BIKE_Y, type: 'bin', hit: false }];
+    update(0.05);`);
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.invuln > 0'), true);
+  run(context, `state.delivered = 6; state.scroll = state.routeEnd + 10; update(0.02);`);
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'state.score >= 300'), true);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.required'), 7);
+  assert.equal(run(context, 'speedNow()'), 124);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

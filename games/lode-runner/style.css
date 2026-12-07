@@ -1,0 +1,102 @@
+/* Lode Runner — Kids Game Land game styles */
+.game-page .lode-runner-stage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg,#e8f0d8,#cfe0b8);
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(51, 80, 94, 0.18);
+}
+
+.lode-runner-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #0f0c22;
+  touch-action: none;
+}
+
+.game-message {
+  margin: 8px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #5b7a2e;
+}
+
+.lode-runner-pads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.lode-runner-pads button {
+  min-width: 96px;
+  height: 56px;
+  padding: 0 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #5b7a2e, rgba(0, 0, 0, 0.25));
+  background-blend-mode: multiply;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 9px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.lode-runner-pads button:hover { transform: translateY(-2px); }
+.lode-runner-pads button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.lode-runner-pads button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+.lode-runner-stage .game-board {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: transparent;
+}
+
+@media (max-width: 680px) {
+  .game-message { font-size: 0.95rem; }
+  .lode-runner-pads button { min-width: 78px; height: 52px; font-size: 1.1rem; }
+}
+
+/* Controls layout: 3x2 pad grid */
+.game-page .game-area { flex-direction: column; align-items: center; }
+.game-page .lode-pads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 430px);
+  margin: 14px auto 0;
+}
+.lode-pads button {
+  height: 58px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #6d8f3a, #4f6a24);
+  color: #fff8e6;
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #38491a, 0 9px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  touch-action: manipulation;
+}
+.lode-pads button:hover { transform: translateY(-2px); }
+.lode-pads button:active { transform: translateY(3px); box-shadow: 0 2px 0 #38491a; }
+.lode-pads button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+.lode-pads #dig-left, .lode-pads #dig-right { background: linear-gradient(180deg, #c08a3f, #9a6a25); box-shadow: 0 5px 0 #6b4a16, 0 9px 16px rgba(0,0,0,0.18); }
+@media (max-width: 680px) {
+  .lode-pads button { height: 52px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lode-pads button { transition: none; }
+}
