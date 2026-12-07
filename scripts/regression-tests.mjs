@@ -422,6 +422,45 @@ test('word ladder rejects words that differ by more than one letter', () => {
   assert.equal(run(context, 'state.moves'), 0);
 });
 
+test('kaboom catches bombs, breaks buckets and saves the best score', () => {
+  const { context } = makeHarness('kaboom');
+  assert.equal(run(context, "state.status"), 'playing');
+  assert.equal(run(context, 'state.buckets'), 3);
+  run(context, 'dropBomb()');
+  assert.equal(run(context, 'state.bombs.length'), 1);
+  run(context, 'state.bombs = [{x: state.playerX + 40, y: 440, rot: 0, vy: 0}]; update(0.05)');
+  assert.equal(run(context, 'state.score'), 10);
+  assert.equal(run(context, 'state.bombs.length'), 0);
+  run(context, 'state.bombs = [{x: 5, y: 440, rot: 0, vy: 0}]; update(0.05)');
+  assert.equal(run(context, 'state.buckets'), 2);
+  run(context, 'state.bombs = [{x: 5, y: 440, rot: 0, vy: 0}]; update(0.05)');
+  run(context, 'state.bombs = [{x: 5, y: 440, rot: 0, vy: 0}]; update(0.05)');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'state.best'), 10);
+  assert.equal(run(context, "localStorage.getItem('best-kaboom')"), '10');
+  run(context, 'init("medium"); for (let i = 0; i < 10; i++) catchBomb({x: 100, y: 400})');
+  assert.equal(run(context, 'state.level'), 2);
+});
+
+test('skyscrapers builds Latin skylines and accepts its own solution', () => {
+  const { context } = makeHarness('skyscrapers');
+  assert.equal(run(context, 'state.size'), 5);
+  assert.equal(run(context, 'state.grid.length'), 5);
+  for (let i = 0; i < 5; i++) {
+    assert.ok(run(context, 'state.clues.left[' + i + ']') >= 1);
+    assert.ok(run(context, 'state.clues.top[' + i + ']') <= 5);
+  }
+  run(context, 'state.seconds = 14.5; state.grid = state.solution.map((row) => row.slice())');
+  assert.equal(run(context, 'checkSolution(true)'), true);
+  assert.equal(run(context, 'state.status'), 'won');
+  const best = JSON.parse(run(context, "localStorage.getItem('best-skyscrapers')"));
+  assert.equal(best.medium, 14.5);
+  run(context, 'newPuzzle("medium"); state.grid = state.grid.map((row) => row.map(() => 1))');
+  assert.equal(run(context, 'checkSolution(true)'), false);
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.ok(run(context, 'Object.keys(state.badCells).length') > 0);
+});
+
 test('every page ships exactly one title, description and canonical', () => {
   const pages = ['index.html', 'retro-games.html'];
   for (const dir of readdirSync(join(root, 'games'), { withFileTypes: true })) {

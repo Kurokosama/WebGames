@@ -1,0 +1,58 @@
+/* Kaboom! — Mad Bomber arcade */
+.game-page .kab-stage {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 0%, #2d2350 0%, #17122e 70%);
+  border: 3px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 16px 38px rgba(15, 10, 40, 0.45), inset 0 0 40px rgba(255, 209, 102, 0.06);
+}
+
+.kab-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #17122e;
+  touch-action: none;
+}
+
+.kab-message {
+  margin: 10px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: var(--cream);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.kab-pads {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.kab-pad {
+  width: 92px;
+  height: 58px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--sky), #3a77a4);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #2b5b7e, 0 10px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.kab-pad:hover { transform: translateY(-2px); }
+.kab-pad:active { transform: translateY(4px); box-shadow: 0 2px 0 #2b5b7e; }
+.kab-pad:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+@media (max-width: 680px) {
+  .kab-pad { width: 120px; height: 64px; }
+  .kab-message { font-size: 0.95rem; }
+}

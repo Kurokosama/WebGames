@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏙️ Skyscrapers · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/skyscrapers/">
+<meta name="description" content="Fill the skyline so every row and column shows the right view.">
+<meta property="og:title" content="🏙️ Skyscrapers · Kids Game Land">
+<meta property="og:description" content="Fill the skyline so every row and column shows the right view.">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/skyscrapers/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏙️ Skyscrapers</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Time: <b id="time">0.0s</b></div>
+    <div class="stat">Filled: <b id="filled">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="sky-wrap">
+      <div class="sky-board" id="board" role="grid" aria-label="Skyscrapers number board"></div>
+      <div class="sky-pad" id="pad" role="group" aria-label="Number pad"></div>
+      <p class="sky-message" id="message" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🏙️ How to play: each row and column is one street of buildings of heights 1 to N — never two the same height in a street. The numbers around the edge tell you how many skyscrapers you can see from that side: a taller building hides everything behind it. Tap a square, then tap a number (or use your keyboard), and finish the skyline to win. The fastest solve is your best.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
