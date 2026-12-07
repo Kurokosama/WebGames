@@ -1953,6 +1953,65 @@ test('hurdles builds speed, jumps and finishes with a saved score', () => {
   assert.equal(run(context, 'state.hurdles.length'), 6);
 });
 
+
+test('fish tank spawns hungry fish, feeds them and clears rounds', () => {
+  const { context } = makeHarness('fish-tank');
+  assert.equal(run(context, 'state.status'), 'running');
+  assert.equal(run(context, 'state.fish.length'), 3);
+  assert.equal(run(context, 'state.mealsTotal'), 6);
+  run(context, 'state.lastDrop = -1000000; dropPellet(400, 300)');
+  assert.equal(run(context, 'state.pellets.length'), 1);
+  run(context, 'eatPellet(state.fish[0], state.pellets[0])');
+  assert.equal(run(context, 'state.score'), 50);
+  assert.equal(run(context, 'state.mealsDone'), 1);
+  run(context, 'state.fish[0].mealsLeft = 1; state.lastDrop = -1000000; dropPellet(300, 260)');
+  run(context, 'eatPellet(state.fish[0], state.pellets[0])');
+  assert.equal(run(context, 'state.score'), 200);
+  run(context, 'state.fish[0].mealsLeft = 1; state.mealsDone = state.mealsTotal - 1; state.lastDrop = -1000000; dropPellet(350, 300)');
+  run(context, 'eatPellet(state.fish[0], state.pellets[0])');
+  assert.equal(run(context, 'state.status'), 'roundClear');
+  assert.ok(run(context, 'state.score') >= 500);
+  run(context, 'finish()');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.ok(Number(run(context, 'localStorage.getItem("best-fish-tank")')) > 0);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.fish.length'), 4);
+  assert.equal(run(context, 'state.mealsTotal'), 12);
+  assert.equal(run(context, 'state.timeLeft'), 50);
+});
+
+test('word scramble fills letters, hints and saves the best score', () => {
+  const { context } = makeHarness('word-scramble');
+  assert.equal(run(context, 'state.status'), 'running');
+  assert.ok(run(context, 'state.word.w.length') >= 4);
+  const fill = `(function () {
+    var used = [];
+    for (var i = 0; i < state.word.w.length; i++) {
+      var tile = state.tiles.filter(function (t) { return used.indexOf(t) === -1 && t.ch === state.word.w[i]; })[0];
+      if (!tile) return 'missing';
+      used.push(tile);
+      clickTile(tile);
+    }
+    return state.status;
+  })()`;
+  assert.equal(run(context, fill), 'between');
+  assert.ok(run(context, 'state.score') >= 100);
+  assert.equal(run(context, 'state.wordsDone'), 1);
+  run(context, 'state.status = \'running\'; newWord()');
+  run(context, 'hint()');
+  assert.ok(run(context, 'state.timeLeft') < run(context, 'state.cfg.timer'));
+  assert.equal(run(context, 'state.hinted'), true);
+  run(context, 'state.answer = []; judge()');
+  assert.equal(run(context, 'state.streak'), 0);
+  assert.ok(run(context, 'state.timeLeft') < run(context, 'state.cfg.timer'));
+  run(context, 'state.timeLeft = 0.05');
+  run(context, 'update(0.2)');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.ok(Number(run(context, 'localStorage.getItem("best-word-scramble")')) > 0);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.timer'), 55);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

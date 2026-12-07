@@ -1,0 +1,19 @@
+.fish-area { max-width: 900px; margin: 12px auto 0; }
+.fish-frame {
+  border-radius: 22px; overflow: hidden;
+  box-shadow: 0 16px 40px rgba(18,86,150,.22), inset 0 0 0 6px #fff;
+  border: 4px solid #a9d9ff;
+  background: #bfeaff;
+}
+#game-canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.fish-hint {
+  margin: 10px 0 0; padding: 10px 14px; text-align: center;
+  font-weight: 700; color: #0b6fb8; background: #fff;
+  border-radius: 12px; border: 1px solid #bfe3ff;
+}
+.fish-area .start-btn { font-size: 1.05rem; padding: 10px 26px; }
+@media (max-width: 720px) {
+  .fish-frame { border-width: 3px; border-radius: 16px; }
+  .status-bar { flex-wrap: wrap; gap: 6px; }
+  .stat { font-size: .82rem; padding: 5px 8px; }
+}

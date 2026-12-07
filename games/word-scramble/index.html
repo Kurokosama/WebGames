@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="style.css">
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/word-scramble/">
-<meta name="description" content="Unscramble the letters and build the word!">
+<meta name="description" content="Unscramble letters with emoji clues — hints, shuffles and a race against the clock!">
 <meta property="og:title" content="Word Scramble · Kids Game Land">
-<meta property="og:description" content="Unscramble the letters and build the word!">
+<meta property="og:description" content="Unscramble letters with emoji clues — hints, shuffles and a race against the clock!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/word-scramble/">
 <!--/seo:games-->
 </head>
@@ -30,28 +30,36 @@
 
 <main class="game-main">
   <div class="status-bar">
-    <div class="stat">Words: <b id="score">0</b></div>
-    <div class="stat">Round: <b id="progress">1/10</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Words: <b id="words">0</b></div>
+    <div class="stat">Streak: <b id="streak">0</b></div>
+    <div class="stat">Time: <b id="time">75s</b></div>
+    <div class="stat">Best: <b id="best">0</b></div>
   </div>
 
-  <div class="word-progress" id="dots"></div>
+  <div class="scramble-area">
+    <div class="clue-card">
+      <div class="clue-emoji" id="clue-emoji">🐸</div>
+      <p class="clue-length" id="clue-length">Guess the 4-letter word</p>
+    </div>
 
-  <div class="answer-row" id="answer"></div>
+    <div class="answer-slots" id="answer" aria-label="Your answer"></div>
+    <div class="tiles" id="scramble" aria-label="Scrambled letters"></div>
+    <p class="feedback" id="feedback">&nbsp;</p>
 
-  <div class="letter-row" id="letters"></div>
-
-  <div class="actions">
-    <button class="btn reset-letter-btn" id="clear-btn">🧹 Clear</button>
+    <div class="scramble-controls">
+      <button class="btn" id="hint-btn">💡 Hint (-5s)</button>
+      <button class="btn" id="shuffle-btn">🔀 Shuffle</button>
+      <button class="btn" id="clear-btn">↩️ Clear</button>
+    </div>
   </div>
 
-  <div class="feedback" id="feedback">Click the letters to build the word!</div>
-
-  <p class="how-to-play">💡 How to play: The letters are all mixed up! Click the letter tiles to spell the word correctly.</p>
+  <p class="how-to-play">💡 How to play: click the scrambled letters in the right order to spell the hidden word. Every correct word earns points and a streak bonus — wrong order costs 5 seconds. Beat the clock to score as many words as you can!</p>
 </main>
 
 <div class="modal hidden" id="modal">
   <div class="modal-box">
-    <h2 id="modal-title">🎉 Round Complete!</h2>
+    <h2 id="modal-title">🏆 Word Whiz!</h2>
     <p id="modal-text"></p>
     <button class="btn play-btn" id="modal-btn">Play Again</button>
   </div>
