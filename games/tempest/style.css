@@ -1,0 +1,127 @@
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+/* Tempest — Kids Game Land game styles */
+.game-page .tempest-stage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg,#0a0b22,#140b2e);
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(51, 80, 94, 0.18);
+}
+
+.tempest-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #0f0c22;
+  touch-action: none;
+}
+
+.game-message {
+  margin: 8px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #7cf6d8;
+}
+
+.tempest-pads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.tempest-pads button {
+  min-width: 96px;
+  height: 56px;
+  padding: 0 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #7cf6d8, rgba(0, 0, 0, 0.25));
+  background-blend-mode: multiply;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 9px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tempest-pads button:hover { transform: translateY(-2px); }
+.tempest-pads button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.tempest-pads button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+.tempest-stage .game-board {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: transparent;
+}
+
+@media (max-width: 680px) {
+  .game-message { font-size: 0.95rem; }
+  .tempest-pads button { min-width: 78px; height: 52px; font-size: 1.1rem; }
+}
+
+
+.tempest-pads {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 0 2px;
+}
+
+.game-page .tempest-pad {
+  width: 92px;
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #eafcff, #bdefff);
+  box-shadow: 0 5px 0 #5bbfd8, 0 9px 16px rgba(10, 40, 60, 0.28);
+  color: #063a4d;
+  font-size: 1.35rem;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-page .tempest-pad:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #5bbfd8;
+}
+
+.game-page .tempest-pad.fire {
+  width: 112px;
+  background: linear-gradient(180deg, #fff3d6, #ffd166);
+  box-shadow: 0 5px 0 #c8911f, 0 9px 16px rgba(60, 36, 0, 0.28);
+  color: #5b3a00;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 680px) {
+  .game-page .tempest-pad {
+    width: 78px;
+    height: 46px;
+    font-size: 1.15rem;
+  }
+
+  .game-page .tempest-pad.fire {
+    width: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-page .tempest-pad {
+    transition: none;
+  }
+}

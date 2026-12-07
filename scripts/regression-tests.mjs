@@ -1404,6 +1404,56 @@ test('golf solitaire deals, plays adjacent ranks, re-deals and wins holes', () =
   assert.equal(run(context, 'state.redeals'), 0);
 });
 
+
+test('tempest rides the rim, blasts flippers and clears waves', () => {
+  const { context } = makeHarness('tempest');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.enemies.length'), 8);
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, 'state.keys.right = true; update(0.25); state.keys.right = false;');
+  assert.ok(run(context, 'state.player.pos') > 0.4);
+  run(context, 'state.cooldown = 0; fire();');
+  assert.equal(run(context, 'state.bullets.length'), 1);
+  run(context, 'state.spikes = []; state.bullets = [{ angle: angleOf(0), r: 155 }]; state.enemies = [{ lane: 0, x: 150, speed: 0, type: "flipper", hp: 1, angle: laneAngle(0), phase: 0 }]; update(0.02);');
+  assert.equal(run(context, 'state.enemies.filter(e => !e.dead).length'), 0);
+  assert.ok(run(context, 'state.score') >= 100);
+  run(context, 'init("medium"); state.invuln = 0; state.enemies = [{ lane: 0, x: 206, speed: 0, type: "flipper", hp: 1, angle: laneAngle(0), phase: 0 }]; update(0.02);');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'state.invuln = 0; state.spikes = [{ lane: 0, angle: laneAngle(0), hp: 1, alive: true }]; state.enemies = []; update(0.02);');
+  assert.equal(run(context, 'state.lives'), 1);
+  run(context, 'init("medium"); state.enemies = []; state.spikes = []; state.waveClearT = 0; update(0.02);');
+  assert.ok(run(context, 'state.waveClearT') > 0);
+  for (let i = 0; i < 20; i++) run(context, 'update(0.1);');
+  assert.equal(run(context, 'state.wave'), 2);
+  run(context, 'state.lives = 1; state.invuln = 0; state.enemies = [{ lane: 0, x: 206, speed: 0, type: "flipper", hp: 1, angle: laneAngle(0), phase: 0 }]; update(0.02);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.ok(run(context, 'localStorage.getItem("best-tempest")') !== null);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.enemySpeed'), 74);
+});
+
+test('home run derby reads pitches, swings and scores homers', () => {
+  const { context } = makeHarness('home-run-derby');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.attempts'), 0);
+  run(context, 'nextPitch();');
+  assert.equal(run(context, 'state.pitch.active'), true);
+  assert.ok(Math.abs(run(context, 'state.wind')) <= 1.0001);
+  run(context, 'state.cfg.fence = 250; state.pitch.x = PLATE_X + 22; swing();');
+  assert.equal(run(context, 'state.attempts'), 1);
+  assert.equal(run(context, 'state.homers'), 1);
+  assert.equal(run(context, 'state.result.good'), true);
+  assert.ok(run(context, 'localStorage.getItem("best-home-run-derby")') !== null);
+  run(context, 'state.attempts = 2; state.result = null; state.pitch = { active: true, x: PLATE_X - 44, y: 336, vx: -470, vy: 0, swung: false }; update(0.02);');
+  assert.equal(run(context, 'state.attempts'), 3);
+  assert.equal(run(context, 'state.result.text'), 'Strike!');
+  run(context, 'state.attempts = 10; state.status = "playing"; nextAttempt();');
+  assert.equal(run(context, 'state.status'), 'over');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.fence'), 430);
+  assert.equal(run(context, 'state.cfg.pitchSpeed'), 545);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
