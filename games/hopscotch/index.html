@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hopscotch — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Hopscotch — Family-Friendly Playground Game" />
+  <meta property="og:description" content="Hop tile to tile and time your press as the chalk ring closes — clean hops build combos!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦶</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/hopscotch/">
+<meta name="description" content="Time your hops as the chalk ring closes onto each tile — perfect hops build huge combos!">
+<meta property="og:title" content="Hopscotch — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Time your hops as the chalk ring closes onto each tile — perfect hops build huge combos!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/hopscotch/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🦶 Hopscotch</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Hops: <b id="stat-hops">0/10</b></span>
+      <span class="stat">Combo: <b id="stat-combo">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="hop-area">
+      <div class="hop-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Press when the chalk ring closes onto the tile — clean hops build combos!</p>
+      <button class="btn hop-btn" id="hop-btn">Hop! 🦶</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to hop?</h2>
+        <p id="modal-text">Time your presses as the chalk ring closes in on each tile!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Hop along the chalk numbers 1–10. A chalk ring shrinks toward each tile as the hop timer runs.</li>
+        <li>Press the button (or the <b>Space</b> bar) when the ring sits right on the tile — the closer to the chalk line, the better.</li>
+        <li>A <b>perfect hop</b> earns 200 points and a clean hop 100. Consecutive clean hops build a combo bonus.</li>
+        <li>Press too early or miss the ring and you wobble — three wobbles end the run. Difficulty makes the ring close faster.</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/cornhole/" style="display:none">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

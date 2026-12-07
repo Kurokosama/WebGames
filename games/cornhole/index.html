@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cornhole — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Cornhole — Family-Friendly Bean Bag Toss" />
+  <meta property="og:description" content="Drag and release to toss bean bags at the board — land in the hole for 3 points, on the board for 1!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫘</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/cornhole/">
+<meta name="description" content="Drag and release bean bags toward the board — sink the hole for 3 points, land on the board for 1!">
+<meta property="og:title" content="Cornhole — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Drag and release bean bags toward the board — sink the hole for 3 points, land on the board for 1!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/cornhole/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🫘 Cornhole</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Bags: <b id="stat-bags">8/8</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="corn-area">
+      <div class="corn-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Drag from the bag and release to toss — the crosshair shows where it lands!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to toss?</h2>
+        <p id="modal-text">Drag toward the board and release. Hole = 3 points, board = 1 point!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>You have <b>8 bean bags</b>. Press and drag anywhere on the canvas, then release to toss.</li>
+        <li>The crosshair previews where the bag will land — green crosshair sits over the hole, yellow is safe board.</li>
+        <li>Land in the hole for <b>3 points</b>, anywhere else on the board for <b>1 point</b>, off the board for none.</li>
+        <li>Harder difficulties shrink the board and the hole, so line up carefully before you release!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/hopscotch/" style="display:none">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

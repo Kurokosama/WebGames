@@ -3334,6 +3334,96 @@ test('cup stacking: perfect centre, shrinking zone, miss penalty and pyramid win
   assert.ok(cs('return S.markerT;') > medium);
 });
 
+test('hopscotch: intro start, perfect hops, wobble limit and hero finish', () => {
+  const { context } = makeHarness('hopscotch');
+  const hs = (expr) => run(context, '(function(){var S=window.__hop.state;var G=window.__hop;' + expr + '})()');
+  assert.equal(hs('return S.phase;'), 'intro');
+  assert.equal(hs('return S.tileIdx;'), 0);
+  assert.equal(hs('return S.misses;'), 0);
+  assert.equal(hs('return G.press();'), true);
+  assert.equal(hs('return S.phase;'), 'hop');
+
+  function hop() {
+    return hs('S.ringT = 0.5556; G.press(); for (var k=0;k<15;k++) G.update(0.05); return null;');
+  }
+  hop();
+  assert.equal(hs('return S.tileIdx;'), 1);
+  assert.equal(hs('return S.perfects;'), 1);
+  assert.equal(hs('return S.score;'), 210);
+  hop();
+  assert.equal(hs('return S.tileIdx;'), 2);
+  assert.equal(hs('return S.score;'), 430);
+
+  // Early and late presses each wobble; three wobbles ends the run.
+  hs('G.newGame("easy"); G.press(); return null;');
+  assert.equal(hs('S.ringT = 0.02; return G.press();'), false);
+  assert.equal(hs('return S.misses;'), 1);
+  assert.ok(hs('return S.msg;').indexOf('early') >= 0);
+  hs('for (var k=0;k<15;k++) G.update(0.05); return null;');
+  hs('S.ringT = 0.99; G.update(0.05); G.update(0.05); return null;');
+  assert.equal(hs('return S.misses;'), 2);
+  assert.ok(hs('return S.msg;').indexOf('late') >= 0);
+  hs('for (var k=0;k<15;k++) G.update(0.05); return null;');
+  hs('S.ringT = 0.02; G.press(); return null;');
+  assert.equal(hs('return S.phase;'), 'over');
+  assert.ok(hs('return S.modal.title;').indexOf('wobbles') >= 0);
+
+  // Ten perfect hops finish with the top title and persist the best.
+  hs('G.newGame("easy"); G.press(); return null;');
+  for (let i = 0; i < 10; i++) hop();
+  assert.equal(hs('return S.phase;'), 'over');
+  assert.ok(hs('return S.modal.title;').indexOf('Hopscotch Hero') >= 0);
+  assert.equal(hs('return S.result.score;'), 2550);
+  assert.equal(run(context, 'localStorage.getItem("best-hopscotch")'), '2550');
+
+  // Hard difficulty multiplies the final score.
+  hs('G.newGame("hard"); G.press(); return null;');
+  for (let i = 0; i < 10; i++) hop();
+  assert.equal(hs('return S.result.score;'), 3315);
+});
+
+test('cornhole: drag throw, hole and board scoring, champion finish', () => {
+  const { context } = makeHarness('cornhole');
+  const cn = (expr) => run(context, '(function(){var S=window.__corn.state;var G=window.__corn;var B=window.__corn.BOARD;' + expr + '})()');
+  assert.equal(cn('return S.phase;'), 'aim');
+  assert.equal(cn('return S.bagsLeft;'), 8);
+  assert.equal(cn('return S.score;'), 0);
+  assert.equal(cn('return S.holes;'), 0);
+
+  // Hole = 3, board = 1, off the board = 0.
+  assert.equal(cn('return G.scoreLanding(652, 250);'), 3);
+  assert.equal(cn('return G.scoreLanding(B.cx + 120*Math.cos(B.rot), B.cy + 120*Math.sin(B.rot));'), 1);
+  assert.equal(cn('return G.scoreLanding(120, 120);'), 0);
+
+  // A real drag/throttle throws the bag and lands it in the hole.
+  assert.equal(cn('return G.startDrag(652, 250);'), true);
+  assert.equal(cn('return S.drag.active;'), true);
+  assert.equal(cn('return G.endDrag();'), true);
+  assert.equal(cn('return S.phase;'), 'fly');
+  assert.equal(cn('return S.bagsLeft;'), 7);
+  cn('for (var k=0;k<20;k++) G.update(0.05); return null;');
+  assert.equal(cn('return S.phase;'), 'result');
+  assert.equal(cn('return S.score;'), 3);
+  assert.equal(cn('return S.holes;'), 1);
+  cn('for (var k=0;k<20;k++) G.update(0.05); return null;');
+  assert.equal(cn('return S.phase;'), 'aim');
+
+  // Tiny drags from the bag itself do not throw.
+  cn('G.newGame("easy"); G.startDrag(window.__corn.BAG_START.x + 10, window.__corn.BAG_START.y); return G.endDrag();');
+  assert.equal(cn('return S.bagsLeft;'), 8);
+
+  // Eight hole shots win the champion modal and store the best.
+  cn('G.newGame("easy"); for (var i=0;i<8;i++){ G.throwBag(652,250); for (var k=0;k<20;k++) G.update(0.05); for (var j=0;j<20;j++) G.update(0.05); } return null;');
+  assert.equal(cn('return S.phase;'), 'over');
+  assert.equal(cn('return S.result.score;'), 24);
+  assert.ok(cn('return S.modal.title;').indexOf('Cornhole Champ') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-cornhole")'), '24');
+
+  // Hard difficulty multiplies the final score.
+  cn('G.newGame("hard"); for (var i=0;i<8;i++){ G.throwBag(652,250); for (var k=0;k<20;k++) G.update(0.05); for (var j=0;j<20;j++) G.update(0.05); } return null;');
+  assert.equal(cn('return S.result.score;'), 31);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

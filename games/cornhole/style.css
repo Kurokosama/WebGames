@@ -1,0 +1,48 @@
+/* Cornhole */
+body.game-page {
+  background: linear-gradient(180deg, #eaf7ff 0%, #f2fbf0 55%, #fdf7e6 100%);
+}
+.game-header { background: rgba(255,255,255,.94); }
+
+.corn-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.corn-frame {
+  width: 100%;
+  background: #fdfdff;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 14px 30px rgba(84, 120, 165, .16), 0 2px 0 #dfe9f5;
+}
+.corn-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+}
+.corn-frame canvas:active { cursor: grabbing; }
+
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  color: #5c6b7d;
+  max-width: 720px;
+  line-height: 1.45;
+}
+
+.status-bar .stat b { color: #2f9b5f; }
+
+@media (max-width: 680px) {
+  .corn-frame { padding: 8px; border-radius: 18px; }
+  .hint { font-size: 13.5px; padding: 0 8px; }
+}

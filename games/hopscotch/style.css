@@ -1,0 +1,69 @@
+/* Hopscotch */
+body.game-page {
+  background: linear-gradient(180deg, #e9f4ff 0%, #f6fbff 60%, #fff7e8 100%);
+}
+.game-header { background: rgba(255,255,255,.94); }
+
+.hop-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hop-frame {
+  width: 100%;
+  background: #fdfdff;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 14px 30px rgba(84, 120, 165, .16), 0 2px 0 #dfe9f5;
+}
+.hop-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  color: #5c6b7d;
+  max-width: 720px;
+  line-height: 1.45;
+}
+
+.hop-btn {
+  min-width: 220px;
+  padding: 16px 34px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffb648, #f28f22);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  box-shadow: 0 6px 0 #cf7410, 0 12px 20px rgba(242, 143, 34, .3);
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .08s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hop-btn:hover { transform: translateY(-1px); }
+.hop-btn:active,
+.hop-btn.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b86609, 0 6px 12px rgba(242, 143, 34, .26);
+}
+
+.status-bar .stat b { color: #d97a12; }
+
+@media (max-width: 680px) {
+  .hop-frame { padding: 8px; border-radius: 18px; }
+  .hop-btn { width: 100%; max-width: 420px; font-size: 18px; padding: 15px 22px; }
+  .hint { font-size: 13.5px; padding: 0 8px; }
+}
