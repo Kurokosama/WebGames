@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧮 KenKen · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/kenken/">
+<meta name="description" content="Fill the grid so every row, column and math cage works out!">
+<meta property="og:title" content="🧮 KenKen · Kids Game Land">
+<meta property="og:description" content="Fill the grid so every row, column and math cage works out!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/kenken/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🧮 KenKen</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 New Puzzle</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Time: <b id="time">0.0s</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+    <div class="stat">Hints: <b id="hints">0</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="kenken-board" id="board" role="grid" aria-label="KenKen puzzle grid"></div>
+  </div>
+
+  <div class="kenken-pad" id="numpad" role="group" aria-label="Number pad"></div>
+
+  <div class="run-info" id="run-info">Tap a square, then pick a number. Every row and column needs each number once — and each cage must make its clue!</div>
+
+  <p class="how-to-play">🧮 How to play: fill every square so each row and column contains the numbers 1 to the grid size exactly once. Each coloured cage must reach its clue: <b>7+</b> means the numbers add up to 7, <b>2−</b> means the difference is 2, <b>12×</b> means they multiply to 12 and <b>2÷</b> means one divided by the other is 2. Any arrangement that works wins — beat your best time (hints are allowed, but they don't help your best time!).</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

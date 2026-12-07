@@ -654,6 +654,45 @@ test('snow slalom steers, crashes and saves the best score', () => {
   assert.equal(run(context, 'localStorage.getItem(BEST_KEY)'), '30');
 });
 
+test('kenken generates valid math cages and accepts its own solution', () => {
+  const { context } = makeHarness('kenken');
+  for (const diff of ['easy', 'medium', 'hard']) {
+    for (let i = 0; i < 12; i++) {
+      run(context, `newPuzzle('${diff}')`);
+      const size = run(context, 'state.size');
+      assert.equal(run(context, 'new Set(state.solution).size'), size, 'solution must be a Latin square');
+      assert.equal(run(context, 'state.cageOwner.every((owner) => owner >= 0 && owner < state.cages.length)'), true);
+      assert.equal(run(context, "state.cages.every((cage) => cageSatisfied(cage, state.solution))"), true);
+      run(context, 'state.grid = state.solution.slice(); checkSolution();');
+      assert.equal(run(context, 'state.locked'), true, 'a correct fill must win');
+    }
+  }
+  run(context, "newPuzzle('easy'); state.grid.fill(1); checkSolution();");
+  assert.equal(run(context, 'state.locked'), false, 'wrong grid must not win');
+});
+
+test('light cycles leaves trails, detects crashes and clears rounds', () => {
+  const { context } = makeHarness('light-cycles');
+  run(context, "init('easy'); state.phase = 'running';");
+  assert.equal(run(context, 'state.bikes.length'), 2);
+  const spawn = JSON.parse(run(context, 'JSON.stringify(state.bikes[0])'));
+  run(context, 'advance()');
+  assert.equal(run(context, 'state.bikes[0].x'), spawn.x + 1);
+  assert.equal(run(context, 'state.grid[state.bikes[0].y * 52 + state.bikes[0].x - 1]'), 1);
+
+  run(context, "init('hard'); state.phase = 'running'; state.bikes[1].x = 51; state.bikes[1].y = 10; state.bikes[1].dir = 1; advance();");
+  assert.equal(run(context, 'state.bikes[1].alive'), false);
+  assert.equal(run(context, 'state.bikes[2].alive'), true);
+
+  run(context, "init('hard'); state.phase = 'running'; state.bikes.forEach((bike) => { if (bike.id !== 0) bike.alive = false; }); advance();");
+  assert.equal(run(context, 'state.score'), 1);
+  assert.equal(run(context, 'state.round'), 2);
+
+  run(context, "init('easy'); state.phase = 'running'; state.score = 4; state.bikes[0].x = 0; state.bikes[0].y = 10; state.bikes[0].dir = 3; advance();");
+  assert.equal(run(context, 'state.phase'), 'over');
+  assert.equal(run(context, "localStorage.getItem('best-light-cycles')"), '4');
+});
+
 test('lunar lander flies, burns fuel and lands safely', () => {
   const { context } = makeHarness('lunar-lander');
   assert.equal(run(context, 'state.status'), 'falling');
