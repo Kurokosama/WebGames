@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bocce · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/bocce/">
+<meta name="description" content="Roll your balls close to the jack and outscore the bot over three rounds!">
+<meta property="og:title" content="Bocce · Kids Game Land">
+<meta property="og:description" content="Roll your balls close to the jack and outscore the bot over three rounds!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/bocce/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎯 Bocce</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">Round: <b id="stat-round">1/3</b></span>
+    <span class="stat">You: <b id="stat-you">0</b></span>
+    <span class="stat">Bot: <b id="stat-bot">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="bocce-area">
+    <div class="bocce-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="bocce-hint" id="hint">Drag back from your ball and release to roll it toward the jack — get closer than the bot to score!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>Each round you roll <b>3 balls</b> toward the small red jack, then the bot rolls its 3. The side with the closest ball wins the round and scores <b>one point for every ball closer than the opponent's best</b> — up to 3 points per round.</p>
+    <p>Three rounds per match. Pull back like a slingshot to aim, then release. The closer the jack, the more points!</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

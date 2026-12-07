@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **222 browser games** — 186 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **224 browser games** — 188 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-222-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-224-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -249,6 +249,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 220 | 🐠 Fish Tank | Casual | `games/fish-tank` | Tap the water to feed the hungry fish and keep every belly happy! |
 | 221 | 🃏 President | Card | `games/president` | Shed your cards, beat the trick and climb from last place to President! |
 | 222 | 🥒 Pickleball | Sports | `games/pickleball` | Volley the ball past the bot — first to seven points wins the match! |
+| 223 | 🎯 Bocce | Sports | `games/bocce` | Roll your balls close to the jack and outscore the bot over three rounds! |
+| 224 | 🔮 Marbles | Casual | `games/marbles` | Flick the pearl shooter and knock every glass marble out of the ring! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -314,7 +316,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 222 games
+├── index.html        # The lobby — lists all 224 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

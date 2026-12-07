@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marbles · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/marbles/">
+<meta name="description" content="Flick the pearl shooter and knock every glass marble out of the ring!">
+<meta property="og:title" content="Marbles · Kids Game Land">
+<meta property="og:description" content="Flick the pearl shooter and knock every glass marble out of the ring!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/marbles/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🔮 Marbles</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Shots: <b id="stat-shots">8</b></span>
+    <span class="stat">Marbles: <b id="stat-marbles">9</b></span>
+    <span class="stat">Wave: <b id="stat-wave">1</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="marbles-area">
+    <div class="marbles-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="marbles-hint" id="hint">Pull back like a slingshot or tap a spot to flick your shooter — knock the marbles out of the ring!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>You get <b>8 shots</b> (fewer on hard). Flick the pearl shooter into the ring and knock the glass marbles out — each marble you clear is worth <b>100 points</b>, and golden marbles are worth <b>250</b>.</p>
+    <p>Clear every marble to refill the ring and earn a <b>+300 wave bonus</b>. Drag back from the shooter and release, or simply tap where you want the shot to go.</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

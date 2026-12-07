@@ -2088,6 +2088,105 @@ test('pickleball rallies, scores points and finishes a match', () => {
   assert.equal(run(context, 'Math.abs(window.__pb.state.ball.vx)'), 380);
 });
 
+test('bocce rolls, scores closest ball and saves the best match', () => {
+  const { context } = makeHarness('bocce');
+  const bc = (expr) => run(context, `window.__bc.${expr}`);
+  assert.equal(bc('state.status'), 'aim');
+  assert.equal(bc('state.round'), 1);
+  assert.equal(bc('state.balls.length'), 0);
+  assert.ok(bc('state.jack.x') >= 230 && bc('state.jack.x') <= 780);
+  assert.ok(bc('state.jack.y') >= 130 && bc('state.jack.y') <= 320);
+  run(context, `(function () {
+    var s = window.__bc.state;
+    s.dragging = true;
+    s.dragStart = { x: 450, y: 150 };
+    s.dragEnd = { x: 450, y: 450 };
+    window.__bc.release();
+  })()`);
+  assert.equal(bc('state.balls.length'), 1);
+  assert.equal(bc('state.throwIndex'), 1);
+  assert.equal(bc('state.status'), 'rolling');
+  assert.ok(bc('state.balls[0].vy') < 0);
+  for (let i = 0; i < 400; i++) bc('update(0.05)');
+  assert.equal(bc('state.balls[0].stopped'), true);
+  assert.equal(bc('state.status'), 'aim');
+  run(context, `(function () {
+    var s = window.__bc.state;
+    s.jack = { x: 450, y: 250 };
+    s.balls = [
+      { x: 450, y: 262, owner: 0, stopped: true },
+      { x: 450, y: 330, owner: 0, stopped: true },
+      { x: 450, y: 312, owner: 1, stopped: true },
+      { x: 450, y: 440, owner: 1, stopped: true }
+    ];
+    s.score = [0, 0]; s.roundWins = 0; s.round = 1; s.status = 'bot';
+    window.__bc.scoreRound();
+  })()`);
+  assert.equal(bc('state.score[0]'), 1);
+  assert.equal(bc('state.score[1]'), 0);
+  assert.equal(bc('state.roundWins'), 1);
+  assert.equal(bc('state.status'), 'roundEnd');
+  run(context, `(function () {
+    var s = window.__bc.state;
+    s.score = [5, 1]; s.roundWins = 2; s.round = 3; s.status = 'bot';
+    window.__bc.finish();
+  })()`);
+  assert.equal(bc('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-bocce")'), '800');
+  run(context, 'window.__bc.init("hard")');
+  assert.equal(bc('state.cfg.botErr'), 26);
+  assert.equal(bc('state.cfg.mult'), 1.35);
+  assert.equal(bc('state.round'), 1);
+  assert.equal(bc('state.balls.length'), 0);
+  run(context, 'window.__bc.newGame("easy")');
+  run(context, `(function () { var s = window.__bc.state; s.status = 'bot'; s.balls = []; window.__bc.botThrow(); })()`);
+  assert.equal(bc('state.balls.filter(function (b) { return b.owner === 1; }).length'), 1);
+  assert.ok(bc('state.botAnim'));
+  for (let i = 0; i < 120; i++) bc('botStep(0.1)');
+  assert.equal(bc('state.balls[0].stopped'), true);
+  assert.equal(bc('state.botAnim'), null);
+});
+
+test('marbles flicks the shooter, clears the ring and saves the best score', () => {
+  const { context } = makeHarness('marbles');
+  const mb = (expr) => run(context, `window.__mb.${expr}`);
+  const call = (expr) => run(context, `(function () { var s = window.__mb.state; ${expr} })()`);
+  assert.equal(mb('state.status'), 'aim');
+  assert.equal(mb('state.shotsLeft'), 8);
+  assert.equal(mb('state.marbles.length'), 9);
+  assert.equal(mb('state.wave'), 1);
+  assert.equal(mb('state.score'), 0);
+  assert.equal(mb('state.shooter.x'), 450);
+  assert.equal(mb('state.shooter.y'), 505);
+  assert.equal(mb('state.marbles.filter(function (m) { return m.gold; }).length'), 1);
+  assert.equal(mb('flick(0, -1000)'), true);
+  assert.equal(mb('state.shotsLeft'), 7);
+  assert.equal(mb('state.status'), 'rolling');
+  assert.ok(mb('state.shooter.vy') < 0);
+  for (let i = 0; i < 500; i++) mb('update(0.05)');
+  assert.equal(mb('state.status'), 'aim');
+  assert.equal(mb('state.shooter.y'), 505);
+  call(`s.marbles = [{ x: window.__mb.CX + window.__mb.RING_R + 40, y: window.__mb.CY, vx: 0, vy: 0, r: 13, color: '#5aa9ff', gold: false, alive: true }]; s.score = 0; window.__mb.checkRingOut();`);
+  assert.equal(mb('state.score'), 100);
+  assert.equal(mb('state.marbles.length'), 0);
+  call(`s.marbles = [{ x: window.__mb.CX - window.__mb.RING_R - 40, y: window.__mb.CY, vx: 0, vy: 0, r: 13, color: '#ffd166', gold: true, alive: true }]; s.score = 0; window.__mb.checkRingOut();`);
+  assert.equal(mb('state.score'), 250);
+  call(`s.marbles = []; s.shotsLeft = 5; s.score = 0; s.wave = 1; s.status = 'rolling'; window.__mb.settle();`);
+  assert.equal(mb('state.score'), 300);
+  assert.equal(mb('state.wave'), 2);
+  assert.equal(mb('state.marbles.length'), 11);
+  assert.equal(mb('state.status'), 'aim');
+  call(`s.marbles = [{ x: 450, y: 290, vx: 0, vy: 0, r: 13, color: '#5aa9ff', gold: false, alive: true }]; s.score = 500; s.shotsLeft = 0; s.status = 'aim'; window.__mb.settle();`);
+  assert.equal(mb('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-marbles")'), '500');
+  call(`window.__mb.init('hard');`);
+  assert.equal(mb('state.cfg.marbles'), 13);
+  assert.equal(mb('state.cfg.shots'), 7);
+  assert.equal(mb('state.marbles.length'), 13);
+  assert.equal(mb('state.shotsLeft'), 7);
+  assert.equal(mb('state.marbles.filter(function (m) { return m.gold; }).length'), 2);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
