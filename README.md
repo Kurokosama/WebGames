@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **239 browser games** — 203 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **241 browser games** — 205 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-239-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-241-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -266,6 +266,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 237 | 🥞 Pancake Catcher | Casual | `games/pancake-catcher` | Slide the frying pan to catch falling pancakes — dodge the burnt ones and stack combos! |
 | 238 | 🔋 Laser Maze | Puzzle | `games/laser-maze` | Rotate mirrors to bounce the laser beam around walls and light up the glowing target! |
 | 239 | 🧸 Crane Grabber | Casual | `games/crane-grabber` | Steer the claw, grab cute plush toys and drop them in the prize chute before time runs out! |
+| 240 | 🥎 Dodgeball | Action | `games/dodgeball` | Duck incoming balls, throw back and knock out the opposing team one wave at a time! |
+| 241 | 🥏 Shuffleboard | Sports | `games/shuffleboard` | Charge your push and slide the puck — stop it in the 3-zone for the biggest score! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -331,7 +333,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 239 games
+├── index.html        # The lobby — lists all 241 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

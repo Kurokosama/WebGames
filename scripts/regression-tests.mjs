@@ -2823,6 +2823,51 @@ test('crane grabber: claws grab plush and deliver to the chute', () => {
   assert.equal(cg('return s.cfg.radius;'), 31);
 });
 
+test('dodgeball: throws knock out the opposing team and clear waves', () => {
+  const { context } = makeHarness('dodgeball');
+  const db = (expr) => run(context, '(function(){var s=window.__db.state,g=window.__db;' + expr + '})()');
+  assert.equal(db('return s.status;'), 'playing');
+  assert.equal(db('return s.bots.length;'), 3);
+  assert.equal(db('return s.lives;'), 3);
+  db('s.cfg.dodge=0; s.bots.forEach(function(b){b.alive=false;}); var b=s.bots[0]; b.alive=true; b.x=450; b.baseX=450; b.bob=0; s.playerX=450; g.throwBall(); for (var i=0;i<12;i++) g.update(0.05); return null;');
+  assert.equal(db('return s.bots[0].alive;'), false);
+  assert.equal(db('return s.score >= 150;'), true);
+  db('s.bots.forEach(function(b){b.alive=false;}); g.update(0.05); for (var i=0;i<30;i++) g.update(0.05); return null;');
+  assert.equal(db('return s.wave;'), 2);
+  assert.equal(db('return s.bots.filter(function(b){return b.alive;}).length;'), 3);
+  db('s.enemyBalls.length=0; g.spawnEnemyBall(); var b=s.enemyBalls[0]; b.x=s.playerX; b.y=462; b.vx=0; b.vy=0; g.update(0.02); return null;');
+  assert.equal(db('return s.lives;'), 2);
+  db('g.newGame("hard"); return null;');
+  assert.equal(db('return s.cfg.ballSpeed;'), 300);
+  db('s.score=2600; g.finish("time"); return null;');
+  assert.equal(db('return s.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-dodgeball")'), '2600');
+});
+
+test('shuffleboard: charged pushes settle into scoring zones', () => {
+  const { context } = makeHarness('shuffleboard');
+  const sh = (expr) => run(context, '(function(){var s=window.__sh.state,g=window.__sh;' + expr + '})()');
+  assert.equal(sh('return s.status;'), 'playing');
+  assert.equal(sh('return s.pucksLeft;'), 8);
+  assert.equal(sh('return g.zoneForY(80).pts;'), 3);
+  assert.equal(sh('return g.zoneForY(160).pts;'), 2);
+  assert.equal(sh('return g.zoneForY(230).pts;'), 1);
+  assert.equal(sh('return g.zoneForY(60);'), null);
+  sh('g.setAim(450); g.chargeStart(); g.update(0.35); g.chargeEnd(); return null;');
+  assert.equal(sh('return s.pucksLeft;'), 7);
+  assert.equal(sh('return s.pucks.length;'), 1);
+  sh('for (var i=0;i<50;i++) g.update(0.05); return null;');
+  assert.equal(sh('return s.pucks[0].settled;'), true);
+  assert.equal(sh('return s.score;'), 30);
+  sh('var p={x:450,y:150,vy:0,r:26,gold:true}; s.pucks=[p]; s.pucksLeft=0; g.settlePuck(p); return null;');
+  assert.equal(sh('return s.score;'), 70);
+  assert.equal(sh('return s.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-shuffleboard")'), '70');
+  sh('g.newGame("hard"); return null;');
+  assert.equal(sh('return s.cfg.mult;'), 1.5);
+  assert.equal(sh('return s.cfg.zones[0].y1;'), 115);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

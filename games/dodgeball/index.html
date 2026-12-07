@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dodgeball — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Dodgeball — Family-Friendly Dodge and Throw Game" />
+  <meta property="og:description" content="Dodge incoming balls, throw back and knock out the other team. Clear waves and chase a high score!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥎</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/dodgeball/">
+<meta name="description" content="Duck incoming balls, throw back and knock out the opposing team one wave at a time!">
+<meta property="og:title" content="Dodgeball — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Duck incoming balls, throw back and knock out the opposing team one wave at a time!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/dodgeball/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🥎 Dodgeball</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">60</b>s</span>
+      <span class="stat">Lives: <b id="stat-lives">3</b></span>
+      <span class="stat">Wave: <b id="stat-wave">1</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="dodge-area">
+      <div class="dodge-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Slide left and right to dodge incoming balls, then press Space or click to throw one back. Knock out the whole opposing team to clear a wave!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Time's up!</h2>
+        <p id="modal-text">Nice dodging!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Move the pointer, use the arrow keys or A/D to slide your player along the bottom line.</li>
+        <li>Click or press Space to throw a ball at the opposing team.</li>
+        <li>Dodge the balls they throw — every hit costs one of your three lives.</li>
+        <li>Knock out all three throwers to clear a wave and earn a bonus.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

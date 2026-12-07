@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shuffleboard — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Shuffleboard — Family-Friendly Table Slide Game" />
+  <meta property="og:description" content="Slide the pucks down the table and stop them in the scoring zones. Every push is a lesson in touch and power!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥏</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/shuffleboard/">
+<meta name="description" content="Charge your push and slide the puck — stop it in the 3-zone for the biggest score!">
+<meta property="og:title" content="Shuffleboard — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Charge your push and slide the puck — stop it in the 3-zone for the biggest score!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/shuffleboard/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🥏 Shuffleboard</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Pucks: <b id="stat-pucks">8</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+      <span class="stat">Last: <b id="stat-last">—</b></span>
+    </div>
+
+    <div class="shuffle-area">
+      <div class="shuffle-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Click and hold (or hold Space) to charge your push, then release to slide the puck. Stop it in the 3-zone for the most points!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Frame complete!</h2>
+        <p id="modal-text">Nice sliding!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Move the pointer to choose where your puck launches, then click and hold.</li>
+        <li>Release when the power bar is just right — too soft stops short, too hard slides off the table.</li>
+        <li>The 3-point zone is the small band at the far end; the 2 and 1 zones surround it.</li>
+        <li>Every fourth puck is golden and doubles its zone value. Finish all your pucks for your final score!</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
