@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧱 Columns · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/columns/">
+<meta name="description" content="Drop columns of gems and match three in a row!">
+<meta property="og:title" content="🧱 Columns · Kids Game Land">
+<meta property="og:description" content="Drop columns of gems and match three in a row!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/columns/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🧱 Columns</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">—</b></div>
+    <div class="stat">Lines: <b id="lines">—</b></div>
+    <div class="stat">Level: <b id="level">—</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="columns-stage">
+      <canvas id="canvas" width="400" height="560" aria-label="Columns game"></canvas>
+      <p class="columns-message" id="message">Match three gems in a row!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🧱 How to play: ← → move, ↑ or Space rotates the column, ↓ drops faster. Line up three or more of the same colour in any direction to clear them.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">Game Over</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Try Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

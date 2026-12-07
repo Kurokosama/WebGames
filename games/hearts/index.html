@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♥️ Hearts · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/hearts/">
+<meta name="description" content="Pass cards, dodge the queen and keep your points low!">
+<meta property="og:title" content="♥️ Hearts · Kids Game Land">
+<meta property="og:description" content="Pass cards, dodge the queen and keep your points low!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/hearts/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">♥️ Hearts</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Your score: <b id="score">—</b></div>
+    <div class="stat">Tricks: <b id="tricks">—</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="hearts-stage">
+      <div class="game-board" id="board" role="group" aria-label="Hearts board"></div>
+      <p class="hearts-message" id="message">Follow suit — avoid the queen of spades!</p>
+      <div class="game-controls" id="controls"></div>
+    </div>
+  </div>
+
+  <p class="how-to-play">♥️ How to play: Tap a card to play it. Follow suit if you can. Hearts and the queen of spades are worth points — the lowest score wins the round!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">Game Over</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Try Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

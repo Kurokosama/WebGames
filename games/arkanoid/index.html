@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧱 Arkanoid · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/arkanoid/">
+<meta name="description" content="Bounce the ball, smash every brick and catch the power-ups!">
+<meta property="og:title" content="🧱 Arkanoid · Kids Game Land">
+<meta property="og:description" content="Bounce the ball, smash every brick and catch the power-ups!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/arkanoid/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🧱 Arkanoid</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Level: <b id="level">1</b></div>
+    <div class="stat">Lives: <b id="lives">3</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="ak-stage">
+      <canvas id="canvas" width="640" height="520" aria-label="Arkanoid brick breaker"></canvas>
+      <p class="ak-message" id="message">Drag, tap or use ← → — click the board to launch!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🧱 How to play: move the paddle and keep the ball alive. Every brick you smash scores points, and clearing them all moves you to the next level. Catch the falling power-ups: W widens your paddle, M splits the ball into three, S slows everything down. You lose a life when the ball drops — three lives per run. Higher levels add tougher bricks!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">Game Over</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Try Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

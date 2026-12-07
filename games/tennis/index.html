@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎾 Tennis · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/tennis/">
+<meta name="description" content="Serve, rally and win the set!">
+<meta property="og:title" content="🎾 Tennis · Kids Game Land">
+<meta property="og:description" content="Serve, rally and win the set!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/tennis/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎾 Tennis</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">You: <b id="you">—</b></div>
+    <div class="stat">CPU: <b id="cpu">—</b></div>
+    <div class="stat">Best rally: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="tennis-stage">
+      <canvas id="canvas" width="700" height="480" aria-label="Tennis game"></canvas>
+      <p class="tennis-message" id="message">Move with ← → and return the ball!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🎾 How to play: ← → or drag to move your racket. Hit the ball when it reaches your side; the angle of your racket decides the return. First to 7 points wins the set!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">Game Over</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Try Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

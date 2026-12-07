@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💎 Boulder Dash · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/boulder-dash/">
+<meta name="description" content="Grab the diamonds, dodge falling boulders and reach the exit!">
+<meta property="og:title" content="💎 Boulder Dash · Kids Game Land">
+<meta property="og:description" content="Grab the diamonds, dodge falling boulders and reach the exit!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/boulder-dash/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">💎 Boulder Dash</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Diamonds: <b id="diamonds">—</b></div>
+    <div class="stat">Level: <b id="level">—</b></div>
+    <div class="stat">Lives: <b id="lives">—</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="boulder-dash-stage">
+      <canvas id="canvas" width="640" height="520" aria-label="Boulder Dash game"></canvas>
+      <p class="boulder-dash-message" id="message">Collect diamonds — mind the boulders!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">💎 How to play: Arrow keys dig through dirt and collect diamonds. Rocks fall when nothing is below them — never stand underneath! Collect enough diamonds to open the exit, then step on it.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">Game Over</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Try Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
