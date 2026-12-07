@@ -12,9 +12,9 @@ const PLAYER_W = 42;
 const BEST_KEY = 'best-dino-runner';
 
 const DIFFS = {
-  easy:   { speed: 300, minGap: 360, maxGap: 560, birdAt: 260, ramp: 0.22 },
-  medium: { speed: 360, minGap: 320, maxGap: 500, birdAt: 170, ramp: 0.32 },
-  hard:   { speed: 430, minGap: 280, maxGap: 440, birdAt: 90,  ramp: 0.45 }
+  easy:   { speed: 300, minGap: 360, maxGap: 560, birdAt: 260, ramp: 0.22, lives: 4 },
+  medium: { speed: 360, minGap: 320, maxGap: 500, birdAt: 170, ramp: 0.32, lives: 3 },
+  hard:   { speed: 430, minGap: 280, maxGap: 440, birdAt: 90,  ramp: 0.45, lives: 2 }
 };
 
 const canvas = document.getElementById('canvas');
@@ -22,6 +22,7 @@ const ctx = canvas.getContext('2d');
 const scoreEl = document.getElementById('score');
 const bestEl = document.getElementById('best');
 const speedEl = document.getElementById('speed');
+const livesEl = document.getElementById('lives');
 const messageEl = document.getElementById('message');
 
 let state = null;
@@ -39,6 +40,8 @@ function init(diff) {
     distance: 0,
     score: 0,
     speed: cfg.speed,
+    lives: cfg.lives,
+    invulnUntil: 0,
     obstacles: [],
     clouds: [],
     particles: [],
@@ -64,6 +67,7 @@ function updateHud() {
   scoreEl.textContent = state.score;
   bestEl.textContent = state.best || '—';
   speedEl.textContent = (state.speed / state.cfg.speed).toFixed(1) + 'x';
+  if (livesEl) livesEl.textContent = state.lives;
 }
 
 function startRun() {
@@ -120,6 +124,7 @@ function spawnObstacle() {
 }
 
 function collide() {
+  if (performance.now() < state.invulnUntil) return false;
   const p = state.player;
   const ph = playerHeight();
   const px = PLAYER_X;
@@ -175,6 +180,24 @@ function update(dt) {
 }
 
 function crash() {
+  if (performance.now() < state.invulnUntil) return;
+  if (state.lives > 1) {
+    state.lives -= 1;
+    state.shake = 10;
+    state.invulnUntil = performance.now() + 1400;
+    state.obstacles = state.obstacles.filter((o) => o.x > PLAYER_X + 240);
+    for (let i = 0; i < 14; i++) {
+      state.particles.push({
+        x: PLAYER_X + PLAYER_W / 2, y: GROUND - 30,
+        vx: (Math.random() - 0.5) * 320, vy: -Math.random() * 380 - 40,
+        life: 1, size: 3 + Math.random() * 4, color: i % 3 ? '#8b6b4f' : '#ffb3b3'
+      });
+    }
+    messageEl.textContent = '❤️ Ouch! ' + state.lives + ' heart' + (state.lives === 1 ? '' : 's') + ' left — keep running!';
+    updateHud();
+    return;
+  }
+  state.lives = 0;
   state.status = 'over';
   state.shake = 12;
   for (let i = 0; i < 22; i++) {
@@ -272,6 +295,7 @@ function drawDino() {
 
   ctx.save();
   ctx.translate(x, baseY);
+  if (state && state.invulnUntil && performance.now() < state.invulnUntil) ctx.globalAlpha = 0.45;
   if (state && state.status === 'over') ctx.rotate(0.12);
 
   ctx.fillStyle = green;

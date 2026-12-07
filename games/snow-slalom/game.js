@@ -13,9 +13,9 @@ const SKIER_H = 34;
 const BEST_KEY = 'best-snow-slalom';
 
 const DIFFS = {
-  easy: { speed: 150, ramp: 1.0, spacing: 1.0 },
-  medium: { speed: 210, ramp: 1.45, spacing: 1.3 },
-  hard: { speed: 280, ramp: 1.95, spacing: 1.6 }
+  easy: { speed: 150, ramp: 1.0, spacing: 1.0, lives: 4 },
+  medium: { speed: 210, ramp: 1.45, spacing: 1.3, lives: 3 },
+  hard: { speed: 280, ramp: 1.95, spacing: 1.6, lives: 2 }
 };
 
 const OBSTACLE_TYPES = [
@@ -48,6 +48,8 @@ let state = {
   flashText: '',
   flashLife: 0,
   runTime: 0,
+  lives: 4,
+  invulnUntil: 0,
   crashTimer: null
 };
 
@@ -62,6 +64,7 @@ function clamp(v, a, b) {
 
 function updateStats() {
   $('#score').textContent = state.score;
+  $('#lives').textContent = state.lives;
   $('#flags').textContent = state.flags;
   $('#best').textContent = state.best ? state.best : '—';
 }
@@ -94,6 +97,8 @@ function buildSnow() {
 function init(diff) {
   state.diff = DIFFS[diff] ? diff : 'medium';
   state.cfg = DIFFS[state.diff];
+  state.lives = state.cfg.lives;
+  state.invulnUntil = 0;
   state.status = 'idle';
   state.score = 0;
   state.flags = 0;
@@ -265,6 +270,17 @@ function update(dt) {
       const hitX = Math.abs(o.x - state.x) < o.w / 2 + SKIER_W / 2 - 5;
       const hitY = Math.abs(o.y - (PLAYER_Y - 4)) < o.h / 2 + SKIER_H / 2 - 8;
       if (hitX && hitY) {
+        if (performance.now() < state.invulnUntil) continue;
+        if (state.lives > 1) {
+          state.lives -= 1;
+          state.invulnUntil = performance.now() + 1500;
+          state.obstacles = state.obstacles.filter((ob) => Math.abs(ob.y - PLAYER_Y) > 150);
+          burstParticles(state.x, PLAYER_Y - 6);
+          state.flashText = '❤️ ' + state.lives + ' heart' + (state.lives === 1 ? '' : 's') + ' left!';
+          state.flashLife = 1.2;
+          updateStats();
+          break;
+        }
         gameOver();
         break;
       }
@@ -564,6 +580,7 @@ function drawSkier() {
   const y = PLAYER_Y;
   ctx.save();
   ctx.translate(x, y);
+  if (performance.now() < state.invulnUntil) ctx.globalAlpha = 0.45;
   ctx.rotate(state.tilt * 0.28);
   ctx.scale(1.22, 1.22);
 

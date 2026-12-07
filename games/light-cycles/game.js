@@ -12,9 +12,9 @@ const H = ROWS * CELL;
 const BEST_KEY = 'best-light-cycles';
 
 const DIFFS = {
-  easy: { ai: 1, speed: 150, label: 'Easy · 1 rival' },
-  medium: { ai: 2, speed: 118, label: 'Medium · 2 rivals' },
-  hard: { ai: 3, speed: 98, label: 'Hard · 3 rivals' }
+  easy: { ai: 1, speed: 150, lives: 4, label: 'Easy · 1 rival' },
+  medium: { ai: 2, speed: 118, lives: 3, label: 'Medium · 2 rivals' },
+  hard: { ai: 3, speed: 98, lives: 2, label: 'Hard · 3 rivals' }
 };
 
 const COLORS = ['#7cf6d8', '#ff8a6b', '#ffd166', '#c79bff'];
@@ -212,6 +212,17 @@ function advance() {
 
   const player = bikes[state.player];
   if (!player.alive) {
+    if (state.lives > 1) {
+      state.lives -= 1;
+      state.phase = 'respawn';
+      state.flashText = '❤️ ' + state.lives + ' left';
+      state.flash = 1;
+      updateStats();
+      setTimeout(function () {
+        if (state && state.phase === 'respawn') startRound();
+      }, 950);
+      return;
+    }
     gameOver();
     return;
   }
@@ -390,7 +401,9 @@ function updateStats() {
   const score = document.getElementById('score');
   const round = document.getElementById('round');
   const best = document.getElementById('best');
+  const lives = document.getElementById('lives');
   if (score) score.textContent = String(state.score);
+  if (lives) lives.textContent = String(state.lives);
   if (round) round.textContent = String(state.round);
   if (best) best.textContent = state.best > 0 ? String(state.best) : '—';
 }
@@ -412,6 +425,7 @@ function init(diff) {
     bikes: [],
     player: 0,
     score: 0,
+    lives: (DIFFS[diff] || DIFFS.easy).lives,
     round: 1,
     best: readBest(),
     phase: 'idle',

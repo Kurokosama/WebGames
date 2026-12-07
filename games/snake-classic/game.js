@@ -23,6 +23,7 @@ let best = parseInt(localStorage.getItem('snake_classic_best') || '0');
 let speed = 150;
 let gameOver = false;
 let paused = false;
+let lives = 3;
 let loopId = null;
 
 $('#best').textContent = best;
@@ -34,6 +35,7 @@ function resetGame() {
   nextDir = { x: 1, y: 0 };
   score = 0;
   speed = 150;
+  lives = 3;
   gameOver = false;
   paused = false;
   spawnFood();
@@ -50,6 +52,7 @@ function spawnFood() {
 
 function updateStatus() {
   $('#score').textContent = score;
+  $('#lives').textContent = lives;
   $('#length').textContent = snake.length;
   if (score > best) {
     best = score;
@@ -71,12 +74,14 @@ function update() {
 
   // Wall collision
   if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
+    if (lives > 1) { loseLife(); return; }
     endGame();
     return;
   }
 
   // Self collision
   if (snake.some(s => s.x === head.x && s.y === head.y)) {
+    if (lives > 1) { loseLife(); return; }
     endGame();
     return;
   }
@@ -92,6 +97,18 @@ function update() {
   } else {
     snake.pop();
   }
+}
+
+function loseLife() {
+  lives -= 1;
+  const cx = Math.floor(COLS / 2);
+  const cy = Math.floor(ROWS / 2);
+  snake = [{ x: cx, y: cy }, { x: cx - 1, y: cy }, { x: cx - 2, y: cy }];
+  dir = { x: 1, y: 0 };
+  nextDir = { x: 1, y: 0 };
+  speed = Math.min(240, speed + 18);
+  spawnFood();
+  updateStatus();
 }
 
 function endGame() {

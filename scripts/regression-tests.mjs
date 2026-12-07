@@ -673,6 +673,11 @@ test('dino runner jumps, ducks and crashes on a cactus', () => {
   assert.equal(run(context, 'playerHeight()'), 26);
   run(context, 'state.obstacles=[{type:"cactus", x: PLAYER_X + 10, y: GROUND, w: 26, h: 50, variant: 0}]; setDuck(false);');
   run(context, 'update(0.016)');
+  assert.equal(run(context, 'state.status'), 'running');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'state.invulnUntil = 0; state.obstacles=[{type:"cactus", x: PLAYER_X + 10, y: GROUND, w: 26, h: 50, variant: 0}]; update(0.016)');
+  assert.equal(run(context, 'state.lives'), 1);
+  run(context, 'state.invulnUntil = 0; state.obstacles=[{type:"cactus", x: PLAYER_X + 10, y: GROUND, w: 26, h: 50, variant: 0}]; update(0.016)');
   assert.equal(run(context, 'state.status'), 'over');
 });
 
@@ -744,6 +749,11 @@ test('snow slalom steers, crashes and saves the best score', () => {
   run(context, 'state.distance = 3000; update(0.016)');
   assert.ok(run(context, 'state.speed') > 210);
   run(context, 'state.distance = 900; state.obstacles = [{ type: "tree", x: state.x, y: PLAYER_Y, w: 46, h: 56 }]; update(0.016)');
+  assert.equal(run(context, 'state.status'), 'running');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'state.invulnUntil = 0; state.obstacles = [{ type: "tree", x: state.x, y: PLAYER_Y, w: 46, h: 56 }]; update(0.016)');
+  assert.equal(run(context, 'state.lives'), 1);
+  run(context, 'state.invulnUntil = 0; state.obstacles = [{ type: "tree", x: state.x, y: PLAYER_Y, w: 46, h: 56 }]; update(0.016)');
   assert.equal(run(context, 'state.status'), 'over');
   assert.equal(run(context, 'state.best'), 30);
   assert.equal(run(context, 'localStorage.getItem(BEST_KEY)'), '30');
@@ -784,8 +794,23 @@ test('light cycles leaves trails, detects crashes and clears rounds', () => {
   assert.equal(run(context, 'state.round'), 2);
 
   run(context, "init('easy'); state.phase = 'running'; state.score = 4; state.bikes[0].x = 0; state.bikes[0].y = 10; state.bikes[0].dir = 3; advance();");
+  assert.equal(run(context, 'state.phase'), 'respawn');
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, "state.lives = 1; startRound(); state.phase = 'running'; state.bikes[0].x = 0; state.bikes[0].y = 10; state.bikes[0].dir = 3; advance();");
   assert.equal(run(context, 'state.phase'), 'over');
   assert.equal(run(context, "localStorage.getItem('best-light-cycles')"), '4');
+});
+
+test('snake classic forgives the first wall hit', () => {
+  const { context } = makeHarness('snake-classic');
+  run(context, 'resetGame()');
+  assert.equal(run(context, 'lives'), 3);
+  run(context, 'snake = [{ x: 0, y: 10 }, { x: 1, y: 10 }, { x: 2, y: 10 }]; dir = { x: -1, y: 0 }; nextDir = { x: -1, y: 0 }; update();');
+  assert.equal(run(context, 'lives'), 2);
+  assert.equal(run(context, 'snake.length'), 3);
+  assert.equal(run(context, 'snake[0].x'), 10);
+  run(context, 'lives = 1; snake = [{ x: 0, y: 10 }, { x: 1, y: 10 }, { x: 2, y: 10 }]; dir = { x: -1, y: 0 }; nextDir = { x: -1, y: 0 }; update();');
+  assert.equal(run(context, 'gameOver'), true);
 });
 
 test('qbert hops turn cubes, fall off the edge and clear pyramids', () => {
