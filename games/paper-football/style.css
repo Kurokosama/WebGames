@@ -1,0 +1,35 @@
+/* Paper Football — page-specific styles. */
+body.paper-football-page {
+  background: radial-gradient(circle at 70% 0%, #2a5c3a 0%, #14351f 60%, #0a1d10 100%);
+}
+
+.foot-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.foot-frame {
+  width: 900px;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  background: #102a17;
+}
+
+.foot-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+@media (max-width: 680px) {
+  .foot-frame {
+    border-radius: 14px;
+  }
+}

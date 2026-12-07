@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paper Football — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏈</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/paper-football/">
+<meta name="description" content="Flick folded paper through the uprights before time runs out — angle, wind and power all matter!">
+<meta property="og:title" content="Paper Football — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Flick folded paper through the uprights before time runs out — angle, wind and power all matter!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/paper-football/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🏈 Paper Football</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Kicks: <b id="stat-kicks">8</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Wind: <b id="stat-wind">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="foot-area">
+      <div class="foot-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+
+      <p class="hint" id="hint">Drag from the paper triangle and flick it through the yellow uprights — watch the wind!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to kick?</h2>
+        <p id="modal-text">Flick the paper football through the uprights — you have 8 kicks!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li><b>Drag from the triangle</b> in the direction you want to flick, then release. The longer the drag, the harder the kick.</li>
+        <li>Score <b>3 points</b> for sailing through the uprights, or <b>1 point</b> for clipping a post.</li>
+        <li>The <b>wind</b> pushes the paper in the air — aim off to counter it. The gap shrinks with every kick.</li>
+        <li>You get <b>8 kicks</b> — rack up the highest score to become a paper football champ!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/pogo/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

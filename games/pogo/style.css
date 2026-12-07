@@ -1,0 +1,72 @@
+/* Pogo Stick — page-specific styles. */
+body.pogo-page {
+  background: radial-gradient(circle at 20% 0%, #1c4d6b 0%, #0f2d42 55%, #081722 100%);
+}
+
+.pogo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.pogo-frame {
+  width: 900px;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  background: #102a3c;
+}
+
+.pogo-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.pogo-btn {
+  width: 900px;
+  max-width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffd166, #f4a300);
+  color: #4a2b00;
+  font-family: "Nunito", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #b97800, 0 16px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.15s ease;
+}
+
+.pogo-btn:hover {
+  filter: brightness(1.04);
+}
+
+.pogo-btn.active,
+.pogo-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #b97800, 0 8px 16px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(180deg, #ffe08a, #f7b21c);
+}
+
+.pogo-btn.charging {
+  background: linear-gradient(180deg, #c8f169, #79c22e);
+  color: #1d3d00;
+  box-shadow: 0 6px 0 #4f7d12, 0 16px 30px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 680px) {
+  .pogo-frame {
+    border-radius: 14px;
+  }
+  .pogo-btn {
+    min-height: 52px;
+    font-size: 18px;
+  }
+}

@@ -3729,6 +3729,77 @@ test('pinata party: sweet-spot swings, burst chain and champion finish', () => {
   assert.equal(pn('return S.result.won;'), false);
 });
 
+test('pogo stick: charge-jump, perfect sweet spot and obstacle hearts', () => {
+  const { context } = makeHarness('pogo');
+  const pg = (expr) => run(context, '(function(){var S=window.__pogo.state;var G=window.__pogo;' + expr + '})()');
+  assert.equal(pg('return S.phase;'), 'playing');
+  assert.equal(pg('return S.timeLeft;'), 60);
+  assert.equal(pg('return S.lives;'), 3);
+
+  // Holding the button charges the spring over real update ticks.
+  assert.equal(pg('return G.holdStart();'), true);
+  pg('for (var i = 0; i < 30; i++) G.update(0.05); return null;');
+  assert.equal(pg('return S.charging;'), true);
+  assert.ok(pg('return S.charge;') > 0.8);
+
+  // Releasing inside the sweet zone scores the perfect-hop bonus.
+  pg('S.charge = 0.75; return G.release();');
+  assert.equal(pg('return S.score;'), 30);
+  assert.ok(pg('return S.vy;') > 500);
+
+  // A high pogo clears a hurdle...
+  pg('S.y = 160; S.vy = 0; S.obstacles = [{x: G.PX, h: 60, w: 42, type: "crate", color: "#b07b4f", cleared: false}]; G.update(0.02); return null;');
+  assert.equal(pg('return S.lives;'), 3);
+
+  // ...but a grounded one loses a heart.
+  pg('S.y = 0; S.vy = 0; S.invuln = 0; S.obstacles = [{x: G.PX, h: 80, w: 42, type: "crate", color: "#b07b4f", cleared: false}]; G.update(0.02); return null;');
+  assert.equal(pg('return S.lives;'), 2);
+
+  // Hard-mode clock-out multiplies the score and persists the best.
+  pg('G.newGame("hard"); S.score = 2500; S.timeLeft = 0.01; G.update(0.02); return null;');
+  assert.equal(pg('return S.phase;'), 'over');
+  assert.equal(pg('return S.result.score;'), 3250);
+  assert.ok(pg('return S.modal.title;').indexOf('Pogo Legend') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-pogo")'), '3250');
+});
+
+test('paper football: drag flick, field goal and champion finish', () => {
+  const { context } = makeHarness('paper-football');
+  const ft = (expr) => run(context, '(function(){var S=window.__foot.state;var G=window.__foot;' + expr + '})()');
+  assert.equal(ft('return S.phase;'), 'aim');
+  assert.equal(ft('return S.kicksLeft;'), 8);
+  assert.equal(ft('return S.cfg.postsX;') > 600, true);
+
+  // Drag-and-release launches the paper and spends a kick.
+  assert.equal(ft('return G.startDrag(140, 300);'), true);
+  assert.equal(ft('G.moveDrag(700, 300); return G.endDrag(700, 300);'), true);
+  assert.equal(ft('return S.phase;'), 'fly');
+  assert.equal(ft('return S.kicksLeft;'), 7);
+
+  // Straight through the uprights scores three.
+  ft('G.newGame("easy"); S.goalCenter = 260; S.gap = 120; S.ball = {x: G.W - 200, y: 260, vx: 0, vy: 0, rot: 0}; G.kick(600, 0); return null;');
+  ft('for (var i = 0; i < 90 && S.phase === "fly"; i++) G.update(0.02); return null;');
+  assert.equal(ft('return S.phase;'), 'result');
+  assert.equal(ft('return S.score;'), 3);
+
+  // Crossing on the post is worth one point.
+  assert.equal(ft('return G.evaluateCrossing(S.goalCenter + S.gap / 2).pts;'), 1);
+  assert.equal(ft('return G.evaluateCrossing(S.goalCenter).pts;'), 3);
+  assert.equal(ft('return G.evaluateCrossing(S.goalCenter + S.gap).pts;'), 0);
+
+  // The result phase serves the next kick automatically.
+  ft('for (var i = 0; i < 70; i++) G.update(0.02); return null;');
+  assert.equal(ft('return S.phase;'), 'aim');
+  assert.equal(ft('return S.kickIdx;'), 1);
+
+  // A hard-mode champion finish multiplies the score and persists the best.
+  ft('G.newGame("hard"); S.score = 14; G.finish(true); return null;');
+  assert.equal(ft('return S.phase;'), 'over');
+  assert.equal(ft('return S.result.score;'), 18);
+  assert.ok(ft('return S.modal.title;').indexOf('Paper Football Champ') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-paper-football")'), '18');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
