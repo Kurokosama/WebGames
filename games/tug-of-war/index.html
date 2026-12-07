@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tug of War — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Tug of War — Family-Friendly Strength Game" />
+  <meta property="og:description" content="Tap alternating buttons to pull the rope your way — beat the rival team before time runs out!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪢</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/tug-of-war/">
+<meta name="description" content="Tap the two buttons alternately to pull the rope your way — build combos and out-heave the rival team!">
+<meta property="og:title" content="Tug of War — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Tap the two buttons alternately to pull the rope your way — build combos and out-heave the rival team!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/tug-of-war/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🪢 Tug of War</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">24.0</b></span>
+      <span class="stat">Lead: <b id="stat-lead">0%</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="tug-area">
+      <div class="tug-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Tap the two buttons alternately to pull — watch your stamina, it refills when you pause!</p>
+      <div class="pull-row">
+        <button class="btn pull-btn" id="pull-left">⬅️ Heave!</button>
+        <button class="btn pull-btn" id="pull-right">Heave! ➡️</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready?</h2>
+        <p id="modal-text">Tap the buttons alternately to pull the rope!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Your blue team is on the left, the coral team is on the right — pull the center flag past your side.</li>
+        <li>Tap ⬅️ and ➡️ <b>alternately</b> to pull. Alternating builds a combo that pulls harder!</li>
+        <li>Every tap uses stamina. If it runs low, pause for a moment — the bar refills fast.</li>
+        <li>When the rival team heaves (💥 HEAVE!), tap fast for double pulls. Pull first or lead at time-up to win!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/cup-stacking/" style="display:none">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

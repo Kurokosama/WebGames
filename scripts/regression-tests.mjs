@@ -3238,6 +3238,102 @@ test('musical chairs: music stop grabs, early penalty, miss and championship', (
   assert.equal(run(context, 'localStorage.getItem("best-musical-chairs")'), String(mc('return S.best;')));
 });
 
+test('tug of war: alternating combo, stamina limit, surge and champion finish', () => {
+  const { context } = makeHarness('tug-of-war');
+  const tw = (expr) => run(context, '(function(){var S=window.__tug.state;var G=window.__tug;' + expr + '})()');
+  assert.equal(tw('return S.phase;'), 'pull');
+  assert.equal(tw('return S.tug;'), 0);
+  assert.equal(tw('return S.stamina;'), 1);
+  assert.equal(tw('return S.timeLeft;'), 26);
+
+  // First tap starts a combo (alternate bonus) and spends stamina.
+  const first = tw('return G.tap("left");');
+  assert.equal(first.type, 'pull');
+  assert.equal(tw('return S.lastKey;'), 'left');
+  assert.equal(tw('return S.stamina;'), 0.9);
+  const afterFirst = tw('return S.tug;');
+  assert.ok(Math.abs(afterFirst - 0.034 * 1.45) < 1e-6, 'first heave should get combo bonus, got ' + afterFirst);
+
+  // Alternating the other side keeps the combo and gains more than same-side spam.
+  const second = tw('return G.tap("right");');
+  assert.equal(second.type, 'pull');
+  const altGain = tw('return S.tug;') - afterFirst;
+  assert.ok(Math.abs(altGain - 0.034 * 1.45) < 1e-6, 'alternate gain ' + altGain);
+  tw('G.newGame("easy"); G.tap("left"); var a = S.tug; G.tap("left"); var same = S.tug - a; G.newGame("easy"); G.tap("left"); var b = S.tug; G.tap("right"); var alt = S.tug - b; return same < alt;');
+
+  // Draining stamina blocks further heaves until it refills.
+  tw('G.newGame("easy"); for (var i=0;i<20;i++) { if (G.tap(i%2?"left":"right").type === "tired") break; } return null;');
+  assert.equal(tw('return S.stamina < 0.105;'), true);
+  assert.equal(tw('return G.tap("left").type;'), 'tired');
+  tw('for (var i=0;i<200;i++) G.update(1/60); return null;');
+  assert.ok(tw('return S.stamina;') > 0.2);
+
+  // A surge multiplies a heave by 1.8.
+  tw('G.newGame("easy"); S.surgeActive = 1.2; G.tap("left"); return null;');
+  assert.ok(Math.abs(tw('return S.tug;') - 0.034 * 1.45 * 1.8) < 1e-6);
+
+  // Maxing the tug meter wins and stores the best score.
+  tw('G.newGame("easy"); S.tug = 0.98; S.timeLeft = 14; G.tap("left"); return null;');
+  assert.equal(tw('return S.phase;'), 'over');
+  assert.ok(tw('return S.modal.title;').indexOf('Champion') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-tug-of-war")'), String(tw('return S.best;')));
+
+  // Losing at time-up ends in the So Close modal.
+  tw('G.newGame("easy"); S.tug = -0.2; S.timeLeft = 0.01; G.update(0.05); return null;');
+  assert.equal(tw('return S.phase;'), 'over');
+  assert.ok(tw('return S.modal.title;').indexOf('So Close') >= 0);
+});
+
+test('cup stacking: perfect centre, shrinking zone, miss penalty and pyramid win', () => {
+  const { context } = makeHarness('cup-stacking');
+  const cs = (expr) => run(context, '(function(){var S=window.__cup.state;var G=window.__cup;' + expr + '})()');
+  assert.equal(cs('return S.phase;'), 'pull');
+  assert.equal(cs('return S.cups;'), 0);
+  assert.equal(cs('return S.timeLeft;'), 38);
+
+  // A centred marker lands a perfect cup (100 + 50 bonus).
+  cs('S.markerT = 0; return null;');
+  const perfect = cs('return G.tap();');
+  assert.equal(perfect.type, 'stack');
+  assert.equal(perfect.perfect, true);
+  assert.equal(cs('return S.cups;'), 1);
+  assert.equal(cs('return S.score;'), 150);
+
+  // Off-zone taps cost a cup and one second.
+  cs('S.cups = 2; S.markerT = Math.PI / 2; return null;');
+  const miss = cs('return G.tap();');
+  assert.equal(miss.type, 'miss');
+  assert.equal(cs('return S.cups;'), 1);
+  assert.equal(Math.round(cs('return S.timeLeft;') * 10) / 10, 37);
+
+  // The green zone shrinks as the pyramid grows: same angle stacks at 0 cups but misses at 14.
+  const angle = Math.asin(0.18);
+  cs('G.newGame("easy"); S.markerT = ' + angle + '; return null;');
+  assert.equal(cs('return G.tap().type;'), 'stack');
+  cs('S.cups = 14; S.markerT = ' + angle + '; return null;');
+  assert.equal(cs('return G.tap().type;'), 'miss');
+
+  // Stacking the fifteenth cup completes the pyramid.
+  cs('G.newGame("easy"); S.cups = 14; S.markerT = 0; return null;');
+  const win = cs('return G.tap();');
+  assert.equal(win.champion, true);
+  assert.equal(cs('return S.cups;'), 15);
+  assert.equal(cs('return S.phase;'), 'over');
+  assert.ok(cs('return S.modal.title;').indexOf('Champion') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-cup-stacking")'), String(cs('return S.best;')));
+
+  // Time-out ends the run and opens the Time is up modal.
+  cs('G.newGame("easy"); S.timeLeft = 0.01; G.update(0.05); return null;');
+  assert.equal(cs('return S.phase;'), 'over');
+  assert.ok(cs('return S.modal.title;').indexOf('Time') >= 0);
+
+  // Hard mode gives the marker a faster sweep than medium.
+  cs('G.newGame("medium"); S.markerT = 0; G.update(0.5); return null;');
+  const medium = cs('return S.markerT;');
+  cs('G.newGame("hard"); S.markerT = 0; G.update(0.5); return null;');
+  assert.ok(cs('return S.markerT;') > medium);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

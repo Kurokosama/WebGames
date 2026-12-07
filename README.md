@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **253 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **255 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-253-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-255-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -280,6 +280,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 251 | 🍼 Baby Care | Casual | `games/baby-care` | Keep the baby fed, rested and clean through the shift — happy baby, happy nanny! |
 | 252 | ✈️ Paper Plane Toss | Action | `games/paper-plane` | Fold a plane, set your angle and throw — land on the bullseye targets for big points! |
 | 253 | 🪑 Musical Chairs | Casual | `games/musical-chairs` | Dance around the chairs and grab a seat when the music stops — survive every round! |
+| 254 | 🪢 Tug of War | Party | `games/tug-of-war` | Tap the two buttons alternately to build a combo and out-pull the rival team before time runs out! |
+| 255 | 🥤 Cup Stacking | Casual | `games/cup-stacking` | Stop the sliding marker in the green zone to stack all 15 cups — perfect stacks earn bonus points! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -345,7 +347,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 253 games
+├── index.html        # The lobby — lists all 255 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

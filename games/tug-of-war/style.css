@@ -1,0 +1,75 @@
+/* Tug of War — warm field theme */
+.game-page { background: #fff4e0; }
+
+.tug-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tug-frame {
+  width: min(100%, 900px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #cfe8ff;
+  box-shadow: 0 14px 34px rgba(140, 92, 30, 0.22), inset 0 0 0 6px #fff;
+}
+
+.tug-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+.hint {
+  text-align: center;
+  color: #7a5a35;
+  font-weight: 600;
+  margin: 0;
+  max-width: 640px;
+}
+
+.pull-row {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pull-btn {
+  font-size: 1.25rem;
+  padding: 16px 34px;
+  border-radius: 18px;
+  color: #fff;
+  min-width: 150px;
+  background: linear-gradient(180deg, #5ea9ff 0%, #3d7ff0 100%);
+  box-shadow: 0 6px 0 #2f63bd;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pull-btn:last-child {
+  background: linear-gradient(180deg, #ff8f7f 0%, #f2674f 100%);
+  box-shadow: 0 6px 0 #c44a36;
+}
+
+.pull-btn:active,
+.pull-btn.pressed {
+  transform: translateY(3px) scale(0.98);
+  box-shadow: 0 2px 0 #2f63bd;
+}
+
+.pull-btn:last-child:active,
+.pull-btn:last-child.pressed {
+  box-shadow: 0 2px 0 #c44a36;
+}
+
+@media (max-width: 680px) {
+  .tug-area { gap: 10px; }
+  .pull-row { gap: 10px; width: 100%; }
+  .pull-btn { flex: 1 1 0; min-width: 0; padding: 14px 10px; font-size: 1.05rem; }
+  .hint { font-size: 0.9rem; padding: 0 8px; }
+}

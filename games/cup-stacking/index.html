@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cup Stacking — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Cup Stacking — Family-Friendly Speed Stacking Game" />
+  <meta property="og:description" content="Stop the marker in the target zone to stack the cups — build the whole pyramid before time runs out!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥤</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/cup-stacking/">
+<meta name="description" content="Stop the moving marker in the green zone to stack cups into a pyramid — perfect stacks earn bonus points!">
+<meta property="og:title" content="Cup Stacking — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Stop the moving marker in the green zone to stack cups into a pyramid — perfect stacks earn bonus points!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/cup-stacking/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🥤 Cup Stacking</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">38.0</b></span>
+      <span class="stat">Cups: <b id="stat-cups">0</b>/15</span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="stack-area">
+      <div class="stack-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Press Stack (or Space) when the marker is inside the green zone — the zone shrinks as you climb!</p>
+      <button class="btn stack-btn" id="stack-btn">Stack the Cup!</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to stack?</h2>
+        <p id="modal-text">Stop the marker in the green zone to place each cup!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>The marker slides along the track. Press <b>Stack</b> (or Space) when it is inside the green target zone.</li>
+        <li>Every good stack adds a cup to the pyramid — fill all five rows to complete it.</li>
+        <li>Stacking near the very center is a <b>perfect stack</b> and earns bonus points.</li>
+        <li>The marker gets faster and the green zone gets smaller with every cup. A miss costs one second and knocks a cup off!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/tug-of-war/" style="display:none">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
