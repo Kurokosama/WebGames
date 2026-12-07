@@ -964,6 +964,39 @@ test('snap flips, matches, claims piles and saves the best score', () => {
   assert.equal(run(context, "localStorage.getItem('best-snap')"), '14');
 });
 
+test('curling throws, collides stones and scores in the house', () => {
+  const { context } = makeHarness('curling');
+  assert.equal(run(context, 'state.shots'), 8);
+  assert.equal(run(context, 'stoneScore({ x: 600, y: 236 })'), 3);
+  assert.equal(run(context, 'stoneScore({ x: 600, y: 280 })'), 1);
+  assert.equal(run(context, 'stoneScore({ x: 100, y: 200 })'), 0);
+  run(context, 'state.drag = { active: true, sx: 300, sy: 236, x: 200, y: 236 }; onPointerUp({ preventDefault() {} });');
+  assert.equal(run(context, 'state.phase'), 'slide');
+  assert.ok(run(context, 'state.stones[0].vx') > 200);
+  for (let i = 0; i < 300; i++) run(context, 'update(0.016);');
+  assert.ok(parseInt(run(context, 'state.shots'), 10) <= 7);
+  assert.equal(run(context, 'state.stones[0].scored'), true);
+  run(context, 'state.stones = [{ x: 400, y: 236, vx: 100, vy: 0, stopped: false, trail: [] }, { x: 408, y: 236, vx: 0, vy: 0, stopped: true, trail: [] }]; collideStones();');
+  const gap = Math.abs(run(context, 'state.stones[0].x') - run(context, 'state.stones[1].x'));
+  assert.ok(gap >= 33, `stones not separated: ${gap}`);
+  assert.ok(run(context, 'state.stones[1].vx') > 10);
+});
+
+test('skee-ball launches, scores the center cup and saves the best', () => {
+  const { context } = makeHarness('skee-ball');
+  assert.equal(run(context, 'JSON.stringify(state.cups.map((c) => c.value))'), JSON.stringify([10, 20, 50, 20, 10]));
+  run(context, 'state.drag = { active: true, sx: 350, sy: 452, x: 350, y: 540 }; onPointerUp({ preventDefault() {} });');
+  assert.equal(run(context, 'state.phase'), 'roll');
+  assert.ok(run(context, 'state.ball.vy') < 0);
+  run(context, 'init("medium"); state.phase = "roll"; state.ball.x = 350; state.ball.y = 200; state.ball.vy = -260; state.ball.vx = 0; update(0.05);');
+  assert.equal(run(context, 'state.score'), 50);
+  assert.equal(run(context, 'state.phase'), 'settle');
+  for (let i = 0; i < 60; i++) run(context, 'update(0.016);');
+  assert.equal(run(context, 'state.balls'), 8);
+  assert.equal(run(context, 'state.phase'), 'aim');
+  assert.equal(run(context, "localStorage.getItem('best-skee-ball')"), '50');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
