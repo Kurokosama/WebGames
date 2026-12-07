@@ -479,9 +479,9 @@ initGameFrame({
     { value: 'medium', label: 'Medium · 2 sparks' },
     { value: 'hard', label: 'Hard · 3 sparks' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: init,
   onRestart: () => init(state ? state.diff : 'medium')
 });
 
-init('medium');
+init('easy');

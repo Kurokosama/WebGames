@@ -754,11 +754,11 @@ initGameFrame({
     { value: 'medium', label: 'Medium · Powder run' },
     { value: 'hard', label: 'Hard · Black diamond' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: (value) => init(value),
   onRestart: () => init(state.diff)
 });
 
 setupCanvas();
-init('medium');
+init('easy');
 raf = requestAnimationFrame(loop);

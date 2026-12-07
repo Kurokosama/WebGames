@@ -476,7 +476,7 @@ initGameFrame({
     { value: 'medium', label: 'Medium' },
     { value: 'hard', label: 'Hard' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: function (value) { startGame(value); },
   onRestart: function () { startGame(state.diff); }
 });

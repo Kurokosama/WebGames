@@ -321,4 +321,4 @@ initGameFrame({
   onRestart: function () { init(state ? state.diff : 'medium'); }
 });
 
-init('medium');
+init('easy');

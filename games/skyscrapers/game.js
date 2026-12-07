@@ -363,7 +363,7 @@ initGameFrame({
     { value: 'medium', label: 'Medium 5×5' },
     { value: 'hard', label: 'Hard 6×6' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: newPuzzle,
   onRestart: function () { newPuzzle(state ? state.diff : 'medium'); }
 });

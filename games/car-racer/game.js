@@ -422,8 +422,8 @@ initGameFrame({
     { value: 'medium', label: 'Medium · highway' },
     { value: 'hard', label: 'Hard · rush hour' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: (value) => init(value),
   onRestart: () => init(state.diff)
 });
-init('medium');
+init('easy');

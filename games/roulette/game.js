@@ -486,9 +486,9 @@ initGameFrame({
     { value: 'medium', label: 'Medium · 300 credits' },
     { value: 'hard', label: 'Hard · 150 credits' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: function (diff) { init(diff); },
   onRestart: function () { init(state ? state.diff : 'medium'); }
 });
 
-init('medium');
+init('easy');

@@ -30,6 +30,19 @@ Copy the structure of `games/lights-out/index.html` exactly. It must contain:
 - Keep `game.js` under ~450 lines, `style.css` under ~140 lines; use the shared CSS variables
   (`--mint`, `--coral`, `--sky`, `--cream`, `--shadow`, `--font`)
 
+## Forgiveness — kids must not fail in seconds
+
+The audience is young children, so every action/arcade game needs a safety net:
+
+- Boot on **Easy** (`defaultDifficulty: 'easy'`, `init('easy')`). Never start a child on Medium/Hard.
+- Give the player **3–4 hearts** (`lives` in the status bar plus hearts on the canvas) instead of
+  one-hit game over. Show the hearts in `.status-bar` and redraw them when one is lost.
+- On a lost heart: **reset the danger**, not the whole game — clear nearby hazards, respawn the
+  player at a safe spot, and grant ~1.5s of invulnerability (with a visual tint/flash).
+- Keep the score and progress; only the very last heart ends the game (with an encouraging modal).
+- Puzzle, board and timed-score games don't need hearts — losing a round there is already gentle.
+- For new games, test a first-mistake case: the game must continue, not show the game-over modal.
+
 ## Before finishing
 
 1. `node --check games/<slug>/game.js` — fix any error.

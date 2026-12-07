@@ -710,6 +710,7 @@ test('snakes and ladders maps ladders, snakes and exact finishes', () => {
 
 test('traffic jam slides cars and solves the medium board', () => {
   const { context, elements } = makeHarness('traffic-jam');
+  run(context, "loadPuzzle('medium', 0)");
   assert.equal(run(context, 'state.cars.length'), 11);
   assert.equal(run(context, 'state.par'), 7);
   assert.equal(run(context, 'state.diff'), 'medium');
@@ -731,6 +732,7 @@ test('traffic jam slides cars and solves the medium board', () => {
 
 test('snow slalom steers, crashes and saves the best score', () => {
   const { context } = makeHarness('snow-slalom');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'idle');
   run(context, 'startRun()');
   assert.equal(run(context, 'state.status'), 'running');
@@ -788,6 +790,7 @@ test('light cycles leaves trails, detects crashes and clears rounds', () => {
 
 test('qbert hops turn cubes, fall off the edge and clear pyramids', () => {
   const { context } = makeHarness('qbert');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.cubes.length'), 10);
   run(context, "init('easy'); state.nextEnemyAt = 1e12; state.enemies = [];");
   assert.equal(run(context, 'state.cubes.length'), 6);
@@ -844,6 +847,7 @@ test('paper toss arcs into the bin, scores and ends the round', () => {
 
 test('lunar lander flies, burns fuel and lands safely', () => {
   const { context } = makeHarness('lunar-lander');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'falling');
   assert.equal(run(context, 'state.level'), 1);
   assert.equal(run(context, 'state.fuel'), 780);
@@ -922,6 +926,7 @@ test('aces up discards, deals and wins with only aces left', () => {
 
 test('moon patrol jumps, shoots, crashes and saves the best distance', () => {
   const { context } = makeHarness('moon-patrol');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, 'state.lives'), 3);
   run(context, 'jump();');
@@ -1004,6 +1009,7 @@ test('skee-ball launches, scores the center cup and saves the best', () => {
 
 test('slot machine spins the reels and pays the matching symbols', () => {
   const { context } = makeHarness('slot-machine');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.credits'), 100);
   assert.equal(run(context, 'state.bet'), 10);
   run(context, 'Math.random = () => 0; spinReels();');
@@ -1019,6 +1025,7 @@ test('slot machine spins the reels and pays the matching symbols', () => {
 
 test('roulette tracks bets, spins the wheel and pays 35:1 straight numbers', () => {
   const { context } = makeHarness('roulette');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.credits'), 300);
   assert.equal(run(context, "document.getElementById('roulette-table').children.length"), 4);
   run(context, 'placeBet("red");');
@@ -1072,6 +1079,7 @@ test('uno deals seven cards, plays a matching card and scores the round', () => 
 
 test('mahjong solitaire deals solvable boards and clears free pairs', () => {
   const { context } = makeHarness('mahjong-solitaire');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.tiles.length'), 72);
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, '!!findFreePair()'), true);
@@ -1100,6 +1108,7 @@ test('mahjong solitaire deals solvable boards and clears free pairs', () => {
 
 test('qix claims territory by closing loops and dodges sparks', () => {
   const { context } = makeHarness('qix');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, 'state.lives'), 3);
   assert.equal(run(context, 'state.sparks.length'), 2);
@@ -1128,6 +1137,7 @@ test('qix claims territory by closing loops and dodges sparks', () => {
 
 test('burger time drops ingredients onto the plate and squashes chefs', () => {
   const { context } = makeHarness('burger-time');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.ingredients.length'), 5);
   assert.equal(run(context, 'state.chefs.length'), 2);
   assert.equal(run(context, 'state.lives'), 3);
@@ -1158,6 +1168,7 @@ test('burger time drops ingredients onto the plate and squashes chefs', () => {
 
 test('lode runner collects gold, digs traps and clears the level', () => {
   const { context } = makeHarness('lode-runner');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, 'state.lives'), 3);
   assert.equal(run(context, 'state.grid.length'), 15);
@@ -1229,6 +1240,7 @@ test('paperboy delivers papers, crashes and finishes a route', () => {
 
 test('volleyball serves, bumps, bounces and wins the set', () => {
   const { context } = makeHarness('volleyball');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.phase'), 'serve');
   assert.equal(run(context, 'state.cfg.cpuSpeed'), 168);
   run(context, 'jump()');
@@ -1314,6 +1326,7 @@ test('typing speed spawns words, zaps typed words and saves the best', () => {
 
 test('bubble bobble traps monsters, pops bubbles and clears levels', () => {
   const { context } = makeHarness('bubble-bobble');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, 'state.monsters.length'), 3);
   assert.equal(run(context, 'state.lives'), 3);
@@ -1359,6 +1372,7 @@ test('missile defense intercepts missiles and protects the city', () => {
 
 test('ski free steers, threads gates, crashes and escapes the yeti', () => {
   const { context } = makeHarness('ski-free');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, 'state.lives'), 3);
   const mid = run(context, 'state.x');
@@ -1382,6 +1396,7 @@ test('ski free steers, threads gates, crashes and escapes the yeti', () => {
 
 test('golf solitaire deals, plays adjacent ranks, re-deals and wins holes', () => {
   const { context } = makeHarness('golf-solitaire');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.phase'), 'playing');
   assert.equal(run(context, 'state.columns.length'), 7);
   assert.equal(run(context, 'state.columns.every(c => c.length === 5)'), true);
@@ -1412,6 +1427,7 @@ test('golf solitaire deals, plays adjacent ranks, re-deals and wins holes', () =
 
 test('tempest rides the rim, blasts flippers and clears waves', () => {
   const { context } = makeHarness('tempest');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, 'state.enemies.length'), 8);
   assert.equal(run(context, 'state.lives'), 3);
@@ -1532,6 +1548,7 @@ test('tri-peaks plays adjacent uncovered cards and re-deals', () => {
 
 test('punch-out dodges, blocks and counters the champ', () => {
   const { context } = makeHarness('punch-out');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'fight');
   assert.equal(run(context, 'state.playerHP'), 100);
   assert.equal(run(context, 'state.cpuHP'), 100);
@@ -1561,6 +1578,7 @@ test('punch-out dodges, blocks and counters the champ', () => {
 
 test('cookie clicker bakes, buys upgrades and reaches the goal', () => {
   const { context } = makeHarness('cookie-clicker');
+  run(context, "init('medium')");
   assert.equal(run(context, 'state.status'), 'playing');
   assert.equal(run(context, 'state.cookies'), 0);
   run(context, 'clickCookie(); clickCookie();');
@@ -3982,6 +4000,93 @@ test('pottery: raise/rim bands, perfect fire points and order progression', () =
   assert.equal(pt('return S.totalOrders;'), 4);
   assert.equal(pt('return S.timeLeft;'), 58);
   assert.equal(pt('return S.cfg.mult;'), 1.3);
+});
+
+
+test('flappy bird: bumps cost hearts before the run ends', () => {
+  const { context } = makeHarness('flappy-bird');
+  run(context, "init('medium')");
+  assert.equal(run(context, 'state.lives'), 3);
+
+  // A pipe/ground bump costs one heart and drops the bird back to safety.
+  run(context, 'state.started = true; loseLife();');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.invulnUntil'), 2400);
+  assert.equal(run(context, 'state.bird.y'), 270);
+  assert.equal(run(context, 'state.over'), false);
+
+  // The last heart still ends the run.
+  run(context, 'loseLife();');
+  assert.equal(run(context, 'state.lives'), 1);
+  run(context, 'loseLife();');
+  assert.equal(run(context, 'state.lives'), 0);
+  assert.equal(run(context, 'state.over'), true);
+});
+
+test('doodle jump: a fall costs a heart and respawns on a platform', () => {
+  const { context } = makeHarness('doodle-jump');
+  run(context, "init('medium')");
+  assert.equal(run(context, 'state.lives'), 3);
+  const platforms = run(context, 'state.platforms.length');
+
+  run(context, 'state.player.y = H + 60; loseLife();');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.player.y < H'), true);
+  assert.equal(run(context, 'state.player.vy'), -9.5);
+  assert.ok(run(context, 'state.platforms.length') > platforms);
+  assert.equal(run(context, 'state.over'), false);
+
+  run(context, 'loseLife(); loseLife();');
+  assert.equal(run(context, 'state.over'), true);
+});
+
+test('snake: bumps cost hearts while the score survives', () => {
+  const { context } = makeHarness('snake');
+  run(context, "init('medium')");
+  assert.equal(run(context, 'state.lives'), 3);
+
+  // Hitting the wall resets the snake but keeps the score and the game going.
+  run(context, 'state.score = 5; state.snake = [{ x: 0, y: 10 }]; state.dir = { x: -1, y: 0 }; state.nextDir = { x: -1, y: 0 }; tick();');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.score'), 5);
+  assert.equal(run(context, 'state.snake.length'), 1);
+  assert.equal(run(context, 'state.snake[0].x'), 10);
+  assert.equal(run(context, 'state.dir.x'), 1);
+  assert.equal(run(context, 'state.over'), false);
+
+  run(context, 'loseLife(); loseLife();');
+  assert.equal(run(context, 'state.over'), true);
+});
+
+test('simon says: a wrong tap replays the round instead of ending it', () => {
+  const { context } = makeHarness('simon-says');
+  run(context, "init('medium')");
+  assert.equal(run(context, 'state.lives'), 3);
+  assert.equal(run(context, 'state.speed'), 700);
+
+  run(context, 'state.seq = [0, 1]; state.playerIdx = 0; state.playing = false; padClick(3);');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.playerIdx'), 0);
+  assert.equal(run(context, 'state.playing'), true);
+
+  run(context, 'clearTimers(); state.lives = 1; state.playing = false; padClick(3);');
+  assert.equal(run(context, 'state.lives'), 0);
+  assert.equal(run(context, 'state.playing'), true);
+});
+
+test('stack tower: wild drops snap back while hearts remain', () => {
+  const { context } = makeHarness('stack-tower');
+  run(context, "init('medium')");
+  assert.equal(run(context, 'state.lives'), 3);
+
+  run(context, 'drop(); state.falling.x = -240; state.falling.w = 40; settle();');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.blocks.length'), 2);
+  assert.equal(run(context, 'state.over'), false);
+
+  run(context, 'state.lives = 1; drop(); state.falling.x = -240; state.falling.w = 40; settle();');
+  assert.equal(run(context, 'state.over'), true);
+  assert.equal(run(context, 'state.lives'), 0);
 });
 
 let failures = 0;

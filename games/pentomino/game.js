@@ -237,9 +237,9 @@ canvas.addEventListener('pointercancel', function () { if (state) state.dragging
 initGameFrame({
   title: 'Pentomino', emoji: '🧩',
   difficulties: [{ value: 'easy', label: 'Easy' }, { value: 'medium', label: 'Medium' }, { value: 'hard', label: 'Hard' }],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: function (d) { init(d); },
   onRestart: function () { init(state ? state.diff : 'medium'); }
 });
 
-init('medium');
+init('easy');

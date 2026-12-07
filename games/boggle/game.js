@@ -149,9 +149,9 @@ function render() {
 initGameFrame({
   title: 'Boggle', emoji: '🔤',
   difficulties: [{ value: 'easy', label: 'Easy' }, { value: 'medium', label: 'Medium' }, { value: 'hard', label: 'Hard' }],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: function (d) { init(d); },
   onRestart: function () { init('medium'); }
 });
 
-init('medium');
+init('easy');

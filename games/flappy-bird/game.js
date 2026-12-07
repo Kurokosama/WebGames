@@ -7,9 +7,9 @@ const BIRD_R = 14;
 const GROUND_H = 60;
 
 const DIFFS = {
-  easy: { gap: 160, speed: 2.2, gravity: 0.35, flap: -6.5 },
-  medium: { gap: 130, speed: 2.8, gravity: 0.42, flap: -6.8 },
-  hard: { gap: 100, speed: 3.4, gravity: 0.5, flap: -7.0 }
+  easy: { gap: 160, speed: 2.2, gravity: 0.35, flap: -6.5, lives: 4 },
+  medium: { gap: 130, speed: 2.8, gravity: 0.42, flap: -6.8, lives: 3 },
+  hard: { gap: 100, speed: 3.4, gravity: 0.5, flap: -7.0, lives: 2 }
 };
 
 const canvas = $('#canvas');
@@ -26,6 +26,8 @@ function init(diff) {
   const cfg = DIFFS[diff];
   state = {
     diff, cfg,
+    lives: cfg.lives,
+    invulnUntil: 0,
     bird: { y: H / 2, vy: 0 },
     pipes: [],
     score: 0,
@@ -36,6 +38,7 @@ function init(diff) {
   };
   $('#score').textContent = '0';
   $('#best').textContent = sessionBest;
+  updateLives();
   draw();
   raf = requestAnimationFrame(loop);
 }
@@ -79,21 +82,66 @@ function loop(now) {
         }
         // pipe collision
         const pipeW = 26;
-        if (BIRD_X + BIRD_R > p.x && BIRD_X - BIRD_R < p.x + pipeW) {
+        if (performance.now() >= state.invulnUntil &&
+            BIRD_X + BIRD_R > p.x && BIRD_X - BIRD_R < p.x + pipeW) {
           const birdTop = b.y - BIRD_R;
           const birdBottom = b.y + BIRD_R;
           if (birdTop < p.gapY || birdBottom > p.gapY + p.gap) {
-            gameOver();
+            loseLife();
           }
         }
       }
       // ground / ceiling
-      if (b.y + BIRD_R > H - GROUND_H) gameOver();
+      if (b.y + BIRD_R > H - GROUND_H && performance.now() >= state.invulnUntil) loseLife();
       if (b.y - BIRD_R < 0) { b.y = BIRD_R; b.vy = 0; }
     }
   }
   draw();
   if (!state.over) raf = requestAnimationFrame(loop);
+}
+
+function loseLife() {
+  if (!state || state.over) return;
+  if (state.lives <= 1) {
+    state.lives = 0;
+    updateLives();
+    gameOver();
+    return;
+  }
+  state.lives--;
+  updateLives();
+  state.invulnUntil = performance.now() + 1400;
+  state.bird.y = H / 2;
+  state.bird.vy = 0;
+  state.pipes = state.pipes.filter((p) => p.x > BIRD_X + 240);
+  state.pipeTimer = 0;
+}
+
+function updateLives() {
+  const el = $('#lives');
+  if (el) el.textContent = String(state.lives);
+}
+
+function loseLife() {
+  if (!state || state.over) return;
+  if (state.lives <= 1) {
+    state.lives = 0;
+    updateLives();
+    gameOver();
+    return;
+  }
+  state.lives--;
+  updateLives();
+  state.invulnUntil = performance.now() + 1400;
+  state.bird.y = H / 2;
+  state.bird.vy = 0;
+  state.pipes = state.pipes.filter((p) => p.x > BIRD_X + 240);
+  state.pipeTimer = 0;
+}
+
+function updateLives() {
+  const el = $('#lives');
+  if (el) el.textContent = String(state.lives);
 }
 
 function gameOver() {
@@ -116,6 +164,8 @@ function draw() {
   });
 
   // bird
+  ctx.save();
+  if (performance.now() < state.invulnUntil) ctx.globalAlpha = 0.45;
   ctx.fillStyle = '#ffd166';
   ctx.beginPath();
   ctx.arc(BIRD_X, state.bird.y, BIRD_R, 0, Math.PI * 2);
@@ -135,12 +185,19 @@ function draw() {
   ctx.beginPath();
   ctx.arc(BIRD_X + 7, state.bird.y - 5, 2.4, 0, Math.PI * 2);
   ctx.fill();
+  ctx.restore();
 
   // ground
   ctx.fillStyle = '#d8b36a';
   ctx.fillRect(0, H - GROUND_H, W, GROUND_H);
   ctx.fillStyle = '#c39a4e';
   ctx.fillRect(0, H - GROUND_H, W, 8);
+
+  // remaining hearts
+  ctx.font = '700 18px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#fff';
+  ctx.fillText('❤️'.repeat(Math.max(0, state.lives)), 12, 30);
 }
 
 canvas.addEventListener('click', flap);

@@ -13,9 +13,9 @@ const BEST_KEY = 'best-stack-tower';
 const PALETTE = ['#ff6b6b', '#ffd43b', '#51cf66', '#4dabf7', '#b197fc', '#ffa94d', '#ff8fab'];
 
 const DIFFS = {
-  easy: { speed: 105, ramp: 0.9 },
-  medium: { speed: 150, ramp: 1.4 },
-  hard: { speed: 200, ramp: 2.0 }
+  easy: { speed: 105, ramp: 0.9, lives: 4 },
+  medium: { speed: 150, ramp: 1.4, lives: 3 },
+  hard: { speed: 200, ramp: 2.0, lives: 2 }
 };
 
 let state = null;
@@ -72,6 +72,7 @@ function resetForDiff(diff) {
   const bestRaw = parseInt(localStorage.getItem(BEST_KEY), 10);
   state = {
     diff: diff,
+    lives: DIFFS[diff].lives,
     blocks: [{ x: (W - START_W) / 2, w: START_W, color: 0 }],
     moving: null,
     falling: null,
@@ -97,6 +98,8 @@ function updateStats() {
   $('#height').textContent = String(state.blocks.length - 1 + (state.over ? 0 : 0));
   $('#best').textContent = state.best === null ? '—' : String(state.best);
   $('#combo').textContent = String(state.combo);
+  const livesEl = $('#lives');
+  if (livesEl) livesEl.textContent = String(state.lives);
 }
 
 function drop() {
@@ -159,7 +162,21 @@ function settle() {
 
   if (cut.w < MIN_WIDTH) {
     state.falling = null;
-    gameOver();
+    if (state.lives > 1) {
+      // Second chance: the block snaps onto the tower instead of crumbling it.
+      state.lives--;
+      state.blocks.push({ x: top.x, w: top.w, color: state.blocks.length });
+      state.combo = 0;
+      state.flash = { text: '❤️ SAVED!', x: W / 2, y: 260, life: 1 };
+      state.cameraTarget = Math.max(0, state.blocks.length * BH - H * 0.55);
+      state.speed = Math.min(DIFFS[state.diff].speed + state.blocks.length * DIFFS[state.diff].ramp, 430);
+      state.moving = newMoving();
+      updateStats();
+    } else {
+      state.lives = 0;
+      updateStats();
+      gameOver();
+    }
     return;
   }
 

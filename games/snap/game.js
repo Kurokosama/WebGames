@@ -262,10 +262,10 @@ initGameFrame({
     { value: 'medium', label: 'Medium' },
     { value: 'hard', label: 'Hard' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: init,
   onRestart: function () { init(state ? state.diff : 'medium'); }
 });
 
 bindButtons();
-init('medium');
+init('easy');

@@ -551,9 +551,9 @@ initGameFrame({
     { value: 'medium', label: 'Medium · 2 chefs' },
     { value: 'hard', label: 'Hard · 3 chefs' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: init,
   onRestart: () => init(state ? state.diff : 'medium')
 });
 
-init('medium');
+init('easy');

@@ -367,7 +367,7 @@ initGameFrame({
     { value: 'medium', label: 'Medium · 11 cars' },
     { value: 'hard', label: 'Hard · 12 cars' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: (value) => loadPuzzle(value, 0),
   onRestart: () => loadPuzzle(state.diff, state.puzzleIndex)
 });
@@ -378,4 +378,4 @@ $('#board').addEventListener('click', () => {
 $('#undo-btn').addEventListener('click', undoMove);
 $('#hint-btn').addEventListener('click', showHint);
 
-loadPuzzle('medium', 0);
+loadPuzzle('easy', 0);

@@ -251,7 +251,7 @@ initGameFrame({
     { value: 'normal', label: 'Normal · 8 rounds' },
     { value: 'hard', label: 'Hard · full card' }
   ],
-  defaultDifficulty: 'normal',
+  defaultDifficulty: 'easy',
   onDifficulty: (level) => {
     rounds = ROUNDS_BY_LEVEL[level] || 8;
     reset();

@@ -803,7 +803,7 @@ initGameFrame({
 
 setupCanvas();
 bindPads();
-init('medium');
+init('easy');
 
 // Expose a couple of helpers for the test harness.
 window.__punchOut = {

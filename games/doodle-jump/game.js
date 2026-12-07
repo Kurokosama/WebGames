@@ -10,9 +10,9 @@ const MOVE_SPEED = 5.2;
 const CAMERA_LINE = H * 0.45;
 
 const DIFFS = {
-  easy: { gap: [48, 78], moveChance: 0 },
-  medium: { gap: [52, 90], moveChance: 0.22 },
-  hard: { gap: [58, 105], moveChance: 0.42 }
+  easy: { gap: [48, 78], moveChance: 0, lives: 4 },
+  medium: { gap: [52, 90], moveChance: 0.22, lives: 3 },
+  hard: { gap: [58, 105], moveChance: 0.42, lives: 2 }
 };
 
 const canvas = $('#canvas');
@@ -30,6 +30,7 @@ function init(diff) {
   const cfg = DIFFS[diff];
   state = {
     diff, cfg,
+    lives: cfg.lives,
     player: { x: W / 2 - PLAYER_W / 2, y: H - 80, vy: 0 },
     platforms: [],
     score: 0,
@@ -45,6 +46,7 @@ function init(diff) {
   }
   $('#score').textContent = '0';
   $('#best').textContent = sessionBest;
+  updateLives();
   draw();
   raf = requestAnimationFrame(loop);
 }
@@ -116,10 +118,33 @@ function loop(now) {
     }
 
     // fall off
-    if (p.y > H + 40) gameOver();
+    if (p.y > H + 40) loseLife();
   }
   draw();
   if (!state.over) raf = requestAnimationFrame(loop);
+}
+
+function loseLife() {
+  if (!state || state.over) return;
+  if (state.lives <= 1) {
+    state.lives = 0;
+    updateLives();
+    gameOver();
+    return;
+  }
+  state.lives--;
+  updateLives();
+  const p = state.player;
+  p.x = W / 2 - PLAYER_W / 2;
+  p.y = H - 180;
+  p.vy = JUMP_VY;
+  // Guarantee a landing platform just below the respawn point.
+  state.platforms.push({ x: W / 2 - 32, w: 64, y: p.y + PLAYER_H + 60, moving: false, dir: 1 });
+}
+
+function updateLives() {
+  const el = $('#lives');
+  if (el) el.textContent = String(state.lives);
 }
 
 function gameOver() {
@@ -163,6 +188,11 @@ function draw() {
   ctx.beginPath();
   ctx.arc(p.x + 15, p.y + 16, 5, 0.15 * Math.PI, 0.85 * Math.PI);
   ctx.stroke();
+  // remaining hearts
+  ctx.font = '700 18px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#20343a';
+  ctx.fillText('❤️'.repeat(Math.max(0, state.lives)), 12, 28);
 }
 
 document.addEventListener('keydown', (e) => {

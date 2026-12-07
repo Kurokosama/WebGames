@@ -9,9 +9,9 @@ canvas.width = COLS * CELL;
 canvas.height = ROWS * CELL;
 
 const DIFFS = {
-  easy: { speed: 170 },
-  medium: { speed: 130 },
-  hard: { speed: 95 }
+  easy: { speed: 170, lives: 4 },
+  medium: { speed: 130, lives: 3 },
+  hard: { speed: 95, lives: 2 }
 };
 
 let state = null;
@@ -22,6 +22,7 @@ function init(diff) {
   clearTimeout(timer);
   state = {
     diff,
+    lives: DIFFS[diff].lives,
     snake: [{ x: 10, y: 10 }],
     dir: { x: 1, y: 0 },
     nextDir: { x: 1, y: 0 },
@@ -34,6 +35,7 @@ function init(diff) {
   spawnFood();
   $('#score').textContent = '0';
   $('#best').textContent = sessionBest;
+  updateLives();
   draw();
   schedule();
 }
@@ -53,11 +55,11 @@ function tick() {
   };
 
   // wall collision
-  if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) return gameOver();
+  if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) return loseLife();
   // self collision (ignore tail if not growing)
   const eating = head.x === state.food.x && head.y === state.food.y;
   const body = eating ? state.snake : state.snake.slice(0, -1);
-  if (body.some((s) => s.x === head.x && s.y === head.y)) return gameOver();
+  if (body.some((s) => s.x === head.x && s.y === head.y)) return loseLife();
 
   state.snake.unshift(head);
   if (eating) {
@@ -86,6 +88,30 @@ function spawnFood() {
   }
   if (free.length === 0) return gameOver(); // board full = win
   state.food = pick(free);
+}
+
+function loseLife() {
+  if (!state || state.over) return;
+  if (state.lives <= 1) {
+    state.lives = 0;
+    updateLives();
+    gameOver();
+    return;
+  }
+  state.lives--;
+  updateLives();
+  state.snake = [{ x: 10, y: 10 }];
+  state.dir = { x: 1, y: 0 };
+  state.nextDir = { x: 1, y: 0 };
+  state.speed = Math.min(DIFFS[state.diff].speed, state.speed + 20);
+  if (state.food && state.food.x === 10 && state.food.y === 10) spawnFood();
+  draw();
+  schedule();
+}
+
+function updateLives() {
+  const el = $('#lives');
+  if (el) el.textContent = String(state.lives);
 }
 
 function gameOver() {
@@ -133,6 +159,12 @@ function draw() {
     ctx.roundRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 6);
     ctx.fill();
   });
+
+  // remaining hearts
+  ctx.font = '700 18px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#20343a';
+  ctx.fillText('❤️'.repeat(Math.max(0, state.lives)), 12, 28);
 
   // paused overlay
   if (state.paused) {

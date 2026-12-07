@@ -8,6 +8,7 @@ const PADS = [
 ];
 
 const SPEEDS = { easy: 950, medium: 700, hard: 480 };
+const LIVES = { easy: 4, medium: 3, hard: 2 };
 
 let state = null;
 let audioCtx = null;
@@ -18,6 +19,7 @@ function init(diff) {
   clearTimers();
   state = {
     diff,
+    lives: LIVES[diff],
     seq: [],
     playerIdx: 0,
     playing: false,
@@ -25,6 +27,7 @@ function init(diff) {
   };
   $('#round').textContent = '1';
   $('#best').textContent = sessionBest;
+  updateLives();
   buildPads();
   setFeedback('Watch the colors… 👀');
   schedule(nextRound, 800);
@@ -92,7 +95,7 @@ function padClick(idx) {
   if (state.playing) return;
   flash(0, idx);
   if (idx !== state.seq[state.playerIdx]) {
-    gameOver();
+    wrongPad();
     return;
   }
   state.playerIdx++;
@@ -102,6 +105,29 @@ function padClick(idx) {
     setFeedback('✅ Correct! Next round…');
     schedule(nextRound, 800);
   }
+}
+
+function wrongPad() {
+  if (!state || state.playing) return;
+  clearTimers();
+  if (state.lives <= 1) {
+    state.lives = 0;
+    updateLives();
+    gameOver();
+    return;
+  }
+  state.lives--;
+  updateLives();
+  state.playerIdx = 0;
+  state.playing = true;
+  setFeedback('💔 Almost! Watch the pattern again — ' + state.lives +
+    ' chance' + (state.lives === 1 ? '' : 's') + ' left.');
+  schedule(playSequence, 1100);
+}
+
+function updateLives() {
+  const el = $('#lives');
+  if (el) el.textContent = String(state.lives);
 }
 
 function gameOver() {

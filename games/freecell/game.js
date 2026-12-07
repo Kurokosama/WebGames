@@ -231,7 +231,7 @@ initGameFrame({
     { value: 'easy', label: 'Easy (no group limit)' },
     { value: 'normal', label: 'Normal (standard rules)' }
   ],
-  defaultDifficulty: 'normal',
+  defaultDifficulty: 'easy',
   onDifficulty: (value) => { difficulty = value; render(); },
   onRestart: () => { hideModal(); newDeal(); }
 });

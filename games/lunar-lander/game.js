@@ -512,7 +512,7 @@ initGameFrame({
     { value: 'medium', label: 'Medium' },
     { value: 'hard', label: 'Hard' }
   ],
-  defaultDifficulty: 'medium',
+  defaultDifficulty: 'easy',
   onDifficulty: (value) => init(value),
   onRestart: () => init(state.diff)
 });
@@ -524,5 +524,5 @@ if (canvas) {
   ctx = canvas.getContext('2d');
 }
 
-init('medium');
+init('easy');
 if (ctx) raf = requestAnimationFrame(loop);
