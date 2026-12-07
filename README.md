@@ -1,17 +1,17 @@
 # 🎮 Kids Game Land
 
-A little collection of **173 browser games** — 173 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **181 browser games** — 181 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-173-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-181-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 168 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 176 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -200,6 +200,14 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 171 | 🎲 Shut the Box | Dice | `games/shut-the-box` | Roll the dice and shut all nine numbered tiles! |
 | 172 | 🔤 Boggle | Word | `games/boggle` | Link neighbouring letters into words before time runs out! |
 | 173 | 🪜 Word Ladder | Word | `games/word-ladder` | Change one letter at a time and climb to the target word! |
+| 174 | 💣 Kaboom! | Arcade | `games/kaboom` | Catch the bombs in your buckets and keep the bomber at bay! |
+| 175 | 🏙️ Skyscrapers | Puzzle | `games/skyscrapers` | Fill the grid with towers that satisfy every sightline clue! |
+| 176 | 🚙 Moon Patrol | Arcade | `games/moon-patrol` | Bounce over craters, blast rocks and zap UFOs on the moon! |
+| 177 | 🃏 Snap | Cards | `games/snap` | Flip cards fast and snap the pile before your rival does! |
+| 178 | 🥌 Curling | Sports | `games/curling` | Slide the stones down the ice and curl them into the house! |
+| 179 | 🎳 Skee-Ball | Sports | `games/skee-ball` | Roll the ball up the lane and land it in the high-scoring cups! |
+| 180 | 🎰 Slot Machine | Arcade | `games/slot-machine` | Spin the reels, match the symbols and chase the 7️⃣ jackpot! |
+| 181 | 🎡 Roulette | Arcade | `games/roulette` | Place your chips, spin the wheel and watch the ball bounce home! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -265,7 +273,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 173 games
+├── index.html        # The lobby — lists all 181 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

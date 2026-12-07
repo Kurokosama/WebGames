@@ -997,6 +997,44 @@ test('skee-ball launches, scores the center cup and saves the best', () => {
   assert.equal(run(context, "localStorage.getItem('best-skee-ball')"), '50');
 });
 
+test('slot machine spins the reels and pays the matching symbols', () => {
+  const { context } = makeHarness('slot-machine');
+  assert.equal(run(context, 'state.credits'), 100);
+  assert.equal(run(context, 'state.bet'), 10);
+  run(context, 'Math.random = () => 0; spinReels();');
+  assert.equal(run(context, 'state.credits'), 90);
+  assert.equal(run(context, 'state.spinning'), true);
+  run(context, 'stopReel(0); stopReel(1); stopReel(2);');
+  assert.equal(run(context, 'state.credits'), 390);
+  assert.equal(run(context, 'state.spinning'), false);
+  assert.equal(run(context, "localStorage.getItem('best-slot-machine')"), '390');
+  run(context, 'init("hard");');
+  assert.equal(run(context, 'state.credits'), 50);
+});
+
+test('roulette tracks bets, spins the wheel and pays 35:1 straight numbers', () => {
+  const { context } = makeHarness('roulette');
+  assert.equal(run(context, 'state.credits'), 300);
+  assert.equal(run(context, "document.getElementById('roulette-table').children.length"), 4);
+  run(context, 'placeBet("red");');
+  assert.equal(run(context, 'state.credits'), 290);
+  assert.equal(run(context, 'state.bets.red'), 10);
+  run(context, 'placeBet("n:7");');
+  assert.equal(run(context, 'state.credits'), 280);
+  run(context, 'Math.random = () => 31.5 / 37; spinWheel();');
+  assert.equal(run(context, 'state.spinning'), true);
+  assert.equal(run(context, 'state.result'), 7);
+  run(context, 'update(5);');
+  assert.equal(run(context, 'state.credits'), 280 + 20 + 360);
+  assert.equal(run(context, 'state.bets.red'), undefined);
+  assert.equal(run(context, 'state.history[0]'), 7);
+  assert.equal(run(context, "localStorage.getItem('best-roulette')"), '660');
+  run(context, 'init("medium"); placeBet("odd"); Math.random = () => 0.001; spinWheel(); update(5);');
+  assert.equal(run(context, 'state.credits'), 290);
+  assert.equal(run(context, 'state.history[0]'), 0);
+});
+
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

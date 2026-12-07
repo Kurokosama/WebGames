@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎰 Slot Machine · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/slot-machine/">
+<meta name="description" content="Spin the reels, match the symbols and chase the 7️⃣ jackpot!">
+<meta property="og:title" content="🎰 Slot Machine · Kids Game Land">
+<meta property="og:description" content="Spin the reels, match the symbols and chase the 7️⃣ jackpot!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/slot-machine/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎰 Slot Machine</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Credits: <b id="credits">100</b></div>
+    <div class="stat">Bet: <b id="bet">10</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="slot-machine-stage slot-stage">
+      <div class="slot-machine" id="machine">
+        <div class="slot-top" id="slot-top">SLOT MACHINE</div>
+        <div class="slot-window">
+          <div class="slot-reel" id="reel-0"></div>
+          <div class="slot-reel" id="reel-1"></div>
+          <div class="slot-reel" id="reel-2"></div>
+          <div class="slot-line" id="slot-line"></div>
+        </div>
+        <p class="game-message" id="message">Pick a bet and pull the lever!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">Pick a bet, then press Spin (or the lever). Match three symbols across the payline: three 7s pay the jackpot. You start with 100 credits, and your best credit total is saved!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
