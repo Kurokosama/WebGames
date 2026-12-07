@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ice Cream Stacker · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/ice-cream-stacker/">
+<meta name="description" content="Stack scoops and toppings exactly how the customer asks — serve fast for combos!">
+<meta property="og:title" content="Ice Cream Stacker · Kids Game Land">
+<meta property="og:description" content="Stack scoops and toppings exactly how the customer asks — serve fast for combos!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/ice-cream-stacker/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🍦 Ice Cream Stacker</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <section class="status-bar" id="status-bar">
+    <span class="stat">Served: <b id="stat-orders">0</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Combo: <b id="stat-combo">x1</b></span>
+    <span class="stat">Time: <b id="stat-time">90s</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </section>
+
+  <div class="ice-area">
+    <div class="shop-scene">
+      <div class="customer-card" id="customer-card">
+        <div class="customer-face" id="customer-face">🐻</div>
+        <div class="order-bubble">
+          <span class="order-label">I'd like…</span>
+          <span class="order-list" id="order-list"></span>
+        </div>
+      </div>
+
+      <div class="counter">
+        <div class="cone-wrap">
+          <div class="cone-top" id="cone-slots"></div>
+          <div class="cone-wrapper"><span class="cone-emoji">🍦</span></div>
+        </div>
+        <div class="build-info" id="build-info">Tap a flavor to start building</div>
+      </div>
+    </div>
+
+    <div class="pantry">
+      <div class="pantry-row" id="flavor-row">
+        <span class="pantry-label">Flavors</span>
+      </div>
+      <div class="pantry-row" id="topping-row">
+        <span class="pantry-label">Toppings</span>
+      </div>
+    </div>
+
+    <div class="ice-controls">
+      <button class="btn ice-btn" id="clear-btn">↺ Clear</button>
+      <button class="btn ice-btn primary" id="serve-btn">🍦 Serve</button>
+    </div>
+
+    <p class="ice-hint" id="hint">Click flavors to stack scoops, add the topping, then press Serve. Match the order exactly!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>▶ How to play</summary>
+    <ul>
+      <li>A customer shows you exactly what they want: scoops in order, then a topping.</li>
+      <li>Tap flavor buttons to stack scoops (left to right = bottom to top) and topping buttons to finish the cone.</li>
+      <li>Press <b>Serve</b> when your cone matches the order. Correct orders score big — quick combos score more.</li>
+      <li>A wrong order costs 5 seconds. Press Clear if you need to start the cone again.</li>
+      <li>Keep serving until the 90-second shift is over!</li>
+    </ul>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+<script>window.KGL_SEO = window.KGL_SEO || {}; window.KGL_SEO.slug = 'ice-cream-stacker';</script>
+</body>
+</html>

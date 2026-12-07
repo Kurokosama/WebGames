@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **231 browser games** — 195 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **233 browser games** — 197 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-231-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-233-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -258,6 +258,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 229 | 🔪 Knife Hit | Arcade | `games/knife-hit` | Throw knives into the spinning log — miss every knife already stuck in the wood! |
 | 230 | 🏄 Surfing | Sports | `games/surfing` | Ride the endless wave, jump over logs and buoys and grab floating shells! |
 | 231 | 🐝 Flappy Bee | Arcade | `games/flappy-bee` | Tap to flap the little bee through flower-stalk gaps — grab honey and keep flying! |
+| 232 | 🪓 Axe Throwing | Sports | `games/axe-throwing` | Aim through the wind and stick axes in the target — chase the bullseye! |
+| 233 | 🍦 Ice Cream Stacker | Casual | `games/ice-cream-stacker` | Stack scoops and toppings exactly how the customer asks — serve fast for combos! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -323,7 +325,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 231 games
+├── index.html        # The lobby — lists all 233 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

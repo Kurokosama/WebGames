@@ -2525,6 +2525,84 @@ test('whack-a-mole spawns moles, scores hits and avoids bombs', () => {
   assert.equal(context.localStorage.getItem('best-whack-a-mole'), '2600');
 });
 
+
+test('axe-throwing sends axes at the board and saves the best score', () => {
+  const { context } = makeHarness('axe-throwing');
+  const ax = (expr) => run(context, `window.__ax.${expr}`);
+  assert.equal(ax('state.status'), 'aim');
+  assert.equal(ax('state.round'), 1);
+  assert.equal(ax('state.axesLeft'), 5);
+  ax('aimAt(123, 200)');
+  assert.equal(ax('state.aim.x'), 123);
+  assert.equal(ax('throwNow()'), true);
+  assert.equal(ax('state.status'), 'flying');
+  assert.equal(ax('state.axesLeft'), 4);
+  ax('resolveImpact()');
+  const centerX = ax('boardCenter().x');
+  const centerY = ax('boardCenter().y');
+  run(context, `window.__ax.state.wind = 0`);
+  ax('aimAt(' + centerX + ', ' + centerY + ')');
+  ax('throwNow()');
+  ax('resolveImpact()');
+  assert.equal(ax('state.score'), 120);
+  assert.equal(ax('state.hits'), 1);
+  assert.equal(ax('state.status'), 'aim');
+  run(context, `(function () {
+    var s = window.__ax.state;
+    s.axesLeft = 1;
+    s.wind = 0;
+  })()`);
+  const c2x = ax('boardCenter().x');
+  const c2y = ax('boardCenter().y');
+  ax('aimAt(' + c2x + ', ' + c2y + ')');
+  ax('throwNow()');
+  ax('resolveImpact()');
+  assert.equal(ax('state.status'), 'roundEnd');
+  ax('update(1.35)');
+  assert.equal(ax('state.round'), 2);
+  assert.equal(ax('state.axesLeft'), 5);
+  run(context, `(function () {
+    var s = window.__ax.state;
+    s.round = 3;
+    s.axesLeft = 0;
+    s.status = 'roundEnd';
+    s.roundTimer = 0.01;
+    s.score = 1800;
+  })()`);
+  ax('update(0.05)');
+  assert.equal(ax('state.status'), 'over');
+  assert.equal(context.localStorage.getItem('best-axe-throwing'), '1800');
+});
+
+test('ice-cream-stacker builds the customer order and serves it', () => {
+  const { context } = makeHarness('ice-cream-stacker');
+  const ic = (expr) => run(context, `window.__ic.${expr}`);
+  assert.equal(ic('state.status'), 'running');
+  assert.equal(ic('state.timeLeft'), 90);
+  assert.equal(ic('state.order.scoops.length'), 2);
+  assert.equal(ic('state.order.toppings.length'), 1);
+  ic('serve()');
+  assert.equal(ic('state.timeLeft'), 85);
+  assert.equal(ic('state.combo'), 0);
+  assert.equal(ic('state.served'), 0);
+  const order = JSON.parse(JSON.stringify(ic('state.order')));
+  order.scoops.forEach((id) => ic('addScoop("' + id + '")'));
+  order.toppings.forEach((id) => ic('addTopping("' + id + '")'));
+  ic('serve()');
+  assert.equal(ic('state.served'), 1);
+  assert.equal(ic('state.combo'), 1);
+  assert.equal(ic('state.score'), 145);
+  assert.equal(ic('state.order.scoops.length'), 2);
+  run(context, `(function () {
+    var s = window.__ic.state;
+    s.score = 2000;
+    s.timeLeft = 0.01;
+  })()`);
+  ic('update(0.05)');
+  assert.equal(ic('state.status'), 'over');
+  assert.equal(context.localStorage.getItem('best-ice-cream-stacker'), '2000');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

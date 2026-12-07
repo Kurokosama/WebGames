@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axe Throwing · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/axe-throwing/">
+<meta name="description" content="Aim through the wind and stick axes in the target — chase the bullseye!">
+<meta property="og:title" content="Axe Throwing · Kids Game Land">
+<meta property="og:description" content="Aim through the wind and stick axes in the target — chase the bullseye!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/axe-throwing/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🪓 Axe Throwing</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <section class="status-bar" id="status-bar">
+    <span class="stat">Round: <b id="stat-round">1/3</b></span>
+    <span class="stat">Axes: <b id="stat-axes">5</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </section>
+
+  <div class="ax-area">
+    <div class="ax-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="ax-hint" id="hint">Move the pointer to aim, then click, tap or press Space to throw. Watch the wind!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>▶ How to play</summary>
+    <ul>
+      <li>Move the pointer (or finger) to aim — the crosshair shows where you are throwing.</li>
+      <li>Click, tap or press <b>Space</b> to throw an axe. Each round gives you 5 axes, and there are 3 rounds.</li>
+      <li>The middle rings score more: outer ring 20, then 40, 60, 80 and 120 for the bullseye.</li>
+      <li>Wind pushes your axe sideways — watch the wind arrow before you throw!</li>
+      <li>Hard mode adds a swaying target, so time your throw when it drifts back to the middle.</li>
+    </ul>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+<script>window.KGL_SEO = window.KGL_SEO || {}; window.KGL_SEO.slug = 'axe-throwing';</script>
+</body>
+</html>
