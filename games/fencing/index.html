@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fencing — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Fencing — Family-Friendly Duel Game" />
+  <meta property="og:description" content="En garde! Thrust when your opponent is open, parry their lunges and win the bout — first to five touches takes the match." />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤺</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/fencing/">
+<meta name="description" content="Parry lunges and riposte to first five touches in a fast piste duel!">
+<meta property="og:title" content="Fencing — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Parry lunges and riposte to first five touches in a fast piste duel!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/fencing/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🤺 Fencing</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">You: <b id="stat-you">0</b></span>
+      <span class="stat">Bot: <b id="stat-bot">0</b></span>
+      <span class="stat">Touches: <b id="stat-touches">0</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="fence-area">
+      <div class="fence-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Press Space to thrust and ArrowDown (or the on-screen PARRY button) to parry. Watch the bot wind up — parry his lunge, then riposte!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Nice skipping!</h2>
+        <p id="modal-text">Bout not finished yet.</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+'    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Press Space to thrust your foil — attacking during the bot’s recovery is the safest way to score.</li>
+        <li>When the bot winds up (the “!” cue), press ArrowDown or S to parry his lunge.</li>
+        <li>A successful parry opens a riposte window — hit Space right after the parry to score.</li>
+        <li>First fencer to five touches wins the bout. Watch the orange warning, parry, then strike!</li>
+      </ul>
+    </section>'
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -2977,6 +2977,61 @@ test('jacks: tosses, grabs and round progression', () => {
   assert.equal(jk('return S.cfg.airTime;'), 0.8);
 });
 
+test('red light green light: running advances, red catches movers and heats complete', () => {
+  const { context } = makeHarness('red-light-green-light');
+  const rl = (expr) => run(context, '(function(){var S=window.__rlgl.state;var G=window.__rlgl;' + expr + '})()');
+  assert.equal(rl('return S.status;'), 'playing');
+  assert.equal(rl('return S.heat;'), 1);
+  assert.equal(rl('return S.light;'), 'green');
+  assert.equal(rl('return S.dist;'), 0);
+  assert.equal(rl('return S.heatsDone;'), 0);
+  rl('G.setRunning(true); for (var i=0;i<8;i++) G.update(0.05); return null;');
+  assert.equal(rl('return S.dist > 0.15;'), true);
+  // Moving on a red light snaps the runner back to the nearest quarter checkpoint.
+  rl('G.setRunning(false); S.dist = 0.6; S.light = "red"; S.lightTimer = 4; S.redTime = 0; G.setRunning(true); for (var i=0;i<20;i++){ G.update(0.05); if (S.caught > 0) break; } return null;');
+  assert.equal(rl('return S.caught;'), 1);
+  assert.equal(rl('return S.dist;'), 0.5);
+  // Freezing on red is safe.
+  rl('G.setRunning(false); for (var i=0;i<20;i++) G.update(0.05); return null;');
+  assert.equal(rl('return S.caught;'), 1);
+  // Reaching the finish line clears the heat.
+  rl('G.newGame("easy"); G.setRunning(true); S.dist = 0.99; for (var i=0;i<10;i++){ G.update(0.05); if (S.heat === 2) break; } return null;');
+  assert.equal(rl('return S.heat;'), 2);
+  assert.equal(rl('return S.dist;'), 0);
+  assert.equal(rl('return S.heatsDone;'), 1);
+  // Finishing saves the best score.
+  rl('S.score = 1200; G.finish(true); return null;');
+  assert.equal(rl('return S.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-red-light-green-light")'), '1200');
+  rl('G.newGame("hard"); return null;');
+  assert.equal(rl('return S.cfg.mult;'), 1.5);
+});
+
+test('fencing: thrusts, parries and a first-to-five bout', () => {
+  const { context } = makeHarness('fencing');
+  const fn = (expr) => run(context, '(function(){var S=window.__fence.state;var G=window.__fence;' + expr + '})()');
+  assert.equal(fn('return S.status;'), 'playing');
+  assert.equal(fn('return S.playerTouches;'), 0);
+  assert.equal(fn('return S.botTouches;'), 0);
+  // Thrusting during the bot's recovery scores.
+  fn('S.botPhase = "recover"; S.botTimer = 1; S.thrustCd = 0; S.parryActive = 0; G.playerThrust(); return null;');
+  assert.equal(fn('return S.playerTouches;'), 1);
+  // A parry blocks the bot's lunge.
+  fn('G.newGame("easy"); S.cfg.botParry = 0; S.botPhase = "lunge"; S.botTimer = 0.01; S.parryActive = 0.3; G.update(0.02); return null;');
+  assert.equal(fn('return S.botTouches;'), 0);
+  assert.equal(fn('return S.msg;'), 'Parried! Riposte now!');
+  // An unparried lunge scores for the bot.
+  fn('S.botPhase = "lunge"; S.botTimer = 0.01; S.parryActive = 0; G.update(0.02); return null;');
+  assert.equal(fn('return S.botTouches;'), 1);
+  // Five touches win the bout and store the score.
+  fn('S.playerTouches = 4; S.botPhase = "recover"; S.botTimer = 1; S.cfg.botParry = 0; S.thrustCd = 0; S.parryActive = 0; G.playerThrust(); return null;');
+  assert.equal(fn('return S.status;'), 'over');
+  assert.equal(fn('return S.score;'), 800);
+  assert.equal(run(context, 'localStorage.getItem("best-fencing")'), '800');
+  fn('G.newGame("hard"); return null;');
+  assert.equal(fn('return S.cfg.mult;'), 1.5);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

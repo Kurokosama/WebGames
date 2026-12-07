@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Red Light, Green Light — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Red Light, Green Light — Family-Friendly Reaction Game" />
+  <meta property="og:description" content="Stop and go on command! Race to the finish between green lights — freeze the instant the light turns red and sneak to victory." />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/red-light-green-light/">
+<meta name="description" content="Run on green, freeze on red — sneak past the traffic light to the finish line!">
+<meta property="og:title" content="Red Light, Green Light — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Run on green, freeze on red — sneak past the traffic light to the finish line!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/red-light-green-light/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🚦 Red Light, Green Light</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Heat: <b id="stat-heat">1/3</b></span>
+      <span class="stat">Distance: <b id="stat-dist">0%</b></span>
+      <span class="stat">Time: <b id="stat-time">42</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="rlgl-area">
+      <div class="rlgl-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Hold Space (or press and hold the mouse) to run. When the light turns red, stop moving — a runner caught in the red is sent back to the last checkpoint!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Nice skipping!</h2>
+        <p id="modal-text">Cleared 0 heats.</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+'    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Hold Space (or press and hold the mouse) to run toward the finish line.</li>
+        <li>When the light turns yellow, get ready — it is about to turn red.</li>
+        <li>The moment the light turns red, let go and stand still. Moving in the red sends you back to your last checkpoint.</li>
+        <li>Clear all three heats before the timer runs out to win the day!</li>
+      </ul>
+    </section>'
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

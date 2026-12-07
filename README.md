@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **245 browser games** — 209 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **247 browser games** — 211 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-245-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-247-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -272,6 +272,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 243 | 🧲 Horseshoes | Sports | `games/horseshoes` | Charge your throw, fight the wind and ring the stake for 3 points! |
 | 244 | 🪢 Jump Rope | Sports | `games/jump-rope` | Time your jumps as the rope swings under your feet — build combos and survive the speed-up! |
 | 245 | ✴️ Jacks | Casual | `games/jacks` | Bounce the ball and scoop up the jacks before it lands — how many can you grab? |
+| 246 | 🚦 Red Light, Green Light | Action | `games/red-light-green-light` | Run on green, freeze on red — dash past the traffic light to the finish! |
+| 247 | 🤺 Fencing | Sports | `games/fencing` | Parry lunges, riposte and land five touches to win the piste duel! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -337,7 +339,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 245 games
+├── index.html        # The lobby — lists all 247 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
