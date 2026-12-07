@@ -7,7 +7,7 @@ A little collection of **201 browser games** — 165 classic games for kids and 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-201-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-203-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -228,6 +228,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 199 | 🏔️ Tri-Peaks Solitaire | Cards | `games/tri-peaks` | Clear three card peaks by playing cards one rank above or below the pile! |
 | 200 | 🥊 Punch-Out!! | Arcade | `games/punch-out` | Dodge, block and counter-punch across three rounds to flatten the champ! |
 | 201 | 🍪 Cookie Clicker | Idle | `games/cookie-clicker` | Tap the giant cookie, buy upgrades and bake your way to the goal! |
+| 202 | 🀄 Mahjong Connect | Puzzle | `games/mahjong-connect` | Match ivory mahjong tiles and link them with a path of two turns or less! |
+| 203 | 🚁 Copter Cave | Arcade | `games/helicopter` | Hold to lift the helicopter through the narrow cave and fly as far as you can! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -293,7 +295,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 201 games
+├── index.html        # The lobby — lists all 203 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

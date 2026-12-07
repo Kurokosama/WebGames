@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🀄 Mahjong Connect · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/mahjong-connect/">
+<meta name="description" content="Match identical tiles and link them with a path of two turns or less!">
+<meta property="og:title" content="🀄 Mahjong Connect · Kids Game Land">
+<meta property="og:description" content="Match identical tiles and link them with a path of two turns or less!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/mahjong-connect/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🀄 Mahjong Connect</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Tiles left: <b id="left">48</b></div>
+    <div class="stat">Hints: <b id="hints">3</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="mahjong-connect-stage">
+      <div class="game-board" id="board"></div>
+      <p class="game-message" id="message"></p>
+      <div class="mjc-pads">
+        <button class="mjc-pad" id="hint-btn" type="button">💡 Hint</button>
+        <button class="mjc-pad" id="shuffle-btn" type="button">🔀 Shuffle</button>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">Click two identical tiles to match them. They connect only if the path between them has two turns or fewer, through empty cells or around the edge of the board. Clear the whole board to win!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* Mahjong Connect — Kids Game Land game styles */
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-page .mahjong-connect-stage {
+  position: relative;
+  width: 100%;
+  max-width: 646px;
+  margin: 0 auto;
+  padding: 10px 10px 12px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #0f2e2b, #123d33);
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(51, 80, 94, 0.18);
+}
+
+#board {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(111, 207, 151, 0.12), transparent 60%),
+    linear-gradient(180deg, #0c2421, #102e29);
+  border-radius: calc(var(--radius) - 8px);
+  box-shadow: inset 0 5px 18px rgba(0, 0, 0, 0.45);
+  touch-action: manipulation;
+}
+
+.mjc-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 6;
+}
+
+.mjc-path {
+  fill: none;
+  stroke: #ffe066;
+  stroke-width: 0.3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(255, 224, 102, 0.95));
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.16px #ffe066);
+  animation: mjc-path-glow 0.7s ease forwards;
+}
+
+.mjc-path-dot {
+  fill: #fff8d6;
+  filter: drop-shadow(0 0 6px rgba(255, 224, 102, 1));
+  animation: mjc-path-glow 0.7s ease forwards;
+}
+
+@keyframes mjc-path-glow {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.mjc-tile {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9%;
+  background:
+    linear-gradient(180deg, #fffdf3 0%, #f6efdc 58%, #e7dcc0 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -3px 0 rgba(150, 132, 96, 0.45),
+    0 4px 7px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  color: #333;
+  transition: transform 0.13s ease, box-shadow 0.13s ease, filter 0.13s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mjc-tile:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -3px 0 rgba(150, 132, 96, 0.45),
+    0 8px 13px rgba(0, 0, 0, 0.38);
+  filter: brightness(1.04);
+}
+
+.mjc-tile:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.mjc-selected {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    0 0 0 3px #ffe066,
+    0 0 18px rgba(255, 224, 102, 0.85),
+    0 8px 13px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.08);
+  z-index: 3;
+}
+
+.mjc-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.98;
+  font-weight: 800;
+  font-family: var(--font);
+  pointer-events: none;
+}
+
+.mjc-rank {
+  display: block;
+  font-size: 1.05em;
+}
+
+.mjc-suit {
+  display: block;
+  margin-top: 0.06em;
+  font-size: 0.52em;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.mjc-hint {
+  animation: mjc-hint-pulse 0.55s ease-in-out 3;
+}
+
+@keyframes mjc-hint-pulse {
+  0%, 100% { transform: scale(1); }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px rgba(255, 224, 102, 0.9), 0 0 20px rgba(255, 224, 102, 0.8);
+  }
+}
+
+.mjc-shake {
+  animation: mjc-shake 0.38s ease;
+}
+
+@keyframes mjc-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4%); }
+  40% { transform: translateX(4%); }
+  60% { transform: translateX(-3%); }
+  80% { transform: translateX(3%); }
+}
+
+.mjc-matched {
+  animation: mjc-vanish 0.3s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes mjc-vanish {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.12); opacity: 1; filter: brightness(1.4); }
+  100% { transform: scale(0.2) rotate(8deg); opacity: 0; }
+}
+
+.game-message {
+  margin: 10px 4px 4px;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #8fe3ae;
+}
+
+.mjc-pads {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.mjc-pad {
+  min-width: 128px;
+  height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: linear-gradient(180deg, #6fcf97, #3f9a6c);
+  box-shadow: 0 5px 0 #2c7550, 0 9px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mjc-pad:last-child {
+  background: linear-gradient(180deg, #7cc4ff, #3d82c4);
+  box-shadow: 0 5px 0 #2a5f92, 0 9px 16px rgba(0, 0, 0, 0.28);
+}
+
+.mjc-pad:hover { transform: translateY(-2px); }
+
+.mjc-pad:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #2c7550, 0 3px 6px rgba(0, 0, 0, 0.28);
+}
+
+.mjc-pad:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .game-page .mahjong-connect-stage { padding: 6px 6px 8px; }
+  .game-message { margin-top: 8px; font-size: 0.92rem; }
+  .mjc-pads { gap: 10px; margin-top: 6px; }
+  .mjc-pad { min-width: 0; flex: 1 1 0; height: 46px; font-size: 1rem; }
+}

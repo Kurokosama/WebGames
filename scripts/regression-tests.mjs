@@ -1581,6 +1581,42 @@ test('cookie clicker bakes, buys upgrades and reaches the goal', () => {
   assert.equal(run(context, 'state.goal'), 7000);
 });
 
+test('mahjong connect links matching tiles and spends hints', () => {
+  const { context } = makeHarness('mahjong-connect');
+  assert.equal(run(context, 'state.tiles.length'), 48);
+  assert.equal(run(context, 'state.left'), 48);
+  run(context, 'const pair = findAnyPair(); selectTile(pair[0]); selectTile(pair[1]);');
+  assert.equal(run(context, 'state.left'), 46);
+  assert.equal(run(context, 'state.score'), 10);
+  run(context, 'hint();');
+  assert.equal(run(context, 'state.hints'), 3);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.tiles.length'), 96);
+  assert.equal(run(context, 'state.hints'), 2);
+});
+
+test('copter cave hovers, lifts, crashes and records distance', () => {
+  const { context } = makeHarness('helicopter');
+  assert.equal(run(context, 'state.hearts'), 3);
+  assert.equal(run(context, 'state.started'), false);
+  run(context, 'update(0.5);');
+  assert.equal(run(context, 'Math.floor(state.distance)'), 0);
+  assert.equal(run(context, 'state.hearts'), 3);
+  run(context, 'liftHeld = true; update(0.1); update(0.1);');
+  assert.equal(run(context, 'state.started'), true);
+  assert.ok(run(context, 'state.heli.vy') < 0);
+  assert.ok(run(context, 'state.distance') > 0);
+  run(context, 'liftHeld = false; state.invuln = 0; state.heli.y = 5; update(0.02);');
+  assert.equal(run(context, 'state.hearts'), 2);
+  assert.ok(run(context, 'state.invuln') > 0);
+  run(context, 'state.distance = 500; state.invuln = 0; state.heli.y = 5; update(0.02);');
+  assert.equal(run(context, 'state.hearts'), 1);
+  run(context, 'state.invuln = 0; state.heli.y = 5; update(0.02);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-helicopter")'), '50');
+});
+
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

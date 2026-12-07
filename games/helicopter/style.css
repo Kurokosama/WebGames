@@ -1,0 +1,89 @@
+/* Copter Cave — Kids Game Land game styles */
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-page .helicopter-stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #152238, #0a1422);
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(51, 80, 94, 0.18);
+}
+
+.helicopter-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #0a1220;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.game-message {
+  margin: 9px 4px 2px;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #9ad7ff;
+}
+
+.helicopter-pads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 4px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.heli-pad {
+  flex: 0 1 320px;
+  min-width: 160px;
+  height: 60px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 18px;
+  color: #06263d;
+  font-family: var(--font);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  background: linear-gradient(180deg, #b7e7ff, #6ec4f2);
+  box-shadow: 0 6px 0 #3d82b8, 0 10px 18px rgba(0, 0, 0, 0.24);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  user-select: none;
+}
+
+.heli-pad.held,
+.heli-pad:active {
+  transform: translateY(4px) scale(0.99);
+  box-shadow: 0 2px 0 #3d82b8, 0 4px 8px rgba(0, 0, 0, 0.2);
+  filter: brightness(0.94);
+}
+
+.heli-pad:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .game-page .helicopter-stage { padding: 6px; }
+  .game-message { margin-top: 7px; font-size: 0.92rem; }
+  .heli-pad {
+    flex: 1 1 100%;
+    min-width: 0;
+    height: 56px;
+    font-size: 1.08rem;
+  }
+}

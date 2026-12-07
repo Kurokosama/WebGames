@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚁 Copter Cave · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/helicopter/">
+<meta name="description" content="Hold to lift the helicopter through the narrow cave and fly as far as you can!">
+<meta property="og:title" content="🚁 Copter Cave · Kids Game Land">
+<meta property="og:description" content="Hold to lift the helicopter through the narrow cave and fly as far as you can!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/helicopter/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🚁 Copter Cave</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Distance: <b id="distance">0 m</b></div>
+    <div class="stat">Hearts: <b id="hearts">3</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="helicopter-stage">
+      <canvas id="canvas" width="720" height="480"></canvas>
+      <p class="game-message" id="message"></p>
+    </div>
+    <div class="helicopter-pads">
+      <button class="heli-pad" id="lift-btn" type="button">🚀 Hold to Lift</button>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">Hold the screen, mouse or Space bar to lift. Release to fall. Fly through the cave gaps, grab coins and don't touch the walls. Every metre counts!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
