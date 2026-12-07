@@ -1,0 +1,74 @@
+/* Puyo Pop — Kids Game Land game styles */
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.game-page .puyo-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(165deg, #3a2a63, #1a2344 62%, #111a33);
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(30, 26, 60, 0.35);
+}
+.puyo-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #131d38;
+  touch-action: manipulation;
+}
+.game-message {
+  margin: 8px 4px 2px;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #cdb7ff;
+}
+.puyo-pads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(56px, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+}
+.puyo-pad {
+  padding: 13px 10px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #7f6ae0, #5a48b3);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #3e2f86, 0 8px 16px rgba(20, 16, 50, 0.3);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.puyo-pad:hover { filter: brightness(1.07); }
+.puyo-pad:active, .puyo-pad.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #3e2f86, 0 3px 8px rgba(20, 16, 50, 0.25);
+}
+.puyo-drop {
+  grid-column: 1 / -1;
+  background: linear-gradient(180deg, #ff9a76, #ef6b4f);
+  color: #3a1d13;
+  font-size: 1.1rem;
+  box-shadow: 0 5px 0 #b64a33, 0 8px 16px rgba(90, 35, 20, 0.28);
+}
+.puyo-drop:hover { color: #2b140d; }
+.puyo-drop:active {
+  box-shadow: 0 1px 0 #b64a33, 0 3px 8px rgba(90, 35, 20, 0.22);
+}
+@media (max-width: 680px) {
+  .game-page .puyo-stage { max-width: 100%; padding: 7px; }
+  .puyo-pads { gap: 7px; }
+  .puyo-pad { padding: 11px 6px; font-size: 1.2rem; }
+}

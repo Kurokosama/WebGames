@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏍️ Dirt Bike · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/dirt-bike/">
+<meta name="description" content="Hold the throttle, sail off dusty ramps and stick the landing for the longest ride!">
+<meta property="og:title" content="🏍️ Dirt Bike · Kids Game Land">
+<meta property="og:description" content="Hold the throttle, sail off dusty ramps and stick the landing for the longest ride!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/dirt-bike/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏍️ Dirt Bike</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Distance: <b id="distance">0 m</b></div>
+    <div class="stat">Lives: <b id="lives">❤️❤️❤️</b></div>
+    <div class="stat">Coins: <b id="coins">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="dirt-stage">
+      <canvas id="canvas" width="900" height="500"></canvas>
+      <p class="game-message" id="message">Hold the throttle and hit those ramps!</p>
+    </div>
+    <div class="dirt-pads">
+      <button class="dirt-pad" id="lean-back-btn" type="button">↺ Lean Back</button>
+      <button class="dirt-pad dirt-throttle" id="throttle-btn" type="button">🔥 Throttle</button>
+      <button class="dirt-pad" id="lean-fwd-btn" type="button">↻ Lean Forward</button>
+    </div>
+  </div>
+
+  <p class="how-to-play">Hold Space / ↑ or the Throttle button to speed up. Press ← and → in the air to lean back or forward and level out for a clean landing. Hit a ramp at speed to catch big air, collect coins and don't land upside down!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

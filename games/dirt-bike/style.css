@@ -1,0 +1,72 @@
+/* Dirt Bike — Kids Game Land game styles */
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.game-page .dirt-stage {
+  position: relative;
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(165deg, #f6e3c2, #e8cfa8);
+  border: 3px solid rgba(122, 82, 40, 0.18);
+  box-shadow: 0 18px 40px rgba(110, 74, 36, 0.22);
+}
+.dirt-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #bfe6ef;
+  touch-action: none;
+}
+.game-message {
+  margin: 8px 4px 2px;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #85511f;
+}
+.dirt-pads {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.dirt-pad {
+  padding: 14px 8px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #8a5a2b, #6d441f);
+  color: #ffedcf;
+  font-family: var(--font);
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #4a2d12, 0 8px 16px rgba(80, 48, 18, 0.28);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.08s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dirt-pad:hover { filter: brightness(1.08); }
+.dirt-pad.pressed, .dirt-pad:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #4a2d12, 0 3px 8px rgba(80, 48, 18, 0.22);
+}
+.dirt-throttle {
+  background: linear-gradient(180deg, #ff9a4d, #ef6b2f);
+  color: #3d1d09;
+  font-size: 1.12rem;
+  box-shadow: 0 5px 0 #b34713, 0 8px 16px rgba(150, 60, 15, 0.3);
+}
+@media (max-width: 680px) {
+  .game-page .dirt-stage { padding: 6px; border-width: 2px; }
+  .dirt-pads { gap: 7px; }
+  .dirt-pad { padding: 12px 5px; font-size: 0.82rem; border-radius: 12px; }
+  .dirt-throttle { font-size: 0.9rem; }
+}

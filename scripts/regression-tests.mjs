@@ -1653,6 +1653,53 @@ test('spelling bee scores valid hive words and crowns the queen bee', () => {
   assert.equal(run(context, 'state.target'), 70);
 });
 
+test('puyo pop matches four puyos, clears them and chains gravity', () => {
+  const { context } = makeHarness('puyo-pop');
+  assert.equal(run(context, 'state.status'), 'falling');
+  assert.equal(run(context, 'state.board.length'), 72);
+  run(context, 'state.board.fill(-1); state.chain = 0; state.score = 0; state.piece = null;');
+  run(context, 'state.board[cellIndex(0, 11)] = 0; state.board[cellIndex(1, 11)] = 0; state.board[cellIndex(2, 11)] = 0; state.board[cellIndex(3, 11)] = 0;');
+  run(context, 'resolveBoard();');
+  assert.equal(run(context, 'state.status'), 'clearing');
+  assert.equal(run(context, 'state.chain'), 1);
+  assert.equal(run(context, 'state.clearCells.length'), 4);
+  assert.equal(run(context, 'state.score'), 40);
+  run(context, 'finishClear();');
+  assert.equal(run(context, 'state.chain'), 0);
+  assert.equal(run(context, 'state.score'), 40);
+  assert.equal(run(context, 'state.board.filter((v) => v >= 0).length'), 0);
+  assert.ok(run(context, 'state.piece !== null'));
+  run(context, 'state.board.fill(-1); state.piece = { x: 2, y: 10, rot: 2, colors: [1, 2] }; lockPiece();');
+  assert.equal(run(context, 'getCell(2, 10)'), 1);
+  assert.equal(run(context, 'getCell(2, 11)'), 2);
+});
+
+test('dirt bike rides, crashes, respawns and ends the run when lives run out', () => {
+  const { context } = makeHarness('dirt-bike');
+  assert.equal(run(context, 'state.bike.grounded'), true);
+  assert.equal(run(context, 'state.bike.lives'), 3);
+  assert.equal(run(context, 'state.over'), false);
+  assert.ok(run(context, 'state.track.heights.length') > 1000);
+  assert.equal(run(context, 'Math.round(state.bike.x)'), 300);
+  run(context, 'keys.throttle = true; for (let i = 0; i < 90; i++) updateBike(1 / 60);');
+  assert.ok(run(context, 'state.bike.x') > 340);
+  assert.ok(run(context, 'state.bike.speed') > 250);
+  assert.ok(run(context, 'state.bike.distance') > 1);
+  assert.equal(run(context, 'state.bike.lives'), 3);
+  run(context, 'keys.throttle = false; state.bike.lives = 3; state.bike.distance = 42; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 40; i++) updateBike(1 / 60);');
+  assert.equal(run(context, 'state.bike.lives'), 2);
+  assert.ok(run(context, 'state.bike.crashTimer') > 0);
+  run(context, 'for (let i = 0; i < 100; i++) updateBike(1 / 60);');
+  assert.equal(run(context, 'state.bike.lives'), 2);
+  assert.equal(run(context, 'state.bike.crashTimer'), 0);
+  assert.equal(run(context, 'state.bike.grounded'), true);
+  assert.ok(run(context, 'state.bike.speed') >= 150);
+  run(context, 'state.bike.lives = 1; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 40; i++) updateBike(1 / 60);');
+  assert.equal(run(context, 'state.over'), true);
+  assert.equal(run(context, 'state.bike.lives'), 0);
+  assert.equal(run(context, 'localStorage.getItem("best-dirt-bike")'), '42');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

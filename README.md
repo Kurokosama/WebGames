@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **205 browser games** — 169 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **207 browser games** — 171 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-205-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-207-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -232,6 +232,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 203 | 🚁 Copter Cave | Arcade | `games/helicopter` | Hold to lift the helicopter through the narrow cave and fly as far as you can! |
 | 204 | 🐝 Spelling Bee | Word | `games/spelling-bee` | Build words from the hive — every word must use the golden letter! |
 | 205 | 💥 Cannon Duel | Arcade | `games/cannon-duel` | Set the angle and power, then lob cannonballs at the enemy fortress through the wind! |
+| 206 | 🟣 Puyo Pop | Puzzle | `games/puyo-pop` | Drop squishy puyo pairs, match four colours and set off giant chain combos! |
+| 207 | 🏍️ Dirt Bike | Racing | `games/dirt-bike` | Hold the throttle, fly off dusty ramps and stick the landing for the longest ride! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -297,7 +299,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 205 games
+├── index.html        # The lobby — lists all 207 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
