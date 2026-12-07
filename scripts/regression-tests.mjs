@@ -693,6 +693,62 @@ test('light cycles leaves trails, detects crashes and clears rounds', () => {
   assert.equal(run(context, "localStorage.getItem('best-light-cycles')"), '4');
 });
 
+test('qbert hops turn cubes, fall off the edge and clear pyramids', () => {
+  const { context } = makeHarness('qbert');
+  assert.equal(run(context, 'state.cubes.length'), 10);
+  run(context, "init('easy'); state.nextEnemyAt = 1e12; state.enemies = [];");
+  assert.equal(run(context, 'state.cubes.length'), 6);
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, 'hop(2); state.player.hop.t = 1; update(0, 2000);');
+  assert.equal(run(context, 'state.player.r'), 1);
+  assert.equal(run(context, 'state.player.c'), 0);
+  assert.equal(run(context, 'state.cubes.find((cube) => cube.r === 1 && cube.c === 0).flipped'), true);
+  assert.equal(run(context, 'state.score'), 10);
+  run(context, 'hop(2); state.player.hop.t = 1; update(0, 2000);');
+  run(context, 'hop(2)');
+  assert.equal(run(context, 'state.phase'), 'falling');
+  run(context, 'state.falling.t = 1; update(0, 3000);');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.player.r'), 0);
+  assert.equal(run(context, 'state.phase'), 'playing');
+  run(context, 'state.enemies = []; state.cubes.forEach((cube) => { cube.flipped = !(cube.r === 2 && cube.c === 2); }); state.player.r = 1; state.player.c = 1;');
+  run(context, 'hop(3); state.player.hop.t = 1; update(0, 100);');
+  assert.equal(run(context, 'state.phase'), 'cleared');
+  assert.equal(run(context, 'state.cubes.every((cube) => cube.flipped)'), true);
+  assert.ok(run(context, 'state.score') > 10);
+  assert.equal(run(context, "localStorage.getItem('best-qbert')"), String(run(context, 'state.score')));
+  run(context, 'update(0, 2000);');
+  assert.equal(run(context, 'state.level'), 2);
+  assert.equal(run(context, 'state.cubes.filter((cube) => cube.flipped).length'), 0);
+  run(context, "init('hard')");
+  assert.equal(run(context, 'state.cubes.length'), 15);
+  assert.equal(run(context, 'state.enemies.length'), 2);
+});
+
+test('paper toss arcs into the bin, scores and ends the round', () => {
+  const { context } = makeHarness('paper-toss');
+  run(context, "init('easy')");
+  assert.equal(run(context, 'state.phase'), 'aim');
+  assert.equal(run(context, 'state.shot'), 1);
+  const vy = run(context, '(() => { const b = state.ball, bin = state.bin; const vx = 380; const t = (bin.x - b.x) / vx; return (bin.mouth - b.y - 0.5 * 1250 * t * t) / t; })()');
+  run(context, 'throwBall(380, ' + vy + ')');
+  assert.equal(run(context, 'state.phase'), 'flying');
+  for (let i = 0; i < 90 && run(context, 'state.phase') === 'flying'; i++) run(context, 'update(16, ' + (1000 + i * 16) + ')');
+  assert.equal(run(context, 'state.phase'), 'sunk');
+  assert.ok(run(context, 'state.score') >= 10);
+  assert.equal(run(context, 'state.streak'), 1);
+  run(context, 'init("easy"); throwBall(-150, -100)');
+  for (let i = 0; i < 120 && run(context, 'state.phase') === 'flying'; i++) run(context, 'update(16, ' + (1000 + i * 16) + ')');
+  assert.equal(run(context, 'state.phase'), 'miss');
+  assert.equal(run(context, 'state.streak'), 0);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.bin.w'), 62);
+  assert.equal(run(context, 'Math.abs(state.wind)'), 80);
+  run(context, 'init("easy"); state.shot = 10; state.score = 120; endRound();');
+  assert.equal(run(context, 'state.phase'), 'over');
+  assert.equal(run(context, "localStorage.getItem('best-paper-toss')"), '120');
+});
+
 test('lunar lander flies, burns fuel and lands safely', () => {
   const { context } = makeHarness('lunar-lander');
   assert.equal(run(context, 'state.status'), 'falling');

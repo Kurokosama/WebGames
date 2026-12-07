@@ -1,26 +1,26 @@
-# QA Report — Kids Game Land (151 games)
+# QA Report — Kids Game Land (153 games)
 
 ## Latest verification — 2026-12-06
 
-**Scope:** the current 151-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 31 added/finished games, shared UI animations).
+**Scope:** the current 153-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 33 added/finished games, shared UI animations).
 
 | Check | Result |
 |-------|--------|
-| Lobby lists 151 games and search/filter/Surprise Me work | ✅ Pass |
-| Every game folder has the 3 shared assets / frame ids | ✅ Pass (151/151, `scripts/verify-games.mjs`) |
-| Lobby, retro menu and folders are in sync | ✅ Pass (151/36/36, `scripts/verify-index.mjs`) |
-| All game scripts initialize without runtime errors | ✅ Pass (151/151 regression smoke test) |
-| Targeted gameplay regressions | ✅ Pass (43/43, `scripts/regression-tests.mjs`) |
-| New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer, snow-slalom, traffic-jam, nine-mens-morris, aces-up, kenken, light-cycles — and a rebuilt animated Snakes & Ladders |
-| SEO metadata / sitemap regenerated | ✅ Pass — 151 game pages, 153 sitemap URLs |
-| Static link integrity (lobby, retro menu, 151 game pages) | ✅ Pass — 154 HTML pages, 400 local assets, 153 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
-| Live full-site browser crawl (headless Chrome) | ✅ Pass — 153 pages loaded with 0 JS exceptions, 0 console errors, 0 HTTP 4xx/5xx and 0 failed requests; only the expected name-entry `prompt()` dialogs in Cluedo and Darts (`node scripts/full-qa.mjs`) |
+| Lobby lists 153 games and search/filter/Surprise Me work | ✅ Pass |
+| Every game folder has the 3 shared assets / frame ids | ✅ Pass (153/153, `scripts/verify-games.mjs`) |
+| Lobby, retro menu and folders are in sync | ✅ Pass (153/36/36, `scripts/verify-index.mjs`) |
+| All game scripts initialize without runtime errors | ✅ Pass (153/153 regression smoke test) |
+| Targeted gameplay regressions | ✅ Pass (45/45, `scripts/regression-tests.mjs`) |
+| New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer, snow-slalom, traffic-jam, nine-mens-morris, aces-up, kenken, light-cycles, qbert, paper-toss — and a rebuilt animated Snakes & Ladders |
+| SEO metadata / sitemap regenerated | ✅ Pass — 153 game pages, 155 sitemap URLs |
+| Static link integrity (lobby, retro menu, 153 game pages) | ✅ Pass — 156 HTML pages, 404 local assets, 155 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
+| Live full-site browser crawl (headless Chrome) | ✅ Pass — 155 pages loaded with 0 JS exceptions, 0 console errors, 0 HTTP 4xx/5xx and 0 failed requests; only the expected name-entry `prompt()` dialogs in Cluedo and Darts (`node scripts/full-qa.mjs`) |
 | QA-found asset 404s fixed | Bingo/Mancala/Yahtzee Google Fonts URLs corrected, Snakes & Ladders favicon corrected, Spider Solitaire manifest added |
 | A real rules bug was found and fixed | ✅ Pente capture only scanned 4 of 8 directions; now captures pairs from either end |
 | Shared motion respects `prefers-reduced-motion` | ✅ Pass |
-| QA infrastructure is resilient | ✅ Pass — stale headless Chrome helpers from earlier screenshot runs were cleaned up after three transient load-timeout failures; a clean re-run passed 153/153 pages |
+| QA infrastructure is resilient | ✅ Pass — stale headless Chrome helpers from earlier screenshot runs were cleaned up after three transient load-timeout failures; a clean re-run passed 155/155 pages |
 
-New in this pass: Hitori, Masyu, Halma, Pente (completed from scaffolding), Mastermind, Stack Tower, 24 Game, Ultimate Tic-Tac-Toe, Penalty Kick, Mini Golf, Centipede, Bubble Wrap, Flood Fill, Ball Sort, Pipe Puzzle, Reversi, Dino Runner, Car Racer, Snow Slalom, Traffic Jam, Lunar Lander, KenKen, Light Cycles, Nine Men’s Morris, Aces Up — plus lobby search, difficulty filters, a Surprise Me random picker, NEW badges, staggered card reveal, and page entrance animations.
+New in this pass: Hitori, Masyu, Halma, Pente (completed from scaffolding), Mastermind, Stack Tower, 24 Game, Ultimate Tic-Tac-Toe, Penalty Kick, Mini Golf, Centipede, Bubble Wrap, Flood Fill, Ball Sort, Pipe Puzzle, Reversi, Dino Runner, Car Racer, Snow Slalom, Traffic Jam, Lunar Lander, KenKen, Light Cycles, Nine Men’s Morris, Aces Up, Q*bert, Paper Toss — plus lobby search, difficulty filters, a Surprise Me random picker, NEW badges, staggered card reveal, and page entrance animations.
 
 The detailed 36-game table below is the historical 2026-08 report and is kept for reference.
 

@@ -1,0 +1,80 @@
+/* Q*bert — pyramid arcade */
+.game-page .qb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 0%, #2f2168 0%, #1b1445 70%);
+  border: 3px solid rgba(124, 246, 216, 0.35);
+  box-shadow: 0 16px 38px rgba(20, 10, 50, 0.45), inset 0 0 40px rgba(124, 246, 216, 0.08);
+}
+
+.qb-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #1b1445;
+  touch-action: none;
+}
+
+#message {
+  margin: 10px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #cbb8ff;
+  letter-spacing: 0.01em;
+}
+
+.qb-pad {
+  display: grid;
+  grid-template-columns: repeat(2, 62px);
+  grid-template-areas:
+    "ul ur"
+    "dl dr";
+  gap: 10px;
+  justify-content: center;
+  margin: 14px auto 2px;
+}
+
+#pad-ul { grid-area: ul; }
+#pad-ur { grid-area: ur; }
+#pad-dl { grid-area: dl; }
+#pad-dr { grid-area: dr; }
+
+.qb-pad .btn {
+  width: 62px;
+  height: 52px;
+  padding: 0;
+  font-size: 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #4a90c4, #2f6b96);
+  color: #f0fbff;
+  border: none;
+  box-shadow: 0 5px 0 #1d4a68, 0 10px 18px rgba(10, 30, 50, 0.35);
+}
+
+.qb-pad .btn:hover { filter: brightness(1.06); }
+.qb-pad .btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #1d4a68;
+}
+
+@media (max-width: 680px) {
+  .qb-stage { padding: 6px; border-width: 2px; }
+  #message { font-size: 0.9rem; }
+  .qb-pad {
+    grid-template-columns: repeat(2, 54px);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .qb-pad .btn { width: 54px; height: 46px; font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-stage, .qb-pad .btn { transition: none; }
+}
