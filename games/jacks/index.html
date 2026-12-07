@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jacks — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Jacks — Family-Friendly Bounce and Grab Game" />
+  <meta property="og:description" content="Bounce the ball and scoop up the jacks before it lands! Grab the right number for each round and race through all eight." />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✴️</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/jacks/">
+<meta name="description" content="Bounce the ball and scoop up the jacks before it lands — grab the right number each round!">
+<meta property="og:title" content="Jacks — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Bounce the ball and scoop up the jacks before it lands — grab the right number each round!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/jacks/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">✴️ Jacks</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Round: <b id="stat-round">1</b>/8</span>
+      <span class="stat">Need: <b id="stat-need">1</b></span>
+      <span class="stat">Lives: <b id="stat-lives">3</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="jacks-area">
+      <div class="jacks-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Click the jacks to scoop them up while the ball is in the air. Grab the round's target number before the ball lands!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Game over!</h2>
+        <p id="modal-text">Nice scooping!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>The ball is tossed in the air — while it rises and falls, click (or tap) the jacks on the table to scoop them up.</li>
+        <li>Round 1 needs 1 jack, round 2 needs 2, and so on — grab at least the target before the ball comes back down.</li>
+        <li>Miss the target and you lose a life. Clear all eight rounds to become a jacks champion!</li>
+        <li>You have three lives, and harder difficulties make the ball bounce faster.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -2914,6 +2914,69 @@ test('horseshoes: charged throws score ringers and leaners', () => {
   assert.equal(hs('return s.difficulty.windMax;'), 0.6);
 });
 
+test('jump rope: clean passes score combos and the first pass is free', () => {
+  const { context } = makeHarness('jump-rope');
+  const jr = (expr) => run(context, '(function(){var S=window.__jr.state;var G=window.__jr;' + expr + '})()');
+  assert.equal(jr('return S.status;'), 'playing');
+  assert.equal(jr('return S.lives;'), 3);
+  assert.equal(jr('return S.gracePass;'), true);
+  jr('S.airborne = true; S.jumpY = -60; S.jumpVy = -100; G.resolvePass(); return null;');
+  assert.equal(jr('return S.jumps;'), 1);
+  assert.equal(jr('return S.score;'), 13);
+  assert.equal(jr('return S.combo;'), 1);
+  // The very first grounded pass is a free "Ready!" grace, the next one costs a life.
+  jr('S.airborne = false; S.jumpY = 0; G.resolvePass(); return null;');
+  assert.equal(jr('return S.lives;'), 3);
+  assert.equal(jr('return S.gracePass;'), false);
+  jr('S.airborne = false; S.jumpY = 0; G.resolvePass(); return null;');
+  assert.equal(jr('return S.lives;'), 2);
+  assert.equal(jr('return S.combo;'), 0);
+  assert.equal(jr('return S.msg;'), 'Missed!');
+  // Five clean jumps speed the rope up.
+  jr('S.airborne = true; S.jumpY = -60; G.resolvePass(); G.resolvePass(); G.resolvePass(); G.resolvePass(); return null;');
+  assert.equal(jr('return S.jumps;'), 5);
+  assert.equal(jr('return S.cycleTime < 1.25;'), true);
+  assert.equal(jr('return S.bestCombo;'), 4);
+  // Losing the last life finishes the run and stores the best score.
+  jr('S.lives = 1; S.gracePass = false; S.airborne = false; S.jumpY = 0; G.resolvePass(); return null;');
+  assert.equal(jr('return S.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-jump-rope")'), String(jr('return S.score;')));
+  jr('G.newGame("hard"); return null;');
+  assert.equal(jr('return S.cfg.mult;'), 1.5);
+});
+
+test('jacks: tosses, grabs and round progression', () => {
+  const { context } = makeHarness('jacks');
+  const jk = (expr) => run(context, '(function(){var S=window.__jk.state;var G=window.__jk;' + expr + '})()');
+  assert.equal(jk('return S.status;'), 'playing');
+  assert.equal(jk('return S.round;'), 1);
+  assert.equal(jk('return S.need;'), 1);
+  assert.equal(jk('return S.jacks.length;'), 10);
+  jk('G.startToss(); return null;');
+  assert.equal(jk('return S.tossActive;'), true);
+  assert.equal(jk('return S.ball.vy < 0;'), true);
+  jk('var j=S.jacks[0]; G.grabJack(j.x, j.y); return null;');
+  assert.equal(jk('return S.grabbed.length;'), 1);
+  jk('G.grabJack(-500, -500); return null;');
+  assert.equal(jk('return S.grabbed.length;'), 1);
+  jk('G.settleToss(); return null;');
+  assert.equal(jk('return S.score;'), 100);
+  assert.equal(jk('return S.round;'), 2);
+  assert.equal(jk('return S.need;'), 2);
+  // A short grab costs a life but the run continues.
+  jk('G.startToss(); G.settleToss(); return null;');
+  assert.equal(jk('return S.lives;'), 2);
+  assert.equal(jk('return S.status;'), 'playing');
+  // Clear the eighth round to become a champion.
+  jk('S.round = 8; S.need = 8; G.startToss(); for (var i=0;i<S.jacks.length;i++){ if (!S.jacks[i].grabbed) G.grabJack(S.jacks[i].x, S.jacks[i].y); } return null;');
+  jk('G.settleToss(); return null;');
+  assert.equal(jk('return S.status;'), 'over');
+  assert.equal(jk('return S.round;'), 9);
+  assert.equal(jk('return S.best >= 800;'), true);
+  jk('G.newGame("hard"); return null;');
+  assert.equal(jk('return S.cfg.airTime;'), 0.8);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
