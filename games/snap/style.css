@@ -1,0 +1,185 @@
+/* Snap! — Kids Game Land game styles */
+.game-page .snap-stage {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 20px;
+  border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255, 255, 255, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(0, 0, 0, 0.22), transparent 48%),
+    linear-gradient(150deg, #2f9e73, #237a58 55%, #1a5c42);
+  border: 4px solid #14432f;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08), 0 16px 36px rgba(20, 67, 47, 0.35);
+}
+
+.snap-table {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 210px;
+}
+
+.snap-deck-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.snap-deck {
+  position: relative;
+  width: 74px;
+  height: 104px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(45deg, #1f3a5f 0 6px, #24476e 6px 12px);
+  border: 3px solid #fff3d6;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28), -5px -5px 0 -2px #1f3a5f, -8px -8px 0 -4px #24476e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.snap-deck.cpu { background: repeating-linear-gradient(-45deg, #5b2340 0 6px, #6e2c4e 6px 12px); }
+.snap-deck span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff7dd;
+  color: #24476e;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+.snap-deck.cpu span { color: #6e2c4e; }
+
+.snap-label {
+  color: #d9f5e6;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+.snap-pile-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.snap-pile {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  height: 118px;
+}
+
+.snap-card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 64px;
+  height: 90px;
+  margin-left: -32px;
+  border-radius: 10px;
+  background: #fffdf6;
+  border: 2px solid #e6dcc2;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #22303c;
+  font-weight: 800;
+  transform: translateY(10px) rotate(-3deg);
+}
+.snap-card .rank { font-size: 1.3rem; line-height: 1; }
+.snap-card .suit { font-size: 1.15rem; line-height: 1; }
+.snap-card.red { color: #d64545; }
+.snap-card.top {
+  z-index: 3;
+  transform: translateY(0) rotate(0deg);
+  animation: snap-deal 0.22s ease-out;
+}
+.snap-card:nth-last-child(2) { z-index: 2; transform: translateY(6px) rotate(2.5deg); }
+.snap-card:nth-last-child(3) { z-index: 1; transform: translateY(12px) rotate(-5deg); }
+.snap-card:nth-last-child(4) { transform: translateY(18px) rotate(5deg); opacity: 0.7; }
+
+@keyframes snap-deal {
+  from { transform: translateY(-14px) scale(0.9) rotate(-6deg); opacity: 0.4; }
+  to { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+}
+
+.snap-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.snap-btn {
+  min-width: 128px;
+  height: 58px;
+  padding: 0 20px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  font-family: var(--font);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+.snap-btn.flip {
+  background: linear-gradient(180deg, #4a90c4, #2f6d99);
+  box-shadow: 0 5px 0 #1f4e70, 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+.snap-btn.shout {
+  background: linear-gradient(180deg, #ff9d7e, #e8603f);
+  box-shadow: 0 5px 0 #a53d24, 0 10px 18px rgba(0, 0, 0, 0.25);
+}
+.snap-btn:hover { transform: translateY(-2px); }
+.snap-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
+.snap-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.snap-btn.hot {
+  animation: snap-hot 0.55s ease-in-out infinite alternate;
+  filter: brightness(1.12);
+}
+@keyframes snap-hot {
+  from { transform: scale(1) rotate(-2deg); box-shadow: 0 5px 0 #a53d24, 0 0 0 0 rgba(255, 209, 102, 0.6); }
+  to   { transform: scale(1.06) rotate(2deg); box-shadow: 0 5px 0 #a53d24, 0 0 0 12px rgba(255, 209, 102, 0); }
+}
+
+.game-message {
+  margin: 12px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #fff7dd;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 680px) {
+  .game-page .snap-stage { padding: 12px 10px 16px; }
+  .snap-table { grid-template-columns: 1fr 1.4fr 1fr; min-height: 180px; gap: 6px; }
+  .snap-deck { width: 58px; height: 84px; }
+  .snap-deck span { min-width: 28px; height: 28px; font-size: 0.9rem; }
+  .snap-pile { height: 98px; }
+  .snap-card { width: 52px; height: 74px; margin-left: -26px; }
+  .snap-card .rank { font-size: 1.05rem; }
+  .snap-card .suit { font-size: 0.95rem; }
+  .snap-buttons { gap: 10px; margin-top: 14px; }
+  .snap-btn { min-width: 104px; height: 52px; padding: 0 12px; font-size: 1.05rem; }
+  .game-message { font-size: 0.95rem; }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🃏 Snap! · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/snap/">
+<meta name="description" content="Flip cards and be first to shout Snap when two ranks match!">
+<meta property="og:title" content="🃏 Snap! · Kids Game Land">
+<meta property="og:description" content="Flip cards and be first to shout Snap when two ranks match!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/snap/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🃏 Snap!</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Your pile: <b id="player-score">0</b></div>
+    <div class="stat">Rival: <b id="cpu-score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="snap-stage">
+      <div class="snap-table" id="table">
+        <div class="snap-deck-wrap">
+          <div class="snap-deck" id="player-deck" aria-label="Your cards left"><span id="player-left">26</span></div>
+          <div class="snap-label">You</div>
+        </div>
+        <div class="snap-pile-wrap">
+          <div class="snap-pile" id="pile" aria-label="Snap pile"></div>
+          <div class="snap-label" id="pile-status">Flip a card to start</div>
+        </div>
+        <div class="snap-deck-wrap">
+          <div class="snap-deck cpu" id="cpu-deck" aria-label="Rival cards left"><span id="cpu-left">26</span></div>
+          <div class="snap-label">Rival</div>
+        </div>
+      </div>
+      <div class="snap-buttons">
+        <button class="snap-btn flip" id="flip-btn">🃏 Flip</button>
+        <button class="snap-btn shout" id="snap-btn">✋ SNAP!</button>
+      </div>
+      <p class="game-message" id="message"></p>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">🃏 How to play: tap Flip (or Space) to turn over your next card onto the middle pile. Your rival flips back automatically. Whenever the two top cards show the same rank, hit SNAP! (or Enter) as fast as you can — the pile is yours, and its cards are points. Shout too early and the pile goes to your rival. When both decks run out, the biggest pile wins. Fastest hands on the fastest difficulty rule!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

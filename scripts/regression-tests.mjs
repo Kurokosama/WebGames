@@ -915,6 +915,55 @@ test('aces up discards, deals and wins with only aces left', () => {
   assert.equal(run(context, 'state.shufflesLeft'), 0);
 });
 
+test('moon patrol jumps, shoots, crashes and saves the best distance', () => {
+  const { context } = makeHarness('moon-patrol');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, 'jump();');
+  assert.ok(run(context, 'state.buggy.vy') < 0, 'jump lifts the buggy');
+  run(context, 'update(0.6);');
+  assert.equal(run(context, 'state.buggy.onGround'), true);
+  run(context, 'fire();');
+  assert.equal(run(context, 'state.bullets.length'), 1);
+  assert.equal(run(context, 'state.bullets[0].y'), 392);
+  run(context, 'fire();');
+  assert.equal(run(context, 'state.bullets.length'), 1);
+  run(context, 'state.bullets = [{ x: 212, y: 392, vx: 620 }]; state.obstacles = [{ type: "rock", x: 240, w: 30, h: 26, hit: false }]; update(0.05);');
+  assert.equal(run(context, 'state.obstacles.length'), 0);
+  run(context, 'state.obstacles = [{ type: "rock", x: 160, w: 30, h: 30, hit: false }]; state.invuln = 0; update(0.001);');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.status'), 'playing');
+  run(context, 'state.distance = 1200; state.level = 1; state.obstacles = []; update(0.001);');
+  assert.equal(run(context, 'state.level'), 2);
+  assert.equal(run(context, 'state.speed'), 190 + 18);
+  run(context, 'init("easy"); state.distance = 300; state.lives = 1; state.invuln = 0; state.obstacles = [{ type: "rock", x: 160, w: 30, h: 30, hit: false }]; update(0.001);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'state.best'), 30);
+  assert.equal(run(context, "localStorage.getItem('best-moon-patrol')"), '30');
+});
+
+test('snap flips, matches, claims piles and saves the best score', () => {
+  const { context } = makeHarness('snap');
+  assert.equal(run(context, 'state.player.length'), 26);
+  assert.equal(run(context, 'state.cpu.length'), 26);
+  run(context, 'flipCard("player");');
+  assert.equal(run(context, 'state.pile.length'), 1);
+  assert.equal(run(context, 'state.turn'), 'cpu');
+  run(context, 'state.pile = [{ rank: "7", suit: "♠" }]; state.player.push({ rank: "7", suit: "♥" }); state.turn = "player"; flipCard("player");');
+  assert.equal(run(context, 'state.snapOpen'), true);
+  run(context, 'snap("player");');
+  assert.equal(run(context, 'state.scores.player'), 2);
+  assert.equal(run(context, 'state.pile.length'), 0);
+  run(context, 'state.pile = [{ rank: "4", suit: "♠" }, { rank: "9", suit: "♦" }]; state.snapOpen = false; snap("player");');
+  assert.equal(run(context, 'state.scores.cpu'), 2);
+  run(context, 'init("medium"); state.pile = [{ rank: "K", suit: "♠" }]; state.cpu.push({ rank: "K", suit: "♥" }); state.turn = "cpu"; flipCard("cpu"); cpuSnap();');
+  assert.equal(run(context, 'state.scores.cpu'), 2);
+  run(context, 'init("medium"); state.scores.player = 14; state.scores.cpu = 3; state.player = []; state.cpu = []; state.pile = []; maybeEnd();');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'state.best'), 14);
+  assert.equal(run(context, "localStorage.getItem('best-snap')"), '14');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
