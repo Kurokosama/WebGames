@@ -4,6 +4,8 @@ A little collection of **173 browser games** — 173 classic games for kids and 
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
+**Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Games](https://img.shields.io/badge/Games-173-brightgreen)](#-the-games)
 
@@ -277,14 +279,9 @@ Plain HTML5 + CSS3 + vanilla JavaScript. That's it — no frameworks, no build s
 
 ## ☁️ Deploy
 
-There's no build step, so the repo deploys anywhere. Quickest option — **Cloudflare Pages**:
+The live site is hosted on **Cloudflare Pages** (project `web-fun-games`): <https://web-fun-games.pages.dev>.
 
-1. Push to GitHub
-2. Cloudflare → **Workers & Pages → Create → Pages → Connect to Git**
-3. Framework preset: **None** · Build command: *(empty)* · Output directory: *(empty)*
-4. **Save and Deploy** → done 🎉
-
-Netlify, Vercel, GitHub Pages — same idea, just upload the folder.
+There is no build step. Cloudflare Pages is connected to this GitHub repository's `main` branch, so every push to `main` is deployed automatically — framework preset **None**, empty build command, output directory is the repo root. `scripts/verify-deploy.mjs` checks that every canonical URL, the sitemap and `robots.txt` point at that domain, and CI runs it on every push.
 
 ## 🛠️ Want to add a game?
 

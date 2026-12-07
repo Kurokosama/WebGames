@@ -26,7 +26,8 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const baseArg = process.argv.indexOf('--base');
-const BASE = (baseArg !== -1 ? process.argv[baseArg + 1] : 'https://kurokosama.github.io/WebGames').replace(/\/+$/, '');
+const DEFAULT_BASE = 'https://web-fun-games.pages.dev';
+const BASE = (baseArg !== -1 ? process.argv[baseArg + 1] : DEFAULT_BASE).replace(/\/+$/, '');
 
 const MARK = (name) => ({ open: `<!--seo:${name}-->`, close: `<!--/seo:${name}-->` });
 

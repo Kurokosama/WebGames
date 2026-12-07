@@ -17,6 +17,8 @@ jobs:
           node-version: 22
       - name: Verify catalog and page contracts
         run: node scripts/verify-games.mjs && node scripts/verify-index.mjs
+      - name: Verify Cloudflare Pages deployment contract
+        run: node scripts/verify-deploy.mjs
       - name: Run gameplay regression tests
         run: node scripts/regression-tests.mjs
       - name: Check JavaScript syntax
