@@ -1307,6 +1307,50 @@ test('typing speed spawns words, zaps typed words and saves the best', () => {
   assert.equal(run(context, 'state.cfg.maxLen'), 10);
 });
 
+test('bubble bobble traps monsters, pops bubbles and clears levels', () => {
+  const { context } = makeHarness('bubble-bobble');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.monsters.length'), 3);
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, 'shootBubble()');
+  assert.equal(run(context, 'state.bubbles.length'), 1);
+  assert.ok(run(context, 'state.shootCd') > 0);
+  run(context, "state.bubbles = [{ x: state.monsters[0].x, y: state.monsters[0].y, vx: 0, vy: 0, r: 15, age: 0.2, state: 'flying', escapeAt: 99 }]; updateBubbles(0.02);");
+  assert.equal(run(context, 'state.monsters[0].trapped'), true);
+  run(context, 'state.player.x = state.monsters[0].x; state.player.y = state.bubbles[0].y; update(0.02);');
+  assert.equal(run(context, 'state.monsters[0].alive'), false);
+  assert.ok(run(context, 'state.score') >= 200);
+  run(context, "state.status = 'playing'; state.monsters.forEach(m => { m.alive = false; }); update(0.02);");
+  assert.equal(run(context, 'state.level'), 2);
+  assert.ok(run(context, 'state.monsters.length') >= 3);
+  run(context, "state.invuln = 0; state.player.x = state.monsters[1].x; state.player.y = state.monsters[1].y; update(0.02);");
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, "init('hard')");
+  assert.equal(run(context, 'state.monsters.length'), 4);
+});
+
+test('missile defense intercepts missiles and protects the city', () => {
+  const { context } = makeHarness('missile-defense');
+  assert.equal(run(context, 'state.buildings.length'), 6);
+  assert.equal(run(context, 'state.buildings.filter(b => b.alive).length'), 6);
+  run(context, 'defend(220, 200)');
+  assert.equal(run(context, 'state.interceptors.length'), 1);
+  run(context, 'defend(260, 220)');
+  assert.equal(run(context, 'state.interceptors.length'), 1);
+  run(context, 'state.interceptors[0].x = state.interceptors[0].tx; state.interceptors[0].y = state.interceptors[0].ty; update(0.016);');
+  assert.equal(run(context, 'state.explosions.length'), 1);
+  run(context, "state.missiles = [{ x: 240, y: 210, vx: 0, vy: 0, tx: 0, ty: 0, spin: 0 }]; state.explosions[0].life = 0.5; update(0.016); update(0.016);");
+  assert.equal(run(context, 'state.missiles.length'), 0);
+  assert.ok(run(context, 'state.score') >= 25);
+  run(context, "state.status = 'playing'; const bb = state.buildings[0]; state.missiles = [{ x: bb.x + bb.w / 2, y: GROUND - bb.h - 2, vx: 0, vy: 400, tx: 0, ty: 0, spin: 0 }]; update(0.03);");
+  assert.equal(run(context, 'state.buildings[0].alive'), false);
+  run(context, "state.status = 'playing'; state.buildings.forEach((b, i) => { b.alive = i === 0; }); state.score = 350; state.missiles = [{ x: state.buildings[0].x + state.buildings[0].w / 2, y: GROUND - state.buildings[0].h - 2, vx: 0, vy: 400, tx: 0, ty: 0, spin: 0 }]; update(0.03);");
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, "Number(localStorage.getItem('best-missile-defense'))"), 350);
+  run(context, "init('hard')");
+  assert.equal(run(context, 'state.cfg.speed'), 180);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

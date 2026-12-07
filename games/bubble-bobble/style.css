@@ -1,0 +1,151 @@
+/* Bubble Bobble — Kids Game Land game styles */
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-page .bubble-bobble-stage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg,#0b1b3a,#123c63);
+  border: 3px solid rgba(255, 255, 255, 0.12); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 22px rgba(255,255,255,0.06);
+  box-shadow: 0 14px 34px rgba(51, 80, 94, 0.18);
+}
+
+.bubble-bobble-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #0f0c22;
+  touch-action: none;
+}
+
+.game-message {
+  margin: 8px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #bfe9ff;
+}
+
+.bubble-bobble-pads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.bubble-bobble-pads {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.bubble-bobble-pads .bob-pad {
+  width: 64px;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  background: linear-gradient(180deg, #bfe9ff, #78c8ff);
+  color: #0a2b47;
+  box-shadow: 0 4px 0 #2e7cb5, 0 8px 14px rgba(10, 43, 71, 0.3);
+  transition: transform 0.08s, box-shadow 0.08s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bubble-bobble-pads #pad-shoot {
+  background: linear-gradient(180deg, #2e7cb5, #0a2b47);
+  color: #eaf8ff;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 0 #061a2c, 0 8px 14px rgba(10, 43, 71, 0.35);
+}
+
+.bubble-bobble-pads #pad-shoot:active {
+  box-shadow: 0 1px 0 #061a2c, 0 3px 8px rgba(10, 43, 71, 0.35);
+}
+
+.bubble-bobble-pads .bob-pad:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2e7cb5, 0 3px 8px rgba(10, 43, 71, 0.3);
+}
+
+.bubble-bobble-pads button {
+  min-width: 96px;
+  height: 56px;
+  padding: 0 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2b9fd8, rgba(0, 0, 0, 0.25));
+  background-blend-mode: multiply;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 9px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.bubble-bobble-pads button:hover { transform: translateY(-2px); }
+.bubble-bobble-pads button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.bubble-bobble-pads button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+.bubble-bobble-stage .game-board {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: transparent;
+}
+
+@media (max-width: 680px) {
+  .game-message { font-size: 0.95rem; }
+  .bubble-bobble-pads {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.bubble-bobble-pads .bob-pad {
+  width: 64px;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  background: linear-gradient(180deg, #bfe9ff, #78c8ff);
+  color: #0a2b47;
+  box-shadow: 0 4px 0 #2e7cb5, 0 8px 14px rgba(10, 43, 71, 0.3);
+  transition: transform 0.08s, box-shadow 0.08s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bubble-bobble-pads #pad-shoot {
+  background: linear-gradient(180deg, #2e7cb5, #0a2b47);
+  color: #eaf8ff;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 0 #061a2c, 0 8px 14px rgba(10, 43, 71, 0.35);
+}
+
+.bubble-bobble-pads #pad-shoot:active {
+  box-shadow: 0 1px 0 #061a2c, 0 3px 8px rgba(10, 43, 71, 0.35);
+}
+
+.bubble-bobble-pads .bob-pad:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #2e7cb5, 0 3px 8px rgba(10, 43, 71, 0.3);
+}
+
+.bubble-bobble-pads button { min-width: 78px; height: 52px; font-size: 1.1rem; }
+}
