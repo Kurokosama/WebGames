@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏐 Volleyball · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/volleyball/">
+<meta name="description" content="Bump, set and spike the ball over the net in a beach rally!">
+<meta property="og:title" content="🏐 Volleyball · Kids Game Land">
+<meta property="og:description" content="Bump, set and spike the ball over the net in a beach rally!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/volleyball/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏐 Volleyball</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">You: <b id="score">0</b></div>
+    <div class="stat">Rival: <b id="cpu">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="volleyball-stage">
+      <canvas id="canvas" width="680" height="480"></canvas>
+      <p class="game-message" id="message"></p>
+    </div>
+    <div class="volleyball-pads">
+      <button type="button" id="pad-left" aria-label="Move left">⬅️</button>
+      <button type="button" id="pad-jump">⬆️ Jump</button>
+      <button type="button" id="pad-right" aria-label="Move right">➡️</button>
+    </div>
+  </div>
+
+  <p class="how-to-play">Move your player under the ball and jump to bump it over the net. The ball bounces off the sand — if it lands on your side the rival scores, and if it lands on theirs you score. First to 7 points wins the set!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

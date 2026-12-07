@@ -1222,6 +1222,49 @@ test('paperboy delivers papers, crashes and finishes a route', () => {
   assert.equal(run(context, 'speedNow()'), 124);
 });
 
+test('volleyball serves, bumps, bounces and wins the set', () => {
+  const { context } = makeHarness('volleyball');
+  assert.equal(run(context, 'state.phase'), 'serve');
+  assert.equal(run(context, 'state.cfg.cpuSpeed'), 168);
+  run(context, 'jump()');
+  assert.equal(run(context, 'state.player.onGround'), false);
+  assert.ok(run(context, 'state.player.vy') > 0);
+  run(context, 'updatePlayer(state.player, 0.05, 0)');
+  assert.ok(run(context, 'state.player.jumpOffset') > 0);
+  run(context, 'state.phase = "rally"; state.ball.x = 200; state.ball.y = 200; state.ball.vx = 100; state.ball.vy = 0; state.player.x = 200; state.player.hitCool = 0; hitBall(state.player);');
+  assert.ok(run(context, 'state.ball.vy') < 0);
+  assert.equal(run(context, 'state.hits'), 1);
+  run(context, 'state.ball.x = 334; state.ball.y = 340; state.ball.vx = 120; state.ball.vy = 0; updateBall(0.01);');
+  assert.ok(run(context, 'state.ball.vx') < 0);
+  const before = run(context, 'state.points.cpu');
+  run(context, 'state.phase = "rally"; state.ball.x = 200; state.ball.y = 404 - 13; state.ball.vx = 0; state.ball.vy = 20; updateBall(0.016);');
+  assert.equal(run(context, 'state.points.cpu'), before + 1);
+  run(context, 'state.points.player = 7; state.points.cpu = 3; finishSet();');
+  assert.equal(run(context, 'state.status'), 'over');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.cpuSpeed'), 214);
+});
+
+test('galaxian spawns a wave, fires and clears the swarm', () => {
+  const { context } = makeHarness('galaxian');
+  assert.equal(run(context, 'state.enemies.length'), 21);
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, 'state.player.cool = 0; fire();');
+  assert.equal(run(context, 'state.bullets.length'), 1);
+  run(context, 'var e = state.enemies[0]; state.bullets = [{ x: e.x, y: e.y, vy: -560, life: 2 }]; state.score = 0; updateBullets(0.016);');
+  assert.equal(run(context, 'state.enemies[0].alive'), false);
+  assert.ok(run(context, 'state.score') >= 20);
+  run(context, 'state.player.invuln = 0; state.lives = 3; state.enemyBullets = [{ x: state.player.x, y: state.player.y, vx: 0, vy: 0, life: 2 }]; updateBullets(0.016);');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'var alive = state.enemies.filter(function (e) { return e.alive; }); alive.forEach(function (e, i) { if (i === alive.length - 1) killEnemy(e, 0); else e.alive = false; });');
+  assert.equal(run(context, 'state.status'), 'waveclear');
+  run(context, 'state.waveTimer = 0.01; update(0.02);');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.wave'), 2);
+  run(context, 'init("hard"); state.player.invuln = 0; state.lives = 1; state.enemyBullets = [{ x: state.player.x, y: state.player.y, vx: 0, vy: 0, life: 2 }]; updateBullets(0.016);');
+  assert.equal(run(context, 'state.status'), 'over');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
