@@ -1,0 +1,157 @@
+/* ============================================================
+   Pixel Painter — canvas grid, target preview and palette
+   ============================================================ */
+
+.paint-area {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.board-panel {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #ffffff, #f5fbf9 60%, #eef6ff);
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(76, 175, 155, 0.18);
+}
+
+.board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.board-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.board-hint {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7d95a6;
+}
+
+#board {
+  display: block;
+  width: 100%;
+  max-width: 512px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 2px rgba(51, 80, 94, 0.12);
+  touch-action: none;
+  cursor: crosshair;
+  image-rendering: pixelated;
+}
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.target-card,
+.palette-card {
+  padding: 14px;
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(76, 175, 155, 0.14);
+}
+
+.side-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7d95a6;
+}
+
+#target {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: var(--swatch, #fff);
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 3px 6px rgba(51, 80, 94, 0.15);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.swatch:hover {
+  transform: translateY(-2px);
+}
+
+.swatch.active {
+  border-color: var(--ink);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.swatch.eraser {
+  background: #f3f7f9;
+  color: #7d95a6;
+}
+
+.tool-row {
+  display: flex;
+  gap: 10px;
+}
+
+.tool-btn {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 0.98rem;
+  justify-content: center;
+}
+
+.tool-btn.primary {
+  background: linear-gradient(135deg, var(--mint), #56c8a8);
+  color: #fff;
+  box-shadow: 0 4px 0 #3aa385, var(--shadow);
+}
+
+@media (max-width: 760px) {
+  .paint-area {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+
+  .target-card {
+    grid-row: span 2;
+  }
+}

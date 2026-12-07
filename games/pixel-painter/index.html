@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Painter · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pixel-painter/">
+<meta name="description" content="Copy the pixel picture — pick colors, paint the grid and get a perfect score!">
+<meta property="og:title" content="Pixel Painter · Kids Game Land">
+<meta property="og:description" content="Copy the pixel picture — pick colors, paint the grid and get a perfect score!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pixel-painter/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎨 Pixel Painter</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Time: <b id="time">90</b>s</div>
+    <div class="stat">Accuracy: <b id="accuracy">0</b>%</div>
+    <div class="stat">Best: <b id="best">0</b></div>
+  </div>
+
+  <div class="paint-area">
+    <div class="board-panel">
+      <div class="board-head">
+        <span class="board-title" id="pattern-name">Copy the picture!</span>
+        <span class="board-hint" id="board-hint">Tap or drag to paint</span>
+      </div>
+      <canvas id="board" width="512" height="512" aria-label="Pixel painting board">Your browser does not support canvas.</canvas>
+    </div>
+
+    <aside class="side-panel">
+      <div class="target-card">
+        <span class="side-label">Target</span>
+        <canvas id="target" width="192" height="192" aria-label="Target pixel picture">Target preview</canvas>
+      </div>
+
+      <div class="palette-card">
+        <span class="side-label">Colors</span>
+        <div class="palette" id="palette"></div>
+      </div>
+
+      <div class="tool-row">
+        <button class="btn tool-btn" id="clear-btn" type="button">🧽 Clear</button>
+        <button class="btn tool-btn primary" id="done-btn" type="button">✓ Check</button>
+      </div>
+    </aside>
+  </div>
+
+  <p class="how-to-play">💡 How to play: Look at the target picture and copy it pixel by pixel — pick a color, then tap or drag on the grid. Your accuracy grows as you match more pixels. Press Check (or wait for the timer) to score!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎨 Painting Complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

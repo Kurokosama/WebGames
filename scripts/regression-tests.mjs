@@ -1874,6 +1874,38 @@ test('spin wheel brakes, lands, doubles and detonates segments', () => {
   assert.equal(run(context, 'state.layout.filter((s) => s.type === "bomb").length'), 3);
 });
 
+test('flags quiz identifies flags and scores streaks', () => {
+  const { context } = makeHarness('flags-quiz');
+  assert.equal(run(context, 'state.questions.length'), 10);
+  assert.equal(run(context, 'state.status'), undefined);
+  assert.ok(/^\p{Regional_Indicator}{2}$/u.test(run(context, 'document.getElementById("flag").textContent')));
+  const correct = run(context, 'state.current.findIndex((p) => p.ok)');
+  assert.ok(correct >= 0);
+  run(context, 'resolveAnswer(' + correct + ')');
+  assert.ok(run(context, 'state.score') >= 100);
+  assert.equal(run(context, 'state.streak'), 1);
+  run(context, 'state.index = 9; state.correct = 8; state.score = 1200; state.answered = true; finish()');
+  assert.equal(run(context, 'localStorage.getItem("best-flags-quiz")'), '1200');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.timeLeft'), 8);
+  assert.equal(run(context, 'state.questions.length'), 10);
+});
+
+test('pixel painter matches pixels and saves a perfect score', () => {
+  const { context } = makeHarness('pixel-painter');
+  assert.equal(run(context, 'state.target.length'), 16);
+  assert.ok(run(context, 'state.target.flat().filter(Boolean).length') > 40);
+  assert.equal(run(context, 'Math.round(state.accuracy)'), 0);
+  run(context, '(() => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const k = state.target[y][x]; if (k) { state.selected = k; paintCell(y * 16 + x); return; } } })()');
+  assert.ok(run(context, 'Math.round(state.accuracy)') > 0);
+  run(context, '(() => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) state.grid[y][x] = state.target[y][x]; refreshAccuracy(); updateHud(); finish(); })()');
+  assert.equal(run(context, 'Math.round(state.accuracy)'), 100);
+  assert.ok(Number(run(context, 'localStorage.getItem("best-pixel-painter")')) >= 1100);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'cfg().mult'), 1.5);
+  assert.equal(run(context, 'cfg().time'), 70);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

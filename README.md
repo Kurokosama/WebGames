@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **215 browser games** — 179 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **217 browser games** — 181 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-215-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-217-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -242,6 +242,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 213 | 🎹 Piano Tiles | Music | `games/piano-tiles` | Tap the glowing tiles as they cross the line, chain combos and keep the rhythm alive! |
 | 214 | 🐾 Virtual Pet | Casual | `games/virtual-pet` | Look after Mochi the puppy — feed, play, nap and keep every meter happy! |
 | 215 | 🎡 Spin the Wheel | Party | `games/spin-wheel` | Spin the carnival wheel, time your brake and grab the prizes — but dodge the bombs! |
+| 216 | 🌍 Flags Quiz | Geography | `games/flags-quiz` | Guess the country from its flag — 10 flags per round, with speed and streak bonuses! |
+| 217 | 🎨 Pixel Painter | Puzzle | `games/pixel-painter` | Copy the pixel picture — pick colors, paint the grid and get a perfect score! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -307,7 +309,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 215 games
+├── index.html        # The lobby — lists all 217 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
