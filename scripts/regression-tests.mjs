@@ -3496,6 +3496,92 @@ test('limbo: lean under descending bar, stamina limits and five-round championsh
   assert.equal(lb('return S.phase;'), 'over');
 });
 
+test('charades: correct guesses, streaks, timeouts and champion finish', () => {
+  const { context } = makeHarness('charades');
+  const ch = (expr) => run(context, '(function(){var S=window.__char.state;var G=window.__char;' + expr + '})()');
+  assert.equal(ch('return S.phase;'), 'play');
+  assert.equal(ch('return S.total;'), 10);
+  assert.equal(ch('return S.options.length;'), 4);
+  assert.ok(ch('return S.answerIdx;') >= 0 && ch('return S.answerIdx;') < 4);
+
+  // Correct guess scores speed and streak bonuses and reveals the mime.
+  assert.equal(ch('return G.answer(S.answerIdx);'), true);
+  assert.equal(ch('return S.score;'), 205);
+  assert.equal(ch('return S.streak;'), 1);
+  assert.equal(ch('return S.phase;'), 'reveal');
+  ch('G.update(1.0); return null;');
+  assert.equal(ch('return S.card;'), 1);
+  assert.equal(ch('return S.phase;'), 'play');
+
+  // Wrong guess resets the streak and shows the answer.
+  ch('G.newGame("easy"); return null;');
+  assert.equal(ch('return G.answer((S.answerIdx + 1) % 4);'), false);
+  assert.equal(ch('return S.streak;'), 0);
+  assert.ok(ch('return S.msg;').indexOf(ch('return S.word.word;')) >= 0);
+  ch('G.update(1.5); return null;');
+  assert.equal(ch('return S.card;'), 1);
+
+  // Running out the clock ends the card.
+  ch('G.newGame("easy"); S.cardTimer = 0.01; G.update(0.05); return null;');
+  assert.equal(ch('return S.phase;'), 'reveal');
+  assert.ok(ch('return S.msg;').indexOf("Time's up") >= 0);
+
+  // Finishing stores the best score and crowns a champion.
+  ch('G.newGame("easy"); S.score = 1500; G.finish(); return null;');
+  assert.equal(ch('return S.phase;'), 'over');
+  assert.equal(ch('return S.result.score;'), 1500);
+  assert.ok(ch('return S.modal.title;').indexOf('Charades Champion') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-charades")'), '1500');
+
+  // Hard mode has more cards and a bigger multiplier.
+  ch('G.newGame("hard"); return null;');
+  assert.equal(ch('return S.total;'), 12);
+  assert.equal(ch('return S.cfg.mult;'), 1.3);
+  ch('S.score = 600; G.finish(); return null;');
+  assert.equal(ch('return S.result.score;'), 780);
+});
+
+test('karaoke: timing windows, combos, missed notes and legend finish', () => {
+  const { context } = makeHarness('karaoke');
+  const kk = (expr) => run(context, '(function(){var S=window.__kara.state;var G=window.__kara;' + expr + '})()');
+  assert.equal(kk('return S.phase;'), 'play');
+  assert.equal(kk('return S.notes.length;'), 36);
+  assert.equal(kk('return S.energy;'), 100);
+  assert.equal(kk('return G.judgeOffset(0.03).name;'), 'PERFECT');
+  assert.equal(kk('return G.judgeOffset(0.09).name;'), 'GREAT');
+  assert.equal(kk('return G.judgeOffset(0.15).name;'), 'GOOD');
+  assert.equal(kk('return G.judgeOffset(0.3);'), null);
+
+  // Perfect hit scores and builds the combo.
+  kk('S.notes = [{ lane: 1, time: 0, hit: false, missed: false }]; S.songTime = 0; return null;');
+  assert.equal(kk('return G.hit(1);'), true);
+  assert.equal(kk('return S.perfects;'), 1);
+  assert.equal(kk('return S.combo;'), 1);
+  assert.equal(kk('return S.score;'), 120);
+
+  // Stray presses cost crowd energy.
+  kk('G.newGame("easy"); S.notes = []; return null;');
+  assert.equal(kk('return G.hit(2);'), false);
+  assert.equal(kk('return S.energy;'), 98);
+
+  // Missing a note drains the crowd.
+  kk('G.newGame("easy"); S.notes = [{ lane: 0, time: 0.2, hit: false, missed: false }]; S.songTime = 0.5; G.update(0.01); return null;');
+  assert.equal(kk('return S.notes[0].missed;'), true);
+  assert.equal(kk('return S.energy;'), 94);
+
+  // Empty crowd ends the show.
+  kk('G.newGame("easy"); S.energy = 0; G.update(0.01); return null;');
+  assert.equal(kk('return S.phase;'), 'over');
+  assert.ok(kk('return S.modal.title;').indexOf('Crowd') >= 0);
+
+  // A strong hard-mode finish applies the multiplier and crowns a legend.
+  kk('G.newGame("hard"); S.score = 5000; S.perfects = 20; S.maxCombo = 30; G.finish(true); return null;');
+  assert.equal(kk('return S.phase;'), 'over');
+  assert.equal(kk('return S.result.score;'), 6500);
+  assert.ok(kk('return S.modal.title;').indexOf('Karaoke Legend') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-karaoke")'), '6500');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

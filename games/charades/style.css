@@ -1,0 +1,39 @@
+/* Charades — theatre stage theme */
+.game-page { background: linear-gradient(180deg, #2b0f1f 0%, #3a1226 55%, #1d0a14 100%); }
+.charade-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.charade-frame {
+  width: min(100%, 900px);
+  background: #12060c;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 196, 120, 0.25);
+}
+.charade-frame canvas { width: 100%; height: auto; display: block; border-radius: 14px; }
+.c-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: min(100%, 900px);
+}
+.c-btn {
+  background: linear-gradient(180deg, #f7d9a8, #e9b96f);
+  color: #5a2a08;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 10px;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b5793a, 0 8px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.08s ease, filter 0.15s ease;
+  min-height: 56px;
+}
+.c-btn:hover { filter: brightness(1.06); }
+.c-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b5793a; }
+.c-btn.good { background: linear-gradient(180deg, #a9f0bd, #58c97d); color: #063d1c; }
+.c-btn.bad { background: linear-gradient(180deg, #ffb3b3, #e06060); color: #4a0808; }
+.c-btn:disabled { opacity: 0.85; cursor: default; }
+@media (max-width: 680px) {
+  .c-options { grid-template-columns: repeat(2, 1fr); }
+  .c-btn { padding: 13px 8px; font-size: 15px; }
+}

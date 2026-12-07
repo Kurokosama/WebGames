@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Charades — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/charades/">
+<meta name="description" content="Watch the actor mime a word and guess it before the timer runs out — build streaks for big scores!">
+<meta property="og:title" content="Charades — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Watch the actor mime a word and guess it before the timer runs out — build streaks for big scores!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/charades/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🎭 Charades</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Card: <b id="stat-card">1/10</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Streak: <b id="stat-streak">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="charade-area">
+      <div class="charade-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Watch the actor, then pick the word they are acting out!</p>
+      <div class="c-options" id="c-options">
+        <button class="btn c-btn" data-i="0">1</button>
+        <button class="btn c-btn" data-i="1">2</button>
+        <button class="btn c-btn" data-i="2">3</button>
+        <button class="btn c-btn" data-i="3">4</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to act?</h2>
+        <p id="modal-text">Watch the mime and guess the secret word from four choices!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>An actor on stage mimes a secret word — the category and the timer are shown at the top.</li>
+        <li>Pick the word you think they are acting out from the four buttons (or press <b>1–4</b>).</li>
+        <li>Correct guesses score points plus a speed bonus and build a streak; wrong guesses reveal the answer and reset the streak.</li>
+        <li>Ten cards per show — how many can you guess before the curtain falls?</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/karaoke/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

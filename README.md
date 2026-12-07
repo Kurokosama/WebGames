@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **259 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **261 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-259-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-261-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -286,6 +286,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 257 | 🫘 Cornhole | Sports | `games/cornhole` | Drag and release bean bags at the board — sink the hole for 3 points, land on the board for 1! |
 | 258 | 🟦 Four Square | Action | `games/four-square` | Keep the bouncing ball alive — tap when it lands in your blue square and outlast three rivals! |
 | 259 | 🩰 Limbo | Party | `games/limbo` | Hold to lean back as the bamboo bar drops each round — five rounds to become limbo champion! |
+| 260 | 🎭 Charades | Party | `games/charades` | Watch the actor mime a secret word and guess it before the timer runs out — streaks earn bonus points! |
+| 261 | 🎤 Karaoke | Music | `games/karaoke` | Hit the falling notes as they cross the line — perfect timing and combos keep the crowd cheering! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -351,7 +353,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 259 games
+├── index.html        # The lobby — lists all 261 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

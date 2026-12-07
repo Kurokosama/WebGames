@@ -1,0 +1,39 @@
+/* Karaoke — neon concert stage theme */
+.game-page { background: linear-gradient(180deg, #1b1033 0%, #2b1450 55%, #120a22 100%); }
+.karaoke-area { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.karaoke-frame {
+  width: min(100%, 900px);
+  background: #0b0716;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 120, 220, 0.28);
+}
+.karaoke-frame canvas { width: 100%; height: auto; display: block; border-radius: 14px; }
+.k-lanes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: min(100%, 900px);
+}
+.k-btn {
+  padding: 16px 10px;
+  border: none;
+  border-radius: 14px;
+  font-size: 24px;
+  font-weight: 900;
+  cursor: pointer;
+  color: #2b0a3a;
+  background: linear-gradient(180deg, #ffd1f2, #ff8fd6);
+  box-shadow: 0 5px 0 #b64b95, 0 10px 22px rgba(0, 0, 0, 0.35);
+  transition: transform 0.07s ease, filter 0.1s ease;
+  min-height: 58px;
+}
+.k-btn:nth-child(2) { background: linear-gradient(180deg, #c9ecff, #7cc6ff); box-shadow: 0 5px 0 #3e7fb5, 0 10px 22px rgba(0, 0, 0, 0.35); }
+.k-btn:nth-child(3) { background: linear-gradient(180deg, #d6ffd6, #8fe39f); box-shadow: 0 5px 0 #3f9b58, 0 10px 22px rgba(0, 0, 0, 0.35); }
+.k-btn:nth-child(4) { background: linear-gradient(180deg, #fff3c4, #ffd96e); box-shadow: 0 5px 0 #b58d33, 0 10px 22px rgba(0, 0, 0, 0.35); }
+.k-btn:hover { filter: brightness(1.05); }
+.k-btn:active { transform: translateY(4px); }
+.k-btn.pressed { transform: translateY(4px); }
+@media (max-width: 680px) {
+  .k-btn { padding: 14px 6px; font-size: 20px; min-height: 54px; }
+}
