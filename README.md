@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **267 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **269 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-267-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-269-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -294,6 +294,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 265 | 🪅 Piñata Party | Party | `games/pinata` | Swing at the piñata when it crosses the sweet spot — burst it open for combo bonuses and candy! |
 | 266 | 🦘 Pogo Stick | Action | `games/pogo` | Hold to charge the spring, release in the green zone and bounce over hurdles and stars! |
 | 267 | 🏈 Paper Football | Action | `games/paper-football` | Flick folded paper through the uprights before time runs out — angle, wind and power all matter! |
+| 268 | 💪 Arm Wrestling | Action | `games/arm-wrestling` | Hold to push the rival's arm down — manage stamina and ride out surges to win the match! |
+| 269 | 🏰 Sandcastle Builder | Creative | `games/sandcastle` | Decorate the sandcastle before the tide — place every beach treasure on its perfect spot! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -359,7 +361,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 267 games
+├── index.html        # The lobby — lists all 269 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

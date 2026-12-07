@@ -3800,6 +3800,94 @@ test('paper football: drag flick, field goal and champion finish', () => {
   assert.equal(run(context, 'localStorage.getItem("best-paper-football")'), '18');
 });
 
+test('arm wrestling: hold-to-push stamina, surge-safe finish and champion', () => {
+  const { context } = makeHarness('arm-wrestling');
+  const aw = (expr) => run(context, '(function(){var S=window.__arm.state;var G=window.__arm;' + expr + '})()');
+  assert.equal(aw('return S.phase;'), 'play');
+  assert.equal(aw('return S.timeLeft;'), 30);
+  assert.equal(aw('return S.grip;'), 50);
+
+  // Holding pushes the grip toward the player while stamina drains.
+  assert.equal(aw('return G.holdStart();'), true);
+  aw('for (var i = 0; i < 20; i++) G.update(0.05); return null;');
+  assert.ok(aw('return S.grip;') > 52);
+  assert.ok(aw('return S.stamina;') < 95);
+
+  // Releasing recovers stamina.
+  assert.equal(aw('return G.holdEnd();'), true);
+  const drained = aw('return S.stamina;');
+  aw('for (var i = 0; i < 12; i++) G.update(0.05); return null;');
+  assert.ok(aw('return S.stamina;') > drained);
+
+  // Pushing grip to 100 wins the match and saves a best score.
+  aw('G.newGame("easy"); S.grip = 99; S.timeLeft = 20; return G.holdStart();');
+  aw('for (var i = 0; i < 20 && S.phase !== "over"; i++) G.update(0.05); return null;');
+  assert.equal(aw('return S.phase;'), 'over');
+  assert.equal(aw('return S.result.won;'), true);
+  assert.ok(aw('return S.result.score;') > 500);
+  assert.ok(aw('return S.modal.title;').indexOf("Arm Wrestling") >= 0);
+  assert.ok(parseInt(run(context, 'localStorage.getItem("best-arm-wrestling")'), 10) > 0);
+
+  // Being pushed to zero loses the match.
+  aw('G.newGame("easy"); S.grip = 0.3; return null;');
+  aw('for (var i = 0; i < 4 && S.phase !== "over"; i++) G.update(0.05); return null;');
+  assert.equal(aw('return S.result.won;'), false);
+
+  // The clock running out ends the match too.
+  aw('G.newGame("easy"); S.timeLeft = 0.01; G.update(0.02); return null;');
+  assert.equal(aw('return S.phase;'), 'over');
+
+  // Hard mode is faster and stronger.
+  aw('G.newGame("hard"); return null;');
+  assert.equal(aw('return S.timeLeft;'), 26);
+  assert.equal(aw('return S.cfg.push;'), 52);
+});
+
+test('sandcastle: perfect placement, off-target points and completion bonus', () => {
+  const { context } = makeHarness('sandcastle');
+  const sc = (expr) => run(context, '(function(){var S=window.__sand.state;var G=window.__sand;' + expr + '})()');
+  assert.equal(sc('return S.phase;'), 'build');
+  assert.equal(sc('return S.timeLeft;'), 60);
+  assert.equal(sc('return S.pieces.filter(function(p){return !p.placed;}).length;'), 6);
+
+  // The flag on its ring is a perfect +120.
+  assert.equal(sc('return G.selectPiece("flag");'), true);
+  assert.equal(sc('return S.selected;'), 'flag');
+  assert.equal(sc('return G.placeAt(450, 146);'), 120);
+  assert.equal(sc('return S.pieces[0].placed;'), true);
+  assert.equal(sc('return S.selected;'), null);
+
+  // Placing with nothing selected is a no-op.
+  assert.equal(sc('return G.placeAt(450, 300);'), null);
+
+  // A spot away from the ring only earns +20.
+  sc('G.selectPiece("door"); return null;');
+  assert.equal(sc('return G.placeAt(120, 120);'), 20);
+
+  // Decorating all six spots finishes with the +300 completion bonus.
+  sc('G.newGame("easy"); return null;');
+  const spots = { flag: [450, 146], door: [450, 326], shell: [336, 398], star: [564, 398], bucket: [278, 436], crab: [622, 436] };
+  for (const key of Object.keys(spots)) {
+    sc('G.selectPiece(' + JSON.stringify(key) + '); return null;');
+    sc('G.placeAt(' + spots[key][0] + ', ' + spots[key][1] + '); return null;');
+  }
+  assert.equal(sc('return S.phase;'), 'over');
+  assert.equal(sc('return S.result.placed;'), 6);
+  assert.equal(sc('return S.result.won;'), true);
+  assert.ok(sc('return S.result.score;') >= 1300);
+  assert.ok(sc('return S.modal.title;').indexOf("Sandcastle Master") >= 0);
+  assert.ok(parseInt(run(context, 'localStorage.getItem("best-sandcastle")'), 10) > 0);
+
+  // The tide timer ends the build.
+  sc('G.newGame("easy"); S.timeLeft = 0.01; G.update(0.02); return null;');
+  assert.equal(sc('return S.result.won;'), false);
+
+  // Hard mode is stricter.
+  sc('G.newGame("hard"); return null;');
+  assert.equal(sc('return S.timeLeft;'), 46);
+  assert.equal(sc('return S.cfg.perfect;'), 36);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

@@ -1,0 +1,66 @@
+/* Arm Wrestling — page-specific styles. */
+body.arm-page {
+  background: radial-gradient(circle at 50% 0%, #4a2430 0%, #2a1220 55%, #150910 100%);
+}
+
+.arm-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.arm-frame {
+  width: 900px;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  background: #241019;
+}
+
+.arm-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.arm-btn {
+  width: 900px;
+  max-width: 100%;
+  min-height: 56px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ff9a5c, #f2621f);
+  color: #3f1400;
+  font-family: "Nunito", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #a83c05, 0 16px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
+}
+
+.arm-btn:hover {
+  filter: brightness(1.05);
+}
+
+.arm-btn.active,
+.arm-btn.pressing {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #a83c05, 0 8px 16px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, #ffc08a, #ff7a2e);
+}
+
+@media (max-width: 680px) {
+  .arm-frame {
+    border-radius: 14px;
+  }
+  .arm-btn {
+    min-height: 54px;
+    font-size: 18px;
+  }
+}

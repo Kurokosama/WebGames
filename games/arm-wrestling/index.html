@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arm Wrestling — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/arm-wrestling/">
+<meta name="description" content="Hold to push the rival\">
+<meta property="og:title" content="Arm Wrestling — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Hold to push the rival\">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/arm-wrestling/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">💪 Arm Wrestling</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">30</b>s</span>
+      <span class="stat">Stamina: <b id="stat-stamina">100</b>%</span>
+      <span class="stat">Grip: <b id="stat-grip">50</b>%</span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="arm-area">
+      <div class="arm-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+
+      <p class="hint" id="hint">Hold to push — ease off when the rival surges so your stamina recovers!</p>
+      <button class="btn arm-btn" id="arm-push">💪 Push!</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to rumble?</h2>
+        <p id="modal-text">Hold to push the rival's arm all the way down before the clock runs out!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li><b>Hold</b> the button (or Space, or the canvas) to push the rival's arm down — the grip meter moves your way.</li>
+        <li>Pushing <b>drains stamina</b>. Let go to recover before your pushes get weak.</li>
+        <li>Watch for the rival's <b>surge</b> — it hits back hard and drains extra stamina. Ease off and ride it out!</li>
+        <li>Push the grip to <b>100%</b> to win the match, or stay ahead when the timer hits zero.</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/sandcastle/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

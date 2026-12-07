@@ -1,0 +1,98 @@
+/* Sandcastle Builder — page-specific styles. */
+body.sandcastle-page {
+  background: radial-gradient(circle at 50% 0%, #ffe9b0 0%, #ffcf86 40%, #f6a75c 100%);
+}
+
+.sand-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.sand-frame {
+  width: 900px;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(120, 62, 10, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  background: #9bd8ef;
+}
+
+.sand-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+.sand-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 900px;
+  max-width: 100%;
+}
+
+.decor-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 98px;
+  min-height: 64px;
+  padding: 8px 10px;
+  border: 2px solid rgba(120, 62, 10, 0.18);
+  border-radius: 16px;
+  background: #fff7e6;
+  color: #6b3a05;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(160, 100, 30, 0.35);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.decor-btn .d-emoji {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.decor-btn .d-label {
+  font-size: 12px;
+}
+
+.decor-btn:hover {
+  background: #fff;
+  border-color: rgba(120, 62, 10, 0.4);
+}
+
+.decor-btn.selected {
+  background: #ffe6a6;
+  border-color: #f28f1c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(180, 110, 20, 0.45);
+}
+
+.decor-btn.placed {
+  opacity: 0.45;
+  filter: grayscale(0.5);
+  box-shadow: none;
+  cursor: default;
+}
+
+@media (max-width: 680px) {
+  .sand-frame {
+    border-radius: 14px;
+  }
+  .decor-btn {
+    min-width: 84px;
+    min-height: 58px;
+    padding: 6px 6px;
+  }
+  .decor-btn .d-emoji {
+    font-size: 22px;
+  }
+}

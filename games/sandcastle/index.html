@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sandcastle Builder — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/sandcastle/">
+<meta name="description" content="Decorate the sandcastle before the tide comes in — place each beach treasure on its perfect spot!">
+<meta property="og:title" content="Sandcastle Builder — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Decorate the sandcastle before the tide comes in — place each beach treasure on its perfect spot!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/sandcastle/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🏰 Sandcastle Builder</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Time: <b id="stat-time">60</b>s</span>
+      <span class="stat">Decor: <b id="stat-decor">0</b>/6</span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="sand-area">
+      <div class="sand-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+
+      <p class="hint" id="hint">Pick a beach treasure, then tap where it belongs on the sandcastle!</p>
+      <div class="sand-palette" id="sand-palette">
+        <button class="decor-btn" data-piece="flag" type="button"><span class="d-emoji">🚩</span><span class="d-label">Flag</span></button>
+        <button class="decor-btn" data-piece="door" type="button"><span class="d-emoji">🚪</span><span class="d-label">Door</span></button>
+        <button class="decor-btn" data-piece="shell" type="button"><span class="d-emoji">🐚</span><span class="d-label">Shell</span></button>
+        <button class="decor-btn" data-piece="star" type="button"><span class="d-emoji">⭐</span><span class="d-label">Starfish</span></button>
+        <button class="decor-btn" data-piece="bucket" type="button"><span class="d-emoji">🪣</span><span class="d-label">Bucket</span></button>
+        <button class="decor-btn" data-piece="crab" type="button"><span class="d-emoji">🦀</span><span class="d-label">Crab</span></button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready to build?</h2>
+        <p id="modal-text">Place every beach treasure on the sandcastle before the tide rolls in!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Pick a <b>beach treasure</b> from the tray, then tap or click the sandcastle where it belongs.</li>
+        <li>Faint rings show the <b>ideal spot</b> — land inside the ring for a <b>perfect +120</b>, close for +60, elsewhere for +20.</li>
+        <li>Decorate all <b>six</b> spots for a big bonus before the timer runs out.</li>
+        <li>Be quick but precise — the closer you place, the more the judges love it!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/arm-wrestling/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
