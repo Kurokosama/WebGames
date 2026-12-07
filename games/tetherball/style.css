@@ -1,0 +1,27 @@
+:root {
+  --court-bg: #1d2c3f;
+  --court-accent: #ffd166;
+}
+
+body {
+  background: radial-gradient(circle at 50% 10%, #2f4a63 0%, var(--court-bg) 55%, #0f1925 100%);
+  min-height: 100vh;
+}
+
+.tether-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.tether-frame {
+  background: linear-gradient(180deg, #35516b, #16202e);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+
+.tether-frame canvas { display: block; border-radius: 14px; background: #16202e; }
+
+.hint { color: #bfd8e8; }
+
+@media (max-width: 620px) {
+  .tether-frame { padding: 6px; border-radius: 16px; }
+  .tether-frame canvas { width: 100%; height: auto; }
+}

@@ -3032,6 +3032,53 @@ test('fencing: thrusts, parries and a first-to-five bout', () => {
   assert.equal(fn('return S.cfg.mult;'), 1.5);
 });
 
+test('hula hoop: alternating pumps build combo, drops cost lives and finishing stores best', () => {
+  const { context } = makeHarness('hula-hoop');
+  const hh = (expr) => run(context, '(function(){var S=window.__hula.state;var G=window.__hula;' + expr + '})()');
+  assert.equal(hh('return S.status;'), 'playing');
+  assert.equal(hh('return S.lives;'), 3);
+  hh("G.pump('left'); return null;");
+  assert.equal(hh('return S.combo;'), 1);
+  assert.equal(hh('return S.score;'), 12);
+  // Same side twice resets the combo and drains energy.
+  hh("G.pump('left'); return null;");
+  assert.equal(hh('return S.combo;'), 0);
+  assert.equal(hh('return S.mistakes;'), 1);
+  hh("G.pump('right'); G.pump('left'); return null;");
+  assert.equal(hh('return S.combo;'), 2);
+  // Dropping the hoop costs a life and resets the combo.
+  hh('S.energy = 0.001; for (var i=0;i<5;i++) G.update(0.05); return null;');
+  assert.equal(hh('return S.lives;'), 2);
+  assert.equal(hh('return S.combo;'), 0);
+  // The final drop ends the routine.
+  hh('S.lives = 1; S.score = 640; S.energy = 0.001; for (var i=0;i<5;i++) G.update(0.05); return null;');
+  assert.equal(hh('return S.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-hula-hoop")'), String(hh('return S.score;')));
+  hh('G.newGame("hard"); return null;');
+  assert.equal(hh('return S.cfg.decay;'), 0.22);
+});
+
+test('tetherball: zone hits wrap the rope, missed passes give the bot points', () => {
+  const { context } = makeHarness('tetherball');
+  const tb = (expr) => run(context, '(function(){var S=window.__tb.state;var G=window.__tb;' + expr + '})()');
+  assert.equal(tb('return S.status;'), 'playing');
+  assert.equal(tb('return S.you;'), 0);
+  tb('S.ballAngle = G.PLAYER_ANGLE; S.inZone = true; S.passHit = false; G.hit(); return null;');
+  assert.equal(tb('return S.hits;'), 1);
+  assert.equal(tb('return S.wrap >= 0.33;'), true);
+  // A missed pass gives the bot the point and clears the wrap.
+  tb('S.ballAngle = G.PLAYER_ANGLE - 1.0; S.omega = 2.0; S.inZone = false; for (var i=0;i<100;i++){ G.update(0.05); if (S.bot > 0) break; } return null;');
+  assert.equal(tb('return S.bot;'), 1);
+  assert.equal(tb('return S.wrap;'), 0);
+  // Three wraps win the match and store the best score.
+  tb('S.you = 4; S.wrap = 0.67; S.ballAngle = G.PLAYER_ANGLE; S.inZone = true; S.passHit = false; G.hit(); return null;');
+  assert.equal(tb('return S.status;'), 'over');
+  assert.equal(tb('return S.score;'), 700);
+  assert.equal(run(context, 'localStorage.getItem("best-tetherball")'), '700');
+  tb('G.newGame("hard"); return null;');
+  assert.equal(tb('return S.cfg.omega;'), 2.8);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

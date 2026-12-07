@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tetherball — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Tetherball — Family-Friendly Timing Game" />
+  <meta property="og:description" content="Hit the swinging ball every time it rounds the pole and wrap the rope to score — first to five points wins!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪀</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/tetherball/">
+<meta name="description" content="Time your hits as the ball circles the pole and wrap the rope first to five points!">
+<meta property="og:title" content="Tetherball — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Time your hits as the ball circles the pole and wrap the rope first to five points!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/tetherball/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🪀 Tetherball</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">You: <b id="stat-you">0</b></span>
+      <span class="stat">Bot: <b id="stat-bot">0</b></span>
+      <span class="stat">Wrap: <b id="stat-wrap">0%</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="tether-area">
+      <div class="tether-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Watch the ball circle the pole. Press Space (or tap) right as it reaches you at the bottom — three clean hits wrap the rope for a point!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Nice swings!</h2>
+        <p id="modal-text">First to five points wins the match.</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>The ball swings around the pole — it always crosses your side at the bottom.</li>
+        <li>Press Space (or tap the court) as the ball arrives in your zone to hit it back around.</li>
+        <li>Each clean hit adds wrap; three hits in a row wrap the rope and score a point.</li>
+        <li>Miss the ball and the bot takes the point. First to five points wins the match!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/hula-hoop/" style="display:none">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+:root {
+  --hula-bg: #2b2350;
+  --hula-accent: #ffd166;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #3a2f66 0%, var(--hula-bg) 60%, #171232 100%);
+  min-height: 100vh;
+}
+
+.hula-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.hula-frame {
+  background: linear-gradient(180deg, #443a78, #241d45);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+
+.hula-frame canvas { display: block; border-radius: 14px; background: #1d1838; }
+
+.hint { color: #cfc6f2; }
+
+@media (max-width: 620px) {
+  .hula-frame { padding: 6px; border-radius: 16px; }
+  .hula-frame canvas { width: 100%; height: auto; }
+}
