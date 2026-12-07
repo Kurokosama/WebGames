@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surfing · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/surfing/">
+<meta name="description" content="Ride the endless wave, jump over logs and buoys and grab floating shells!">
+<meta property="og:title" content="Surfing · Kids Game Land">
+<meta property="og:description" content="Ride the endless wave, jump over logs and buoys and grab floating shells!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/surfing/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏄 Surfing</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar" id="status-bar">
+    <span class="stat">Distance: <b id="stat-distance">0m</b></span>
+    <span class="stat">Shells: <b id="stat-shells">0</b></span>
+    <span class="stat">Lives: <b id="stat-hearts">❤️❤️❤️</b></span>
+    <span class="stat">Time: <b id="stat-time">60s</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </div>
+
+  <div class="surf-area">
+    <div class="surf-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="surf-hint" id="hint">Tap or press Space to jump over logs and buoys — grab shells for bonus points!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>How to play</summary>
+    <p>Ride the endless wave! Tap (or press Space) to jump over logs, buoys and shark fins. Collect floating shells for extra points.</p>
+    <p>You have three lives and 60 seconds per run — the further you ride, the faster the sea gets.</p>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

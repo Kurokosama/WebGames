@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **228 browser games** — 192 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **230 browser games** — 194 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-228-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-230-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -255,6 +255,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 226 | 🌻 Garden | Casual | `games/garden` | Plant, water and harvest flowers to fill every customer order before time runs out! |
 | 227 | 💎 Bejeweled | Casual | `games/bejeweled` | Swap sparkling gems to line up three or more — chain cascades for bonus points! |
 | 228 | 🏖️ Sandbox | Casual | `games/sandbox` | Pour sand, splash water, build with stone and grow plants in your own chill play box! |
+| 229 | 🔪 Knife Hit | Arcade | `games/knife-hit` | Throw knives into the spinning log — miss every knife already stuck in the wood! |
+| 230 | 🏄 Surfing | Sports | `games/surfing` | Ride the endless wave, jump over logs and buoys and grab floating shells! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -320,7 +322,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 228 games
+├── index.html        # The lobby — lists all 230 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

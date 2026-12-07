@@ -2336,6 +2336,94 @@ test('sandbox drops sand, flows water, holds stone and saves the best score', ()
   assert.equal(run(context, 'localStorage.getItem("best-sandbox")'), '1000');
 });
 
+
+test('knife-hit throws knives, clears levels and saves the best score', () => {
+  const { context } = makeHarness('knife-hit');
+  const kh = (expr) => run(context, `window.__kh.${expr}`);
+  assert.equal(kh('state.status'), 'playing');
+  assert.equal(kh('state.level'), 1);
+  assert.equal(kh('state.goal'), 7);
+  assert.equal(kh('state.stuck'), 0);
+  assert.equal(kh('state.hearts'), 3);
+  kh('throwKnife()');
+  assert.ok(kh('state.flying') !== null, 'throwing should launch a knife');
+  for (let i = 0; i < 15; i++) kh('update(0.03)');
+  assert.equal(kh('state.flying'), null);
+  assert.equal(kh('state.stuck'), 1);
+  assert.equal(kh('state.score'), 25);
+  run(context, `(function () {
+    var s = window.__kh.state;
+    s.knives = [{ a: 0 }];
+    s.hearts = 3;
+    s.msg = '';
+  })()`);
+  kh('landKnife(0.1)');
+  assert.equal(kh('state.hearts'), 2);
+  assert.ok(String(kh('state.msg')).indexOf('Clang') >= 0, 'landing on a stuck knife should clang');
+  run(context, `(function () {
+    var s = window.__kh.state;
+    s.stuck = s.goal - 1;
+    s.knives = [];
+    s.hearts = 3;
+  })()`);
+  kh('landKnife(0)');
+  assert.equal(kh('state.level'), 2);
+  assert.equal(kh('state.goal'), 8);
+  assert.equal(kh('state.stuck'), 0);
+  assert.equal(kh('state.knives.length'), 0);
+  assert.ok(kh('state.score') >= 100, 'clearing a level should add a big bonus');
+  assert.ok(Math.abs(Number(kh('state.log.speed')) - 1.8) < 0.001, 'the log should spin faster on level 2');
+  run(context, `window.__kh.state.score = 3000`);
+  kh('finish()');
+  assert.equal(kh('state.status'), 'over');
+  assert.equal(context.localStorage.getItem('best-knife-hit'), '3000');
+});
+
+test('surfing jumps obstacles, collects shells and saves the best score', () => {
+  const { context } = makeHarness('surfing');
+  const sf = (expr) => run(context, `window.__sf.${expr}`);
+  assert.equal(sf('state.status'), 'playing');
+  assert.equal(sf('state.hearts'), 3);
+  assert.equal(sf('state.onGround'), true);
+  sf('jump()');
+  assert.equal(sf('state.onGround'), false);
+  assert.equal(sf('state.jumpV'), 640);
+  for (let i = 0; i < 30; i++) sf('update(0.05)');
+  assert.equal(sf('state.onGround'), true);
+  assert.equal(sf('state.jumpY'), 0);
+  run(context, `(function () {
+    var s = window.__sf.state;
+    s.obstacles = [{ x: 268, y: 386, w: 84, h: 22, kind: 'log' }];
+    s.collectibles = [];
+    s.jumpY = 0;
+    s.invuln = 0;
+    s.spawnTimer = 999;
+    s.shellTimer = 999;
+  })()`);
+  sf('update(0.016)');
+  assert.equal(sf('state.hearts'), 2);
+  assert.ok(sf('state.invuln') > 0, 'a hit should grant brief invulnerability');
+  run(context, `(function () {
+    var s = window.__sf.state;
+    s.obstacles = [];
+    s.collectibles = [{ x: 268, bob: 0 }];
+    s.jumpY = 0;
+    s.invuln = 0;
+    s.shells = 0;
+    s.distance = 1000;
+    s.score = 0;
+    s.spawnTimer = 999;
+    s.shellTimer = 999;
+  })()`);
+  sf('update(0.016)');
+  assert.equal(sf('state.shells'), 1);
+  assert.equal(sf('state.score'), 100);
+  run(context, `window.__sf.state.score = 3000`);
+  sf('finish()');
+  assert.equal(sf('state.status'), 'over');
+  assert.equal(context.localStorage.getItem('best-surfing'), '3000');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

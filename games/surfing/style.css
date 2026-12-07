@@ -1,0 +1,37 @@
+/* ============================================================
+   Surfing — game-specific visuals
+   ============================================================ */
+.surf-area {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.surf-frame {
+  width: 100%;
+  border-radius: 18px;
+  background: #12303f;
+  padding: 10px;
+  box-shadow: 0 14px 30px rgba(8, 32, 46, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+}
+.surf-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  touch-action: none;
+  cursor: pointer;
+}
+.surf-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 680px;
+}
+@media (max-width: 720px) {
+  .surf-frame { padding: 6px; border-radius: 14px; }
+  .surf-hint { font-size: 0.82rem; padding: 0 8px; }
+}
