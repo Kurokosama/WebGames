@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strongman Striker · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/strongman/">
+<meta name="description" content="Time your swing on the power meter and slam the high striker — ring the bell!">
+<meta property="og:title" content="Strongman Striker · Kids Game Land">
+<meta property="og:description" content="Time your swing on the power meter and slam the high striker — ring the bell!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/strongman/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">💪 Strongman Striker</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <section class="status-bar" id="status-bar">
+    <span class="stat">Swings: <b id="stat-swings">5</b></span>
+    <span class="stat">Power: <b id="stat-power">0%</b></span>
+    <span class="stat">Bells: <b id="stat-bells">0</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </section>
+
+  <div class="sm-area">
+    <div class="sm-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="sm-hint" id="hint">Press Space, click or tap when the power meter is in the golden zone — then smash the striker!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>▶ How to play</summary>
+    <ul>
+      <li>The power meter swings up and down — press <b>Space</b>, click or tap to swing the hammer.</li>
+      <li>Your strike power becomes points: a full-power hit is worth 1000 points.</li>
+      <li>Hit inside the golden zone at the top to ring the bell for a big bonus!</li>
+      <li>You get 5 swings per game. Hard mode swings the meter faster and makes the bell zone tougher.</li>
+    </ul>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+<script>window.KGL_SEO = window.KGL_SEO || {}; window.KGL_SEO.slug = 'strongman';</script>
+</body>
+</html>

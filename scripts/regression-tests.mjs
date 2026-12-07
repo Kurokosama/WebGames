@@ -2603,6 +2603,68 @@ test('ice-cream-stacker builds the customer order and serves it', () => {
   assert.equal(context.localStorage.getItem('best-ice-cream-stacker'), '2000');
 });
 
+test('skydiving steers through rings and lands with a bonus', () => {
+  const { context } = makeHarness('skydiving');
+  const sd = (expr) => run(context, `window.__sd.${expr}`);
+  assert.equal(sd('state.status'), 'jumping');
+  assert.equal(sd('state.jump'), 1);
+  assert.equal(sd('state.rings.length'), 8);
+  assert.equal(sd('state.alt'), 4000);
+  sd('steerTo(10)');
+  assert.equal(sd('state.targetX'), 70);
+  run(context, 'window.__sd.passRing(window.__sd.state.rings[0])');
+  assert.equal(sd('state.score'), 100);
+  assert.equal(sd('state.ringsPassed'), 1);
+  run(context, `(function () {
+    var s = window.__sd.state;
+    s.playerX = 450;
+    window.__sd.land();
+  })()`);
+  assert.equal(sd('state.status'), 'landed');
+  assert.equal(sd('state.score'), 380);
+  sd('update(2)');
+  assert.equal(sd('state.jump'), 2);
+  run(context, 'window.__sd.state.score = 1400');
+  sd('finish()');
+  assert.equal(sd('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-skydiving")'), '1400');
+  run(context, 'window.__sd.newGame("hard")');
+  assert.equal(sd('state.cfg.rings'), 12);
+  assert.equal(sd('state.cfg.zoneR'), 82);
+});
+
+test('strongman times the meter, rings the bell and finishes', () => {
+  const { context } = makeHarness('strongman');
+  const sm = (expr) => run(context, `window.__sm.${expr}`);
+  assert.equal(sm('state.status'), 'ready');
+  assert.equal(sm('state.swingsLeft'), 5);
+  run(context, `(function () {
+    window.__sm.state.power = 0.5;
+    window.__sm.strike();
+    window.__sm.update(0.25);
+  })()`);
+  assert.equal(sm('state.score'), 500);
+  run(context, `(function () {
+    var s = window.__sm.state;
+    s.status = 'ready';
+    s.power = 0.9;
+    window.__sm.strike();
+    window.__sm.update(0.25);
+  })()`);
+  assert.equal(sm('state.bells'), 1);
+  assert.equal(sm('state.score'), 1900);
+  run(context, 'window.__sm.update(0.6)');
+  assert.equal(sm('state.status'), 'settle');
+  run(context, 'window.__sm.update(1.3)');
+  assert.equal(sm('state.swingsLeft'), 4);
+  run(context, 'window.__sm.state.score = 2600');
+  run(context, 'window.__sm.finish()');
+  assert.equal(sm('state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-strongman")'), '2600');
+  run(context, 'window.__sm.newGame("hard")');
+  assert.equal(sm('state.cfg.meterSpeed'), 1.3);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

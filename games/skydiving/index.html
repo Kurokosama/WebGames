@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skydiving · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/skydiving/">
+<meta name="description" content="Jump from the plane, steer through golden rings and nail the landing target!">
+<meta property="og:title" content="Skydiving · Kids Game Land">
+<meta property="og:description" content="Jump from the plane, steer through golden rings and nail the landing target!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/skydiving/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🪂 Skydiving</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <section class="status-bar" id="status-bar">
+    <span class="stat">Jump: <b id="stat-jump">1/3</b></span>
+    <span class="stat">Rings: <b id="stat-rings">0/8</b></span>
+    <span class="stat">Altitude: <b id="stat-alt">4000m</b></span>
+    <span class="stat">Score: <b id="stat-score">0</b></span>
+    <span class="stat">Best: <b id="stat-best">0</b></span>
+  </section>
+
+  <div class="sky-area">
+    <div class="sky-frame">
+      <canvas id="game-canvas" width="900" height="560"></canvas>
+    </div>
+    <p class="sky-hint" id="hint">Steer with the pointer, arrow keys or A/D — fly through every golden ring and land on the target!</p>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play Again</button>
+    </div>
+  </div>
+
+  <details class="how-to-play">
+    <summary>▶ How to play</summary>
+    <ul>
+      <li>You get three jumps. Each jump drops you from 4000m toward the landing field below.</li>
+      <li>Move the pointer (or finger) to steer the skydiver — you can also use the arrow keys or A/D.</li>
+      <li>Fly through the golden rings for points. The harder the difficulty, the more rings and the stronger the wind.</li>
+      <li>Landed close to the middle of the target? Big bonus. Off the field? No landing bonus.</li>
+      <li>After three jumps, your total score is saved as your best!</li>
+    </ul>
+  </details>
+</main>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+<script>window.KGL_SEO = window.KGL_SEO || {}; window.KGL_SEO.slug = 'skydiving';</script>
+</body>
+</html>
