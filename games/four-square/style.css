@@ -1,0 +1,28 @@
+body { background: linear-gradient(160deg, #eaf4ff 0%, #f7fbff 55%, #e8f7ee 100%); }
+
+.fs-frame {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(38, 78, 120, 0.18);
+  background: #dcedfb;
+}
+
+#game-canvas { display: block; width: 100%; height: auto; touch-action: manipulation; }
+
+.tap-btn {
+  font-family: inherit; font-size: 21px; font-weight: 800; color: #fff;
+  background: linear-gradient(#3b99f7, #1f6fd0);
+  border: none; border-radius: 16px; padding: 14px 34px; cursor: pointer;
+  box-shadow: 0 6px 0 #14508f, 0 10px 20px rgba(20, 80, 143, 0.28);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.tap-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #14508f, 0 5px 12px rgba(20, 80, 143, 0.25); }
+
+@media (max-width: 680px) {
+  .tap-btn { width: 100%; padding: 15px 20px; }
+  .stats { gap: 8px; }
+  .stat { padding: 8px 12px; }
+  .stat-value { font-size: 20px; }
+}

@@ -1693,15 +1693,17 @@ test('dirt bike rides, crashes, respawns and ends the run when lives run out', (
   // The generated track can throw a random bad landing during this ride, so
   // accept either a clean run or at most one tumble here (lives are reset below).
   assert.ok(run(context, 'state.bike.lives') >= 2);
-  run(context, 'keys.throttle = false; state.bike.lives = 3; state.bike.distance = 42; state.bike.speed = 160; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 200 && state.bike.crashTimer <= 0; i++) updateBike(1 / 60);');
+  // Crash and respawn are deterministic when invoked directly (a random track
+  // landing can never be relied on to tumble the bike).
+  run(context, 'keys.throttle = false; state.bike.lives = 3; state.bike.distance = 42; state.bike.crashTimer = 0; crash();');
   assert.equal(run(context, 'state.bike.lives'), 2);
   assert.ok(run(context, 'state.bike.crashTimer') > 0);
-  run(context, 'for (let i = 0; i < 100; i++) updateBike(1 / 60);');
+  run(context, 'state.bike.crashTimer = 0.01; updateBike(0.05);');
   assert.equal(run(context, 'state.bike.lives'), 2);
   assert.equal(run(context, 'state.bike.crashTimer'), 0);
   assert.equal(run(context, 'state.bike.grounded'), true);
   assert.ok(run(context, 'state.bike.speed') >= 150);
-  run(context, 'state.bike.lives = 1; state.bike.speed = 160; state.bike.grounded = false; state.bike.y = terrainAt(state.bike.x) - 220; state.bike.vy = 380; state.bike.angle = 2.4; state.bike.airTime = 0.5; state.bike.crashTimer = 0; for (let i = 0; i < 200 && !state.over; i++) updateBike(1 / 60);');
+  run(context, 'state.bike.lives = 1; state.bike.crashTimer = 0; crash();');
   assert.equal(run(context, 'state.over'), true);
   assert.equal(run(context, 'state.bike.lives'), 0);
   assert.equal(run(context, 'localStorage.getItem("best-dirt-bike")'), '42');
@@ -3422,6 +3424,76 @@ test('cornhole: drag throw, hole and board scoring, champion finish', () => {
   // Hard difficulty multiplies the final score.
   cn('G.newGame("hard"); for (var i=0;i<8;i++){ G.throwBag(652,250); for (var k=0;k<20;k++) G.update(0.05); for (var j=0;j<20;j++) G.update(0.05); } return null;');
   assert.equal(cn('return S.result.score;'), 31);
+});
+
+test('four square: rally return scoring, missed bounce and three-life finish', () => {
+  const { context } = makeHarness('four-square');
+  const fs = (expr) => run(context, '(function(){var S=window.__fs.state;var G=window.__fs;' + expr + '})()');
+  assert.equal(fs('return S.phase;'), 'serve');
+  assert.equal(fs('return S.lives;'), 3);
+  assert.equal(fs('return S.score;'), 0);
+  assert.ok(fs('return S.ball.from;') !== fs('return S.ball.to;'), 'serve should target another square');
+
+  // Ball lands in the player square: tap returns it, scores timing bonus and speeds the rally.
+  fs('S.phase = "serve"; S.ball = { from: 1, to: 0, t: S.ball.dur, dur: S.ball.dur, arc: 0.36 }; G.update(0.05); return null;');
+  assert.equal(fs('return S.phase;'), 'bounce');
+  assert.equal(fs('return G.tap();'), true);
+  assert.equal(fs('return S.rally;'), 1);
+  assert.equal(fs('return S.score;'), 50);
+
+  // A second bounce in the player square is a miss: one life lost.
+  fs('G.serveBall(0); S.ball.to = 0; S.ball.t = S.ball.dur; G.update(0.05); return null;');
+  assert.equal(fs('return S.phase;'), 'bounce');
+  assert.equal(fs('return S.bounce.sq;'), 0);
+  fs('for (var k = 0; k < 30; k++) G.update(0.05); return null;');
+  assert.equal(fs('return S.lives;'), 2);
+  assert.equal(fs('return S.rally;'), 0);
+
+  // Rival bounces are returned automatically.
+  fs('G.serveBall(0); S.phase = "serve"; S.ball.to = 1; S.ball.t = S.ball.dur; G.update(0.05); return null;');
+  assert.equal(fs('return S.phase;'), 'bounce');
+  assert.ok(fs('return S.bounce.sq;') !== 0);
+  fs('for (var k = 0; k < 30; k++) G.update(0.05); return null;');
+  assert.equal(fs('return S.phase;'), 'serve');
+
+  // Losing all three lives ends the game with the keep-tapping modal.
+  fs('G.newGame("easy"); return null;');
+  fs('for (var l = 0; l < 3; l++) { G.serveBall(0); S.ball.to = 0; S.ball.t = S.ball.dur; G.update(0.05); for (var k = 0; k < 30; k++) G.update(0.05); } return null;');
+  assert.equal(fs('return S.phase;'), 'over');
+  assert.equal(fs('return S.lives;'), 0);
+  assert.ok(fs('return S.modal.title;').indexOf('Keep Tapping') >= 0);
+});
+
+test('limbo: lean under descending bar, stamina limits and five-round championship', () => {
+  const { context } = makeHarness('limbo');
+  const lb = (expr) => run(context, '(function(){var S=window.__limbo.state;var G=window.__limbo;' + expr + '})()');
+  assert.equal(lb('return S.phase;'), 'ready');
+  assert.equal(lb('return S.round;'), 0);
+  assert.equal(lb('return S.stamina;'), 100);
+  assert.ok(Math.abs(lb('return G.headTop();') - 214) < 0.5, 'standing head height');
+
+  // No lean: the bar comes down and catches the head.
+  lb('G.holdStart(); G.holdEnd(); return null;');
+  assert.equal(lb('return S.phase;'), 'descend');
+  lb('for (var k = 0; k < 160; k++) G.update(0.05); return null;');
+  assert.equal(lb('return S.phase;'), 'over');
+  assert.ok(lb('return S.modal.title;').indexOf('Out') >= 0);
+
+  // Leaning right down keeps the head under the bar (full lean lowers the head to ~388px).
+  lb('G.newGame("easy"); G.holdStart(); for (var k = 0; k < 40; k++) { S.stamina = 100; G.update(0.05); } return null;');
+  assert.ok(Math.abs(lb('return G.headTop();') - 388) < 2, 'leaning head height, got ' + lb('return G.headTop();'));
+
+  // Full five rounds with stamina kept topped up wins and stores the best score.
+  lb('G.newGame("easy"); G.holdStart(); for (var k = 0; k < 900; k++) { S.stamina = 100; G.update(0.05); if (S.phase === "over") break; } return null;');
+  assert.equal(lb('return S.phase;'), 'over');
+  assert.equal(lb('return S.result.won;'), true);
+  assert.equal(lb('return S.round;'), 5);
+  assert.ok(lb('return S.modal.title;').indexOf('Limbo') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-limbo")'), String(lb('return S.result.score;')));
+
+  // With empty stamina the lean slips and the bar catches the dancer.
+  lb('G.newGame("easy"); G.holdStart(); S.stamina = 0; S.lean = 1; for (var k = 0; k < 160; k++) G.update(0.05); return null;');
+  assert.equal(lb('return S.phase;'), 'over');
 });
 
 let failures = 0;

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Four Square — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟦</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/four-square/">
+<meta name="description" content="Keep the bouncing ball alive — tap when it lands in your blue square and outlast three rivals!">
+<meta property="og:title" content="Four Square — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Keep the bouncing ball alive — tap when it lands in your blue square and outlast three rivals!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/four-square/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🟦 Four Square</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Rally: <b id="stat-rally">0</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Lives: <b id="stat-lives">3</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="fs-area">
+      <div class="fs-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Tap when the ball bounces in YOUR blue square to fire it back!</p>
+      <button class="btn tap-btn" id="tap-btn">Hit it! 🖐️</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Ready for the court?</h2>
+        <p id="modal-text">Keep the ball out of your square — three lives, endless rallies!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>You are the blue square at the bottom. The ball bounces around the court to a random square.</li>
+        <li>When the ball lands in <b>your</b> square, tap the Hit button (or anywhere on the court) before the white ring closes.</li>
+        <li>Every successful return scores points and speeds the rally up. A second bounce in your square costs a life.</li>
+        <li>Three lives lost ends the match — stay cool and keep the rally alive!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/limbo/">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

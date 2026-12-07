@@ -1,0 +1,30 @@
+body { background: linear-gradient(160deg, #fff0f7 0%, #f7f1ff 55%, #eef7ff 100%); }
+
+.limbo-frame {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(110, 60, 140, 0.20);
+  background: #2a1d3f;
+}
+
+#game-canvas { display: block; width: 100%; height: auto; touch-action: manipulation; }
+
+.lean-btn {
+  font-family: inherit; font-size: 21px; font-weight: 800; color: #fff;
+  background: linear-gradient(#e26bb0, #b83f8a);
+  border: none; border-radius: 16px; padding: 14px 34px; cursor: pointer;
+  box-shadow: 0 6px 0 #82295f, 0 10px 20px rgba(130, 41, 95, 0.28);
+  transition: transform .08s ease, box-shadow .08s ease;
+  touch-action: none;
+  user-select: none;
+}
+.lean-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #82295f, 0 5px 12px rgba(130, 41, 95, 0.25); }
+
+@media (max-width: 680px) {
+  .lean-btn { width: 100%; padding: 15px 20px; }
+  .stats { gap: 8px; }
+  .stat { padding: 8px 12px; }
+  .stat-value { font-size: 20px; }
+}
