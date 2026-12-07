@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍕 Pizza Maker · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pizza-maker/">
+<meta name="description" content="Read each customer order, build the perfect pizza and bake it before patience runs out!">
+<meta property="og:title" content="🍕 Pizza Maker · Kids Game Land">
+<meta property="og:description" content="Read each customer order, build the perfect pizza and bake it before patience runs out!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pizza-maker/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🍕 Pizza Maker</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Orders: <b id="served">0 / 5</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="pizza-stage">
+      <div class="pizza-top">
+        <div class="customer-card">
+          <div class="customer-face" id="customer-emoji">🧑</div>
+          <div class="customer-speech">
+            <p class="customer-line" id="customer-line">One pizza, please!</p>
+            <div class="order-chips" id="order-chips"></div>
+          </div>
+        </div>
+        <div class="patience-wrap">
+          <span class="patience-label">Patience</span>
+          <div class="patience-bar"><div class="patience-fill" id="patience-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="pizza-work">
+        <div class="pizza-disc" id="pizza-disc">
+          <div class="pizza-sauce"></div>
+          <div class="pizza-cheese"></div>
+          <div class="pizza-toppings" id="pizza-toppings"></div>
+        </div>
+        <div class="oven-glow" id="oven-glow"></div>
+      </div>
+
+      <p class="game-message" id="message">Tap the toppings the customer asked for!</p>
+
+      <div class="topping-shelf" id="topping-shelf"></div>
+      <button class="btn pizza-bake" id="bake-btn" type="button">🔥 Bake Pizza</button>
+    </div>
+  </div>
+
+  <p class="how-to-play">Read the customer's order, then tap each topping once to add it to the pizza. Tap a topping on the pizza to take it off again. When it matches, hit Bake Pizza — oven-hot pizzas and fast service earn more points. Fill all five orders before the day is done!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

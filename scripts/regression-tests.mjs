@@ -1700,6 +1700,63 @@ test('dirt bike rides, crashes, respawns and ends the run when lives run out', (
   assert.equal(run(context, 'localStorage.getItem("best-dirt-bike")'), '42');
 });
 
+test('pizza maker builds matching orders, bakes for a bonus and ends the shift', () => {
+  const { context } = makeHarness('pizza-maker');
+  assert.equal(run(context, 'state.status'), 'cooking');
+  assert.equal(run(context, 'state.order.toppings.length'), 2);
+  assert.equal(run(context, 'state.placed.length'), 0);
+  assert.equal(run(context, 'document.getElementById("bake-btn").disabled'), true);
+  run(context, 'state.order.toppings.forEach((id) => addTopping(id));');
+  assert.equal(run(context, 'state.placed.length'), 2);
+  assert.equal(run(context, 'document.getElementById("bake-btn").disabled'), false);
+  run(context, 'state.patience = 12; bake();');
+  assert.equal(run(context, 'state.status'), 'baking');
+  assert.equal(run(context, 'state.served'), 1);
+  assert.equal(run(context, 'state.score'), 148);
+  assert.ok(run(context, 'document.getElementById("message").textContent').includes('Perfect'));
+  run(context, 'init("easy"); const wrong = TOPPINGS.find((t) => !state.order.toppings.includes(t.id)); addTopping(wrong.id); bake();');
+  assert.equal(run(context, 'state.status'), 'baking');
+  assert.equal(run(context, 'state.score'), 0);
+  assert.ok(run(context, 'document.getElementById("message").textContent').includes('Not quite'));
+  run(context, 'init("easy"); state.patience = 0.05; timeUp();');
+  assert.equal(run(context, 'state.served'), 1);
+  assert.ok(run(context, 'document.getElementById("message").textContent').includes('Too slow'));
+  run(context, 'init("hard");');
+  assert.equal(run(context, 'state.cfg.maxToppings'), 4);
+  assert.equal(run(context, 'state.patienceMax'), 15);
+  run(context, 'state.score = 640; state.correctOrders = 4; state.served = 5; finishGame();');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-pizza-maker")'), '640');
+});
+
+test('fireworks launches, bursts, builds combos and runs the grand finale', () => {
+  const { context } = makeHarness('fireworks');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.time'), 45);
+  assert.equal(run(context, 'state.stars.length'), 80);
+  assert.ok(run(context, 'state.skyline.length') >= 10);
+  run(context, 'launchAt(450, 200);');
+  assert.equal(run(context, 'state.rockets.length'), 1);
+  assert.equal(run(context, 'state.launched'), 1);
+  assert.ok(run(context, 'state.rockets[0].vy') < 0);
+  run(context, 'state.rockets[0].fuse = 0.01; update(0.02);');
+  assert.equal(run(context, 'state.rockets.length'), 0);
+  assert.equal(run(context, 'state.bursts'), 1);
+  assert.ok(run(context, 'state.score') >= 20);
+  assert.ok(run(context, 'state.particles.length') > 20);
+  assert.ok(run(context, 'state.flash') > 0);
+  run(context, 'state.time = 30; state.lastBurstAt = -10; explode(300, 180, PALETTES[0]); update(0.016); explode(500, 140, PALETTES[1]);');
+  assert.equal(run(context, 'state.combo'), 2);
+  assert.equal(run(context, 'state.bursts'), 3);
+  assert.ok(run(context, 'state.score') > 50);
+  run(context, 'state.time = 0.001; update(0.02);');
+  assert.equal(run(context, 'state.status'), 'finale');
+  run(context, 'update(4.5);');
+  assert.equal(run(context, 'state.status'), 'over');
+  assert.ok(run(context, 'state.score') > 0);
+  assert.equal(run(context, 'localStorage.getItem("best-fireworks")'), String(run(context, 'state.score')));
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

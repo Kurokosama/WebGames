@@ -1,0 +1,86 @@
+/* Fireworks — night-sky show */
+.fireworks-stage {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #04081a;
+  box-shadow: 0 22px 46px rgba(20, 20, 60, .45), 0 0 0 1px rgba(140, 170, 255, .12);
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.combo-pop {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(12, 20, 46, .55);
+  border: 1px solid rgba(255, 235, 170, .22);
+  color: #ffe9b0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-shadow: 0 0 14px rgba(255, 190, 80, .55);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: .92;
+}
+
+.combo-pop.big {
+  font-size: 20px;
+  color: #fff4c8;
+  border-color: rgba(255, 220, 130, .5);
+  box-shadow: 0 0 26px rgba(255, 180, 70, .3);
+}
+
+.combo-pop.pop { animation: combo-pop .55s cubic-bezier(.2, 1.5, .4, 1); }
+
+.launch-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 220, 150, .45);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(70, 58, 110, .85), rgba(32, 28, 62, .9));
+  color: #ffe9b0;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: transform .15s ease, box-shadow .15s ease, filter .2s ease;
+}
+.launch-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.launch-btn:active { transform: translateY(1px); }
+.launch-btn:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+
+@keyframes combo-pop {
+  0% { transform: translateX(-50%) scale(.6); opacity: 0; }
+  55% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); opacity: .92; }
+}
+
+@media (max-width: 680px) {
+  .fireworks-stage { border-radius: 16px; }
+  .combo-pop { top: 10px; font-size: 12px; padding: 5px 12px; }
+  .combo-pop.big { font-size: 15px; }
+  .launch-btn { right: 10px; bottom: 10px; padding: 8px 14px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo-pop.pop { animation: none; }
+}
