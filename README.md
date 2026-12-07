@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **241 browser games** — 205 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **243 browser games** — 207 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-241-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-243-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -268,6 +268,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 239 | 🧸 Crane Grabber | Casual | `games/crane-grabber` | Steer the claw, grab cute plush toys and drop them in the prize chute before time runs out! |
 | 240 | 🥎 Dodgeball | Action | `games/dodgeball` | Duck incoming balls, throw back and knock out the opposing team one wave at a time! |
 | 241 | 🥏 Shuffleboard | Sports | `games/shuffleboard` | Charge your push and slide the puck — stop it in the 3-zone for the biggest score! |
+| 242 | ⛷️ Ski Jump | Sports | `games/ski-jump` | Time the takeoff, hold your line in the air and stick the landing for the longest jump! |
+| 243 | 🧲 Horseshoes | Sports | `games/horseshoes` | Charge your throw, fight the wind and ring the stake for 3 points! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -333,7 +335,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 241 games
+├── index.html        # The lobby — lists all 243 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

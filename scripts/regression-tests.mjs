@@ -2868,6 +2868,52 @@ test('shuffleboard: charged pushes settle into scoring zones', () => {
   assert.equal(sh('return s.cfg.zones[0].y1;'), 115);
 });
 
+test('ski jump: timed takeoff, flight and landing score', () => {
+  const { context } = makeHarness('ski-jump');
+  const sk = (expr) => run(context, '(function(){var s=window.__skip.state,g=window.__skip;' + expr + '})()');
+  assert.equal(sk('return s.status;'), 'playing');
+  assert.equal(sk('return s.jumpsLeft;'), 3);
+  sk('g.startRun(); s.p = 1; s.speed = 330; s.wind = 0; g.jump(); return null;');
+  assert.equal(sk('return s.phase;'), 'air');
+  assert.equal(sk('return s.takeoffQuality;'), 1);
+  sk('for (var i=0;i<40;i++){ g.update(0.05); if (s.phase !== "air") break; } return null;');
+  assert.equal(sk('return s.phase;'), 'landed');
+  assert.equal(sk('return s.score > 0;'), true);
+  assert.equal(sk('return s.jumpsLeft;'), 2);
+  assert.equal(sk('return s.distance > 100;'), true);
+  sk('s.score = 2600; g.finish(); return null;');
+  assert.equal(sk('return s.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-ski-jump")'), '2600');
+  sk('g.newGame("hard"); return null;');
+  assert.equal(sk('return s.cfg.mult;'), 1.5);
+  assert.equal(sk('return s.cfg.jumps;'), 3);
+});
+
+test('horseshoes: charged throws score ringers and leaners', () => {
+  const { context } = makeHarness('horseshoes');
+  const hs = (expr) => run(context, '(function(){var s=window.__horse.state,g=window.__horse;' + expr + '})()');
+  assert.equal(hs('return s.status;'), 'playing');
+  assert.equal(hs('return s.throwsLeft;'), 5);
+  hs('s.wind = 0; s.power = 0; g.chargeStart(); for (var i=0;i<8;i++) g.update(0.05); return null;');
+  assert.equal(hs('return s.phase;'), 'charging');
+  assert.equal(hs('return s.power > 0.5 && s.power < 0.8;'), true);
+  // Force a ringer by placing the stake at the predicted landing spot.
+  hs('g.chargeEnd(); var sh = s.shoe; var t = (-sh.vy + Math.sqrt(sh.vy * sh.vy + 2 * 980 * (452 - sh.y))) / 980; s.stakeX = sh.x + sh.vx * t; return null;');
+  hs('for (var i=0;i<80;i++){ g.update(0.05); if (s.phase !== "flying") break; } return null;');
+  assert.equal(hs('return s.phase;'), 'settled');
+  assert.equal(hs('return s.score;'), 3);
+  assert.equal(hs('return s.throwsLeft;'), 4);
+  assert.equal(hs('return s.msg;'), 'RINGER! +3');
+  // A near miss scores a leaner.
+  hs('g.newGame("easy"); s.wind = 0; s.power = 0.5; g.chargeStart(); g.chargeEnd(); var sh = s.shoe; var t = (-sh.vy + Math.sqrt(sh.vy * sh.vy + 2 * 980 * (452 - sh.y))) / 980; s.stakeX = sh.x + sh.vx * t + 55; for (var i=0;i<80;i++){ g.update(0.05); if (s.phase !== "flying") break; } return null;');
+  assert.equal(hs('return s.score;'), 1);
+  hs('s.score = 9; g.finish(); return null;');
+  assert.equal(hs('return s.status;'), 'over');
+  assert.equal(run(context, 'localStorage.getItem("best-horseshoes")'), '9');
+  hs('g.newGame("hard"); return null;');
+  assert.equal(hs('return s.difficulty.windMax;'), 0.6);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

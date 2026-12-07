@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ski Jump — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Ski Jump — Family-Friendly Takeoff and Landing Game" />
+  <meta property="og:description" content="Time your takeoff, balance in the air and stick the landing. Soar off the ramp and chase the longest jump!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛷️</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/ski-jump/">
+<meta name="description" content="Time your takeoff off the ramp, hold your line in the air and stick the landing for the longest jump!">
+<meta property="og:title" content="Ski Jump — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Time your takeoff off the ramp, hold your line in the air and stick the landing for the longest jump!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/ski-jump/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">⛷️ Ski Jump</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Jump: <b id="stat-jump">1</b>/3</span>
+      <span class="stat">Speed: <b id="stat-speed">0</b></span>
+      <span class="stat">Wind: <b id="stat-wind">0.0</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="ski-area">
+      <div class="ski-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Press Space or click to start your run. Jump just before the ramp ends, then use the arrow keys to keep your skis level and land the telemark!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Run finished!</h2>
+        <p id="modal-text">Nice flying!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Press Space or click to push out of the start gate and build up speed down the ramp.</li>
+        <li>Tap Space right as you reach the lip for a powerful, well-timed takeoff.</li>
+        <li>In the air, press ArrowUp / ArrowDown to keep your body angle level for a clean landing.</li>
+        <li>Land flat and far: distance plus style score your jump. Three jumps decide your final score.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

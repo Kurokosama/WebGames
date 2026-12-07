@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Horseshoes — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Horseshoes — Family-Friendly Toss and Ring Game" />
+  <meta property="og:description" content="Charge up your throw, fight the wind and ring the stake. A classic backyard game of touch and aim!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧲</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/horseshoes/">
+<meta name="description" content="Charge up your throw, fight the wind and ring the stake — a classic backyard game of touch and aim!">
+<meta property="og:title" content="Horseshoes — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Charge up your throw, fight the wind and ring the stake — a classic backyard game of touch and aim!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/horseshoes/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 id="game-title">🧲 Horseshoes</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Throws: <b id="stat-throws">5</b></span>
+      <span class="stat">Wind: <b id="stat-wind">0.0</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+      <span class="stat">Last: <b id="stat-last">—</b></span>
+    </div>
+
+    <div class="horse-area">
+      <div class="horse-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Hold the pointer or Space to charge your throw, then release. A ringer around the stake scores 3 — a leaner scores 1!</p>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">All shoes thrown!</h2>
+        <p id="modal-text">Nice tossing!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Click and hold (or hold Space) to charge your throw, then release to throw the horseshoe.</li>
+        <li>Too little power falls short, too much sails past the stake — and the wind pushes every throw.</li>
+        <li>Ring the stake for 3 points (RINGER!). Land close to it for 1 point (leaner).</li>
+        <li>Five shoes per game — the highest total wins!</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
