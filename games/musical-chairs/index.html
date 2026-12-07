@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Musical Chairs — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Musical Chairs — Family-Friendly Party Game" />
+  <meta property="og:description" content="Dance around the chairs and grab a seat when the music stops — survive every round to win!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪑</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/musical-chairs/">
+<meta name="description" content="Dance around the chairs and grab a seat the moment the music stops — survive every round!">
+<meta property="og:title" content="Musical Chairs — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Dance around the chairs and grab a seat the moment the music stops — survive every round!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/musical-chairs/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🪑 Musical Chairs</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Round: <b id="stat-round">1</b>/6</span>
+      <span class="stat">Chairs: <b id="stat-chairs">6</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="chairs-area">
+      <div class="chairs-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Dance while the music plays — press Space (or tap) the moment it stops to grab a chair!</p>
+      <button class="btn grab-btn" id="grab-btn">Grab a Chair!</button>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Nice dancing!</h2>
+        <p id="modal-text">Time your grab for the music stop!</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>The dancers circle the chairs while the music plays. Watch the records spin and the notes float!</li>
+        <li>The moment the music stops, press Space (or tap Grab a Chair) to take a seat.</li>
+        <li>Grab a chair in time and one chair is removed for the next round — keep going.</li>
+        <li>Press too early or wait too long and you are out. Be the last dancer standing to win!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/paper-plane/" style="display:none">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

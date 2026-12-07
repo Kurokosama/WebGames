@@ -3138,6 +3138,106 @@ test('baby care: feed, rest and clean needs, full-need penalty and shift scoring
   assert.equal(bc('return S.score;'), 78);
 });
 
+
+test('paper plane toss: scoring rings, folds and eight-throw session', () => {
+  const { context } = makeHarness('paper-plane');
+  const pp = (expr) => run(context, '(function(){var S=window.__plane.state;var G=window.__plane;' + expr + '})()');
+  assert.equal(pp('return S.phase;'), 'aim');
+  assert.equal(pp('return S.throwsLeft;'), 8);
+  assert.equal(pp('return S.designIdx;'), 1);
+  assert.equal(pp('return S.best;'), 0);
+
+  // Ring scoring: exact centre plus near misses on each target.
+  assert.equal(pp('return G.scoreLanding(780).pts;'), 100);
+  assert.equal(pp('return G.scoreLanding(610).pts;'), 50);
+  assert.equal(pp('return G.scoreLanding(420).pts;'), 25);
+  assert.equal(pp('return G.scoreLanding(810).pts;'), 50); // in the 100 ring's close band
+  assert.equal(pp('return G.scoreLanding(100).pts;'), 0);
+
+  // The glider flies farther than the dart at the same power.
+  assert.ok(pp('return G.simulateThrow(0.6, 32, 1).landX;') > pp('return G.simulateThrow(0.6, 32, 0).landX;'));
+
+  // A throw consumes one ball and lands exactly where the simulation says.
+  const sim = pp('return G.simulateThrow(0.55, 34, 0);');
+  pp('G.throwPlane(0.55, 34, 0); return null;');
+  assert.equal(pp('return S.phase;'), 'fly');
+  assert.equal(pp('return S.throwsLeft;'), 7);
+  pp('for (var i=0;i<600 && S.phase==="fly";i++) G.update(1/60); return null;');
+  assert.equal(pp('return S.phase;'), 'result');
+  assert.equal(pp('return S.score;'), sim.pts);
+
+  // Angle controls clamp to the allowed launch range.
+  pp('G.newGame(); return null;');
+  pp('G.adjustAngle(100); return null;');
+  assert.equal(pp('return S.angle;'), 60);
+  pp('G.adjustAngle(-100); return null;');
+  assert.equal(pp('return S.angle;'), 10);
+
+  // Finish all eight throws and store a best score.
+  pp('G.newGame(); return null;');
+  for (let i = 0; i < 8; i++) {
+    pp('G.throwPlane(0.6, 32, 0); for (var i=0;i<700 && S.phase==="fly";i++) G.update(1/60); for (var j=0;j<120 && (S.phase==="result");j++) G.update(1/60); return null;');
+  }
+  assert.equal(pp('return S.phase;'), 'over');
+  assert.ok(pp('return S.modal.title;').length > 0);
+  assert.ok(pp('return S.score;') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-paper-plane")'), String(pp('return S.best;')));
+});
+
+test('musical chairs: music stop grabs, early penalty, miss and championship', () => {
+  const { context } = makeHarness('musical-chairs');
+  const mc = (expr) => run(context, '(function(){var S=window.__chairs.state;var G=window.__chairs;' + expr + '})()');
+  assert.equal(mc('return S.phase;'), 'intro');
+  assert.equal(mc('return S.chairs;'), 6);
+  assert.equal(mc('return S.round;'), 1);
+
+  // Intro rolls into the music phase.
+  mc('G.update(1.5); return null;');
+  assert.equal(mc('return S.phase;'), 'music');
+  assert.ok(mc('return S.musicTimer;') > 0);
+
+  // A press while the music plays costs points but does not end the round.
+  mc('S.score = 300; return null;');
+  const early = mc('return G.press().type;');
+  assert.equal(early, 'early');
+  assert.equal(mc('return S.score;'), 275);
+  assert.equal(mc('return S.phase;'), 'music');
+
+  // Stopping the music opens the grab window; a fast grab scores 100 + speed bonus.
+  mc('S.musicTimer = 0.01; G.update(0.02); return null;');
+  assert.equal(mc('return S.phase;'), 'rush');
+  const window = mc('return S.rushTimer;');
+  const result = mc('return G.press();');
+  assert.equal(result.type, 'grab');
+  assert.equal(result.gained, 100 + Math.round((window / 1.7) * 60));
+  assert.equal(mc('return S.score;'), 275 + result.gained);
+  assert.equal(mc('return S.chairs;'), 5);
+  assert.equal(mc('return S.phase;'), 'result');
+
+  // The result screen rolls into the next round with one fewer chair.
+  mc('G.update(1.3); return null;');
+  assert.equal(mc('return S.phase;'), 'intro');
+  assert.equal(mc('return S.round;'), 2);
+  assert.equal(mc('return S.dancerAngles.length;'), 6);
+
+  // Missing the grab window ends the game.
+  mc('G.update(1.2); S.musicTimer = 0.01; G.update(0.02); for (var i=0;i<200 && S.phase==="rush";i++) G.update(1/60); return null;');
+  assert.equal(mc('return S.phase;'), 'over');
+  assert.ok(mc('return S.modal.title;').indexOf('Out of time') >= 0);
+
+  // Win all six rounds on hard and become champion.
+  mc("G.newGame('hard'); return null;");
+  for (let r = 0; r < 6; r++) {
+    mc('for (var i=0;i<300 && S.phase!=="music";i++) G.update(1/60); S.musicTimer = 0.01; G.update(0.02); return null;');
+    assert.equal(mc('return S.phase;'), 'rush');
+    mc('G.press(); for (var i=0;i<120 && S.phase==="result";i++) G.update(1/60); return null;');
+  }
+  assert.equal(mc('return S.phase;'), 'over');
+  assert.equal(mc('return S.chairs;'), 0);
+  assert.ok(mc('return S.modal.title;').indexOf('Champion') >= 0);
+  assert.equal(run(context, 'localStorage.getItem("best-musical-chairs")'), String(mc('return S.best;')));
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

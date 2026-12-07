@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paper Plane Toss — Free Online Game | Kids Game Land</title>
+  <meta property="og:title" content="Paper Plane Toss — Family-Friendly Throwing Game" />
+  <meta property="og:description" content="Pick a fold, set your angle and throw the paper plane — land it on the bullseye targets!" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/paper-plane/">
+<meta name="description" content="Fold a plane, set your angle and throw — land it on the bullseye targets for big points!">
+<meta property="og:title" content="Paper Plane Toss — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Fold a plane, set your angle and throw — land it on the bullseye targets for big points!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/paper-plane/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">✈️ Paper Plane Toss</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button id="restart-btn" class="restart-btn">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">Throws: <b id="stat-throws">8</b></span>
+      <span class="stat">Angle: <b id="stat-angle">32°</b></span>
+      <span class="stat">Score: <b id="stat-score">0</b></span>
+      <span class="stat">Best: <b id="stat-best">0</b></span>
+    </div>
+
+    <div class="plane-area">
+      <div class="plane-frame">
+        <canvas id="game-canvas" width="900" height="560"></canvas>
+      </div>
+      <p class="hint" id="hint">Pick a fold, hold to charge, release to throw — land on a target ring for points!</p>
+
+      <div class="plane-controls">
+        <div class="design-row" id="design-row">
+          <button class="design-btn active" data-idx="0">🎯 Dart</button>
+          <button class="design-btn" data-idx="1">🪁 Glider</button>
+          <button class="design-btn" data-idx="2">📐 Wide Wing</button>
+        </div>
+        <div class="throw-row">
+          <button class="btn angle-btn" id="angle-down" aria-label="Lower angle">−</button>
+          <span class="angle-read">Angle <b id="angle-read">32°</b></span>
+          <button class="btn angle-btn" id="angle-up" aria-label="Raise angle">+</button>
+          <button class="btn throw-btn" id="throw-btn">Hold to Throw</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <h2 id="modal-title">Nice flying!</h2>
+        <p id="modal-text">Eight throws — how many points can you score?</p>
+        <button class="btn play-btn" id="modal-btn">Play Again</button>
+      </div>
+    </div>
+
+    <section class="how-to-play">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Choose a paper-plane fold: the Dart flies far and flat, the Glider floats on, the Wide Wing needs more power.</li>
+        <li>Set your launch angle with the − / + buttons or the Up/Down arrow keys.</li>
+        <li>Hold Space (or the Hold to Throw button) to charge power, then release to launch.</li>
+        <li>Land inside a target ring for 25, 50 or 100 points. You get eight throws — go for the bullseye!</li>
+      </ul>
+    </section>
+
+    <div class="game-actions">
+      <a class="btn" href="/">← All Games</a>
+      <a class="btn" id="next-game" href="/games/musical-chairs/" style="display:none">Next Game →</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
