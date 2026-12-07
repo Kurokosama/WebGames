@@ -654,6 +654,57 @@ test('snow slalom steers, crashes and saves the best score', () => {
   assert.equal(run(context, 'localStorage.getItem(BEST_KEY)'), '30');
 });
 
+test('nine men\'s morris forms mills and captures stones', () => {
+  const { context, elements } = makeHarness('nine-mens-morris');
+  assert.equal(run(context, 'state.board.length'), 24);
+  assert.equal(elements.get('points').children.length, 24);
+  assert.equal(run(context, 'state.phase'), 'placing');
+  assert.equal(run(context, 'state.turn'), 1);
+  run(context, 'state.board = new Array(24).fill(0); state.board[0] = 1; state.board[1] = 1;');
+  run(context, 'state.board[8] = 2; state.board[9] = 2; state.board[16] = 2; state.board[17] = 2;');
+  run(context, 'state.placed = { 1: 8, 2: 8 }; state.turn = 1; state.phase = "placing"; state.winner = 0; state.pending = false; handlePoint(2);');
+  assert.equal(run(context, 'state.board[2]'), 1);
+  assert.equal(run(context, 'state.pending'), true);
+  assert.equal(run(context, 'state.turn'), 1);
+  run(context, 'handlePoint(8);');
+  assert.equal(run(context, 'state.board[8]'), 0);
+  assert.equal(run(context, 'state.pending'), false);
+  run(context, 'state.board = new Array(24).fill(0); state.board[0] = 1; state.board[1] = 1; state.board[2] = 1; state.placed = { 1: 9, 2: 9 }; state.phase = "moving";');
+  assert.equal(run(context, 'canFly(1)'), true);
+  assert.equal(run(context, 'legalTargets(0, 1).length'), 21);
+  run(context, 'state.board = new Array(24).fill(0); state.board[0] = 1; state.board[1] = 1; state.board[2] = 1; state.board[8] = 2; state.board[9] = 2; state.placed = { 1: 9, 2: 9 }; state.phase = "moving"; state.winner = 0; state.turn = 1; endAction(1);');
+  assert.equal(run(context, 'state.winner'), 1);
+  assert.equal(run(context, "localStorage.getItem('best-mill')"), '1');
+});
+
+test('aces up discards, deals and wins with only aces left', () => {
+  const { context } = makeHarness('aces-up');
+  // Card actions animate through setTimeout; run those callbacks immediately.
+  context.setTimeout = (fn) => { fn(); return 0; };
+  context.clearTimeout = () => {};
+  assert.equal(run(context, 'state.columns.length'), 4);
+  assert.equal(run(context, 'state.stock.length'), 48);
+  assert.equal(run(context, 'totalCards()'), 52);
+  run(context, 'state.columns = [[{ rank: 5, suit: 0 }], [{ rank: 9, suit: 0 }], [{ rank: 3, suit: 1 }], [{ rank: 4, suit: 2 }]]; state.stock = []; state.over = false;');
+  assert.equal(run(context, 'canDiscard(0)'), true);
+  assert.equal(run(context, 'canDiscard(2)'), false);
+  run(context, 'discardCard(0);');
+  assert.equal(run(context, 'state.discards'), 1);
+  run(context, 'state.columns = [[], [], [], []]; state.stock = [{ rank: 2, suit: 0 }, { rank: 3, suit: 0 }, { rank: 4, suit: 0 }, { rank: 5, suit: 0 }]; state.over = false; state.busy = false; dealFromStock();');
+  assert.equal(run(context, 'state.stock.length'), 0);
+  assert.equal(run(context, 'state.columns.map((column) => column.length).join(",")'), '1,1,1,1');
+  run(context, 'state.columns = [[{ rank: 6, suit: 2 }], [{ rank: 7, suit: 3 }], [{ rank: 8, suit: 0 }], []]; state.stock = [{ rank: 2, suit: 1 }, { rank: 3, suit: 1 }, { rank: 4, suit: 1 }]; state.over = false; state.busy = false; state.selected = 0; moveToEmpty(0, 3);');
+  assert.equal(run(context, 'state.columns[3].length'), 1);
+  run(context, 'state.over = false; state.streak = 0; state.best = 0; state.columns = [[{ rank: 14, suit: 0 }], [{ rank: 14, suit: 1 }], [{ rank: 14, suit: 2 }], [{ rank: 14, suit: 3 }]]; state.stock = []; state.discards = 48; checkEnd();');
+  assert.equal(run(context, 'state.over'), true);
+  assert.equal(run(context, 'state.streak'), 1);
+  assert.equal(run(context, "localStorage.getItem('best-aces-up')"), '1');
+  run(context, 'startGame("easy");');
+  assert.equal(run(context, 'state.shufflesLeft'), 3);
+  run(context, 'startGame("hard");');
+  assert.equal(run(context, 'state.shufflesLeft'), 0);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

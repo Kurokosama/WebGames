@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nine Men's Morris — Kids Game Land</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/games.css">
+  <link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://kurokosama.github.io/WebGames/games/nine-mens-morris/">
+<meta name="description" content="Form mills, capture stones and outsmart the robot!">
+<meta property="og:title" content="Nine Men&#39;s Morris — Kids Game Land">
+<meta property="og:description" content="Form mills, capture stones and outsmart the robot!">
+<meta property="og:url" content="https://kurokosama.github.io/WebGames/games/nine-mens-morris/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/">← All Games</a>
+    <h1 class="game-title" id="game-title">⚫ Nine Men's Morris</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button class="btn restart-btn" id="restart-btn">↻ Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <div class="stat">Your stones: <b id="your-pieces">9</b></div>
+      <div class="stat">Robot stones: <b id="robot-pieces">9</b></div>
+      <div class="stat">Wins: <b id="best">—</b></div>
+    </div>
+
+    <div class="game-area">
+      <div class="mm-stage">
+        <div class="mm-board" id="board">
+          <svg class="mm-lines" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="10" y="10" width="80" height="80"></rect>
+            <rect x="22" y="22" width="56" height="56"></rect>
+            <rect x="34" y="34" width="32" height="32"></rect>
+            <line x1="50" y1="10" x2="50" y2="34"></line>
+            <line x1="90" y1="50" x2="66" y2="50"></line>
+            <line x1="50" y1="90" x2="50" y2="66"></line>
+            <line x1="10" y1="50" x2="34" y2="50"></line>
+          </svg>
+          <div class="mm-points" id="points"></div>
+        </div>
+        <p class="mm-message" id="message">Place a stone — make a row of three to form a mill!</p>
+      </div>
+    </div>
+
+    <p class="how-to-play">⚫ How to play: place all nine stones, then slide them along the lines. Make a <strong>mill</strong> — three stones in a row — to capture a robot stone. With only three stones left you may fly anywhere. Win by leaving the robot with fewer than three stones or no legal moves!</p>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title">Great game!</h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn">Play again</button>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

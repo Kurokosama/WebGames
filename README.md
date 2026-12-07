@@ -1,15 +1,15 @@
 # 🎮 Kids Game Land
 
-A little collection of **146 browser games** — 146 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **148 browser games** — 148 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-146-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-148-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 141 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 143 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -122,55 +122,57 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 95 | 🧩 Klotski | Strategy | `games/klotski` | Slide the blocks and let Cao Cao escape! |
 | 96 | ⚫ Gomoku Classic | Strategy | `games/gomoku-classic` | Black vs white — five in a row wins! |
 | 97 | ⚫ Pente | Strategy | `games/pente` | Five in a row — or capture five pairs — to beat the computer! |
-| 98 | ❌ Ultimate Tic-Tac-Toe | Strategy | `games/ultimate-ttt` | Win small boards to claim the big board — ultimate strategy! |
-| 99 | 📦 Sokoban Classic | Strategy | `games/sokoban-classic` | The classic warehouse-worker puzzle! |
-| 100 | 🐍 Snake Classic | Strategy | `games/snake-classic` | The original Snake — eat apples, don’t hit walls! |
-| 101 | 🧱 Tetris Classic | Strategy | `games/tetris-classic` | Classic Tetris — clear lines as the speed rises! |
-| 102 | 🔆 Akari (Light Up) | Strategy | `games/akari` | Place bulbs to light every floor tile — light must not overlap! |
-| 103 | 🔢 Futoshiki | Strategy | `games/futoshiki` | Fill the grid using inequality clues — no repeats! |
-| 104 | 🧩 Hitori | Strategy | `games/hitori` | Shade duplicates so no number repeats in any row or column! |
-| 105 | 🧮 Kakuro | Strategy | `games/kakuro` | Cross-sum number puzzle — fill digits that add up! |
-| 106 | 🔮 Masyu Pearls | Strategy | `games/masyu` | Draw one loop through the pearls — white straight, black turning! |
-| 107 | 🏝️ Nurikabe | Strategy | `games/nurikabe` | Build island walls in this flowing-water logic puzzle! |
-| 108 | 🧩 Shikaku | Strategy | `games/shikaku` | Divide the grid into rectangles that match each number! |
-| 109 | ⭐ Star Battle | Strategy | `games/star-battle` | Place stars in every row, column and region — no touching! |
-| 110 | ⛺ Tents | Strategy | `games/tents` | Pair each tent with a tree — and tents cannot touch! |
-| 111 | 🌉 Hashiwokakero | Strategy | `games/hashiwokakero` | Connect the islands with one or two bridges! |
-| 112 | 🧪 Ball Sort | Strategy | `games/ball-sort` | Sort the coloured balls into their own tubes! |
-| 113 | 🔧 Pipe Puzzle | Strategy | `games/pipe-puzzle` | Rotate the pipes until every connection lines up! |
-| 114 | ⚪ Reversi | Strategy | `games/reversi` | Flip the discs and own the board! |
-| 115 | 🌈 Flood Fill | Strategy | `games/flood-fill` | Flood the whole board with one colour before moves run out! |
-| 116 | 🚗 Traffic Jam | Strategy | `games/traffic-jam` | Slide the cars out of the jam and drive the red one to the exit! |
-| 117 | 🔐 Mastermind | Strategy | `games/mastermind` | Crack the secret colour code using clever clue pegs! |
-| 118 | ➗ 24 Game | Strategy | `games/24-game` | Combine four numbers with + − × ÷ to make exactly 24! |
-| 119 | 🃏 Solitaire | Arcade | `games/solitaire` | Classic Klondike solitaire — build the piles A to K! |
-| 120 | 🕷️ Spider Solitaire | Arcade | `games/spider-solitaire` | Classic Spider Solitaire — clear all 104 cards! |
-| 121 | 🎴 Gin Rummy | Arcade | `games/gin-rummy` | Make runs and sets — classic Gin Rummy! |
-| 122 | 🂡 Blackjack | Arcade | `games/blackjack` | Hit, stand, double — beat the dealer to 21! |
-| 123 | 🎴 Fight the Landlord | Arcade | `games/doudizhu` | Classic three-player card game! |
-| 124 | 🎯 Pinball | Arcade | `games/pinball` | Flip the flippers and pop the bumpers! |
-| 125 | 🎮 Battle City | Arcade | `games/battle-city` | Classic FC tanks — defend your base! |
-| 126 | 🍉 Fruit Ninja | Arcade | `games/fruit-ninja` | Slice the fruit, dodge the bombs! |
-| 127 | 🏎️ Retro Racers | Arcade | `games/retro-racers` | Top-down two-player racing with drift and boost! |
-| 128 | 🎯 Darts | Arcade | `games/darts` | Classic 501 darts — reach zero first! |
-| 129 | 🎳 Bowling | Arcade | `games/bowling` | Pixel bowling — aim, throw, strike! |
-| 130 | 🎱 8-Ball Pool | Arcade | `games/8-ball-pool` | 8-ball pool with real physics — clear the table! |
-| 131 | ⚽ Penalty Kick | Arcade | `games/penalty-kick` | Aim for the corner and beat the diving goalkeeper! |
-| 132 | 🏌️ Mini Golf | Arcade | `games/mini-golf` | Nine tricky holes — putt, bounce and sink it in par! |
-| 133 | 🐛 Centipede | Arcade | `games/centipede` | Arcade classic — shoot the wiggly chain before it lands! |
-| 134 | 🫧 Bubble Wrap | Arcade | `games/bubble-wrap` | Pop every bubble on the sheet before the timer ends! |
-| 135 | 🦖 Dino Runner | Arcade | `games/dino-runner` | Jump the cacti and duck the birds — how far can you run? |
-| 136 | 🏎️ Car Racer | Arcade | `games/car-racer` | Dodge traffic and grab coins on a sunny highway! |
-| 137 | 🎿 Snow Slalom | Arcade | `games/snow-slalom` | Ski through the gates and dodge trees, rocks and snowmen! |
-| 138 | 🏗️ Stack Tower | Arcade | `games/stack-tower` | Time your drops and stack the tallest tower ever! |
-| 139 | ⚔️ Dungeon Crawl | Arcade | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
-| 140 | 🗼 Tower Defense | Arcade | `games/tower-defense` | Build towers and stop the waves of enemies! |
-| 141 | 🏕️ A Dark Room | Arcade | `games/adarkroom` | A deep text adventure — start at a campfire! |
-| 142 | 🌻 Plants vs Zombies | Arcade | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
-| 143 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
-| 144 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
-| 145 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
-| 146 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
+| 98 | ⚫ Nine Men’s Morris | Strategy | `games/nine-mens-morris` | Form mills, capture stones and outsmart the robot! |
+| 99 | ❌ Ultimate Tic-Tac-Toe | Strategy | `games/ultimate-ttt` | Win small boards to claim the big board — ultimate strategy! |
+| 100 | 📦 Sokoban Classic | Strategy | `games/sokoban-classic` | The classic warehouse-worker puzzle! |
+| 101 | 🐍 Snake Classic | Strategy | `games/snake-classic` | The original Snake — eat apples, don’t hit walls! |
+| 102 | 🧱 Tetris Classic | Strategy | `games/tetris-classic` | Classic Tetris — clear lines as the speed rises! |
+| 103 | 🔆 Akari (Light Up) | Strategy | `games/akari` | Place bulbs to light every floor tile — light must not overlap! |
+| 104 | 🔢 Futoshiki | Strategy | `games/futoshiki` | Fill the grid using inequality clues — no repeats! |
+| 105 | 🧩 Hitori | Strategy | `games/hitori` | Shade duplicates so no number repeats in any row or column! |
+| 106 | 🧮 Kakuro | Strategy | `games/kakuro` | Cross-sum number puzzle — fill digits that add up! |
+| 107 | 🔮 Masyu Pearls | Strategy | `games/masyu` | Draw one loop through the pearls — white straight, black turning! |
+| 108 | 🏝️ Nurikabe | Strategy | `games/nurikabe` | Build island walls in this flowing-water logic puzzle! |
+| 109 | 🧩 Shikaku | Strategy | `games/shikaku` | Divide the grid into rectangles that match each number! |
+| 110 | ⭐ Star Battle | Strategy | `games/star-battle` | Place stars in every row, column and region — no touching! |
+| 111 | ⛺ Tents | Strategy | `games/tents` | Pair each tent with a tree — and tents cannot touch! |
+| 112 | 🌉 Hashiwokakero | Strategy | `games/hashiwokakero` | Connect the islands with one or two bridges! |
+| 113 | 🧪 Ball Sort | Strategy | `games/ball-sort` | Sort the coloured balls into their own tubes! |
+| 114 | 🔧 Pipe Puzzle | Strategy | `games/pipe-puzzle` | Rotate the pipes until every connection lines up! |
+| 115 | ⚪ Reversi | Strategy | `games/reversi` | Flip the discs and own the board! |
+| 116 | 🌈 Flood Fill | Strategy | `games/flood-fill` | Flood the whole board with one colour before moves run out! |
+| 117 | 🚗 Traffic Jam | Strategy | `games/traffic-jam` | Slide the cars out of the jam and drive the red one to the exit! |
+| 118 | 🔐 Mastermind | Strategy | `games/mastermind` | Crack the secret colour code using clever clue pegs! |
+| 119 | ➗ 24 Game | Strategy | `games/24-game` | Combine four numbers with + − × ÷ to make exactly 24! |
+| 120 | 🃏 Solitaire | Arcade | `games/solitaire` | Classic Klondike solitaire — build the piles A to K! |
+| 121 | ♠️ Aces Up | Arcade | `games/aces-up` | Discard smart and leave only the four aces on the table! |
+| 122 | 🕷️ Spider Solitaire | Arcade | `games/spider-solitaire` | Classic Spider Solitaire — clear all 104 cards! |
+| 123 | 🎴 Gin Rummy | Arcade | `games/gin-rummy` | Make runs and sets — classic Gin Rummy! |
+| 124 | 🂡 Blackjack | Arcade | `games/blackjack` | Hit, stand, double — beat the dealer to 21! |
+| 125 | 🎴 Fight the Landlord | Arcade | `games/doudizhu` | Classic three-player card game! |
+| 126 | 🎯 Pinball | Arcade | `games/pinball` | Flip the flippers and pop the bumpers! |
+| 127 | 🎮 Battle City | Arcade | `games/battle-city` | Classic FC tanks — defend your base! |
+| 128 | 🍉 Fruit Ninja | Arcade | `games/fruit-ninja` | Slice the fruit, dodge the bombs! |
+| 129 | 🏎️ Retro Racers | Arcade | `games/retro-racers` | Top-down two-player racing with drift and boost! |
+| 130 | 🎯 Darts | Arcade | `games/darts` | Classic 501 darts — reach zero first! |
+| 131 | 🎳 Bowling | Arcade | `games/bowling` | Pixel bowling — aim, throw, strike! |
+| 132 | 🎱 8-Ball Pool | Arcade | `games/8-ball-pool` | 8-ball pool with real physics — clear the table! |
+| 133 | ⚽ Penalty Kick | Arcade | `games/penalty-kick` | Aim for the corner and beat the diving goalkeeper! |
+| 134 | 🏌️ Mini Golf | Arcade | `games/mini-golf` | Nine tricky holes — putt, bounce and sink it in par! |
+| 135 | 🐛 Centipede | Arcade | `games/centipede` | Arcade classic — shoot the wiggly chain before it lands! |
+| 136 | 🫧 Bubble Wrap | Arcade | `games/bubble-wrap` | Pop every bubble on the sheet before the timer ends! |
+| 137 | 🦖 Dino Runner | Arcade | `games/dino-runner` | Jump the cacti and duck the birds — how far can you run? |
+| 138 | 🏎️ Car Racer | Arcade | `games/car-racer` | Dodge traffic and grab coins on a sunny highway! |
+| 139 | 🎿 Snow Slalom | Arcade | `games/snow-slalom` | Ski through the gates and dodge trees, rocks and snowmen! |
+| 140 | 🏗️ Stack Tower | Arcade | `games/stack-tower` | Time your drops and stack the tallest tower ever! |
+| 141 | ⚔️ Dungeon Crawl | Arcade | `games/dungeon-crawl` | Explore generated dungeons and fight monsters! |
+| 142 | 🗼 Tower Defense | Arcade | `games/tower-defense` | Build towers and stop the waves of enemies! |
+| 143 | 🏕️ A Dark Room | Arcade | `games/adarkroom` | A deep text adventure — start at a campfire! |
+| 144 | 🌻 Plants vs Zombies | Arcade | `games/plants-vs-zombies` | Plant defenders vs the zombie waves! |
+| 145 | 🌊 Crimson Tide | Arcade | `games/crimson-tide` | Big RTS battle — base, army, campaign! |
+| 146 | 🟫 Minecraft | Arcade | `games/minecraft` | Full Minecraft 1.5.2 — mine, build, explore! |
+| 147 | 📼 NES Emulator | Arcade | `games/nes-emulator` | Upload a NES ROM and play classic games! |
+| 148 | 🦔 Genesis Emulator | Arcade | `games/genesis-emulator` | Upload a Sega Genesis ROM — Sonic and more! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -236,7 +238,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 146 games
+├── index.html        # The lobby — lists all 148 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
