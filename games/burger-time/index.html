@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍔 Burger Time · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/burger-time/">
+<meta name="description" content="Walk over the ingredients, stack the burgers and dodge the hungry chefs!">
+<meta property="og:title" content="🍔 Burger Time · Kids Game Land">
+<meta property="og:description" content="Walk over the ingredients, stack the burgers and dodge the hungry chefs!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/burger-time/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🍔 Burger Time</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score:: <b id="score">0</b></div>
+    <div class="stat">Lives:: <b id="lives">3</b></div>
+    <div class="stat">Level:: <b id="level">1</b></div>
+    <div class="stat">Best:: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="burger-time-stage">
+      <canvas id="canvas" width="720" height="540"></canvas>
+      <div class="bt-pads" aria-label="Movement controls">
+        <button type="button" class="bt-pad" id="pad-up" aria-label="Climb up">▲</button>
+        <button type="button" class="bt-pad" id="pad-left" aria-label="Move left">◀</button>
+        <button type="button" class="bt-pad" id="pad-down" aria-label="Climb down">▼</button>
+        <button type="button" class="bt-pad" id="pad-right" aria-label="Move right">▶</button>
+      </div>
+
+      <p class="game-message" id="message"></p>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">Walk across buns, patties, lettuce and tomatoes to make them drop a level. Drop every piece onto the plate at the bottom to finish the burger. The chefs chase you up and down the ladders — squash them with falling food or lose a life!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

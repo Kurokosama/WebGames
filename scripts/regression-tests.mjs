@@ -1093,6 +1093,63 @@ test('mahjong solitaire deals solvable boards and clears free pairs', () => {
   assert.equal(run(context, 'state.status'), 'playing');
 });
 
+test('qix claims territory by closing loops and dodges sparks', () => {
+  const { context } = makeHarness('qix');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.lives'), 3);
+  assert.equal(run(context, 'state.sparks.length'), 2);
+  run(context, `state.player.c=0; state.player.r=10; state.player.dir={dx:1,dy:0}; stepPlayer();
+    for (let i=0;i<4;i++) stepPlayer();
+    state.player.dir={dx:0,dy:1}; for (let i=0;i<3;i++) stepPlayer();
+    state.player.dir={dx:-1,dy:0}; for (let i=0;i<5;i++) stepPlayer();`);
+  assert.equal(run(context, 'state.drawing'), false);
+  assert.equal(run(context, 'state.claimedPct > 5'), true);
+  assert.equal(run(context, 'state.grid[idx(2,11)]'), 1);
+  run(context, `state.drawing=true; state.safe={c:0,r:20}; state.player.c=0; state.player.r=20;
+    state.trail=[{c:40,r:20}]; state.trailSet=new Set(['40,20']);
+    state.sparks=[{x: FIELD.left+40*CELL+4, y: FIELD.top+20*CELL+4, vx:0, vy:0, r:9, hue:0}];`);
+  run(context, 'checkSparkHits()');
+  assert.equal(run(context, 'state.trail.length'), 0);
+  assert.equal(run(context, 'state.drawing'), false);
+  run(context, `state.invuln=0; state.drawing=true; state.player.c=20; state.player.r=20; state.safe={c:0,r:20};
+    state.trail=[{c:20,r:19}]; state.trailSet=new Set(['20,19']);
+    state.sparks=[{x: FIELD.left+20*CELL+4, y: FIELD.top+20*CELL+4, vx:0, vy:0, r:9, hue:0}];`);
+  run(context, 'checkSparkHits()');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.sparks.length'), 3);
+  assert.equal(run(context, 'state.status'), 'playing');
+});
+
+test('burger time drops ingredients onto the plate and squashes chefs', () => {
+  const { context } = makeHarness('burger-time');
+  assert.equal(run(context, 'state.ingredients.length'), 5);
+  assert.equal(run(context, 'state.chefs.length'), 2);
+  assert.equal(run(context, 'state.lives'), 3);
+  run(context, `state.player.floor=3; state.player.x=200; state.player.climb=null;
+    state.ingredients[0]={emoji:'🍞',name:'bun',floor:3,x:200,falling:false,fallT:0,fromFloor:3,toFloor:3};`);
+  run(context, 'updateIngredients(0.016)');
+  assert.equal(run(context, 'state.ingredients[0].falling'), true);
+  run(context, 'updateIngredients(0.4)');
+  assert.equal(run(context, 'state.plate.length'), 1);
+  assert.equal(run(context, 'state.score'), 50);
+  run(context, `state.plate=[]; state.score=0;
+    state.player.floor=1; state.player.x=60;
+    state.ingredients=[{emoji:'🥩',name:'patty',floor:2,x:300,falling:true,fallT:0,fromFloor:2,toFloor:3}];
+    state.chefs=[{floor:3,x:300,dir:1,speed:100,stun:0,bob:0}];`);
+  run(context, 'updateIngredients(0.4)');
+  assert.equal(run(context, 'state.score'), 150);
+  assert.equal(run(context, 'state.chefs[0].stun > 1.9'), true);
+  run(context, `state.status='playing'; state.lives=3; state.player.invuln=0; state.player.floor=2; state.player.x=400; state.player.climb=null;
+    state.chefs=[{floor:2,x:410,dir:-1,speed:100,stun:0,bob:0}]; state.ingredients=[];`);
+  run(context, 'updateChefs(0.016)');
+  assert.equal(run(context, 'state.lives'), 2);
+  assert.equal(run(context, 'state.player.invuln > 0'), true);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.chefs.length'), 3);
+  assert.equal(run(context, 'state.status'), 'playing');
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

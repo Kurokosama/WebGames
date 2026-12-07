@@ -1,17 +1,17 @@
 # 🎮 Kids Game Land
 
-A little collection of **183 browser games** — 183 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **185 browser games** — 185 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-183-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-185-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 178 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 180 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -210,6 +210,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 181 | 🎡 Roulette | Arcade | `games/roulette` | Place your chips, spin the wheel and watch the ball bounce home! |
 | 182 | 🃏 Uno | Card | `games/uno` | Match colors and action cards, and shout UNO before your rival does! |
 | 183 | 🀄 Mahjong Solitaire | Puzzle | `games/mahjong-solitaire` | Match free tile pairs and clear the layered board! |
+| 184 | 💠 Qix | Arcade | `games/qix` | Cut the glowing field into pieces while sparks hunt your line! |
+| 185 | 🍔 Burger Time | Arcade | `games/burger-time` | Drop the ingredients onto the plate while chefs chase you! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -275,7 +277,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 183 games
+├── index.html        # The lobby — lists all 185 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)
