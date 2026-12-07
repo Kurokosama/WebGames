@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏔️ Tri-Peaks Solitaire · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/tri-peaks/">
+<meta name="description" content="Clear three card peaks by playing cards one rank above or below the pile!">
+<meta property="og:title" content="🏔️ Tri-Peaks Solitaire · Kids Game Land">
+<meta property="og:description" content="Clear three card peaks by playing cards one rank above or below the pile!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/tri-peaks/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏔️ Tri-Peaks Solitaire</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Cards left: <b id="left">28</b></div>
+    <div class="stat">Re-deals: <b id="redeals">2</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="tri-peaks-stage">
+      <div class="game-board" id="board"></div>
+      <p class="game-message" id="message"></p>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">Only uncovered cards can be played. Play a card if it is one rank higher or lower than the pile card. Clear all three peaks to win the deal!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

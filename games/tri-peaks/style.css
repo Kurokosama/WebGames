@@ -1,0 +1,160 @@
+.game-page .game-area {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Tri-Peaks Solitaire — Kids Game Land game styles */
+.game-page .tri-peaks-stage {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg,#e8f6ff,#cfe9f7);
+  border: 3px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(51, 80, 94, 0.18);
+}
+
+.tri-peaks-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 8px);
+  background: #0f0c22;
+  touch-action: none;
+}
+
+.game-message {
+  margin: 8px 4px 0;
+  min-height: 1.3em;
+  text-align: center;
+  font-weight: 700;
+  color: #3d6ea8;
+}
+
+.tri-peaks-pads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.tri-peaks-pads button {
+  min-width: 96px;
+  height: 56px;
+  padding: 0 18px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #3d6ea8, rgba(0, 0, 0, 0.25));
+  background-blend-mode: multiply;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 9px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tri-peaks-pads button:hover { transform: translateY(-2px); }
+.tri-peaks-pads button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.tri-peaks-pads button:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+.tri-peaks-stage .game-board {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  background: transparent;
+}
+
+@media (max-width: 680px) {
+  .game-message { font-size: 0.95rem; }
+  .tri-peaks-pads button { min-width: 78px; height: 52px; font-size: 1.1rem; }
+}
+
+/* --- cards --- */
+.tri-peaks-stage .game-board {
+  display: block;
+  position: relative;
+  padding: 0;
+  border-radius: calc(var(--radius) - 8px);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255,255,255,0.7), transparent 55%),
+    linear-gradient(180deg,#dbeeff,#bfe0f4);
+  overflow: hidden;
+  min-height: 350px;
+}
+
+.tp-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 3px 5px;
+  border: 2px solid #c7d7e6;
+  border-radius: 9px;
+  background: #fffdf7;
+  box-shadow: 0 3px 0 rgba(120, 148, 168, 0.35), 0 6px 12px rgba(51, 80, 94, 0.16);
+  color: #26364f;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.tp-card .tp-rank { font-weight: 800; line-height: 1; font-size: clamp(13px, 2.3vw, 23px); }
+.tp-card .tp-suit { line-height: 1; font-size: clamp(11px, 1.9vw, 19px); }
+.tp-card.tp-red { color: #d64545; }
+.tp-card.tp-covered { filter: saturate(0.55) brightness(0.94); }
+.tp-card.tp-playable { border-color: #f4b942; box-shadow: 0 0 0 3px rgba(246, 196, 83, 0.35), 0 3px 0 rgba(120,148,168,0.35); }
+.tp-card.tp-playable:hover { transform: translateY(-5px); box-shadow: 0 0 0 4px rgba(246, 196, 83, 0.45), 0 10px 16px rgba(51, 80, 94, 0.2); }
+.tp-card.tp-shake { animation: tp-shake 0.32s ease; }
+
+@keyframes tp-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px) rotate(-2deg); }
+  75% { transform: translateX(6px) rotate(2deg); }
+}
+
+.tp-pile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgba(61, 110, 168, 0.4);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #26364f;
+  font-family: var(--font);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+.tp-pile .tp-rank { font-weight: 800; line-height: 1; font-size: clamp(13px, 2.3vw, 23px); }
+.tp-pile .tp-suit { line-height: 1; font-size: clamp(11px, 1.9vw, 19px); }
+
+.tp-draw {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 2px solid #3d6ea8;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #5d8cc4, #3d6ea8);
+  color: #fff;
+  font-family: var(--font);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #2b5178, 0 8px 14px rgba(51, 80, 94, 0.2);
+  padding: 0 6px;
+}
+.tp-draw:hover { transform: translateY(-2px); }
+.tp-draw:active { transform: translateY(2px); box-shadow: 0 1px 0 #2b5178; }
+.tp-stock-stack { font-size: clamp(16px, 3vw, 30px); line-height: 1; }
+.tp-draw-label { font-size: clamp(9px, 1.4vw, 12px); line-height: 1.1; text-align: center; }
+
+@media (max-width: 680px) {
+  .tri-peaks-stage .game-board { min-height: 300px; }
+}

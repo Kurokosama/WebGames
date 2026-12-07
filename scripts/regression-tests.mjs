@@ -1454,6 +1454,76 @@ test('home run derby reads pitches, swings and scores homers', () => {
   assert.equal(run(context, 'state.cfg.pitchSpeed'), 545);
 });
 
+
+test('popeye catches hearts, climbs and punches Bluto', () => {
+  const { context } = makeHarness('popeye');
+  run(context, 'init("medium")');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.lives'), 3);
+  assert.equal(run(context, 'state.heartsNeeded'), 6);
+  assert.equal(run(context, 'state.player.floor'), 0);
+  run(context, 'state.keys.right = true; update(0.2); state.keys.right = false;');
+  assert.ok(run(context, 'state.player.x') > 300);
+  run(context, 'state.heartsArr.push({ x: state.player.x, y: state.player.y - 22, vx: 0, vy: 0, spin: 0 }); update(0.016);');
+  assert.equal(run(context, 'state.hearts'), 1);
+  assert.equal(run(context, 'state.score'), 50);
+  run(context, 'state.heartsArr.push({ x: 40, y: FLOORS[0] + 42, vx: 0, vy: 0, spin: 0 }); update(0.016);');
+  assert.equal(run(context, 'state.heartsArr.length'), 0);
+  run(context, 'state.player.x = 170; state.player.floor = 0; state.player.y = FLOORS[0] - 50; state.keys.up = true; update(0.016); state.keys.up = false;');
+  assert.equal(run(context, 'state.player.mode'), 'climb');
+  for (let i = 0; i < 20; i++) run(context, 'state.keys.up = true; update(0.05);');
+  assert.equal(run(context, 'state.player.floor'), 1);
+  run(context, 'state.power = 0; state.player.floor = 0; state.player.x = 300; state.player.y = FLOORS[0] - 50; state.spinach = { x: 300, floor: 0, y: FLOORS[0] - 24 }; update(0.016);');
+  assert.ok(run(context, 'state.power') >= 4.9);
+  run(context, 'state.bluto.floor = 0; state.bluto.mode = "walk"; state.bluto.x = state.player.x; state.bluto.y = FLOORS[0] - 58; state.bluto.stun = 0; update(0.016);');
+  assert.ok(run(context, 'state.bluto.stun') > 2);
+  assert.ok(run(context, 'state.score') >= 75);
+  run(context, 'state.power = 0; state.invuln = 0; state.bluto.stun = 0; state.bluto.mode = "walk"; state.bluto.floor = 0; state.bluto.x = state.player.x; state.bluto.y = FLOORS[0] - 58; update(0.016);');
+  assert.equal(run(context, 'state.lives'), 2);
+  run(context, 'state.hearts = state.heartsNeeded - 1; state.heartsArr.push({ x: state.player.x, y: state.player.y - 22, vx: 0, vy: 0, spin: 0 }); update(0.016);');
+  assert.equal(run(context, 'state.level'), 2);
+  assert.equal(run(context, 'state.hearts'), 0);
+  run(context, 'state.lives = 1; state.invuln = 0; state.power = 0; state.bluto.stun = 0; state.bluto.mode = "walk"; state.bluto.floor = state.player.floor; state.bluto.x = state.player.x; state.bluto.y = FLOORS[state.player.floor] - 58; state.player.mode = "walk"; update(0.016);');
+  assert.equal(run(context, 'state.status'), 'over');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.cfg.blutoSpeed'), 138);
+  assert.equal(run(context, 'state.heartsNeeded'), 7);
+});
+
+test('tri-peaks plays adjacent uncovered cards and re-deals', () => {
+  const { context } = makeHarness('tri-peaks');
+  run(context, 'init("medium")');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.peaks.length'), 28);
+  assert.equal(run(context, 'state.stock.length'), 23);
+  assert.equal(run(context, 'state.waste.length'), 1);
+  assert.equal(run(context, 'state.redeals'), 2);
+  const idx = run(context, '(() => { for (let i = 0; i < state.peaks.length; i++) if (isPlayable(state.peaks[i])) return i; return -1; })()');
+  assert.ok(idx >= 0);
+  assert.equal(run(context, `playCard(${idx})`), true);
+  assert.equal(run(context, 'state.score'), 10);
+  assert.equal(run(context, 'state.peaks.filter(p => p.alive).length'), 27);
+  const covered = run(context, '(() => { for (let i = 0; i < state.peaks.length; i++) if (state.peaks[i].alive && isCovered(state.peaks[i])) return i; return -1; })()');
+  assert.ok(covered >= 0);
+  assert.equal(run(context, `playCard(${covered})`), false);
+  run(context, 'state.waste = [{ rank: 1, suit: 0 }];');
+  const wrong = run(context, '(() => { for (let i = 0; i < state.peaks.length; i++) { const p = state.peaks[i]; if (p.alive && !isCovered(p) && p.card.rank !== 2 && p.card.rank !== 13) return i; } return -1; })()');
+  if (wrong >= 0) assert.equal(run(context, `playCard(${wrong})`), false);
+  run(context, 'state.stock = [{ rank: 5, suit: 0 }, { rank: 6, suit: 0 }]; state.waste = [{ rank: 4, suit: 1 }]; drawStock(false);');
+  assert.equal(run(context, 'state.stock.length'), 1);
+  assert.equal(run(context, 'state.waste[state.waste.length - 1].rank'), 6);
+  run(context, 'state.stock = []; state.waste = [{ rank: 3, suit: 1 }, { rank: 4, suit: 2 }]; state.redeals = 1; drawStock(false);');
+  assert.equal(run(context, 'state.redeals'), 0);
+  assert.equal(run(context, 'state.stock.length'), 1);
+  assert.equal(run(context, 'state.waste.length'), 1);
+  run(context, 'init("medium")');
+  run(context, 'state.peaks.forEach((p, i) => { p.alive = i === 0; }); state.peaks[0].card = { rank: 5, suit: 0 }; state.waste = [{ rank: 6, suit: 0 }]; playCard(0);');
+  assert.equal(run(context, 'state.status'), 'won');
+  assert.ok(run(context, 'state.score') >= 60);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.redeals'), 1);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {
