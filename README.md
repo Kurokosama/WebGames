@@ -1,17 +1,17 @@
 # 🎮 Kids Game Land
 
-A little collection of **201 browser games** — 165 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **205 browser games** — 169 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-203-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-205-brightgreen)](#-the-games)
 
 ## What is this?
 
-A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 196 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
+A hobby project — a clean, simple place for kids to play classics like Tetris, Snake, 2048, Minesweeper, and Gomoku (and 200 more!), plus a retro menu of 90s classics and bigger games like Minecraft, a Sega MD emulator, and a text-adventure RPG. It's plain HTML/CSS/JS that runs 100% in the browser, with no build tools, no frameworks, and nothing to install. Free to use, free to copy, free to change.
 
 ## For parents & teachers 👨‍👩‍👧‍👦
 
@@ -230,6 +230,8 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 201 | 🍪 Cookie Clicker | Idle | `games/cookie-clicker` | Tap the giant cookie, buy upgrades and bake your way to the goal! |
 | 202 | 🀄 Mahjong Connect | Puzzle | `games/mahjong-connect` | Match ivory mahjong tiles and link them with a path of two turns or less! |
 | 203 | 🚁 Copter Cave | Arcade | `games/helicopter` | Hold to lift the helicopter through the narrow cave and fly as far as you can! |
+| 204 | 🐝 Spelling Bee | Word | `games/spelling-bee` | Build words from the hive — every word must use the golden letter! |
+| 205 | 💥 Cannon Duel | Arcade | `games/cannon-duel` | Set the angle and power, then lob cannonballs at the enemy fortress through the wind! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -295,7 +297,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 203 games
+├── index.html        # The lobby — lists all 205 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

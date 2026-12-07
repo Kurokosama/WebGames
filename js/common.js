@@ -46,25 +46,27 @@ function burstConfetti() {
  * }
  */
 function initGameFrame(options = {}) {
-  const { title, emoji = '', difficulties = [], defaultDifficulty = 'easy', onDifficulty, onRestart } = options;
+  const { title, emoji = '', difficulties = [], difficulty = [], defaultDifficulty, onDifficulty, onRestart } = options;
+  const diffs = difficulties.length ? difficulties : difficulty;
 
   document.title = (emoji ? emoji + ' ' : '') + title + ' · Kids Game Land';
   const titleEl = $('#game-title');
   if (titleEl) titleEl.textContent = (emoji ? emoji + ' ' : '') + title;
 
-  // Difficulty selector
+  // Difficulty selector (accepts both `difficulties` and legacy `difficulty`)
   const wrap = $('#difficulty-wrap');
   if (wrap) {
-    if (difficulties.length > 1) {
+    if (diffs.length > 1) {
       const sel = document.createElement('select');
       sel.className = 'difficulty-select';
-      difficulties.forEach((d) => {
+      diffs.forEach((d) => {
         const opt = document.createElement('option');
         opt.value = d.value;
         opt.textContent = d.label;
         sel.appendChild(opt);
       });
-      sel.value = defaultDifficulty;
+      const marked = diffs.find((d) => d.default);
+      sel.value = defaultDifficulty || (marked ? marked.value : diffs[0].value);
       sel.addEventListener('change', () => { if (onDifficulty) onDifficulty(sel.value); });
       wrap.appendChild(sel);
     } else {

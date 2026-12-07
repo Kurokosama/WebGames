@@ -61,7 +61,8 @@ function init(diff) {
       { value: 'medium', label: 'Medium' },
       { value: 'hard', label: 'Hard' }
     ],
-    onRestart: function () { init(state.diff); }
+    onRestart: function () { init(state.diff); },
+    onDifficulty: function (d) { init(d); }
   });
 
   lastTime = 0;

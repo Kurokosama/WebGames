@@ -82,7 +82,8 @@ function init(diff) {
       { value: 'medium', label: 'Medium 10×8' },
       { value: 'hard', label: 'Hard 12×8' }
     ],
-    onRestart: function () { init(state.diff); }
+    onRestart: function () { init(state.diff); },
+    onDifficulty: function (d) { init(d); }
   });
 }
 

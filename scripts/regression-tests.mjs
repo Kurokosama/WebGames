@@ -1617,6 +1617,42 @@ test('copter cave hovers, lifts, crashes and records distance', () => {
 });
 
 
+test('cannon duel fires, destroys the enemy and records the best round', () => {
+  const { context } = makeHarness('cannon-duel');
+  assert.equal(run(context, 'state.status'), 'playing');
+  assert.equal(run(context, 'state.you.hp'), 100);
+  run(context, 'firePlayer();');
+  assert.equal(run(context, 'state.shots'), 1);
+  assert.equal(run(context, 'state.turn'), 'firing');
+  assert.ok(run(context, 'state.projectile !== null'));
+  run(context, 'state.projectile = null; state.enemy.hp = 30; explode(state.enemy.x, state.enemy.y - 18, 100, "you");');
+  assert.equal(run(context, 'state.status'), 'won');
+  assert.equal(run(context, 'localStorage.getItem("best-cannon-duel")'), '1');
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.enemy.hp'), 120);
+  assert.equal(run(context, 'state.cfg.wind'), 9.5);
+});
+
+test('spelling bee scores valid hive words and crowns the queen bee', () => {
+  const { context } = makeHarness('spelling-bee');
+  assert.equal(run(context, 'state.hive.length'), 7);
+  assert.equal(run(context, 'state.center'), run(context, 'state.hive[0]'));
+  assert.equal(run(context, 'state.target'), 25);
+  run(context, 'const good = state.puzzle.words.find((w) => w.length >= 3 && w.includes(state.center)); state.typed = good.split("");');
+  run(context, 'submitWord();');
+  assert.equal(run(context, 'state.found.length'), 1);
+  const score = run(context, 'state.score');
+  assert.ok(score > 0);
+  run(context, 'state.typed = ["z", "z", "z"]; submitWord();');
+  assert.equal(run(context, 'state.score'), score);
+  run(context, 'const next = state.puzzle.words.find((w) => w.length >= 3 && w.includes(state.center) && !state.found.some((f) => f.word === w)); state.typed = next.split(""); state.score = state.target - 1;');
+  run(context, 'submitWord();');
+  assert.equal(run(context, 'state.status'), 'won');
+  assert.ok(run(context, 'localStorage.getItem("best-spelling-bee")') !== null);
+  run(context, 'init("hard")');
+  assert.equal(run(context, 'state.target'), 70);
+});
+
 let failures = 0;
 for (const { name, fn } of tests) {
   try {

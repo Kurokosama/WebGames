@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💥 Cannon Duel · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/cannon-duel/">
+<meta name="description" content="Aim the cannon, set the power and blast the robot fortress while the wind fights back!">
+<meta property="og:title" content="💥 Cannon Duel · Kids Game Land">
+<meta property="og:description" content="Aim the cannon, set the power and blast the robot fortress while the wind fights back!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/cannon-duel/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">💥 Cannon Duel</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Your HP: <b id="hp-you">100</b></div>
+    <div class="stat">Enemy HP: <b id="hp-enemy">100</b></div>
+    <div class="stat">Wind: <b id="wind">0</b></div>
+    <div class="stat">Best shots: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="cannon-duel-stage">
+      <canvas id="canvas" width="900" height="520"></canvas>
+      <div class="cd-controls">
+        <label class="cd-slider">🎯 Angle <b id="angle-value">46°</b>
+          <input type="range" id="angle-range" min="5" max="85" step="1" value="46">
+        </label>
+        <label class="cd-slider">💪 Power <b id="power-value">56</b>
+          <input type="range" id="power-range" min="15" max="100" step="1" value="56">
+        </label>
+        <button class="btn cd-fire" id="fire-btn">🔥 FIRE</button>
+      </div>
+      <p class="game-message" id="message"></p>
+    </div>
+
+  </div>
+
+  <p class="how-to-play">Drag the angle and power sliders (or use ← → / ↑ ↓) and press Fire. Watch the dotted preview, mind the wind and carve the hills with each blast. Knock the enemy cannon to 0 HP to win!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Win!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
