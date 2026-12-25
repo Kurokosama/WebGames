@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swim Race — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏊</text></svg>">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/swim-race/">
+<meta name="description" content="Alternate strokes to the beat and out-swim three rivals in the pool!">
+<meta property="og:title" content="Swim Race — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Alternate strokes to the beat and out-swim three rivals in the pool!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/swim-race/">
+<!--/seo:games-->
+</head>
+<body class="game-page swim-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏊 Swim Race</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Place: <b id="stat-place">—</b></div>
+    <div class="stat">Time: <b id="stat-time">0.0s</b></div>
+    <div class="stat">Best: <b id="stat-best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="swim-stage">
+      <div class="beat-row">
+        <span class="beat-label">Beat</span>
+        <span class="beat-ring" aria-hidden="true"><span class="beat-orb" id="beat-orb"></span></span>
+        <span class="beat-tempo" id="tempo-label">100 BPM</span>
+      </div>
+
+      <canvas id="canvas" width="860" height="520" aria-label="Swim Race: a 50 meter pool with four lanes"></canvas>
+
+      <p class="feedback" id="feedback" role="status">Get ready to swim!</p>
+
+      <div class="stroke-controls">
+        <button class="stroke-btn left" id="btn-left" type="button" aria-label="Left stroke">◀<small>Left</small></button>
+        <button class="stroke-btn right" id="btn-right" type="button" aria-label="Right stroke">▶<small>Right</small></button>
+      </div>
+
+      <div class="stamina-row">
+        <span class="stamina-label">⚡ Stamina</span>
+        <div class="stamina-shell" id="stamina-bar" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="stamina-fill" id="stamina-fill"></div>
+        </div>
+        <span class="stamina-num" id="stamina-num">100</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="how-to-play">🏊 How to play: Alternate <b>←</b> and <b>→</b> (arrow keys or the big buttons) right on the beat. When the pulsing dot fills the ring, tap the glowing arrow! A perfect-timed stroke is strongest. The same side twice makes you stall and drains stamina — keep alternating and let it refill between splashes. First to touch the far wall wins!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏁 Race Over</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

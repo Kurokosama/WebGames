@@ -1,20 +1,20 @@
-# QA Report — Kids Game Land (271 games)
+# QA Report — Kids Game Land (321 games)
 
-## Latest verification — 2026-12-07
+## Latest verification — 2026-12-25
 
-**Scope:** the current 271-game catalog after the December polish and expansion pass (lobby search + filters + Surprise Me, 121 added/finished games, shared UI animations).
+**Scope:** the current 321-game catalog after Round 51 added 50 new kid-friendly games (full list below); the December polish pass (lobby search + filters + Surprise Me, 121 added/finished games, shared UI animations) remains in force.
 
 | Check | Result |
 |-------|--------|
-| Lobby lists 271 games and search/filter/Surprise Me work | ✅ Pass |
-| Every game folder has the 3 shared assets / frame ids | ✅ Pass (271/271, `scripts/verify-games.mjs`) |
-| Lobby, retro menu and folders are in sync | ✅ Pass (271/36/36, `scripts/verify-index.mjs`) |
+| Lobby lists 321 games and search/filter/Surprise Me work | ✅ Pass |
+| Every game folder has the 3 shared assets / frame ids | ✅ Pass (321/321, `scripts/verify-games.mjs`) |
+| Lobby, retro menu and folders are in sync | ✅ Pass (321/36/36, `scripts/verify-index.mjs`) |
 | All game scripts initialize without runtime errors | ✅ Pass (all non-standalone game scripts, regression smoke test) |
 | Targeted gameplay regressions | ✅ Pass (155/155, `scripts/regression-tests.mjs`) |
 | New games visually checked (desktop + mobile) | ✅ Pass — hitori, masyu, halma, pente, mastermind, stack-tower, 24-game, ultimate-ttt, penalty-kick, mini-golf, centipede, bubble-wrap, flood-fill, ball-sort, pipe-puzzle, reversi, dino-runner, car-racer, snow-slalom, traffic-jam, nine-mens-morris, aces-up, kenken, light-cycles, qbert, paper-toss, Arkanoid, Galaga, Donkey Kong, Dig Dug, Joust, Defender, Boulder Dash, Columns, Dr. Mario, Archery, Tennis, Marble Madness, Tangram, Pentomino, Hearts, Spades, Quarto, Shut the Box, Boggle, Word Ladder, Kaboom!, Skyscrapers, Moon Patrol, Snap, Curling, Skee-Ball, Slot Machine, Roulette, Uno, Mahjong Solitaire, Qix, Burger Time, Volleyball, Galaxian, Jetpack, Typing Speed, Bubble Bobble, Missile Defense, SkiFree, Golf Solitaire, Tempest, Home Run Derby, Popeye, Tri-Peaks Solitaire, Punch-Out!!, Cookie Clicker, Mahjong Connect, Copter Cave, Spelling Bee, Cannon Duel, Puyo Pop, Dirt Bike, Pizza Maker, Fireworks, Pocket Fishing, Soccer Rush, Trivia Quiz, Piano Tiles, Virtual Pet, Spin the Wheel, Flags Quiz, Pixel Painter, Drum Kit, Hurdles, Fish Tank, a rebuilt Word Scramble, President, Pickleball, Bocce, Marbles, laser-maze, crane-grabber, dodgeball and shuffleboard — and a rebuilt animated Snakes & Ladders |
-| SEO metadata / sitemap regenerated | ✅ Pass — 271 game pages, 273 sitemap URLs |
-| Static link integrity (lobby, retro menu, 271 game pages) | ✅ Pass — 295 HTML pages, 661 local assets, 273 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
-| Live full-site browser crawl (headless Chrome) | ✅ Pass — 273 pages loaded with 0 JS exceptions, 0 console errors, 0 HTTP 4xx/5xx and 0 failed requests; only the 7 expected name-entry `prompt()` dialogs (`node scripts/full-qa.mjs`) |
+| SEO metadata / sitemap regenerated | ✅ Pass — 321 game pages, 323 sitemap URLs |
+| Static link integrity (lobby, retro menu, 321 game pages) | ✅ Pass — 345 HTML pages, 761 local assets, 323 sitemap URLs, 0 broken (`node scripts/full-qa.mjs`) |
+| Live full-site browser crawl (headless Chrome) | ✅ Pass — 323 pages loaded with 0 JS exceptions, 0 console errors, 0 HTTP 4xx/5xx and 0 failed requests; only the 7 expected name-entry `prompt()` dialogs (`node scripts/full-qa.mjs`) |
 | QA-found asset 404s fixed | Bingo/Mancala/Yahtzee Google Fonts URLs corrected, Snakes & Ladders favicon corrected, Spider Solitaire manifest added |
 | A real rules bug was found and fixed | ✅ Pente capture only scanned 4 of 8 directions; now captures pairs from either end |
 | Full-site crawl caught runtime bugs before push | ✅ Boggle global `shuffle` clash, missing `keys` state in Columns/Dr. Mario and missing `particles` in Marble Madness were fixed, then the crawl passed 199/199 |
@@ -51,11 +51,14 @@
 | New round-48 additions pass desktop + mobile visual checks | ✅ Pass — Pogo Stick (hold-to-charge spring, sweet-zone jumps, obstacle hearts) and Paper Football (drag-flick kicks, upright scoring, wind), real button/hold and mouse-drag input in headless Chrome, 390px mobile, no overflow, 0 console errors |
 | New round-49 additions pass desktop + mobile visual checks | ✅ Pass — Arm Wrestling (hold-to-push stamina, rival surges, grip finish) and Sandcastle Builder (palette pick + canvas placement, perfect rings, completion bonus), real pointer hold/click input in headless Chrome, 390px mobile, no overflow, 0 console errors |
 | New round-50 additions pass desktop + mobile visual checks | ✅ Pass — Kickball (rolling ball timing, aim-lane gaps, catch vs home-run scoring, eight-kick game) and Pottery Studio (hold-to-raise clay, rim widen/narrow, perfect-shape fire, three-order gallery), real button/keyboard input in headless Chrome, 390px mobile, no overflow, 0 console errors |
+| New round-51 additions pass desktop + mobile visual checks | ✅ Pass — all 50 new games (Fossil Dig … Capture the Flag, full list below): real button/pointer input in headless Chrome at desktop 1280 and mobile 390, 0 console errors, no overflow; then re-covered by the full-site crawl |
 | Shared motion respects `prefers-reduced-motion` | ✅ Pass |
-| QA infrastructure is resilient | ✅ Pass — stale headless Chrome helpers from earlier screenshot runs were cleaned up after transient load-timeout failures; a clean re-run passed 273/273 pages |
+| QA infrastructure is resilient | ✅ Pass — Round 51 diagnosed a silent zombie crawl: Chrome 159 headless SIGTRAP-crashes at launch under sandboxed job runners without `--no-sandbox` (its CDP endpoint then stops answering and every remaining page burns a dead-socket timeout). `scripts/full-qa.mjs` now spawns Chrome with the proven flag set and fails fast with a `chrome.died` issue if the browser exits mid-crawl; a clean re-run passed 323/323 pages |
 | Kid-friendly forgiveness pass (2026-12-07) | ✅ Pass — every game with a difficulty selector now starts on **Easy** by default (63 games re-defaulted; 172 of 172 selectable games boot easy), and the nine harshest instant-death arcade games (Flappy Bird, Doodle Jump, Snake, Simon Says, Stack Tower, Dino Runner, Snow Slalom, Light Cycles, Snake Classic) now grant 2–4 hearts with respawn, cleared hazards and brief invulnerability instead of ending on the first mistake; 155/155 regressions and full-site QA passed |
 
 New in this pass: Hitori, Masyu, Halma, Pente (completed from scaffolding), Mastermind, Stack Tower, 24 Game, Ultimate Tic-Tac-Toe, Penalty Kick, Mini Golf, Centipede, Bubble Wrap, Flood Fill, Ball Sort, Pipe Puzzle, Reversi, Dino Runner, Car Racer, Snow Slalom, Traffic Jam, Lunar Lander, KenKen, Light Cycles, Nine Men’s Morris, Aces Up, Q*bert, Paper Toss, Arkanoid, Galaga, Donkey Kong, Dig Dug, Joust, Defender, Boulder Dash, Columns, Dr. Mario, Archery, Tennis, Marble Madness, Tangram, Pentomino, Hearts, Spades, Quarto, Shut the Box, Boggle, Word Ladder, Kaboom!, Skyscrapers, Moon Patrol, Snap, Curling, Skee-Ball, Slot Machine, Roulette, Uno, Mahjong Solitaire, Qix, Burger Time, Lode Runner, Paperboy, Volleyball, Galaxian, Jetpack, Typing Speed, Bubble Bobble, Missile Defense, SkiFree, Golf Solitaire, Tempest, Home Run Derby, Popeye, Tri-Peaks Solitaire, Punch-Out!!, Cookie Clicker, Mahjong Connect, Copter Cave, Spelling Bee, Cannon Duel, Puyo Pop, Dirt Bike, Pizza Maker, Fireworks, Pocket Fishing, Soccer Rush, President, Pickleball, Bocce, Marbles, Croquet, Garden, Bejeweled, Sandbox, Knife Hit, Surfing, Flappy Bee, Whack-a-Mole — plus lobby search, difficulty filters, a Surprise Me random picker, NEW badges, staggered card reveal, and page entrance animations.
+
+Round 51 (2026-12-25) added 50 different new games — Fossil Dig, Balance Up, Treasure Hunt, Bead Pattern, Car Wash, Packing Time, Slime Lab, Animal Families, Bridge Builder, Card House, Coin Pusher, Bottle Flip, Pebble Skip, Plinko Drop, Vine Swing, Rapids Raft, Balloon Voyage, Firefly Catch, Snowman Builder, Leaf Rake, Pin the Tail, Ring Toss, Juggle Up, Hot Potato, Tightrope Walk, Dog Agility, Snail Race, Swim Race, Melody Echo, Silly Story, Pole Vault, Kubb Throw, Deep Sea Dive, Shadow Match, Carrom Board, Foosball, Cheat!, Rope Rescue, Hidato, Binairo, Lemonade Stand, Change Maker, Clock Smart, Color Lab, Odd One Out, What’s Missing, Hidden Objects, Robot Programming, River Crossing and Capture the Flag. All 50 boot on **Easy** by default, use the shared frame scaffolding and 3 shared assets, ship a 1–2 sentence lobby description, and passed per-game verification (real-input headless Chrome at desktop 1280 and mobile 390, 0 console errors) before the full-site crawl re-checked all 323 pages.
 
 The same day a kid-friendliness pass made **Easy the boot default for every selectable game** and added hearts/respawn to Flappy Bird, Doodle Jump, Snake, Simon Says, Stack Tower, Dino Runner, Snow Slalom, Light Cycles and Snake Classic, so nothing ends on the first mistake anymore.
 
@@ -162,7 +165,7 @@ The detailed 36-game table below is the historical 2026-08 report and is kept fo
 ## Notes / Known behaviors
 
 - All game pages use **absolute asset paths** (`/css/...`, `/js/common.js`), so the site must be served over HTTP (local `python3 -m http.server` or CF Pages). Opening `index.html` directly via `file://` will not load shared assets — this is expected and resolved by deployment.
-- Web Audio (Simon Says) requires a user gesture on some browsers; game works without sound if audio is blocked.
+- Web Audio (Simon Says, Melody Echo) requires a user gesture on some browsers; both keep working without sound if audio is blocked (Melody Echo falls back to silent dot feedback).
 - Gomoku AI on Medium/Hard blocks wins and takes winning moves; Easy plays with center preference.
 - Dots & Boxes AI on Hard avoids giving away easy two-edge boxes.
 - Confetti, modal pop-in, and floating lobby decorations are pure CSS/JS animations — no external assets required.

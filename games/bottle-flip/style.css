@@ -1,0 +1,38 @@
+/* Bottle Flip — a breezy tabletop scene for the shared game frame */
+body.game-page {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(74, 144, 196, 0.2), transparent 40%),
+    radial-gradient(circle at 85% 78%, rgba(246, 196, 83, 0.24), transparent 42%),
+    linear-gradient(160deg, #eef8ff 0%, #f2fbff 48%, #fff7e8 100%);
+}
+
+#canvas {
+  display: block;
+  width: 720px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 22px;
+  border: 4px solid var(--white);
+  background: #e8f5ff;
+  box-shadow: 0 16px 38px rgba(51, 80, 94, 0.22);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#canvas:active { cursor: grabbing; }
+
+.game-main .status-bar .stat { border: 2px solid rgba(255, 255, 255, 0.9); }
+.game-main .status-bar .stat:nth-child(2) b { color: #c98a12; }
+.game-main .status-bar .stat:nth-child(3) b { color: #e0604a; }
+
+.how-to-play b { color: var(--ink); }
+
+@media (max-width: 680px) {
+  #canvas { border-width: 3px; border-radius: 16px; }
+  .game-main .status-bar { gap: 8px; }
+  .game-main .status-bar .stat { padding: 6px 12px; font-size: 0.9rem; }
+  .how-to-play { font-size: 0.92rem; }
+}

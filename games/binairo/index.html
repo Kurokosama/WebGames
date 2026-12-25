@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⬛ Binairo — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬛</text></svg>">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/binairo/">
+<meta name="description" content="Balance every row and column with blue and white circles — never three alike in a line!">
+<meta property="og:title" content="⬛ Binairo — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Balance every row and column with blue and white circles — never three alike in a line!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/binairo/">
+<!--/seo:games-->
+</head>
+<body class="game-page binairo-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">⬛ Binairo</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">🧩 Filled: <b id="stat-filled">0 / 16</b></div>
+    <div class="stat">⏱️ Time: <b id="stat-time">0:00</b></div>
+    <div class="stat">🏆 Best: <b id="stat-best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="binairo-wrap">
+      <div class="binairo-legend" aria-hidden="true">
+        <span><i class="legend-disc disc-blue"></i>Blue</span>
+        <span><i class="legend-disc disc-white"></i>White</span>
+        <span><i class="legend-clue"></i>Clue (locked)</span>
+      </div>
+      <div class="binairo-board grid-4" id="board" role="group" aria-label="Binairo logic grid"></div>
+      <div class="binairo-bar">
+        <button class="btn check-btn" id="check-btn" type="button">✅ Check</button>
+        <p class="binairo-msg" id="message" role="status" aria-live="polite">Tap a blank cell to add a circle!</p>
+      </div>
+      <p class="binairo-hint">Tap a blank cell to cycle: empty → blue → white → empty.</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">⬛ How to play: Tap a blank cell to cycle it through 🔵 blue → ⚪ white → empty. Every row and every column must hold the same number of blue and white circles, and no three circles of the same color may sit next to each other in a line (across or down). Cells with a gold dot are clues that stay put. On Easy and Medium, broken rules flash right away; on Hard, tap ✅ Check to reveal any mistakes. Fill the grid correctly to set a best time!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Grid Complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

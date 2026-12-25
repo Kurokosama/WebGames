@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥏 Carrom Board — Free Online Game | Kids Game Land</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/carrom/">
+<meta name="description" content="Flick the striker, pocket the coins and claim the queen — mind the fouls!">
+<meta property="og:title" content="🥏 Carrom Board — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Flick the striker, pocket the coins and claim the queen — mind the fouls!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/carrom/">
+<!--/seo:games-->
+</head>
+<body class="game-page carrom-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🥏 Carrom Board</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">🥏 Score: <b id="score">0</b></div>
+    <div class="stat">Coins left: <b id="coins-left">7</b></div>
+    <div class="stat">👑 Queen: <b id="queen">on board</b></div>
+    <div class="stat">Fouls: <b id="fouls">0 / 3</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <canvas id="canvas" width="640" height="640" aria-label="Carrom board with four corner pockets, white and black coins around the queen, and a blue striker on the bottom baseline. Drag back from the striker and release to flick it."></canvas>
+  </div>
+
+  <p class="how-to-play">🥏 How to play: Pull back from the 🔵 striker and let go to flick it! Pocket ⚪ white and ⚫ black coins for <b>+1</b> point each and the 👑 queen for <b>+3</b>. If the striker drops into a pocket it is a foul (−1 point and a fresh striker); three fouls end the game. Clear every coin off the board to win! <b>Easy:</b> 6 coins, big pockets, easy-glide board. <b>Medium:</b> 10 coins, medium pockets and friction. <b>Hard:</b> 14 coins, tiny pockets and lots of friction.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏆 Board Cleared!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

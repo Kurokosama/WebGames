@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Objects — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/hidden-objects/">
+<meta name="description" content="Search the busy picture and tap every hidden treasure on your list!">
+<meta property="og:title" content="Hidden Objects — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Search the busy picture and tap every hidden treasure on your list!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/hidden-objects/">
+<!--/seo:games-->
+</head>
+<body class="game-page hidden-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🖼️ Hidden Objects</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Found: <b id="found-count">0/4</b></div>
+    <div class="stat">Slips: <b id="slips">0</b></div>
+    <div class="stat">Time: <b id="time">0:00</b></div>
+    <div class="stat">🏆 Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="hunt-panel">
+      <div class="hunt-head">
+        <span class="hunt-chip" id="level-label">Easy · 8×8 picture</span>
+        <span class="hunt-tip">Find every treasure on the list!</span>
+      </div>
+      <ul class="checklist" id="checklist" aria-label="Treasures to find"></ul>
+      <div class="scene" id="scene" role="group" aria-label="Busy hidden object picture"></div>
+      <p class="feedback" id="feedback" aria-live="polite">Look closely, then tap the first treasure on your list!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🖼️ How to play: Look at the list of treasures, then find each one in the busy picture and tap it. A found treasure gets a ✅ on the list — tapping something else only wobbles the picture and counts as a slip. Clear the whole list to win, and try to be quick with as few slips as you can! Easy hides 4 treasures in an 8×8 picture, Medium hides 5 in a 9×9 picture, and Hard hides 6 in a crowded 10×10 picture.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 You Found Them All!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

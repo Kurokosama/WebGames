@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vine Swing · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/vine-swing/">
+<meta name="description" content="Grab, swing and release through the jungle vines — reach the temple safely!">
+<meta property="og:title" content="Vine Swing · Kids Game Land">
+<meta property="og:description" content="Grab, swing and release through the jungle vines — reach the temple safely!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/vine-swing/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🌿 Vine Swing</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Hearts: <b id="hearts">❤️❤️❤️</b></div>
+    <div class="stat">Leaves: <b id="leaves">0</b></div>
+    <div class="stat">Progress: <b id="progress">0%</b></div>
+    <div class="stat">Best: <b id="best">0</b></div>
+  </div>
+
+  <div class="game-area">
+    <canvas id="canvas" width="960" height="540" aria-label="Vine Swing: swing on jungle vines to reach the temple"></canvas>
+  </div>
+
+  <p class="how-to-play">🌿 How to play: Hold the mouse button, touch and hold, or press <b>Space</b> to grab the nearest vine in reach. Swing, then let go as you rise forward to fly — hold again to catch the next vine! Grab the 🍃 leaves and reach the 🛕 temple. You have 3 hearts and friendly checkpoints.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🛕 Temple Reached!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Next Level →</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Animal Families — baby & grown-up matching game */
+.game-area { width: 100%; }
+
+.zoo-board {
+  width: min(680px, 100%); display: flex; flex-direction: column; gap: 14px;
+  padding: 18px 22px 16px; background: rgba(255, 255, 255, 0.92);
+  border-radius: 26px; border-top: 8px solid var(--cream); box-shadow: var(--shadow);
+}
+.zoo-question { text-align: center; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+
+.zoo-stage { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.critter {
+  flex: 1 1 0; min-width: 0; max-width: 210px; min-height: 140px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 10px 8px; border-radius: 22px; background: var(--cream-light); border: 3px dashed #e6c477;
+}
+.critter--big { background: linear-gradient(180deg, var(--sky-light), #f6fbff); border: 3px solid #bfe0f4; }
+.critter-emoji { font-size: 4.6rem; line-height: 1.15; }
+.critter-name { font-size: 1.05rem; font-weight: 800; text-align: center; }
+.pair-heart { flex: 0 0 auto; font-size: 1.9rem; opacity: 0.28; transition: opacity 0.2s ease; }
+.pair-heart.show { opacity: 1; animation: heart-pop 0.6s ease; }
+.critter--big.hop { animation: critter-hop 0.75s ease; }
+.critter--match.matched { background: var(--mint-light); border: 3px solid var(--mint); animation: match-pop 0.45s ease; }
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.options--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.options--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.options.shake { animation: row-shake 0.45s ease; }
+.option {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+  padding: 9px 6px 8px; border-radius: 20px; background: var(--white); border: 3px solid #dbe8ee;
+  box-shadow: 0 5px 0 rgba(76, 111, 128, 0.12); cursor: pointer; color: var(--ink);
+  font-family: var(--font); font-weight: 800;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.option:hover { transform: translateY(-3px); border-color: var(--sky); }
+.option:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(76, 111, 128, 0.12); }
+.option:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.option-emoji { font-size: 3rem; line-height: 1.12; }
+.option-name { font-size: 1rem; text-align: center; line-height: 1.15; }
+.option.correct { border-color: var(--mint); background: var(--mint-light); box-shadow: 0 0 0 5px rgba(76, 175, 155, 0.2); animation: correct-pop 0.4s ease; }
+.option.wrong { border-color: var(--coral); background: var(--coral-light); }
+.option.dim { opacity: 0.45; box-shadow: none; }
+.option:disabled { cursor: default; }
+.option:disabled:hover { transform: none; }
+
+.feedback { min-height: 2.5em; text-align: center; font-weight: 700; color: var(--ink-soft); line-height: 1.3; padding: 0 6px; }
+.feedback.good { color: #2f7d6b; }
+.feedback.bad { color: #c2452f; }
+
+@keyframes critter-hop { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(16px, -26px) rotate(6deg) scale(1.06); } 50% { transform: translate(30px, -2px) rotate(-3deg); } 75% { transform: translate(10px, -10px) rotate(2deg); } }
+@keyframes match-pop { 0% { transform: scale(0.86); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes heart-pop { 0% { transform: scale(0.4) rotate(-14deg); opacity: 0.3; } 60% { transform: scale(1.3) rotate(8deg); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes correct-pop { 0% { transform: scale(1); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes row-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+
+@media (max-width: 560px) {
+  .zoo-board { padding: 14px 12px; gap: 12px; }
+  .zoo-question { font-size: 1.12rem; }
+  .zoo-stage { gap: 8px; }
+  .critter { min-height: 116px; padding: 8px 4px; }
+  .critter-emoji { font-size: 3.5rem; }
+  .critter-name { font-size: 0.92rem; }
+  .pair-heart { font-size: 1.45rem; }
+  .options { gap: 8px; }
+  .options--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .option-emoji { font-size: 2.4rem; }
+  .option-name { font-size: 0.88rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .critter--big.hop, .critter--match.matched, .option.correct, .options.shake, .pair-heart.show { animation: none !important; }
+  .option { transition: none; }
+}

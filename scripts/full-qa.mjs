@@ -148,10 +148,16 @@ async function checkBrowser() {
 
   const debugPort = PORT + 31;
   const profile = '/tmp/kl-full-qa-chrome-' + debugPort;
+  // Chrome 159 headless SIGTRAP-crashes on launch under sandboxed CI/job
+  // runners without --no-sandbox and the disable-* set (all CDP commands then
+  // time out and the browser traps ~2s after exposing its debug endpoint).
   const chrome = spawn(chromePath, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
+    '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
+    '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+    '--disable-background-networking', '--disable-component-update', '--disable-sync',
+    '--disable-default-apps', '--disable-popup-blocking',
     '--remote-debugging-port=' + debugPort, '--user-data-dir=' + profile,
-    '--no-first-run', '--no-default-browser-check', 'about:blank'
+    '--window-size=1280,900', 'about:blank'
   ], { stdio: 'ignore' });
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -237,6 +243,12 @@ async function checkBrowser() {
   for (let i = 0; i < pages.length; i++) {
     const page = pages[i];
     current = page;
+    // If the browser process died mid-crawl, fail fast instead of burning
+    // dead-socket timeouts on every remaining page (hours of silence).
+    if (chrome.exitCode !== null || chrome.signalCode) {
+      issues.push({ page, type: 'chrome.died', text: 'browser exited (code ' + chrome.exitCode + ', signal ' + chrome.signalCode + ') before this page' });
+      break;
+    }
     let ok = false;
     for (let attempt = 0; attempt < 2 && !ok; attempt++) {
       const loaded = waitLoad();

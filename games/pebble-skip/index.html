@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pebble Skip · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pebble-skip/">
+<meta name="description" content="Skip stones across the lake — find the perfect angle for the longest hops!">
+<meta property="og:title" content="Pebble Skip · Kids Game Land">
+<meta property="og:description" content="Skip stones across the lake — find the perfect angle for the longest hops!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pebble-skip/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🌊 Pebble Skip</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Throws left: <b id="throws">6</b></div>
+    <div class="stat">Skips: <b id="skips">0</b></div>
+    <div class="stat">Record skip: <b id="record">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <canvas id="canvas" width="900" height="540" aria-label="Pebble Skip lake — drag from the thrower toward the lake and let go to throw a stone"></canvas>
+  </div>
+
+  <p class="how-to-play">🌊 How to play: Press on the lake, drag from the thrower 🧍 toward the water — the farther you drag, the stronger the throw — then let go to launch the stone 🪨. It skips when it lands gently with medium power: too steep, too flat or too fast and it plops under! Every skip is +1, and a bounce beside a glowing lily pad 🪷 adds +5. You get 6 throws — beat your best score!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🌊 Splash-tastic!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

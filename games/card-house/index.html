@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card House · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/card-house/">
+<meta name="description" content="Stack playing cards into a pyramid — keep it stable or watch it topple!">
+<meta property="og:title" content="Card House · Kids Game Land">
+<meta property="og:description" content="Stack playing cards into a pyramid — keep it stable or watch it topple!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/card-house/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏠 Card House</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Rows: <b id="rows">0/2</b></div>
+    <div class="stat wobble-stat">Wobble:
+      <span class="wobble-meter" id="wobble-meter" role="progressbar" aria-label="Wobble meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="wobble-fill" id="wobble-fill"></span></span>
+      <b id="wobble">0%</b>
+    </div>
+    <div class="stat">Hand: <b id="hand-count">5</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="house-wrap">
+      <div class="house-card" id="stage">
+        <div class="house-head">
+          <span class="house-title">🏠 House <b id="house-num">1</b></span>
+          <span class="house-goal">Goal: <b id="goal">2</b> rows</span>
+        </div>
+        <div class="house" id="house" aria-label="Card house slots"></div>
+        <p class="tip" id="tip" role="status">Pick a card in your hand, then tap an empty slot.</p>
+      </div>
+      <div class="hand-panel">
+        <div class="hand-head"><span>Your hand</span><span class="hand-hint">tap a card, then an empty ＋ slot</span></div>
+        <div class="hand" id="hand" aria-label="Your hand of cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="how-to-play">🏠 How to play: tap a card in your hand, then tap an empty ＋ slot to place it. BASE slots take any length; MIDDLE slots take short or normal cards; TOP rows take short cards only. Each card adds wobble equal to its ⬤ weight × the layer's height (1 for BASE, 2 for MIDDLE, 3 for TOP, 4 for the next row, and so on). Long cards on the BASE calm the wobble by 2, while a card that is too long for its layer adds +25 wobble and a warning. If wobble reaches 100% the house topples! Fill every slot to finish the house (score = rows + 100 − wobble) and move on to a taller one. Keep wobble low to grow your best score!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏠 House complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Next house</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

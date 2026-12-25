@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎏 Pin the Tail — Free Online Game | Kids Game Land</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎏</text></svg>" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pin-the-tail/">
+<meta name="description" content="No peeking! Pin the tail on the hidden picture — bullseye scores 100!">
+<meta property="og:title" content="🎏 Pin the Tail — Free Online Game | Kids Game Land">
+<meta property="og:description" content="No peeking! Pin the tail on the hidden picture — bullseye scores 100!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pin-the-tail/">
+<!--/seo:games-->
+</head>
+<body class="game-page pin-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🎏 Pin the Tail</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">🎏 Round: <b id="stat-round">1 / 5</b></span>
+      <span class="stat">Last pin: <b id="stat-last">—</b></span>
+      <span class="stat">Total: <b id="stat-total">0</b></span>
+      <span class="stat">Best: <b id="stat-best">—</b></span>
+    </div>
+
+    <div class="game-area">
+      <div class="arena-col">
+        <div class="stage" id="stage">
+          <div class="board" id="board" role="img" aria-label="A party picture, hidden under a blindfold">
+            <div class="picture" id="picture" aria-hidden="true"></div>
+            <div class="target-marker" id="target-marker" aria-hidden="true"></div>
+            <div class="veil" id="veil" aria-hidden="true">
+              <span class="veil-face">🙈</span>
+              <span class="veil-text">No peeking!</span>
+            </div>
+          </div>
+          <div class="tail" id="tail" role="button" tabindex="0" aria-label="The tail piece — drag it onto the picture, then let go to pin it">🎯</div>
+        </div>
+
+        <div class="feedback-row">
+          <p class="feedback" id="feedback" role="status" aria-live="polite">🙈 No peeking! Drag the 🎯 tail onto the picture.</p>
+          <button class="btn next-btn off" id="next-btn" type="button">Next tail →</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="how-to-play">🎏 How to play: the party picture is hidden under the 🙈 blindfold! Drag the 🎯 tail from the table onto the picture and let go to pin it. The target ring appears after your pin — closer is better, bullseye = 100! Five rounds, then check your total. On Hard the picture gently sways and turns while you aim. Arrow keys move the tail and Enter pins it, too!</p>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title">🎉 Nice Pinning!</h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

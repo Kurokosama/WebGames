@@ -1,0 +1,106 @@
+/* Balloon Voyage — hold-to-rise sky steering game */
+body.balloon-page {
+  background: linear-gradient(180deg, #d9f1ff 0%, #eaf7ff 45%, #fff3df 100%);
+}
+
+.balloon-page .game-area {
+  max-width: 900px;
+}
+
+#canvas {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 24px;
+  background: #9ed8f2;
+  box-shadow: 0 18px 40px rgba(60, 110, 150, 0.28);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.balloon-controls {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  margin: 12px auto 0;
+}
+
+.hold-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+}
+
+.drift-btn {
+  background: linear-gradient(180deg, #6db6e0, #3f86b5);
+  box-shadow: 0 5px 0 #2c6d98, 0 10px 18px rgba(44, 109, 152, 0.2);
+}
+
+.heat-btn {
+  flex: 1.5 1 0;
+  background: linear-gradient(180deg, #ffb057, #f07a2a);
+  box-shadow: 0 5px 0 #c25917, 0 10px 18px rgba(194, 89, 23, 0.22);
+}
+
+.hold-btn:hover {
+  filter: brightness(1.06);
+}
+
+.hold-btn:active,
+.hold-btn.held {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  filter: brightness(1.1);
+}
+
+.balloon-page .how-to-play {
+  max-width: 760px;
+}
+
+.balloon-page #modal .modal-box {
+  border: 3px solid #ffd28a;
+}
+
+@media (max-width: 680px) {
+  .balloon-controls {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .hold-btn {
+    min-height: 52px;
+    padding: 8px 4px;
+    font-size: 0.92rem;
+  }
+
+  .heat-btn {
+    flex: 1.5 1 0;
+  }
+
+  .balloon-page .how-to-play {
+    font-size: 0.9rem;
+    padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-btn {
+    transition: none;
+  }
+}

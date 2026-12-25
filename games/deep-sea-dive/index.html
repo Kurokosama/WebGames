@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Sea Dive — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/deep-sea-dive/">
+<meta name="description" content="Dive deep for shells, watch your air, and surface before it runs out!">
+<meta property="og:title" content="Deep Sea Dive — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Dive deep for shells, watch your air, and surface before it runs out!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/deep-sea-dive/">
+<!--/seo:games-->
+</head>
+<body class="game-page dive-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🐙 Deep Sea Dive</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">🐚 Shells: <b id="shells">0 / 8</b></div>
+    <div class="stat air-stat">💨 Air: <span class="air-track" aria-hidden="true"><span class="air-fill" id="air-fill"></span></span> <b id="air">100%</b></div>
+    <div class="stat">Hearts: <b id="lives">❤️❤️❤️</b></div>
+    <div class="stat">📏 Depth: <b id="depth">0 m</b></div>
+    <div class="stat">⭐ Score: <b id="score">0</b></div>
+    <div class="stat">🏆 Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <canvas id="canvas" width="900" height="600" aria-label="Deep Sea Dive: guide the octopus down to collect shells, then back up to the surface before the air runs out"></canvas>
+  </div>
+
+  <div class="dive-controls" role="group" aria-label="Dive controls">
+    <button class="hold-btn steer-btn" id="btn-left" type="button" aria-label="Swim left">◀</button>
+    <button class="hold-btn dive-btn" id="btn-down" type="button" aria-label="Dive down">▼ Dive</button>
+    <button class="hold-btn up-btn" id="btn-up" type="button" aria-label="Ascend to the surface">▲ Ascend</button>
+    <button class="hold-btn steer-btn" id="btn-right" type="button" aria-label="Swim right">▶</button>
+  </div>
+
+  <p class="how-to-play">🐙 How to play: Hold <b>↓</b> (or <b>▼ Dive</b>) to head down and <b>← →</b> to steer. Collect shells 🐚 and stars ⭐ — the deeper you go, the rarer they are and the more points they are worth, and stars give a little air back. Watch your <b>air</b>: it drains faster the deeper you are. Bump into a jellyfish 🎐 or an eel 🐍 and you lose a heart plus a chunk of air. Once you have enough shells, hold <b>↑</b> (or <b>▲ Ascend</b>) to reach the surface and earn a depth bonus! If your air runs out underwater you lose a heart, two finds, and get lifted back to the surface. The surface is a safe spot to catch your breath — but you only win by surfacing with enough shells!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏆 Back on the Boat!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Dive Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

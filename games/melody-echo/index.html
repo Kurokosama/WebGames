@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melody Echo — Free Online Game | Kids Game Land</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎶</text></svg>">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/games.css">
+  <link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/melody-echo/">
+<meta name="description" content="Listen to the melody, then play it back on the xylophone keys!">
+<meta property="og:title" content="Melody Echo — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Listen to the melody, then play it back on the xylophone keys!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/melody-echo/">
+<!--/seo:games-->
+</head>
+<body class="game-page melody-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎶 Melody Echo</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Round: <b id="round">1</b></div>
+    <div class="stat">Hearts: <b id="lives" aria-label="2 of 2 hearts left">❤️❤️</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+    <div class="stat">Mode: <b id="mode">🎵 Sound</b></div>
+  </div>
+
+  <div class="game-area">
+    <section class="xylo-stage" aria-label="Melody Echo xylophone">
+      <div class="melody-strip" id="melody-display" aria-hidden="true"></div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite">Tap ▶️ Play melody!</p>
+      <div class="xylo-frame">
+        <div class="xylo-keys" id="keys"></div>
+        <div class="xylo-rail" aria-hidden="true"></div>
+      </div>
+      <button class="btn play-melody-btn" id="play-btn" type="button">▶️ Play melody</button>
+    </section>
+  </div>
+
+  <p class="how-to-play">🎶 How to play: Tap <b>Play melody</b> and listen (or watch the colored dots). Then tap the same colored keys on the xylophone to echo the melody back. Melodies grow by one note each round, up to 7 notes. Each wrong key costs one of your 2 hearts and replays the melody so you can try again. 🎹</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎶 Lovely melody!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

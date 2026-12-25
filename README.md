@@ -1,13 +1,13 @@
 # 🎮 Kids Game Land
 
-A little collection of **271 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
+A little collection of **321 browser games** — 215 classic games for kids and grown-ups, plus a curated retro menu of 90s classics and bigger, deeper games. All playable right in the browser.
 
 **No ads. No sign-ups. No tracking. Just games.** 💚
 
 **Live site:** [https://web-fun-games.pages.dev](https://web-fun-games.pages.dev) — deployed on Cloudflare Pages.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Games](https://img.shields.io/badge/Games-271-brightgreen)](#-the-games)
+[![Games](https://img.shields.io/badge/Games-321-brightgreen)](#-the-games)
 
 ## What is this?
 
@@ -298,6 +298,56 @@ All games live under [`games/`](games/) — one folder per game. Every one is li
 | 269 | 🏰 Sandcastle Builder | Creative | `games/sandcastle` | Decorate the sandcastle before the tide — place every beach treasure on its perfect spot! |
 | 270 | ⚽ Kickball | Sports | `games/kickball` | Time your kick as the ball rolls in — aim between the fielders and clear the bases! |
 | 271 | 🏺 Pottery Studio | Creative | `games/pottery` | Shape the clay to match each order — raise the walls, widen the rim and fire a perfect pot! |
+| 272 | 🦴 Fossil Dig | Adventure | `games/fossil-dig` | Brush the sand off buried fossils — excavate every find before your digs run out! |
+| 273 | ⚖️ Balance Up | Logic | `games/balance-scale` | Add fruits to the pan until both sides weigh exactly the same! |
+| 274 | 🗺️ Treasure Hunt | Adventure | `games/treasure-hunt` | Sweep the beach with your detector — follow the beeps and dig up the treasure! |
+| 275 | 📿 Bead Pattern | Puzzle | `games/bead-pattern` | Copy the bead pattern to string a beautiful necklace, one bead at a time! |
+| 276 | 🧽 Car Wash | Casual | `games/car-wash` | Foam, rinse, dry and shine each muddy car — scrub every spot to a sparkle! |
+| 277 | 🧳 Packing Time | Puzzle | `games/packing-time` | Pack the right things for each trip and leave the silly decoys at home! |
+| 278 | 🧴 Slime Lab | Creative | `games/slime-lab` | Mix glue, color and mix-ins in the right order to make the fluffiest slime! |
+| 279 | 🦒 Animal Families | Educational | `games/animal-families` | Match each baby animal to its mom and dad — who goes with who! |
+| 280 | 🛠️ Bridge Builder | Puzzle | `games/bridge-builder` | Plan planks and posts, then test your bridge — will the cart roll across? |
+| 281 | 🏠 Card House | Creative | `games/card-house` | Stack playing cards into a pyramid — keep it stable or watch it topple! |
+| 282 | 🥇 Coin Pusher | Arcade | `games/coin-pusher` | Drop coins on the moving pusher and tip them over the edge to win! |
+| 283 | 🍾 Bottle Flip | Casual | `games/bottle-flip` | Charge the flip and land the bottle upright — wind and wobbly tables beware! |
+| 284 | 🌊 Pebble Skip | Casual | `games/pebble-skip` | Skip stones across the lake — find the perfect angle for the longest hops! |
+| 285 | 🎊 Plinko Drop | Arcade | `games/plinko` | Drop the chip through the pegs and land it in the highest-scoring slot! |
+| 286 | 🌿 Vine Swing | Action | `games/vine-swing` | Grab, swing and release through the jungle vines — reach the temple safely! |
+| 287 | 🛶 Rapids Raft | Action | `games/rafting` | Steer your raft through rapids — dodge rocks and logs and ride the current! |
+| 288 | ☁️ Balloon Voyage | Casual | `games/hot-air-balloon` | Hold to heat, let go to sink, and ride the wind all the way to the castle! |
+| 289 | ✨ Firefly Catch | Casual | `games/firefly-catch` | Tap the fireflies before they float away — gentle hands only! |
+| 290 | ⛄ Snowman Builder | Creative | `games/snowman-build` | Stack three snowballs, add the accessories on the order card and build a frosty friend! |
+| 291 | 🍁 Leaf Rake | Casual | `games/leaf-rake` | Rake the leaves into neat piles before the wind blows them back! |
+| 292 | 🎏 Pin the Tail | Party | `games/pin-the-tail` | No peeking! Pin the tail on the hidden picture — bullseye scores 100! |
+| 293 | 💍 Ring Toss | Casual | `games/ring-toss` | Drag from the ring, let go, and ring the bottles — back row scores ×3! |
+| 294 | 🤹 Juggle Up | Action | `games/juggling` | Keep three balls in the air with well-timed tosses! |
+| 295 | 🥔 Hot Potato | Party | `games/hot-potato` | Pass the hot potato on the beat — tap PASS fast when the music freezes! |
+| 296 | 🎪 Tightrope Walk | Action | `games/tightrope` | Keep your balance in the green as gusts shake the wire — cross and meet the next performer! |
+| 297 | 🐕 Dog Agility | Sports | `games/dog-agility` | Jump, duck and weave your dog through the whole agility course! |
+| 298 | 🐌 Snail Race | Racing | `games/snail-race` | Cheer your snail to the finish line — tap fast but save your energy! |
+| 299 | 🏊 Swim Race | Sports | `games/swim-race` | Alternate strokes to the beat and out-swim three rivals in the pool! |
+| 300 | 🎶 Melody Echo | Music | `games/melody-echo` | Listen to the melody, then play it back on the xylophone keys! |
+| 301 | 📖 Silly Story | Word | `games/silly-story` | Pick the silliest words and watch your story come alive! |
+| 302 | 🏅 Pole Vault | Sports | `games/pole-vault` | Sprint, plant and vault over the bar — one clean jump at a time! |
+| 303 | 🪵 Kubb Throw | Sports | `games/kubb` | Toss batons to topple the wooden kubbs, then aim for the King! |
+| 304 | 🐙 Deep Sea Dive | Adventure | `games/deep-sea-dive` | Dive deep for shells, watch your air, and surface before it runs out! |
+| 305 | 🌗 Shadow Match | Puzzle | `games/shadow-match` | Who hides in the shadow? Pick the right emoji before the timer runs out! |
+| 306 | 🟤 Carrom Board | Board | `games/carrom` | Flick the striker, pocket the coins and claim the queen — mind the fouls! |
+| 307 | 🥅 Foosball | Sports | `games/foosball` | Slide the rods and score some great goals — first team to five wins! |
+| 308 | 🤥 Cheat! | Card | `games/cheat-cards` | Play cards face-down and bluff your way out — but watch for the CHEAT! |
+| 309 | ✂️ Rope Rescue | Puzzle | `games/rope-rescue` | Snip the ropes and swing the candy to the hungry frog — grab every star! |
+| 310 | 🔢 Hidato | Logic | `games/hidato` | Fill every cell so consecutive numbers touch — one winding path wins! |
+| 311 | ⬛ Binairo | Logic | `games/binairo` | Balance every row and column with blue and white circles — never three alike in a line! |
+| 312 | 🍋 Lemonade Stand | Casual | `games/lemonade-stand` | Run a 5-day lemonade stand — buy supplies, price right, reach your goal! |
+| 313 | 💰 Change Maker | Educational | `games/change-maker` | Give the right change from real coins and keep your tip streak alive! |
+| 314 | 🕐 Clock Smart | Educational | `games/clock-reading` | Read the clock, set the hands, and build your time-telling streak! |
+| 315 | 🥣 Color Lab | Creative | `games/color-mixing` | Mix paint droplets to match the target color — no wrong answers! |
+| 316 | 🧐 Odd One Out | Logic | `games/odd-one-out` | One of these is not like the others — find it before your hearts run out! |
+| 317 | 🧺 What's Missing | Casual | `games/whats-missing` | Study the tray, then spot which item vanished — quick eyes win! |
+| 318 | 🖼️ Hidden Objects | Casual | `games/hidden-objects` | Search the busy picture and tap every hidden treasure on your list! |
+| 319 | 🤖 Robot Programming | Logic | `games/robot-programming` | Give the robot a step plan, then press play — clever coding wins! |
+| 320 | 🚤 River Crossing | Logic | `games/river-crossing` | Fox, goat, cabbage — one tiny boat! Classic river puzzle, no stress! |
+| 321 | 🚩 Capture the Flag | Strategy | `games/capture-the-flag` | Dash in, grab the flag, race home — dodge the guards to win! |
 
 ## 🕹️ 怀旧游戏 · 大孩子 &amp; 成年人 (Retro Games)
 
@@ -363,7 +413,7 @@ Then open **http://localhost:8000** in your browser and pick a game!
 
 ```
 WebGames/
-├── index.html        # The lobby — lists all 271 games
+├── index.html        # The lobby — lists all 321 games
 ├── retro-games.html  # 怀旧游戏 menu — 36 games for older kids & adults
 ├── css/              # Shared styles (common.css + games.css)
 ├── js/common.js      # Shared helpers (game frame, modal, confetti, utils)

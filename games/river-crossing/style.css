@@ -1,0 +1,157 @@
+/* River Crossing — two farm banks, a wide river and a tiny boat */
+html { height: auto; min-height: 100%; }
+.hidden { display: none !important; }
+body.river-page {
+  height: auto; min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, #fff3d6 0%, rgba(255, 243, 214, 0) 42%),
+    radial-gradient(circle at 90% 100%, #d9f3ec 0%, rgba(217, 243, 236, 0) 48%),
+    linear-gradient(165deg, #e9f8ff 0%, #e5f7ea 55%, #fff3df 100%);
+}
+
+/* ---- the stage: bank | river | bank ---- */
+.stage {
+  position: relative; width: min(880px, 100%);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(132px, 0.62fr) minmax(0, 1fr);
+  gap: 10px; padding: 14px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #e3f5ff, #c9e8ff);
+  box-shadow: var(--shadow), inset 0 0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+.bank {
+  position: relative; min-height: 336px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 10px;
+  padding: 48px 12px 16px; border-radius: 20px;
+  background: linear-gradient(180deg, #cdf0a4, #a9de86 68%, #8fd06e);
+  box-shadow: inset 0 -6px 0 rgba(60, 120, 60, 0.18);
+  transition: box-shadow 0.2s ease;
+}
+.bank::before {
+  position: absolute; top: 13px; left: 0; right: 0; text-align: center;
+  font-weight: 800; font-size: 1rem; color: #2f6b3e;
+}
+.bank-left::before { content: "🏡 Home bank"; }
+.bank-right::before { content: "🏁 Far bank"; }
+.bank.active { box-shadow: inset 0 -6px 0 rgba(60, 120, 60, 0.18), inset 0 0 0 4px #fff, 0 0 0 4px rgba(246, 196, 83, 0.6); }
+
+.item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 88px; padding: 8px 4px;
+  border: 3px solid #fff; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94); color: var(--ink);
+  font-family: var(--font); cursor: pointer;
+  box-shadow: 0 4px 0 rgba(51, 80, 94, 0.16);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+.item:hover:not(:disabled) { transform: translateY(-3px); background: #fff; box-shadow: 0 7px 0 rgba(51, 80, 94, 0.16); }
+.item:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(51, 80, 94, 0.16); }
+.item:focus-visible, .boat:focus-visible, .cargo-chip:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.item-emoji { font-size: 2.3rem; line-height: 1.05; }
+.item-name { font-size: 0.85rem; font-weight: 800; }
+.item.far, .item:disabled {
+  background: rgba(255, 255, 255, 0.58); border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: none; cursor: default; opacity: 0.88;
+}
+
+.river {
+  position: relative; min-height: 336px; border-radius: 20px; overflow: hidden;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.2) 0 12px, rgba(255, 255, 255, 0) 12px 34px),
+    linear-gradient(180deg, #6ec4f3 0%, #3f9bdb 55%, #2f7fc6 100%);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+}
+.river::before { content: "🌿"; position: absolute; left: 8px; top: 14px; font-size: 1.5rem; opacity: 0.8; }
+.river::after { content: "🪷"; position: absolute; right: 8px; bottom: 12px; font-size: 1.5rem; opacity: 0.85; }
+
+.boat-wrap {
+  position: absolute; top: 50%; left: 18%; transform: translate(-50%, -50%); z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: left 0.7s cubic-bezier(0.45, 0.05, 0.35, 1);
+}
+.boat-wrap.right { left: 82%; }
+.boat-wrap.nudge { animation: boat-nudge 0.32s ease; }
+@keyframes boat-nudge { 0%, 100% { translate: 0 0; } 25% { translate: -7px 0; } 75% { translate: 7px 0; } }
+
+.boat {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8px 13px 6px; border: none; border-radius: 20px; cursor: pointer;
+  background: linear-gradient(180deg, #fff8e6, #ffe4a8); color: #7a4a00;
+  font-family: var(--font); font-weight: 800;
+  box-shadow: 0 5px 0 rgba(122, 74, 0, 0.28), 0 10px 18px rgba(25, 80, 130, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  touch-action: manipulation;
+}
+.boat:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.04); }
+.boat:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(122, 74, 0, 0.28); }
+.boat:disabled { cursor: default; filter: saturate(0.85); }
+.boat-emoji { display: block; font-size: 3rem; line-height: 1; }
+.boat-tag { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Riders stack upward above the boat so two never get clipped at the river's edge. */
+.cargo { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
+.cargo-chip {
+  width: 46px; height: 46px; display: grid; place-items: center; padding: 0;
+  border: 3px solid #fff; border-radius: 50%; cursor: pointer;
+  background: #fffdf4; font-family: var(--font); font-size: 1.6rem; line-height: 1;
+  box-shadow: 0 4px 10px rgba(20, 70, 110, 0.3);
+  transition: transform 0.12s ease;
+}
+.cargo-chip:hover { transform: translateY(-3px) rotate(-4deg); }
+
+/* ---- “Oh no!” bubble ---- */
+.ohno {
+  position: absolute; left: 50%; top: 16px; z-index: 5; max-width: 92%;
+  padding: 9px 18px; border-radius: 999px; text-align: center;
+  background: #fff; color: #c2452f; font-weight: 800; font-size: 1rem; line-height: 1.3;
+  box-shadow: 0 8px 22px rgba(51, 80, 94, 0.25), 0 0 0 3px #ffd9d0;
+  opacity: 0; pointer-events: none; transform: translate(-50%, -12px) scale(0.92);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.ohno.show { opacity: 1; transform: translate(-50%, 0) scale(1); animation: ohno-wobble 0.45s ease 0.18s 2; }
+@keyframes ohno-wobble { 0%, 100% { rotate: 0deg; } 25% { rotate: -2deg; } 75% { rotate: 2deg; } }
+
+/* ---- notes under the stage ---- */
+.rule-note {
+  margin-top: 14px; padding: 7px 18px; max-width: 100%; text-align: center;
+  background: rgba(255, 255, 255, 0.82); border-radius: 999px;
+  font-size: 0.95rem; font-weight: 700; color: var(--ink);
+}
+.feedback {
+  margin-top: 10px; min-height: 1.6em; max-width: 640px; text-align: center;
+  font-size: 1.02rem; font-weight: 700; color: var(--ink-soft);
+}
+.hint {
+  margin-top: 8px; padding: 8px 18px; max-width: 100%; text-align: center;
+  background: var(--cream-light); color: #7a4a00; border-radius: 14px;
+  font-size: 1rem; font-weight: 800; box-shadow: 0 4px 12px rgba(224, 168, 0, 0.22);
+}
+
+/* ---- small screens: banks become single-column lists, river stays roomy ---- */
+@media (max-width: 680px) {
+  .stage { grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); gap: 6px; padding: 8px; border-radius: 22px; }
+  .bank { grid-template-columns: 1fr; gap: 8px; padding: 40px 8px 12px; min-height: 322px; border-radius: 16px; }
+  .bank::before { top: 11px; font-size: 0.84rem; }
+  .item { flex-direction: row; gap: 4px; min-height: 46px; padding: 4px 4px; border-radius: 14px; }
+  .item-emoji { font-size: 1.62rem; }
+  .item-name { font-size: 0.76rem; }
+  .river { min-height: 322px; border-radius: 16px; }
+  .river::before, .river::after { font-size: 1.15rem; }
+  .boat-wrap { left: 27%; gap: 4px; }
+  .boat-wrap.right { left: 73%; }
+  .boat { padding: 6px 8px 5px; border-radius: 16px; }
+  .boat-emoji { font-size: 2.3rem; }
+  .boat-tag { font-size: 0.6rem; }
+  .cargo { gap: 3px; }
+  .cargo-chip { width: 34px; height: 34px; font-size: 1.25rem; border-width: 2px; }
+  .ohno { top: 10px; font-size: 0.9rem; padding: 8px 14px; border-radius: 18px; }
+  .rule-note { font-size: 0.88rem; padding: 7px 12px; border-radius: 16px; }
+  .feedback { font-size: 0.94rem; }
+  .hint { font-size: 0.92rem; padding: 7px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boat-wrap { transition-duration: 0.01s; }
+  .ohno.show, .boat-wrap.nudge { animation: none; }
+  .item, .boat, .cargo-chip { transition: none; }
+}

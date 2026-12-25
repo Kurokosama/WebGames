@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚩 Flag Capture — Free Online Game | Kids Game Land</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/capture-the-flag/">
+<meta name="description" content="Dash in, grab the flag, race home — dodge the guards to win!">
+<meta property="og:title" content="🚩 Flag Capture — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Dash in, grab the flag, race home — dodge the guards to win!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/capture-the-flag/">
+<!--/seo:games-->
+</head>
+<body class="game-page flag-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🚩 Flag Capture</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">⏱ Time: <b id="stat-time">2:00</b></span>
+      <span class="stat">🚩 Captures: <b id="stat-captures">0</b></span>
+      <span class="stat">⭐ Score: <b id="stat-score">0</b></span>
+      <span class="stat">🏆 Best: <b id="stat-best">—</b></span>
+    </div>
+
+    <div class="game-area">
+      <div class="field">
+        <canvas id="canvas" width="760" height="520" aria-label="Flag Capture arena: your base on the left, the enemy castle with the flag on the right, robot guards patrolling the right half"></canvas>
+        <p class="message" id="message" role="status" aria-live="polite">Loading…</p>
+      </div>
+    </div>
+
+    <p class="how-to-play">🚩 How to play: Run with the <b>arrow keys</b> or <b>WASD</b> — or drag on the field to make the runner walk toward your finger. Dash across the line to the enemy 🏰 castle on the right, touch the 🚩 flag, then run straight back to your blue 🏠 base to capture it. Each capture is worth <b>100 points + 2 points for every second left</b> on the clock, so quick grabs score more! The 🤖 guards patrol the lanes around the castle: stay near the middle of the field to slip past them, and if one comes close it switches to chase — grab the flag and run straight home! A guard that tags you sends you safely back to your base and the flag returns home, but you never lose lives or points. When the timer hits zero, see how high your score climbed!</p>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title">🎉 Time’s Up!</h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

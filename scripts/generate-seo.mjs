@@ -52,10 +52,17 @@ function parseGames(html, varName) {
   const m = html.match(new RegExp(`var ${varName} = \\[([\\s\\S]*?)\\n  \\];`));
   if (!m) return [];
   const out = [];
+  // Field values are single-quoted JS strings. Accept backslash escapes (\' and \\)
+  // inside them so a desc containing an apostrophe is not truncated at the escape.
+  const FIELD = "'((?:[^'\\\\]|\\\\.)*)'";
+  const re = new RegExp(
+    `slug:\\s*${FIELD}[\\s\\S]*?emoji:\\s*${FIELD}[\\s\\S]*?name:\\s*${FIELD}[\\s\\S]*?desc:\\s*${FIELD}`
+  );
+  const unesc = (s) => s.replace(/\\(['"\\])/g, '$1');
   for (const line of m[1].split('\n')) {
     if (!line.includes('slug:')) continue;
-    const g = line.match(/slug:\s*'([^']+)'[\s\S]*?emoji:\s*'([^']+)'[\s\S]*?name:\s*'([^']+)'[\s\S]*?desc:\s*'([^']+)'/);
-    if (g) out.push({ slug: g[1], emoji: g[2], name: g[3], desc: g[4] });
+    const g = line.match(re);
+    if (g) out.push({ slug: unesc(g[1]), emoji: unesc(g[2]), name: unesc(g[3]), desc: unesc(g[4]) });
   }
   return out;
 }

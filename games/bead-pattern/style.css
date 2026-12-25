@@ -1,0 +1,134 @@
+/* ============================================================
+   Bead Pattern — necklace copying game
+   ============================================================ */
+
+.bead-game {
+  --bead: clamp(28px, 7vw, 42px);
+  width: min(560px, 100%);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 18px 16px 14px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow: var(--shadow);
+  border: 3px solid #fff;
+}
+.necklace-row { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.necklace-label { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.target-stage { position: relative; width: 100%; display: flex; justify-content: center; }
+.necklace {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  gap: clamp(4px, 1.4vw, 8px);
+  width: 100%; min-height: calc(var(--bead) + 22px);
+  padding: 10px 14px; border-radius: 999px;
+  background: #fffdf7;
+  box-shadow: inset 0 2px 6px rgba(76, 111, 128, 0.14);
+}
+.necklace::before {
+  content: ''; position: absolute; left: 16px; right: 16px; top: 50%; height: 4px; margin-top: -2px;
+  border-radius: 2px; background: linear-gradient(90deg, #e6c58f, #d6a85e, #e6c58f);
+}
+.necklace.string { background: #f1faf7; }
+.necklace .bead, .necklace .slot { position: relative; z-index: 1; flex: 0 0 auto; }
+
+/* ---- bead circles (five palette colors) ---- */
+.bead {
+  position: relative; display: block; width: var(--bead); height: var(--bead); border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.8) 0 7%, rgba(255, 255, 255, 0) 27%),
+    radial-gradient(circle at 50% 45%, var(--c1, #ccc) 0%, var(--c2, #999) 78%);
+  box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.18), inset 0 3px 4px rgba(255, 255, 255, 0.35), 0 3px 5px rgba(51, 80, 94, 0.22);
+}
+.bead::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 26%; height: 26%;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: rgba(51, 80, 94, 0.32); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.bead-0 { --c1: #ff8f83; --c2: #e0353f; } /* red */
+.bead-1 { --c1: #8fc0ff; --c2: #3574d4; } /* blue */
+.bead-2 { --c1: #ffe36e; --c2: #efb100; } /* yellow */
+.bead-3 { --c1: #8fe39c; --c2: #2c9a45; } /* green */
+.bead-4 { --c1: #c9b4ff; --c2: #7a55e8; } /* purple */
+.slot {
+  width: var(--bead); height: var(--bead); border-radius: 50%;
+  border: 2px dashed rgba(91, 122, 134, 0.4); background: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- "memory cover" card over the target ---- */
+.cover {
+  position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 999px; border: 2px dashed #e2b968; color: #9a6c08;
+  background: repeating-linear-gradient(135deg, #fff3d6 0 14px, #ffe9bd 14px 28px);
+  box-shadow: inset 0 2px 6px rgba(168, 124, 18, 0.14);
+  font-size: 1.15rem; font-weight: 800; letter-spacing: 0.03em;
+  animation: cover-pop 0.25s ease;
+}
+.cover span { font-size: 0.9rem; font-weight: 700; color: #a87c12; }
+.peek-btn.hidden, .cover.hidden { display: none !important; }
+
+/* ---- bead palette ---- */
+.palette { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 14px); padding-top: 4px; }
+.palette-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 6px 8px 4px; border: none; border-radius: 18px; background: transparent; cursor: pointer;
+  transition: background 0.12s ease;
+}
+.palette-btn .bead {
+  --bead: clamp(42px, 9.5vw, 58px);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.18), inset 0 4px 6px rgba(255, 255, 255, 0.4), 0 4px 0 rgba(51, 80, 94, 0.2);
+}
+.palette-btn:hover { background: rgba(255, 255, 255, 0.8); }
+.palette-btn:hover .bead { transform: translateY(-4px); }
+.palette-btn:active .bead {
+  transform: translateY(2px) scale(0.94);
+  box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.2), inset 0 3px 5px rgba(255, 255, 255, 0.35), 0 1px 0 rgba(51, 80, 94, 0.2);
+}
+.palette-name { font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); line-height: 1; }
+
+/* ---- peek button + message ---- */
+.bead-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.peek-btn { background: var(--lavender); font-size: 0.98rem; padding: 9px 20px; }
+.peek-btn:disabled, .peek-btn:disabled:hover {
+  opacity: 0.5; cursor: default; transform: none; filter: none;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+.bead-msg {
+  min-height: 2.8em; max-width: 430px; display: flex; align-items: center; justify-content: center;
+  text-align: center; color: var(--ink-soft); font-weight: 600; font-size: 0.96rem; line-height: 1.4;
+}
+
+/* ---- gentle animations ---- */
+.necklace.shake { animation: bead-shake 0.42s ease; }
+.necklace.sparkle .bead { animation: bead-sparkle 0.7s ease; }
+.bead.new { animation: bead-pop 0.22s ease; }
+@keyframes bead-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes bead-sparkle {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.2) rotate(8deg); filter: brightness(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes bead-pop {
+  from { transform: scale(0.35); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes cover-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 480px) {
+  .bead-game { padding: 14px 10px 10px; gap: 10px; }
+  .necklace { padding: 8px 10px; gap: 4px; }
+  .bead-msg { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .necklace.shake, .necklace.sparkle .bead, .bead.new, .cover { animation: none !important; }
+  .palette-btn, .palette-btn .bead { transition: none; }
+}

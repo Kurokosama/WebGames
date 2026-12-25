@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🕐 Clock Smart — Free Online Game | Kids Game Land</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/clock-reading/">
+<meta name="description" content="Read the clock, set the hands, and build your time-telling streak!">
+<meta property="og:title" content="🕐 Clock Smart — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Read the clock, set the hands, and build your time-telling streak!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/clock-reading/">
+<!--/seo:games-->
+</head>
+<body class="game-page clock-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🕐 Clock Smart</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">🕐 Round: <b id="round">1</b>/10</div>
+    <div class="stat">Streak: <b id="streak">0</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <section class="clock-stage" aria-label="Clock Smart time-telling game">
+      <canvas id="clock-canvas" width="320" height="320" role="img" aria-label="Analog clock face"></canvas>
+      <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>
+      <p class="clock-prompt" id="prompt">What time does the clock show?</p>
+      <p class="set-readout hidden" id="set-readout">Your clock shows 12:00</p>
+      <div class="choices" id="choices"></div>
+      <div class="hand-controls hidden" id="hand-controls">
+        <div class="hand-row">
+          <span class="hand-label">Hour hand</span>
+          <button class="btn hand-btn hour-btn" id="hour-down" type="button" aria-label="Turn the hour hand back one hour">− 1 hr</button>
+          <button class="btn hand-btn hour-btn" id="hour-up" type="button" aria-label="Turn the hour hand forward one hour">+ 1 hr</button>
+        </div>
+        <div class="hand-row">
+          <span class="hand-label">Minute hand</span>
+          <button class="btn hand-btn minute-btn" id="minute-down" type="button" aria-label="Turn the minute hand back">− 5 min</button>
+          <button class="btn hand-btn minute-btn" id="minute-up" type="button" aria-label="Turn the minute hand forward">+ 5 min</button>
+        </div>
+      </div>
+      <p class="clock-feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <p class="how-to-play">🕐 <b>How to play:</b> Ten rounds, two clock challenges! On <b>read</b> rounds, look at the analog clock and tap the matching digital time. On <b>set</b> rounds, turn the hour and minute hands with the + and − buttons until they match the target time. Beat the soft timer to grow your streak — a slip only resets the streak, never your game! Each correct round scores 10 points plus a bigger streak bonus. In Hard mode the minute hand moves 1 minute at a time, so watch out for tricky times near the hour. Best = your highest run score.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🕐 Clock Smart</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

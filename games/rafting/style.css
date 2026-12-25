@@ -1,0 +1,74 @@
+/* Rapids Raft — page polish on top of the shared game frame */
+
+.game-main { padding-bottom: 32px; }
+
+/* Hearts are emoji, so they should not be bold/coral like numbers. */
+#hearts { letter-spacing: 1px; font-weight: 400 !important; }
+
+/* A tall, portrait river that still fits a small tablet screen. */
+#canvas {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  border-radius: 26px;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  background: #57c3dd;
+  box-shadow: 0 18px 40px rgba(22, 96, 128, 0.30);
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#canvas:active { cursor: grabbing; }
+
+.game-area { position: relative; }
+
+.status-bar .stat { background: var(--white); }
+
+.how-to-play {
+  background: rgba(255, 255, 255, 0.85);
+  border-left: 5px solid var(--sky);
+  border-right: 5px solid var(--sky);
+}
+.how-to-play b {
+  color: var(--ink);
+  background: var(--sky-light);
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+/* Little river ripple peeking out behind the canvas on wide screens. */
+@media (min-width: 620px) {
+  .game-area::before {
+    content: "🌊";
+    position: absolute;
+    left: calc(50% - 292px);
+    top: 14px;
+    font-size: 1.7rem;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .game-area::after {
+    content: "🌿";
+    position: absolute;
+    right: calc(50% - 296px);
+    bottom: 22px;
+    font-size: 1.7rem;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+@media (max-height: 850px) and (min-width: 700px) {
+  #canvas { max-width: 388px; }
+  .game-area::before,
+  .game-area::after { display: none; }
+}
+
+@media (max-width: 680px) {
+  #canvas { border-radius: 18px; border-width: 3px; max-width: 420px; }
+  #hearts { letter-spacing: 0; }
+  .how-to-play { font-size: 0.9rem; border-left-width: 4px; border-right-width: 4px; }
+}

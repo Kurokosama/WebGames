@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tightrope Walk — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/tightrope/">
+<meta name="description" content="Keep your balance in the green as gusts shake the wire — cross and meet the next performer!">
+<meta property="og:title" content="Tightrope Walk — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Keep your balance in the green as gusts shake the wire — cross and meet the next performer!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/tightrope/">
+<!--/seo:games-->
+</head>
+<body class="game-page tightrope-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎪 Tightrope Walk</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">🎪 Performer: <b id="performer">1</b></div>
+    <div class="stat">Hearts: <b id="hearts">❤️❤️❤️</b></div>
+    <div class="stat">Crossings: <b id="crossings">0</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">0</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="stage">
+      <canvas id="canvas" width="900" height="520" role="img" aria-label="A circus tightrope walker balancing high above the ring"></canvas>
+    </div>
+  </div>
+
+  <div class="walk-pad" aria-label="Balance controls">
+    <button class="btn pad-btn pad-left" id="btn-left" type="button">◀ Lean left</button>
+    <button class="btn pad-btn pad-right" id="btn-right" type="button">Lean right ▶</button>
+  </div>
+  <p class="pad-hint">Keyboard: ← → or A D · On a phone, tap and hold the big buttons.</p>
+
+  <p class="how-to-play">🎪 <b>How to play:</b> The wire walks you across by itself. Tap ← / → (or A / D, or hold a big button) to keep the knob inside the green balance zone. A long wobble or a gust that tips you off costs one heart — three hearts per performer. Reach the far tower to add a crossing to your score, then meet the next performer on a breezier wire!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎪 Tightrope Walk</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Start Walking</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

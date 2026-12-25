@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏅 Pole Vault — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/pole-vault/">
+<meta name="description" content="Sprint, plant and vault over the bar — one clean jump at a time!">
+<meta property="og:title" content="🏅 Pole Vault — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Sprint, plant and vault over the bar — one clean jump at a time!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/pole-vault/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🏅 Pole Vault</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Bar: <b id="height">1.00 m</b></div>
+    <div class="stat">Hearts: <b id="hearts">❤️❤️❤️</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="pv-stage">
+      <canvas id="canvas" width="900" height="520" role="img" aria-label="Pole vault stadium: sprint, plant the pole and vault over the bar"></canvas>
+      <div class="pv-controls" role="group" aria-label="Pole vault controls">
+        <button class="pv-btn pv-action" id="btn-action" type="button" disabled>⬆️ Plant comes next</button>
+        <button class="pv-btn pv-step" id="btn-left" type="button">◀ Left</button>
+        <button class="pv-btn pv-step" id="btn-right" type="button">Right ▶</button>
+      </div>
+      <p class="pv-hint" id="hint">Run! Tap ◀ and ▶ in turns to fill the green pace zone before the plant line.</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: <b>Run</b> — tap ← or → to start, then alternate ← and → to build pace into the green zone before you reach the plant line. <b>Plant</b> — press Space (or the green button) when the marker is in the green spike zone; the zone shrinks as the bar rises. <b>Vault</b> — press Space to tuck and spin, then press again to extend level over the bar. Clip the bar and you lose one of three hearts; clear it and the bar goes up 10 cm!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏆 Champion!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

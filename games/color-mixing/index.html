@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥣 Color Lab — Free Online Game | Kids Game Land</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/color-mixing/">
+<meta name="description" content="Mix paint droplets to match the target color — no wrong answers!">
+<meta property="og:title" content="🥣 Color Lab — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Mix paint droplets to match the target color — no wrong answers!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/color-mixing/">
+<!--/seo:games-->
+</head>
+<body class="game-page color-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🥣 Color Lab</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">🥣 Color: <b id="target-num">1</b>/8</div>
+    <div class="stat">🫗 Pours: <b id="pours">0</b>/8</div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <section class="lab" aria-label="Color Lab paint-mixing bench">
+      <div class="swatch-row">
+        <div class="swatch-card">
+          <span class="swatch-tag">🎯 Target color</span>
+          <div class="swatch" id="target-swatch" role="img" aria-label="Target color to blend"></div>
+          <span class="swatch-name" id="target-name">—</span>
+        </div>
+        <div class="swatch-card">
+          <span class="swatch-tag">🎨 Your mix</span>
+          <div class="swatch empty" id="mix-swatch" role="img" aria-label="Your mixed color"></div>
+          <span class="swatch-name">live blend</span>
+        </div>
+      </div>
+
+      <div class="mix-row">
+        <div class="cup-wrap">
+          <div class="cup" id="cup" aria-hidden="true">
+            <div class="cup-liquid" id="cup-liquid"></div>
+            <span class="cup-shine"></span>
+          </div>
+          <span class="cup-count">Drops in cup: <b id="cup-count">0</b>/20</span>
+        </div>
+        <div class="meter-wrap">
+          <span class="meter-title">Closeness</span>
+          <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div><span class="meter-star">⭐</span></div>
+          <span class="meter-label" id="meter-label">Add drops and watch for the ⭐!</span>
+        </div>
+      </div>
+
+      <p class="lab-feedback" id="feedback" role="status" aria-live="polite">Pick a paint and add your first droplet!</p>
+
+      <div class="palette" id="palette" aria-label="Choose a paint for the next droplet"></div>
+
+      <div class="pour-row">
+        <button class="btn empty-btn" id="empty-btn" type="button" aria-label="Empty the cup and start this color again">🗑️ Empty</button>
+        <button class="btn undo-btn" id="undo-btn" type="button" aria-label="Undo the last paint droplet">↩️ Undo</button>
+        <button class="btn pour-btn" id="pour-btn" type="button">🫗 Pour!</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="how-to-play">🥣 <b>How to play:</b> Color Lab is a paint-blending game! Tap a paint to add one droplet to the cup and watch the <b>Your mix</b> swatch change. Blend, undo, and add drops until your mix is close to the target swatch — then press <b>Pour!</b> The ⭐ on the closeness meter shows when a mix is close enough to count as a lovely pour. If it is not there yet, keep mixing; nothing is ruined. Pour all 8 colors to finish! Easy and Medium use red, yellow, and blue. Hard adds black and white for shades and tints, with a tighter closeness target. Score = accuracy points + 10 for every pour, and Best = your highest run score.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🥣 Color Lab</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

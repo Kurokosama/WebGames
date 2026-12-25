@@ -1,0 +1,34 @@
+/* Leaf Rake — autumn canvas game */
+body.leaf-page { background: linear-gradient(180deg, #ffe7c4 0%, #fff1dd 38%, #f4eedb 100%); }
+.leaf-page .game-main { width: 100%; max-width: 960px; margin: 0 auto; }
+.leaf-page .game-area { position: relative; }
+#yard {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  aspect-ratio: 900 / 620;
+  border-radius: 24px;
+  border: 4px solid #fff7e8;
+  box-shadow: 0 16px 38px rgba(120, 80, 40, 0.24);
+  background: #a9bf6a;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#yard.dragging { cursor: grabbing; }
+.leaf-page .stat { border: 1px solid #f4e3cd; }
+.leaf-page .how-to-play { max-width: 780px; background: rgba(255, 251, 240, 0.9); border: 1px solid #f1dcc0; color: #6b4f37; }
+.leaf-page .how-to-play b { color: #a85a22; }
+.leaf-page .modal-box { border: 3px solid #f0c98f; }
+
+@media (max-width: 680px) {
+  #yard { border-width: 3px; border-radius: 18px; }
+  .leaf-page .how-to-play { font-size: 0.9rem; line-height: 1.45; padding: 10px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #yard { scroll-behavior: auto; }
+}

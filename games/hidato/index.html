@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔢 Hidato — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/hidato/">
+<meta name="description" content="Fill every cell so consecutive numbers touch — one winding path wins!">
+<meta property="og:title" content="🔢 Hidato — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Fill every cell so consecutive numbers touch — one winding path wins!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/hidato/">
+<!--/seo:games-->
+</head>
+<body class="game-page hidato-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🔢 Hidato</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">🧩 Filled: <b id="stat-filled">0 / 25</b></div>
+    <div class="stat">⏱️ Time: <b id="stat-time">0:00</b></div>
+    <div class="stat">🏆 Best: <b id="stat-best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="hidato-layout">
+      <div class="hidato-board-wrap">
+        <div class="hidato-board cols-5" id="board" role="group" aria-label="Hidato number path grid"></div>
+        <p class="hidato-msg" id="message" role="status" aria-live="polite">Tap a blank cell, then pick its number!</p>
+      </div>
+      <aside class="hidato-side" aria-label="Number pad and tools">
+        <div class="pad-head">Number pad <span id="pad-range">1–25</span></div>
+        <div class="num-pad pad-5" id="num-pad" role="group" aria-label="Numbers 1 to 25"></div>
+        <div class="hidato-tools">
+          <button class="btn tool-btn check-btn" id="check-btn" type="button">✅ Check</button>
+          <button class="btn tool-btn erase-btn" id="erase-btn" type="button">🧽 Erase</button>
+        </div>
+        <p class="pad-tip">You can type numbers on your keyboard too! A two-digit number waits a moment for its second digit.</p>
+      </aside>
+    </div>
+  </div>
+
+  <p class="how-to-play">🔢 How to play: Tap a blank cell, then tap its number on the pad — or type it on your keyboard (two-digit numbers wait a moment for the second digit). Fill every cell so the numbers 1 to N make one path: each number must touch the one before it and the one after it — up, down, left or right. Numbers never repeat, so picking a number that is already on the board moves it to your cell. On Easy, broken links flash right away; on Medium and Hard, tap ✅ Check to see which cells need fixing. Complete the path to set a best time!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Path Complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

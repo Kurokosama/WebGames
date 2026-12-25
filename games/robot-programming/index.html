@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robo Steps — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/robot-programming/">
+<meta name="description" content="Give the robot a step plan, then press play — clever coding wins!">
+<meta property="og:title" content="Robo Steps — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Give the robot a step plan, then press play — clever coding wins!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/robot-programming/">
+<!--/seo:games-->
+</head>
+<body class="game-page robo-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🤖 Robo Steps</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Level: <b id="level">1/5</b></div>
+    <div class="stat">Commands used: <b id="commands">0</b></div>
+    <div class="stat">🏆 Fewest commands: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="robo-panel">
+      <div class="robo-head">
+        <span class="level-chip" id="level-label">Easy · Level 1 of 5</span>
+        <span class="slots-chip">Program slots: <b id="slot-count">0/8</b></span>
+      </div>
+      <div class="maze-stage size-5" id="maze-stage">
+        <div class="maze" id="maze" role="img" aria-label="Robot maze with a star, walls, and holes"></div>
+        <div class="robot" id="robot" role="img" aria-label="Robot">🤖</div>
+      </div>
+      <div class="program" id="program" aria-label="Your robot program"></div>
+      <div class="controls">
+        <div class="dpad" role="group" aria-label="Arrow steps">
+          <button type="button" class="dir-btn up" id="btn-up" aria-label="Add step up">↑</button>
+          <button type="button" class="dir-btn left" id="btn-left" aria-label="Add step left">←</button>
+          <button type="button" class="dir-btn down" id="btn-down" aria-label="Add step down">↓</button>
+          <button type="button" class="dir-btn right" id="btn-right" aria-label="Add step right">→</button>
+        </div>
+        <div class="actions">
+          <div class="repeat-row" role="group" aria-label="Repeat the next step">
+            <button type="button" class="rep-btn" id="btn-rep2" aria-label="Repeat the next step twice">×2</button>
+            <button type="button" class="rep-btn" id="btn-rep3" aria-label="Repeat the next step three times">×3</button>
+          </div>
+          <button type="button" class="run-btn" id="btn-play" aria-label="Run the program">▶ Run</button>
+          <div class="edit-row">
+            <button type="button" class="mini-btn" id="btn-undo" aria-label="Undo the last step">⌫ Undo</button>
+            <button type="button" class="mini-btn" id="btn-clear" aria-label="Clear the whole program">Clear</button>
+          </div>
+        </div>
+      </div>
+      <p class="feedback" id="feedback" aria-live="polite">Tap arrows to build a path to the ⭐, then press ▶ Run!</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🤖 How to play: Build a program that brings the robot to the ⭐! Tap the arrows to add steps, then press ▶ Run — the robot follows them one square at a time. If it bumps a 🧱 wall, falls into a 🕳️ hole, or steps off the board, no problem: press Try Again, fix your program with ⌫ Undo or Clear, and run it again. On Hard, tap ×2 or ×3 and then an arrow to repeat that step — one slot does the work of two or three squares! Clear all 5 levels using as few commands as you can. Easy has a 5×5 grid and 8 slots, Medium a 6×6 grid and 7 slots, and Hard a 7×7 grid with 5 slots plus REPEAT.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Level Clear!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Next Level ▶</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

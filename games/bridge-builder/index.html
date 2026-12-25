@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridge Builder · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/bridge-builder/">
+<meta name="description" content="Plan planks and posts, then test your bridge — will the cart roll across?">
+<meta property="og:title" content="Bridge Builder · Kids Game Land">
+<meta property="og:description" content="Plan planks and posts, then test your bridge — will the cart roll across?">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/bridge-builder/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🛠️ Bridge Builder</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Level: <b id="level">1 / 3</b></div>
+    <div class="stat">Pieces left: <b id="budget">5</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="bridge-wrap">
+      <div class="toolbar" role="toolbar" aria-label="Bridge building tools">
+        <button type="button" class="tool-btn is-active" id="tool-plank" aria-pressed="true">🪵 Plank</button>
+        <div class="span-picker" id="span-picker" title="Plank span in grid cells">
+          <span class="span-label">Span</span>
+          <button type="button" class="span-btn" id="span-minus" aria-label="Shorter plank">−</button>
+          <b id="span-value">2</b>
+          <button type="button" class="span-btn" id="span-plus" aria-label="Longer plank">＋</button>
+          <span class="span-max" id="span-max">max 2</span>
+        </div>
+        <button type="button" class="tool-btn" id="tool-post" aria-pressed="false">📌 Post</button>
+        <button type="button" class="btn test-btn" id="test-btn">▶ TEST</button>
+      </div>
+      <canvas id="canvas" width="760" height="430" role="img" aria-label="A gap between two cliffs with a snap grid for planks and posts"></canvas>
+      <p class="tip" id="tip" role="status">Pick a tool and click a grid dot to start building.</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🛠️ How to play: pick 🪵 Plank or 📌 Post, then click a grid dot on the gap. Planks lie flat from the dot you click; use − / ＋ to choose how many cells a plank spans. Posts stand on a dot between the cliffs. Click a plank with the Plank tool, or click a post's shaft, to remove it and get the piece back. Every plank needs a post under its middle (on Hard, a chain of planks reaching a cliff or post also works), and on Hard level 3 the heavy 🚚 truck needs posts at least every 2 cells apart. Press ▶ TEST to send the cart — if a plank gives way it snaps, but all your pieces come back to try again. Cross all 3 bridges to set your best score!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Bridge crossed!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Next bridge</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

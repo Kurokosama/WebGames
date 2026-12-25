@@ -1,0 +1,117 @@
+/* ============================================================
+   Binairo — blue & white circle logic grid
+   ============================================================ */
+body.binairo-page {
+  background:
+    radial-gradient(circle at 12% 8%, #deefff 0%, rgba(222, 239, 255, 0) 45%),
+    radial-gradient(circle at 88% 92%, #e9e2ff 0%, rgba(233, 226, 255, 0) 50%),
+    linear-gradient(160deg, #eef7ff 0%, #f4f0ff 55%, #eafbf5 100%);
+}
+.binairo-wrap { width: min(460px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+/* ---- legend ---- */
+.binairo-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
+  padding: 7px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.84);
+  box-shadow: var(--shadow); font-size: 0.88rem; font-weight: 700; color: var(--ink);
+}
+.binairo-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-disc { display: inline-block; width: 18px; height: 18px; border-radius: 50%; }
+.disc-blue { background: radial-gradient(circle at 32% 28%, #bfe6ff 0%, #58b4ff 40%, #2a86db 100%); box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.2); }
+.disc-white { background: radial-gradient(circle at 32% 28%, #fff 0%, #f1f6fa 55%, #cfdce6 100%); box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.1), 0 0 0 1.5px #b9cbd8; }
+.legend-clue { display: inline-block; width: 9px; height: 9px; margin: 0 3px; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 2px rgba(246, 196, 83, 0.35); }
+
+/* ---- the dark slate board with circular wells ---- */
+.binairo-board {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(5px, 1.8vw, 10px);
+  width: 100%; padding: clamp(8px, 2.2vw, 16px);
+  background: linear-gradient(160deg, #41647a 0%, #33505e 55%, #2a4452 100%);
+  border: 3px solid #fff; border-radius: 28px;
+  box-shadow: var(--shadow), 0 12px 26px rgba(51, 80, 94, 0.28), inset 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+.binairo-board.grid-6 { grid-template-columns: repeat(6, 1fr); }
+.binairo-board.won { animation: board-glow 0.7s ease; }
+
+.bcell {
+  aspect-ratio: 1 / 1; position: relative; padding: 0; border-radius: 18px; cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.09);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.bcell:not(.given):hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.42); transform: translateY(-2px); }
+.bcell:not(.given):active { transform: scale(0.95); }
+.bcell:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; z-index: 2; }
+.bcell.given { cursor: default; background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.36); }
+.bcell.given::after {
+  content: ''; position: absolute; top: 7px; right: 7px; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 2px rgba(246, 196, 83, 0.25);
+}
+.grid-6 .bcell { border-radius: 14px; }
+.grid-6 .bcell.given::after { top: 5px; right: 5px; width: 6px; height: 6px; }
+
+/* ---- the two glossy circle tokens (drawn with CSS, no images) ---- */
+.bcell::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 68%; height: 68%; border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.3); opacity: 0;
+  transition: transform 0.18s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.14s ease;
+}
+.bcell.blue::before, .bcell.white::before { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+.bcell.blue::before {
+  background: radial-gradient(circle at 32% 28%, #d6f0ff 0%, #6cc0ff 34%, #2f93e6 66%, #1c6fbe 100%);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35), inset 0 -5px 7px rgba(0, 0, 0, 0.22), inset 0 4px 5px rgba(255, 255, 255, 0.4);
+}
+.bcell.white::before {
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f6fafd 45%, #d5e1ea 78%, #b9cbd8 100%);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.32), inset 0 -5px 7px rgba(51, 80, 94, 0.2), inset 0 4px 5px rgba(255, 255, 255, 0.7);
+}
+
+/* ---- rule breaks: warm coral glow on the cells that need a second look ---- */
+.bcell.bad { background: rgba(255, 107, 85, 0.44); border-color: #ffb3a6; box-shadow: inset 0 0 0 3px rgba(255, 138, 117, 0.9); }
+.bcell.bad::before { box-shadow: 0 5px 10px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(255, 209, 102, 0.55); }
+
+.bcell.pop::before { animation: disc-pop 0.24s ease; }
+.bcell.flash { animation: cell-wobble 0.42s ease; }
+@keyframes disc-pop {
+  0% { transform: translate(-50%, -50%) scale(0.45); }
+  65% { transform: translate(-50%, -50%) scale(1.12); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes cell-wobble {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.07) rotate(-3deg); }
+  55% { transform: scale(1.05) rotate(3deg); }
+  80% { transform: scale(1.02) rotate(-2deg); }
+}
+@keyframes board-glow {
+  0% { box-shadow: var(--shadow), 0 12px 26px rgba(51, 80, 94, 0.28); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 209, 102, 0.65), 0 0 34px rgba(255, 209, 102, 0.65); }
+  100% { box-shadow: var(--shadow), 0 12px 26px rgba(51, 80, 94, 0.28); }
+}
+
+/* ---- Check button + message ---- */
+.binairo-bar { width: 100%; display: flex; align-items: stretch; gap: 10px; }
+.check-btn { flex: 0 0 auto; padding: 10px 20px; background: var(--mint); }
+.binairo-msg {
+  flex: 1 1 auto; min-height: 3.2em; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 8px 16px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9); box-shadow: var(--shadow);
+  color: var(--ink); font-size: 0.93rem; font-weight: 700; line-height: 1.35;
+}
+.binairo-hint { font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); text-align: center; }
+
+@media (max-width: 680px) {
+  .binairo-wrap { gap: 10px; }
+  .binairo-legend { font-size: 0.82rem; gap: 6px 12px; padding: 6px 12px; }
+  .binairo-board { border-radius: 22px; }
+  .bcell { border-radius: 14px; }
+  .grid-6 .bcell { border-radius: 11px; }
+  .bcell.given::after { top: 5px; right: 5px; width: 6px; height: 6px; }
+  .binairo-bar { flex-direction: column; }
+  .check-btn { width: 100%; }
+  .binairo-msg { font-size: 0.9rem; padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcell, .bcell::before { transition: none; }
+  .bcell.pop::before, .bcell.flash, .binairo-board.won { animation: none; }
+}

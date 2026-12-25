@@ -1,0 +1,109 @@
+/* Swim Race — pool canvas, beat metronome and stroke controls */
+html { height: auto; min-height: 100%; }
+.hidden { display: none !important; }
+body.swim-page { height: auto; min-height: 100vh; background: linear-gradient(180deg, #e3f6ff 0%, #d8f0fb 46%, #fff4dd 100%); }
+
+.swim-stage {
+  width: min(860px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Beat metronome */
+.beat-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white); border-radius: 999px;
+  padding: 5px 18px 5px 20px; box-shadow: var(--shadow);
+  font-weight: 800; color: var(--ink);
+}
+.beat-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 4px solid #2f8b79; background: var(--mint-light);
+  display: grid; place-items: center; flex: none;
+}
+.beat-orb {
+  display: block; width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2bf, var(--cream));
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+  transform: scale(0.55); opacity: 0.4; will-change: transform, opacity;
+}
+.beat-label { font-size: 0.95rem; }
+.beat-tempo { font-size: 0.9rem; color: var(--ink-soft); font-weight: 700; }
+
+/* Pool canvas */
+#canvas {
+  display: block; width: 100%; height: auto;
+  border-radius: 22px; box-shadow: var(--shadow);
+  background: #e8f7ff;
+}
+
+.feedback {
+  min-height: 1.5em; margin: 0; text-align: center;
+  font-size: 1.08rem; font-weight: 800; color: var(--ink-soft);
+  transition: color 0.12s ease;
+}
+.feedback.perfect { color: #1f7a5c; }
+.feedback.good { color: #2d6f9f; }
+.feedback.bad { color: #c6523c; }
+
+/* Stroke buttons */
+.stroke-controls { display: flex; justify-content: center; gap: 16px; width: 100%; }
+.stroke-btn {
+  flex: 1 1 0; max-width: 220px; min-height: 82px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; padding: 8px 10px;
+  border: 3px solid transparent; border-radius: 22px; cursor: pointer;
+  font-family: var(--font); font-size: 2rem; font-weight: 800; line-height: 1;
+  color: var(--ink); background: var(--white);
+  box-shadow: 0 6px 0 rgba(51, 80, 94, 0.16);
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: transform 0.07s ease, box-shadow 0.07s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+.stroke-btn.left { background: linear-gradient(180deg, #eaf6ff, var(--sky-light)); }
+.stroke-btn.right { background: linear-gradient(180deg, #fff3ee, var(--coral-light)); }
+.stroke-btn small { font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.04em; }
+.stroke-btn:hover { filter: brightness(1.03); }
+.stroke-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(51, 80, 94, 0.16); }
+.stroke-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.stroke-btn.next {
+  border-color: var(--cream);
+  box-shadow: 0 6px 0 rgba(214, 158, 40, 0.55), 0 0 0 5px rgba(246, 196, 83, 0.25);
+  animation: next-pulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes next-pulse { from { transform: scale(1); } to { transform: scale(1.035); } }
+
+/* Stamina meter */
+.stamina-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 560px; }
+.stamina-label { font-weight: 800; font-size: 0.95rem; white-space: nowrap; color: var(--ink); }
+.stamina-shell {
+  flex: 1; height: 18px; border-radius: 999px; overflow: hidden;
+  background: var(--white); box-shadow: inset 0 1px 4px rgba(51, 80, 94, 0.22), var(--shadow);
+}
+.stamina-fill {
+  height: 100%; width: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #4caf9b, #7cd66f);
+  transition: width 0.1s linear, background 0.2s ease;
+}
+.stamina-fill.low { background: linear-gradient(90deg, #ff9d8a, #ff6b6b); }
+.stamina-num { font-weight: 800; font-size: 0.92rem; min-width: 2.2em; text-align: right; color: var(--ink); }
+
+@media (max-width: 680px) {
+  .swim-stage { gap: 8px; }
+  .beat-row { padding: 4px 14px; gap: 10px; }
+  .beat-ring { width: 32px; height: 32px; }
+  .beat-orb { width: 20px; height: 20px; }
+  #canvas { border-radius: 16px; }
+  .feedback { font-size: 0.95rem; }
+  .stroke-controls { gap: 12px; }
+  .stroke-btn { min-height: 68px; font-size: 1.7rem; border-radius: 18px; padding: 6px 8px; }
+  .stroke-btn small { font-size: 0.7rem; }
+  .stamina-label { font-size: 0.85rem; }
+  .stamina-shell { height: 16px; }
+  .stamina-num { font-size: 0.82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stroke-btn.next { animation: none; }
+  .stroke-btn, .feedback, .stamina-fill { transition: none; }
+}

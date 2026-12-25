@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slime Lab · Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/slime-lab/">
+<meta name="description" content="Mix glue, color and mix-ins in the right order to make the fluffiest slime!">
+<meta property="og:title" content="Slime Lab · Kids Game Land">
+<meta property="og:description" content="Mix glue, color and mix-ins in the right order to make the fluffiest slime!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/slime-lab/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🧴 Slime Lab</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Order: <b id="stat-order">1 / 5</b></div>
+    <div class="stat">Served: <b id="stat-served">0 / 5</b></div>
+    <div class="stat">Dumped: <b id="stat-dumped">0</b></div>
+    <div class="stat">Score: <b id="stat-score">0</b></div>
+    <div class="stat">Best: <b id="stat-best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="lab">
+      <section class="order-card" aria-label="Customer order">
+        <div class="customer-row">
+          <span class="customer-emoji" id="customer-emoji" aria-hidden="true">🧒</span>
+          <p class="customer-say" id="order-say">Mix this slime for me, please!</p>
+        </div>
+        <h2 class="order-title">Recipe for order <span id="order-number">1</span></h2>
+        <ol class="recipe-list" id="recipe-list"></ol>
+        <p class="progress-text" id="progress-text">Tap the first ingredient!</p>
+      </section>
+
+      <section class="bench" aria-label="Mixing bowl">
+        <button type="button" class="bowl" id="bowl" aria-label="Mixing bowl">
+          <span class="bowl-layers" id="bowl-layers"></span>
+          <span class="bowl-empty" id="bowl-empty">Time to mix!</span>
+          <span class="bowl-spoon" aria-hidden="true">🥄</span>
+        </button>
+        <div class="stir-badge off" id="stir-badge">🥄 Stir <b id="stir-count">0 / 3</b></div>
+        <p class="lab-message" id="message" role="status" aria-live="polite">Follow the recipe in order!</p>
+      </section>
+    </div>
+
+    <div class="shelf" id="shelf" role="group" aria-label="Ingredient shelf"></div>
+  </div>
+
+  <p class="how-to-play">🧴 How to play: Read the recipe card from top to bottom. Tap the glue, dye and mix-ins on the shelf in that exact order — then, if the recipe shows 🥄, tap the big bowl the right number of times to stir. A wrong tap dumps the bowl and restarts that order. Beat your best score!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Lab Complete!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Mix More Slimes</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

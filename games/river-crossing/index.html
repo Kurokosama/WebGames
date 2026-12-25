@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚤 River Crossing — Free Online Game | Kids Game Land</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚤</text></svg>" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/games.css" />
+  <link rel="stylesheet" href="style.css" />
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/river-crossing/">
+<meta name="description" content="Fox, goat, cabbage — one tiny boat! Classic river puzzle, no stress!">
+<meta property="og:title" content="🚤 River Crossing — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Fox, goat, cabbage — one tiny boat! Classic river puzzle, no stress!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/river-crossing/">
+<!--/seo:games-->
+</head>
+<body class="game-page river-page">
+  <header class="game-header">
+    <a class="btn back-btn" href="/" aria-label="Back to all games">🏠 Home</a>
+    <h1 class="game-title" id="game-title">🚤 River Crossing</h1>
+    <div class="header-controls">
+      <div id="difficulty-wrap"></div>
+      <button class="btn restart-btn" id="restart-btn" type="button">🔄 Restart</button>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="status-bar">
+      <span class="stat">🚤 Moves: <b id="stat-moves">0</b></span>
+      <span class="stat">🏆 Best: <b id="stat-best">—</b></span>
+    </div>
+
+    <div class="game-area">
+      <section class="stage" id="stage" aria-label="River crossing puzzle: a home bank, a river with a boat, and a far bank">
+        <div class="bank bank-left active" id="bank-left" aria-label="Home bank, where you are now"></div>
+        <div class="river" id="river" aria-hidden="true">
+          <div class="boat-wrap" id="boat-wrap">
+            <div class="cargo" id="cargo"></div>
+            <button class="boat" id="boat" type="button" aria-label="Cross the river">
+              <span class="boat-emoji">🚤</span>
+              <span class="boat-tag">cross</span>
+            </button>
+          </div>
+        </div>
+        <div class="bank bank-right" id="bank-right" aria-label="Far bank, the goal"></div>
+        <div class="ohno" id="ohno" aria-hidden="true"><span id="ohno-text"></span></div>
+      </section>
+    </div>
+
+    <p class="rule-note" id="rule-note"></p>
+    <p class="feedback" id="message" role="status" aria-live="polite">Loading…</p>
+    <p class="hint hidden" id="hint" role="status" aria-live="polite"></p>
+
+    <p class="how-to-play">🚤 How to play: Click an item on your bank to load it onto the boat, then click the 🚤 boat to cross. The boat carries you + 1 item. Never leave the 🦊 fox alone with the 🐐 goat, or the 🐐 goat alone with the 🥬 cabbage — if you do, the boat turns around with an “Oh no!” and it still counts as a move. Get everyone safely to the far bank to win! Easy shows a 💡 hint for the next safe crossing. Hard adds a 🐍 snake, a bigger boat (you + 2 items) and an 11-move limit.</p>
+  </main>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <h2 id="modal-title">🎉 Everyone Across!</h2>
+      <p id="modal-text"></p>
+      <button class="btn play-btn" id="modal-btn" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

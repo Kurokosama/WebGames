@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🪵 Kubb Throw — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/kubb/">
+<meta name="description" content="Toss batons to topple the wooden kubbs, then aim for the King!">
+<meta property="og:title" content="🪵 Kubb Throw — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Toss batons to topple the wooden kubbs, then aim for the King!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/kubb/">
+<!--/seo:games-->
+</head>
+<body class="game-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🪵 Kubb Throw</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Throws: <b id="throws">8 left</b></div>
+    <div class="stat">Kubbs: <b id="kubbs">0 / 4</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="kb-stage">
+      <canvas id="canvas" width="900" height="520" role="img" aria-label="Kubb lawn: drag to aim and throw batons at four wooden kubbs, then at the King"></canvas>
+      <p class="kb-hint" id="hint">Drag up and to the right on the lawn, then let go to throw at the kubbs! (Keyboard: arrows aim, Space throws.)</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">💡 How to play: <b>Drag</b> up and to the right on the lawn — the direction and length of your drag set the angle and power — then let go to throw a baton. Each kubb you topple is worth 100 points. Knock all four down and your next baton turns gold: hit the King block for 500 points and the win. Each throw you save earns a 250-point bonus! Watch the wind flag and the dotted arc. On a keyboard, arrows aim and Space throws.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">👑 King Down!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

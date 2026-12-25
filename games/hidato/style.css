@@ -1,0 +1,134 @@
+/* ============================================================
+   Hidato — winding number-path puzzle
+   ============================================================ */
+body.hidato-page {
+  background:
+    radial-gradient(circle at 12% 0%, #fff1cf 0%, rgba(255, 241, 207, 0) 45%),
+    radial-gradient(circle at 88% 100%, #d4f3ea 0%, rgba(212, 243, 234, 0) 50%),
+    linear-gradient(160deg, #f4fbf5 0%, #eef7ff 60%, #fff8ec 100%);
+}
+
+.hidato-layout {
+  display: grid; grid-template-columns: minmax(0, 440px) 266px;
+  gap: 18px; align-items: start; justify-content: center; width: 100%;
+}
+.hidato-board-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+
+/* ---- the grid ---- */
+.hidato-board {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(4px, 1.1vw, 8px);
+  width: 100%; padding: clamp(8px, 2vw, 14px);
+  background: linear-gradient(160deg, #fffefa 0%, #fff6e0 100%);
+  border: 3px solid #fff; border-radius: 26px;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(168, 124, 18, 0.14);
+}
+.hidato-board.cols-6 { grid-template-columns: repeat(6, 1fr); }
+.hidato-board.cols-7 { grid-template-columns: repeat(7, 1fr); }
+.hidato-board.nudge { animation: board-nudge 0.32s ease; }
+.hidato-board.won { animation: board-glow 0.7s ease; }
+
+.hcell {
+  aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 0; position: relative;
+  border: 2px solid #ecdfc2; border-radius: 15px; background: #fffdf8; color: var(--ink);
+  font-family: var(--font); font-weight: 800; line-height: 1;
+  font-size: clamp(0.98rem, 4.2vw, 1.55rem);
+  cursor: pointer; -webkit-user-select: none; user-select: none;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.hcell.blank:hover { background: #fff3d4; border-color: #f2cf7e; transform: translateY(-2px); }
+.hcell.given {
+  cursor: default; color: #7a4a00; border-color: #efb84a;
+  background: linear-gradient(160deg, #ffe9b8 0%, #ffd166 100%);
+  box-shadow: inset 0 -3px 0 rgba(168, 124, 18, 0.22);
+}
+.hcell.filled {
+  color: #fff; border-color: #2f9585;
+  background: linear-gradient(160deg, #6bd8c3 0%, #39a896 100%);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14), 0 3px 7px rgba(57, 168, 150, 0.28);
+}
+.hcell.selected { outline: 3px solid var(--sky); outline-offset: 2px; transform: translateY(-2px); z-index: 2; }
+.hcell.blank.selected { background: #e8f4ff; border-color: #8fc1e8; }
+.hcell.typing { color: var(--sky); background: #eaf4ff; border: 2px dashed #8fc1e8; }
+.hcell.conflict {
+  color: #fff; border-color: #dd4b35;
+  background: linear-gradient(160deg, #ff9d8a 0%, #ff6b55 100%);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14), 0 0 0 3px rgba(255, 126, 103, 0.3);
+}
+.hcell.pop { animation: cell-pop 0.22s ease; }
+.hcell.flash { animation: cell-flash 0.42s ease; }
+.hcell:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+@keyframes cell-pop { 0% { transform: scale(0.82); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes cell-flash {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-3deg); }
+  55% { transform: scale(1.06) rotate(3deg); }
+  80% { transform: scale(1.02) rotate(-2deg); }
+}
+@keyframes board-nudge { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-6px); } 60% { transform: translateX(6px); } }
+@keyframes board-glow {
+  0% { box-shadow: var(--shadow), 0 0 0 1px rgba(168, 124, 18, 0.14); }
+  50% { box-shadow: 0 0 0 6px rgba(76, 175, 155, 0.45), 0 0 32px rgba(76, 175, 155, 0.6); }
+  100% { box-shadow: var(--shadow), 0 0 0 1px rgba(168, 124, 18, 0.14); }
+}
+
+/* ---- status message under the grid ---- */
+.hidato-msg {
+  width: 100%; min-height: 3.1em; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 9px 16px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88); box-shadow: var(--shadow);
+  color: var(--ink); font-size: 0.94rem; font-weight: 700; line-height: 1.35;
+}
+
+/* ---- number pad + tools ---- */
+.hidato-side {
+  display: flex; flex-direction: column; gap: 10px; padding: 14px;
+  background: rgba(255, 255, 255, 0.86); border: 3px solid #fff; border-radius: 22px; box-shadow: var(--shadow);
+}
+.pad-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 0.98rem; }
+.pad-head span { font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); }
+.num-pad { display: grid; gap: 6px; }
+.num-pad.pad-5 { grid-template-columns: repeat(5, 1fr); }
+.num-pad.pad-6 { grid-template-columns: repeat(6, 1fr); }
+.num-pad.pad-7 { grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.num-btn {
+  aspect-ratio: 1 / 1; padding: 0; border-radius: 11px; cursor: pointer;
+  border: 2px solid #d9ecf8; background: #f2f9ff; color: var(--ink);
+  font-family: var(--font); font-weight: 800; font-size: 0.95rem; line-height: 1;
+  transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.pad-6 .num-btn { font-size: 0.88rem; }
+.pad-7 .num-btn { font-size: 0.8rem; border-radius: 9px; }
+.num-btn:hover { background: #dff0ff; border-color: #8fc1e8; transform: translateY(-2px); }
+.num-btn:active { transform: translateY(1px) scale(0.96); }
+.num-btn.used {
+  background: var(--mint-light); border-color: #8fd6c7; color: #2f7d6b;
+  box-shadow: inset 0 2px 0 rgba(47, 125, 107, 0.12);
+}
+.num-btn.used:hover { background: #c8ede3; border-color: #5fbfa9; }
+.num-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
+
+.hidato-tools { display: flex; gap: 8px; }
+.tool-btn { flex: 1 1 0; padding: 9px 6px; font-size: 0.94rem; white-space: nowrap; }
+.check-btn { background: var(--mint); }
+.erase-btn { background: var(--lavender); }
+.pad-tip { font-size: 0.8rem; line-height: 1.35; color: var(--ink-soft); font-weight: 600; text-align: center; }
+
+/* ---- stacked layout for tablets and phones ---- */
+@media (max-width: 800px) {
+  .hidato-layout { grid-template-columns: minmax(0, 440px); gap: 12px; justify-content: center; }
+  .hidato-side { padding: 12px; }
+  .num-pad.pad-7 { gap: 6px; }
+  .num-btn, .pad-6 .num-btn, .pad-7 .num-btn { aspect-ratio: auto; height: 42px; font-size: 0.98rem; border-radius: 12px; }
+  .pad-tip { display: none; }
+}
+@media (max-width: 680px) {
+  .hidato-board { gap: 5px; border-radius: 22px; }
+  .hcell { border-radius: 12px; }
+  .hidato-msg { font-size: 0.9rem; padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hcell, .num-btn { transition: none; }
+  .hcell.pop, .hcell.flash, .hidato-board.nudge, .hidato-board.won { animation: none; }
+}

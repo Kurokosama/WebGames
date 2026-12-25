@@ -1,0 +1,92 @@
+/* Juggle Up — catch each ball as the timing ring closes on the right hand. */
+body.juggle-page {
+  background: linear-gradient(165deg, #e7f6ff 0%, #fff6e6 55%, #ffe9c9 100%);
+}
+
+.juggle-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.juggle-frame {
+  width: min(900px, 100%);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #dff3ff;
+  box-shadow: 0 22px 48px rgba(51, 80, 94, 0.22), 0 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+.juggle-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hand-buttons {
+  display: flex;
+  gap: 14px;
+  width: min(900px, 100%);
+}
+
+.hand-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(51, 80, 94, 0.16), var(--shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease, color 0.12s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hand-btn:hover { transform: translateY(-2px); }
+.hand-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(51, 80, 94, 0.16); }
+.hand-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+.hand-btn.aim {
+  background: #fff1c2;
+  box-shadow: 0 6px 0 #e2b54a, 0 0 0 4px #ffe7a8, var(--shadow);
+  transform: translateY(-2px);
+}
+
+.hand-btn.hot {
+  background: #8fe0a5;
+  color: #123f27;
+  box-shadow: 0 6px 0 #3c9a5d, 0 0 0 5px rgba(63, 191, 113, 0.35), var(--shadow);
+  animation: hand-pulse 0.32s ease-in-out infinite alternate;
+}
+
+.hand-btn.hot:active { transform: translateY(3px); box-shadow: 0 2px 0 #3c9a5d; }
+
+@keyframes hand-pulse {
+  from { transform: translateY(-2px) scale(1); }
+  to { transform: translateY(-2px) scale(1.035); }
+}
+
+@media (max-width: 680px) {
+  .juggle-area { gap: 10px; }
+  .juggle-frame { border-radius: 16px; box-shadow: 0 12px 28px rgba(51, 80, 94, 0.2); }
+  .hand-buttons { gap: 10px; }
+  .hand-btn { min-height: 56px; font-size: 1.02rem; border-radius: 15px; }
+  .how-to-play { font-size: 0.93rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand-btn.hot { animation: none; }
+  .hand-btn { transition: none; }
+}

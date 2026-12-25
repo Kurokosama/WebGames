@@ -1,0 +1,135 @@
+/* Clock Smart — analog clock challenge */
+body.clock-page {
+  background:
+    radial-gradient(circle at 12% 6%, rgba(255, 214, 102, 0.38), transparent 34%),
+    radial-gradient(circle at 90% 16%, rgba(74, 144, 196, 0.2), transparent 38%),
+    linear-gradient(170deg, #eef9ff 0%, #fdf6e7 100%);
+}
+.clock-page .game-title { color: #2f5570; }
+.hidden { display: none !important; }
+
+.clock-stage {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 22px 24px 24px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 3px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0 18px 42px rgba(76, 111, 128, 0.18);
+}
+#clock-canvas {
+  display: block;
+  width: min(316px, 74vw);
+  height: auto;
+  border-radius: 50%;
+  filter: drop-shadow(0 10px 14px rgba(51, 80, 94, 0.16));
+}
+.timer-track {
+  width: min(316px, 74vw);
+  height: 14px;
+  border-radius: 999px;
+  background: #e6eef3;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(51, 80, 94, 0.14);
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8be0c4, #4caf9b);
+  transition: width 0.1s linear, background 0.2s ease;
+}
+.timer-fill.low { background: linear-gradient(90deg, #ffc1a8, #ff7e67); }
+.clock-prompt {
+  min-height: 1.5em;
+  text-align: center;
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #2f5570;
+  line-height: 1.25;
+}
+.set-readout {
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #eef7fc;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
+.choice-btn {
+  min-width: 112px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: #4a90c4;
+  box-shadow: 0 5px 0 #2f6b99;
+  color: #fff;
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  -webkit-tap-highlight-color: transparent;
+}
+.choice-btn:hover { box-shadow: 0 7px 0 #2f6b99; }
+.choice-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2f6b99; }
+.choice-btn.good { background: #34a58c; box-shadow: 0 5px 0 #237a69; animation: choice-pop 0.35s ease; }
+.choice-btn.bad { background: #f08d7a; box-shadow: 0 5px 0 #c25c4a; animation: choice-shake 0.3s ease; }
+.choice-btn:disabled { cursor: default; opacity: 0.72; }
+.choice-btn.good:disabled { opacity: 1; }
+.hand-controls { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+.hand-row { display: flex; align-items: center; gap: 8px; }
+.hand-label { flex: 1 1 auto; min-width: 86px; text-align: left; font-size: 1rem; font-weight: 800; color: var(--ink); }
+.hand-btn {
+  flex: 0 0 auto;
+  min-width: 94px;
+  min-height: 46px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  -webkit-tap-highlight-color: transparent;
+}
+.hour-btn { background: #d9eefb; color: #235572; box-shadow: 0 4px 0 #a6cbe2; }
+.minute-btn { background: #ffe2c4; color: #80441a; box-shadow: 0 4px 0 #e6b88c; }
+.hand-btn:hover { transform: translateY(-1px); }
+.hand-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(51, 80, 94, 0.25); }
+.clock-feedback {
+  min-height: 1.5em;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.clock-page .how-to-play { max-width: 640px; }
+.clock-page .how-to-play b { color: #2f6b99; }
+
+@keyframes choice-pop {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes choice-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (max-width: 680px) {
+  .clock-stage { padding: 16px 14px 18px; gap: 11px; border-radius: 24px; }
+  #clock-canvas, .timer-track { width: min(286px, 74vw); }
+  .clock-prompt { font-size: 1.14rem; }
+  .choice-btn { min-width: 92px; padding: 10px 12px; font-size: 1.25rem; }
+  .hand-controls { gap: 8px; }
+  .hand-label { min-width: 74px; font-size: 0.94rem; }
+  .hand-btn { min-width: 88px; padding: 9px 6px; font-size: 0.95rem; }
+  .clock-feedback { font-size: 0.95rem; }
+  .clock-page .how-to-play { font-size: 0.92rem; padding: 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer-fill { transition: none; }
+  .choice-btn.good, .choice-btn.bad { animation: none; }
+}

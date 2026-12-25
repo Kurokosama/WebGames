@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snail Race — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐌</text></svg>">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/snail-race/">
+<meta name="description" content="Cheer your snail to the finish line — tap fast but save your energy!">
+<meta property="og:title" content="Snail Race — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Cheer your snail to the finish line — tap fast but save your energy!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/snail-race/">
+<!--/seo:games-->
+</head>
+<body class="game-page snail-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🐌 Snail Race</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <div class="stat">Place: <b id="stat-place">—</b></div>
+    <div class="stat">Time: <b id="stat-time">0.0s</b></div>
+    <div class="stat">Best: <b id="stat-best">—</b></div>
+  </div>
+
+  <div class="game-area">
+    <div class="stage">
+      <section class="pick-panel" id="pick-panel">
+        <h2>Pick your snail lane!</h2>
+        <p>Six speedy snails are lined up in the garden. Which one will you cheer all the way to the flag?</p>
+        <div class="lane-picker" id="lane-picker"></div>
+      </section>
+
+      <section class="race-card hidden" id="race-card">
+        <div class="race-top">
+          <span class="race-title">🏁 Garden Grand Prix</span>
+          <span class="race-sub">First to the flag wins!</span>
+        </div>
+        <div class="track" id="track" aria-label="Snail race track"></div>
+        <div class="countdown hidden" id="countdown" aria-live="polite">3</div>
+      </section>
+
+      <section class="dock hidden" id="dock">
+        <div class="energy-row">
+          <span class="energy-label">⚡ Cheer energy</span>
+          <div class="energy-shell" id="energy-bar" role="progressbar" aria-label="Cheer energy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+            <div class="energy-fill" id="energy-fill"></div>
+          </div>
+          <span class="energy-num" id="energy-num">100%</span>
+        </div>
+        <button class="cheer-btn" id="cheer-btn" type="button">👏 Cheer your snail! <small>Tap or hold</small></button>
+      </section>
+
+      <p class="hint" id="hint" role="status">Pick a lane to start the race.</p>
+    </div>
+  </div>
+
+  <p class="how-to-play">🐌 How to play: Pick a lane, then tap or hold <b>Cheer</b> (or the Space bar) to boost your snail. Cheering uses ⚡ energy, which refills when you let go — save some for the final dash! First snail to the 🏁 flag wins.</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🏁 Race Over</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

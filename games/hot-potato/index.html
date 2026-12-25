@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥔 Hot Potato — Free Online Game | Kids Game Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/games.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥔</text></svg>">
+<!--seo:games-->
+<link rel="canonical" href="https://web-fun-games.pages.dev/games/hot-potato/">
+<meta name="description" content="Pass the hot potato on the beat — tap PASS fast when the music freezes!">
+<meta property="og:title" content="🥔 Hot Potato — Free Online Game | Kids Game Land">
+<meta property="og:description" content="Pass the hot potato on the beat — tap PASS fast when the music freezes!">
+<meta property="og:url" content="https://web-fun-games.pages.dev/games/hot-potato/">
+<!--/seo:games-->
+</head>
+<body class="game-page potato-page">
+<header class="game-header">
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🥔 Hot Potato</h1>
+  <div class="header-controls">
+    <div id="difficulty-wrap"></div>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+  </div>
+</header>
+
+<main class="game-main">
+  <div class="status-bar">
+    <span class="stat">Score: <b id="score">0</b></span>
+    <span class="stat">Rounds: <b id="round">0/8</b></span>
+    <span class="stat">Hearts: <b id="lives">❤️❤️❤️</b></span>
+    <span class="stat">Best: <b id="best">0</b></span>
+  </div>
+
+  <div class="game-area potato-area">
+    <div class="potato-frame">
+      <div class="potato-stage" id="stage">
+        <div class="toast" id="toast" aria-hidden="true"></div>
+        <div class="kid" id="kid-0"><span class="kid-face" aria-hidden="true">🧑</span><span class="kid-tag">YOU</span></div>
+        <div class="kid" id="kid-1"><span class="kid-face" aria-hidden="true">👧</span></div>
+        <div class="kid" id="kid-2"><span class="kid-face" aria-hidden="true">👦</span></div>
+        <div class="kid" id="kid-3"><span class="kid-face" aria-hidden="true">🧒</span></div>
+        <div class="kid" id="kid-4"><span class="kid-face" aria-hidden="true">👶</span></div>
+        <div class="pulse-ring" id="pulse-ring" aria-hidden="true"></div>
+        <div class="potato" id="potato" aria-hidden="true"><span>🥔</span></div>
+        <div class="freeze-flash" id="freeze-flash" aria-hidden="true">FREEZE!</div>
+        <div class="center-prompt" id="center-prompt" aria-live="polite">
+          <b id="prompt-title"></b>
+          <span id="prompt-sub"></span>
+        </div>
+        <div class="countdown hidden" id="countdown" aria-hidden="true"><div class="countdown-fill" id="countdown-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="potato-controls">
+      <button class="btn pass-btn" id="pass-btn" type="button" disabled>🔥 PASS!</button>
+      <button class="btn sound-btn" id="sound-btn" type="button" aria-pressed="true">🔊 Sound on</button>
+    </div>
+    <p class="potato-hint">Sound is optional — the pulse ring and countdown bar show everything. Hit PASS the instant the beat freezes on YOU!</p>
+  </div>
+
+  <p class="how-to-play">🥔 How to play: Five friends sit in a circle and the hot potato hops around on the beat. When the music stops and <b>FREEZE!</b> flashes, look who has it. If it is with <b>YOU</b>, tap <b>PASS</b> (or press Space / Enter) before the countdown bar runs out! The pass takes a moment to fly across and the bar keeps running while it travels, so tap quickly. Your friends always pass safely — every freeze you get through earns points and fills the Rounds bar. Lose all 3 hearts and the game ends; fill the bar to win!</p>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h2 id="modal-title">🎉 Nice passing!</h2>
+    <p id="modal-text"></p>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
