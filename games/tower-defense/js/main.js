@@ -29,6 +29,7 @@ let canvas,
 	turrets,
 	texture,
 	turretType,
+	textureBroken,
 	money,
 	delta,
 	numEnemies,
@@ -64,7 +65,7 @@ const load = () => {
     })
     texture = new Image()
     texture.src = `img/towerDefense_tilesheet${tileSize==32?'-32':''}.png`
-    texture.onload = () => {
+    const startChain = () => {
         fetch("map.json").
         then( response => response.json() ).
         then( data => {
@@ -79,23 +80,42 @@ const load = () => {
         }).
         catch( e => console.log(e) )
     }
+    // QA round 4: an intermittent texture decode/load failure left onload
+    // unfired, so the map fetch + start overlay never ran and the page
+    // stayed near-empty. On error, continue with procedural tiles instead
+    // of stalling forever.
+    // QA round 10: a hung decode can fire NEITHER onload nor onerror (seen
+    // under extreme machine load: round-10 shot1 near-empty page). Guard the
+    // chain against double-fire and add a 3s fallback so the start overlay
+    // always appears even when both texture events are lost.
+    let chainStarted = false
+    const startChainOnce = () => {
+        if (chainStarted) return
+        chainStarted = true
+        startChain()
+    }
+    texture.onload = startChainOnce
+    texture.onerror = () => {
+        textureBroken = true
+        startChainOnce()
+    }
+    setTimeout(startChainOnce, 3000)
 }
 
 const showMenu = () => {
-    const btn = document.createElement('button')
-    btn.innerText = "Play"
-    btn.style.width = "300px"
-    btn.style.height = "50px"
-    btn.style.position = "fixed"
-    btn.style.top = "50%"
-    btn.style.left = "50%"
-    btn.style.marginLeft = "-150px"
-    btn.style.marginTop = "-25px"
-    btn.onclick = () => {
-        btn.remove()
+    const start = document.createElement('div')
+    start.className = 'td-start'
+    start.innerHTML = `
+        <div class="td-start-card">
+            <h1>🗼 塔防</h1>
+            <p>Build towers and stop the waves of enemies!</p>
+            <button class="td-start-btn" type="button">▶ Play</button>
+        </div>`
+    start.querySelector('button').onclick = () => {
+        start.remove()
         init()
     }
-    document.body.appendChild( btn )
+    document.body.appendChild( start )
 }
 
 const transposeMap = () => {
@@ -161,6 +181,10 @@ const transposeMap = () => {
 }
 
 const init = function(){
+    // QA round 10: if Play is clicked before the tilesheet decode finished
+    // (or it died silently), fall back to procedural tiles instead of
+    // drawing from a broken Image.
+    if (texture && texture.complete && !texture.naturalWidth) textureBroken = true
 
     tManager = new TimeManager()
 
@@ -200,27 +224,25 @@ const init = function(){
 	
 	canvas.height = h * scale
 	
-	canvas.style.width = w + "px"
-	
-	canvas.style.height = h + "px"
-	
-	document.body.innerHTML = ""
-	
-	document.body.appendChild( canvas )
-	
 	c = canvas.getContext('2d')
 	
 	c.scale(scale, scale)
 	
 	fcanvas = canvas.cloneNode()
 	
-	fcanvas.style.position = "absolute"
-	
-	document.body.appendChild( fcanvas )
-	
 	fc = fcanvas.getContext('2d')
 	
 	fc.scale(scale, scale)
+	
+	// Put both canvases in one stage that CSS scales to fit the viewport.
+	const stage = document.createElement('div')
+	stage.className = 'td-stage'
+	stage.appendChild( canvas )
+	stage.appendChild( fcanvas )
+	
+	document.body.innerHTML = ""
+	
+	document.body.appendChild( stage )
 	
 	enemies = []
 	
@@ -273,6 +295,15 @@ const draw = function(){
 		        localOffset = 5
 		    }
 		    const arr = coords[index]
+            if (textureBroken) {
+                c.fillStyle = index === 0 ? '#20242e' : (index > 13 ? '#4a5a73' : '#2c3442')
+                c.fillRect(j * tileSize, i * tileSize, tileSize, tileSize)
+                if (!detailMap[i][j])
+                    continue
+                c.fillStyle = '#6b7a94'
+                c.fillRect(j * tileSize + tileSize * 0.3, i * tileSize + tileSize * 0.3, tileSize * 0.4, tileSize * 0.4)
+                continue
+            }
             c.drawImage(
                 texture, 
                 ((arr[1]+xOffset+localOffset)%15)*tileSize, 
@@ -464,10 +495,15 @@ const deployEnemies = () => {
 }
 
 const getPosition = e => {
-    if(!e.offsetX)
+    if(e.offsetX === undefined)
         return lastPos
-    lastPos.x = Math.floor( e.offsetX / tileSize )
-    lastPos.y = Math.floor( e.offsetY / tileSize )
+    // The canvases are CSS-scaled to fit the viewport, so map pointer
+    // coordinates back into the 21x10 tile space of the drawing buffer.
+    const rect = fcanvas.getBoundingClientRect()
+    const x = (e.clientX - rect.left) * (w / rect.width)
+    const y = (e.clientY - rect.top) * (h / rect.height)
+    lastPos.x = Math.min(map[0].length - 1, Math.max(0, Math.floor( x / tileSize )))
+    lastPos.y = Math.min(map.length - 1, Math.max(0, Math.floor( y / tileSize )))
     return lastPos
 }
 

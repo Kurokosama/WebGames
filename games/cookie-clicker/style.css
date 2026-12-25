@@ -212,7 +212,17 @@
   transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s;
 }
 .cc-up:hover:not([disabled]) { transform: translateY(-2px); }
-.cc-up[disabled] { opacity: 0.55; cursor: not-allowed; }
+.cc-up[disabled] {
+  opacity: 1;
+  cursor: not-allowed;
+  background: #f4e8d4;
+  border-color: #d4bd99;
+  box-shadow: none;
+}
+.cc-up[disabled] .cc-up-name { color: #3d2711; }
+.cc-up[disabled] .cc-up-desc { color: #5a4128; }
+.cc-up[disabled] .cc-up-cost { color: #6b3a12; }
+.cc-up[disabled] .cc-up-emoji { filter: none; opacity: 0.9; }
 .cc-up.cc-affordable {
   border-color: #f0b64a;
   box-shadow: 0 0 0 3px rgba(246, 196, 83, 0.22);

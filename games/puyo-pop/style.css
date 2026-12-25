@@ -17,8 +17,11 @@
 }
 .puyo-stage canvas {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 450px;
+  margin: 0 auto;
   border-radius: var(--radius);
   background: #131d38;
   touch-action: manipulation;
@@ -32,7 +35,7 @@
 }
 .puyo-pads {
   display: grid;
-  grid-template-columns: repeat(3, minmax(56px, 1fr));
+  grid-template-columns: repeat(4, minmax(56px, 1fr));
   gap: 10px;
   width: 100%;
   max-width: 430px;

@@ -555,16 +555,19 @@
     const passed = state.gates.filter(function (g) { return g.passed; }).length;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.shadowColor = 'rgba(0, 40, 20, 0.55)';
+    ctx.shadowBlur = 5;
+    ctx.fillStyle = 'rgba(255,255,255,1)';
     ctx.font = '700 19px "Baloo 2", sans-serif';
     ctx.fillText('Round ' + state.round + '/' + ROUNDS, 26, 30);
-    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.fillStyle = 'rgba(255,255,255,1)';
     ctx.font = '600 14px "Baloo 2", sans-serif';
     ctx.fillText('Hoops ' + passed + '/' + state.gates.length + '  ·  Strokes ' + state.roundStrokes + '/' + MAX_STROKES, 26, 54);
     ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.fillStyle = 'rgba(255,255,255,1)';
     ctx.font = '700 19px "Baloo 2", sans-serif';
     ctx.fillText(state.score + ' pts', W - 26, 30);
+    ctx.shadowBlur = 0;
     ctx.textAlign = 'center';
   }
 

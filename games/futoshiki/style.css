@@ -56,22 +56,31 @@
 }
 
 /* Gap slots between cells hold the inequality signs. */
-.fs-corner { width: 22px; height: 22px; }
+.fs-corner { width: 44px; height: 44px; }
 .fs-sign {
-  width: 22px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
 }
 .fs-sign .glyph {
-  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--cream-light);
+  font-size: 2.05rem;
+  line-height: 1;
   font-weight: 800;
-  color: var(--ink-soft);
-  transition: color 0.18s ease;
+  color: var(--ink);
+  transition: color 0.18s ease, background 0.18s ease;
 }
 /* The point of the sign always faces the smaller number — happy when it matches. */
-.fs-sign.ok .glyph { color: var(--mint); }
-.fs-sign.bad .glyph { color: var(--coral); }
+.fs-sign.ok .glyph { color: #146b58; background: #d8f3ec; }
+.fs-sign.bad .glyph { color: #a52315; background: #ffe3dc; }
 
 .fs-board.won { animation: board-glow 0.6s ease; }
 @keyframes board-glow {
@@ -110,8 +119,8 @@
 @media (max-width: 680px) {
   .fs-board { padding: 10px; }
   .fs-cell { width: 40px; height: 40px; border-width: 2px; border-radius: 9px; font-size: 1.1rem; }
-  .fs-corner { width: 16px; height: 16px; }
-  .fs-sign { width: 16px; height: 16px; }
-  .fs-sign .glyph { font-size: 0.9rem; }
+  .fs-corner { width: 26px; height: 26px; }
+  .fs-sign { width: 26px; height: 26px; }
+  .fs-sign .glyph { width: 30px; height: 30px; font-size: 1.6rem; }
   .pad-btn { min-width: 44px; padding: 8px 12px; font-size: 1.05rem; }
 }

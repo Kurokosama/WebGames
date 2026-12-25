@@ -315,7 +315,7 @@
       ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
       ctx.font = '700 14px "Nunito", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(String(Math.round((x - 60) / 84) * 10), x, top + 26);
+      ctx.fillText(String(Math.round((x - 60) / 84) * 10), x, bottom - 14);
     }
 
     // end zone

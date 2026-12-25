@@ -19,3 +19,12 @@
   .shuffle-frame { border-width: 3px; border-radius: 14px; }
   .hint { font-size: 13px; }
 }
+
+/* How to Play: warm walnut dark glass card with cream text. */
+.game-page .how-to-play {
+  background: rgba(24, 17, 10, 0.9);
+  color: #f7ede0;
+  box-shadow: inset 0 0 0 1px rgba(246, 196, 83, 0.35);
+}
+.game-page .how-to-play h2 { color: #f6c453; }
+.game-page .how-to-play b { color: #ffd166; }

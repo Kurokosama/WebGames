@@ -86,7 +86,7 @@
   ];
 
   // Layout
-  const STUDIO = { cx: 300, floor: 500 };
+  const STUDIO = { cx: 400, floor: 500 };
   const PANEL = { x: 548, y: 64, w: 330, h: 400 };
   const SHOW_BTN = { x: 548, y: 478, w: 150, h: 54 };
   const PAL_X = 580, PAL_Y = 388, PAL_R = 11, PAL_GAP = 28;
@@ -480,34 +480,46 @@
       }
     }
 
-    // pedestal label
-    g.fillStyle = 'rgba(255,255,255,.55)';
-    g.font = 'bold 13px system-ui, sans-serif';
+    // mannequin label — sits clear of the brief card and the bottom hint bar
+    g.fillStyle = 'rgba(10,6,18,.72)';
+    roundRect(g, cx - 84, 18, 168, 28, 14);
+    g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.22)';
+    g.lineWidth = 1;
+    roundRect(g, cx - 84, 18, 168, 28, 14);
+    g.stroke();
+    g.fillStyle = '#f6eeff';
+    g.font = 'bold 12px system-ui, sans-serif';
     g.textAlign = 'center';
-    g.fillText('STUDIO MANNEQUIN', cx, STUDIO.floor - 8);
+    g.fillText('STUDIO MANNEQUIN', cx, 36);
     g.textAlign = 'left';
   }
 
   function drawChallenge(g) {
     const ch = challenge();
-    g.fillStyle = 'rgba(255,255,255,.06)';
-    roundRect(g, 20, 16, 510, 132, 18);
+    g.fillStyle = 'rgba(14,9,24,.68)';
+    roundRect(g, 12, 16, 292, 152, 18);
     g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.18)';
+    g.lineWidth = 1.5;
+    roundRect(g, 12, 16, 292, 152, 18);
+    g.stroke();
     g.fillStyle = '#ffe9a6';
-    g.font = 'bold 17px system-ui, sans-serif';
-    g.fillText('CHALLENGE ' + (Math.min(state.challengeIdx + 1, CHALLENGES.length)) + '/' + CHALLENGES.length + '  ·  ' + ch.title, 40, 44);
+    g.font = 'bold 16px system-ui, sans-serif';
+    g.fillText('CHALLENGE ' + (Math.min(state.challengeIdx + 1, CHALLENGES.length)) + '/' + CHALLENGES.length + '  ·  ' + ch.title, 30, 42);
 
     g.font = '14px system-ui, sans-serif';
     const wants = ch.wants;
     for (let i = 0; i < wants.length; i++) {
       const want = wants[i];
       const item = findItem(want.slot, want.id);
-      g.fillStyle = '#dcd2f5';
-      g.fillText('• ' + (item ? item.name : want.id) + ' in ' + colorName(want.hex) + '  (' + want.slot + ')', 42, 76 + i * 24);
+      g.fillStyle = '#f5eeff';
+      g.fillText('• ' + (item ? item.name : want.id) + ' in ' + colorName(want.hex) + '  (' + want.slot + ')', 32, 70 + i * 23);
     }
-    g.fillStyle = 'rgba(255,255,255,.45)';
+    g.fillStyle = '#d9c9f5';
     g.font = '12px system-ui, sans-serif';
-    g.fillText('100 pts per correct piece · +60 color match · +150 perfect set', 42, 142);
+    g.fillText('100 pts per correct piece · +60 color match', 32, 140);
+    g.fillText('+150 perfect set', 32, 156);
   }
 
   function drawPanel(g) {
@@ -594,15 +606,16 @@
   function drawResultBanner(g) {
     if (!state.result) return;
     const r = state.result;
+    const cx = STUDIO.cx;
     g.fillStyle = 'rgba(10,6,16,.8)';
-    roundRect(g, 300 - 170, 470, 340, 64, 14); g.fill();
+    roundRect(g, cx - 170, 470, 340, 64, 14); g.fill();
     g.fillStyle = r.all ? '#9dffc7' : '#ffe9a6';
     g.font = 'bold 20px system-ui, sans-serif';
     g.textAlign = 'center';
-    g.fillText((r.all ? 'PERFECT SET! ' : r.hits + '/' + r.total + ' matched  ') + '+' + r.gained, 300, 500);
+    g.fillText((r.all ? 'PERFECT SET! ' : r.hits + '/' + r.total + ' matched  ') + '+' + r.gained, cx, 500);
     g.fillStyle = '#cbbde6';
     g.font = '13px system-ui, sans-serif';
-    g.fillText(state.challengeIdx < CHALLENGES.length - 1 ? 'Next look coming up…' : 'Final look!', 300, 522);
+    g.fillText(state.challengeIdx < CHALLENGES.length - 1 ? 'Next look coming up…' : 'Final look!', cx, 522);
     g.textAlign = 'left';
   }
 
@@ -623,8 +636,8 @@
     const g = canvas.getContext && canvas.getContext('2d');
     if (!g) return;
     drawBackground(g);
-    drawChallenge(g);
     drawMannequin(g);
+    drawChallenge(g);
     drawPanel(g);
     drawResultBanner(g);
     drawHero(g);

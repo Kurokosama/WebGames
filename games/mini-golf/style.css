@@ -1,7 +1,9 @@
 /* Mini Golf — course card, HUD and banner */
 
 .game-main {
+  width: 100%;
   max-width: 900px;
+  margin-inline: auto;
 }
 
 .mg-course {

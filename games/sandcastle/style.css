@@ -96,3 +96,9 @@ body.sandcastle-page {
     font-size: 22px;
   }
 }
+
+/* Keep the status pills fully clear of the sticky game header when the page scrolls. */
+.status-bar { position: sticky; top: 86px; z-index: 20; }
+@media (max-width: 680px) {
+  .status-bar { top: 112px; }
+}

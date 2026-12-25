@@ -126,38 +126,49 @@
             border-radius: 8px;
         }
 
-        /* INTRO VIDEO + FADE (معدّل عشان البكسلة) */
+        /* INTRO VIDEO: fills the screen while it plays, then fades out.
+           If the browser cannot decode or autoplay the clip it is skipped. */
         #introVideo {
             position: fixed;
             inset: 0;
-            max-width: 100%;
-            max-height: 100%;
-            margin: auto;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             background: #000;
             z-index: 9999;
             opacity: 0;
+            visibility: hidden;
             transition: opacity 0.8s ease;
             image-rendering: auto;
+            pointer-events: none;
         }
         #introVideo.show {
             opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
         }
         #skipIntro {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%);
             z-index: 10000;
-            padding: 8px 16px;
-            font-size: 14px;
+            padding: 10px 30px;
+            font-size: 16px;
+            font-weight: 700;
             border: none;
-            border-radius: 4px;
-            background: rgba(255,255,255,0.8);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.92);
+            color: #111;
             cursor: pointer;
             opacity: 0;
-            transition: opacity 0.5s ease;
+            visibility: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+            transition: opacity 0.35s ease;
         }
         #skipIntro.show {
             opacity: 1;
+            visibility: visible;
         }
 
         /* MAIN MENU */
@@ -320,34 +331,60 @@
 </div>
 
 <script>
-/* INTRO FADE IN/OUT */
+/* INTRO FADE IN/OUT
+   Only reveal the clip once it really starts playing. Browsers without the
+   H.264 codec (some headless/linux builds) never fire "playing", so the intro
+   is dismissed automatically instead of leaving a black 300x150 box on top
+   of the game. */
+let introDismissed = false;
+
 function endIntro() {
+    if (introDismissed) return;
+    introDismissed = true;
     const v = document.getElementById('introVideo');
     const btn = document.getElementById('skipIntro');
     if (!v) return;
 
     v.classList.remove('show');
     if (btn) btn.classList.remove('show');
+    v.pause();
 
     setTimeout(() => {
-        v.pause();
         v.style.display = 'none';
         if (btn) btn.style.display = 'none';
     }, 800);
 }
 
-window.addEventListener('load', () => {
+// Run as soon as the elements exist, not on window.load: a stalled video
+// request must never keep the game hidden behind an invisible overlay.
+(() => {
     const v = document.getElementById('introVideo');
     const btn = document.getElementById('skipIntro');
     if (!v) return;
 
-    requestAnimationFrame(() => {
+    let started = false;
+    const skipUnplayable = () => { if (!started) endIntro(); };
+    const showIntro = () => {
+        if (started || introDismissed) return;
+        started = true;
+        clearTimeout(failTimer);
         v.classList.add('show');
         if (btn) btn.classList.add('show');
-    });
+    };
 
+    v.addEventListener('playing', showIntro, { once: true });
     v.addEventListener('ended', endIntro);
-});
+    v.addEventListener('error', endIntro);
+
+    const failTimer = setTimeout(skipUnplayable, 1500);
+    const playPromise = v.play();
+    if (playPromise && playPromise.then) {
+        // Playback may already have begun before the load listener attached.
+        playPromise.then(() => {
+            if (!v.paused && v.readyState >= 2) showIntro();
+        }).catch(skipUnplayable);
+    }
+})();
 
 /* ====== GAME CODE ====== */
 const TILE_SIZE = 64;

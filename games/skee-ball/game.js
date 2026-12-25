@@ -437,9 +437,12 @@ function drawCups() {
     ctx.restore();
   }
   ctx.font = '700 13px "Baloo 2", system-ui, sans-serif';
-  ctx.fillStyle = 'rgba(255, 233, 168, 0.65)';
+  ctx.fillStyle = '#ffe9a8';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+  ctx.shadowBlur = 4;
   ctx.textAlign = 'center';
   ctx.fillText('ROLL INTO THE CUPS', W / 2, BOARD_Y + 38);
+  ctx.shadowBlur = 0;
 }
 
 function drawBall() {

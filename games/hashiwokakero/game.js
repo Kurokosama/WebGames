@@ -93,11 +93,15 @@ function buildSpanningTree(islands, pairs, cap) {
 // then keep only the numbers.
 function generatePuzzle(cfg) {
   for (let attempt = 0; attempt < 400; attempt++) {
-    const all = [];
-    for (let y = 0; y < cfg.rows; y++) for (let x = 0; x < cfg.cols; x++) all.push({ x, y });
-    const cells = shuffle(all).slice(0, cfg.islands);
-    // keep islands apart so bridges are visible
-    if (cells.some((a) => cells.some((b) => a !== b && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1))) continue;
+    // Sparse lattice placement: step-2 grid guarantees no orthogonal
+    // adjacency (bridges stay visible) while keeping straight, unblocked
+    // pairs common. Uniform random placement made the adjacency filter
+    // reject ~99.5%+ of attempts (easy) and essentially all attempts
+    // (medium/hard), so generatePuzzle returned null → blank board.
+    const lattice = [];
+    for (let y = 0; y < cfg.rows; y += 2) for (let x = 0; x < cfg.cols; x += 2) lattice.push({ x, y });
+    if (lattice.length < cfg.islands) return null;
+    const cells = shuffle(lattice).slice(0, cfg.islands);
 
     const islands = cells.map((c, i) => ({ id: i, x: c.x, y: c.y, target: 0 }));
     const pairs = connectablePairs(islands);
@@ -131,7 +135,13 @@ function init(diff) {
   canvas.height = cfg.rows * CELL;
 
   const islands = generatePuzzle(cfg);
-  if (!islands) return;
+  if (!islands) {
+    // Generator exhausted its attempts: surface it instead of leaving a
+    // dead empty board (QA round 4-7: silent return = blank puzzle, and
+    // state stayed null so onRestart crashed).
+    showModal('😕 Board failed to generate', 'This puzzle could not be generated. Give it another try!', 'Retry', () => init(diff));
+    return;
+  }
 
   state = {
     diff,
@@ -355,7 +365,7 @@ initGameFrame({
   ],
   defaultDifficulty: 'easy',
   onDifficulty: (d) => init(d),
-  onRestart: () => init(state.diff)
+  onRestart: () => init(state ? state.diff : 'easy')
 });
 
 init('easy');

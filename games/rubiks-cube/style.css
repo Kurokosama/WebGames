@@ -3,7 +3,7 @@
 .cube {
   display: grid;
   grid-template-columns: repeat(3, 62px);
-  grid-template-rows: repeat(3, 62px);
+  grid-template-rows: repeat(4, 62px);
   gap: 5px;
   background: #212529;
   padding: 10px;
@@ -22,5 +22,5 @@
 .controls { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
 .turn-btn { background: var(--sky); min-width: 52px; }
 @media (max-width: 480px) {
-  .cube { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); }
+  .cube { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(4, 48px); }
 }

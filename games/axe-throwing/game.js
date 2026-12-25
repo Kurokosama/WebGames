@@ -508,7 +508,7 @@
     ctx.font = '600 16px Fredoka, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('Wind', -28, 0);
+  ctx.fillText('Wind', -28, -12);
     const len = 10 + strength * 1.1;
     ctx.strokeStyle = strength > 40 ? '#ffb4a2' : '#bfe6a8';
     ctx.fillStyle = ctx.strokeStyle;

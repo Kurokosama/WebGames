@@ -11,24 +11,54 @@
 
 .board {
   display: grid;
-  gap: 4px;
+  gap: 0;
   width: min(520px, 94vw);
-  padding: 10px;
-  background: #f0d9a8;
+  padding: 12px;
+  background: #e9c57c;
   border-radius: 14px;
   box-shadow: var(--shadow);
 }
 
+/* Grid lines are painted on every cell so the 15x15 board reads as a gomoku
+   board; the cells themselves stay transparent and let the wood show through. */
 .cell {
+  position: relative;
   aspect-ratio: 1;
+  padding: 0;
   border: none;
-  border-radius: 6px;
-  background: #f0d9a8;
+  border-radius: 0;
+  background-color: transparent;
+  background-image:
+    linear-gradient(#8a6a3f, #8a6a3f),
+    linear-gradient(#8a6a3f, #8a6a3f);
+  background-size: 100% 1.5px, 1.5px 100%;
+  background-position: center;
+  background-repeat: no-repeat;
   cursor: pointer;
-  display: grid;
-  place-items: center;
 }
-.cell:hover { background: #e9d194; }
-.cell.black { background: radial-gradient(circle at 35% 35%, #555, #111 70%); }
-.cell.white { background: radial-gradient(circle at 35% 35%, #fff, #ccc 70%); }
+.cell.star {
+  background-image:
+    radial-gradient(circle at center, #6a4c25 0 2.4px, transparent 2.7px),
+    linear-gradient(#8a6a3f, #8a6a3f),
+    linear-gradient(#8a6a3f, #8a6a3f);
+  background-size: 100% 100%, 100% 1.5px, 1.5px 100%;
+}
+.cell:not(.taken):hover { background-color: rgba(255, 255, 255, 0.28); }
+
+/* Stones are drawn inside the cells, on top of the lines. */
+.cell.black::before,
+.cell.white::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+.cell.black::before {
+  background: radial-gradient(circle at 35% 35%, #6b6b6b 0%, #1a1a1a 55%, #000 100%);
+}
+.cell.white::before {
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ececec 55%, #c4c4c4 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14), 0 2px 3px rgba(0, 0, 0, 0.3);
+}
 .cell.taken { cursor: default; }

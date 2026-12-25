@@ -35,11 +35,15 @@
   </div>
   <div class="game-area">
     <p class="message" id="message">🎲 Click a tile in your hand to start the chain!</p>
-    <div class="cpu-row">🤖 Computer hand: <b id="cpu-count">0</b> tiles</div>
-    <div class="ends" id="ends"></div>
+    <div class="game-meta">
+      <div class="cpu-row">🤖 Computer hand: <b id="cpu-count">0</b> tiles</div>
+      <div class="ends" id="ends"></div>
+    </div>
     <div class="chain" id="chain"></div>
-    <h3 class="hand-title">🖐️ Your hand <small>click a glowing tile to play it</small></h3>
-    <div class="hand" id="hand"></div>
+    <section class="hand-section" aria-labelledby="hand-title">
+      <h3 class="hand-title" id="hand-title">🖐️ Your hand <small>click a glowing tile to play it</small></h3>
+      <div class="hand" id="hand"></div>
+    </section>
   </div>
   <p class="how-to-play">💡 How to play: Take turns placing dominoes on the chain. A tile must match an open end (same number of pips). If you cannot play, you draw from the bone yard — or pass when it is empty. First player to empty their hand wins!</p>
 </main>

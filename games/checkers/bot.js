@@ -130,7 +130,7 @@ function makeBotMove() {
       updateHistory();
       updateStatus();
       if (gameOver()) {
-        alert("Partita terminata! Vittoria di " + getWinner() + "!");
+        showToast("Partita terminata! Vittoria di " + getWinner() + "!");
       }
     }, getCaptureDelay());
   } else {
@@ -141,7 +141,7 @@ function makeBotMove() {
     updateHistory();
     updateStatus();
     if (gameOver()) {
-      alert("Partita terminata! Vittoria di " + getWinner() + "!");
+      showToast("Partita terminata! Vittoria di " + getWinner() + "!");
     }
   }
 }

@@ -25,3 +25,12 @@ body {
   .tether-frame { padding: 6px; border-radius: 16px; }
   .tether-frame canvas { width: 100%; height: auto; }
 }
+
+/* How to Play: court-navy dark glass card with warm accent text. */
+.game-page .how-to-play {
+  background: rgba(12, 22, 34, 0.9);
+  color: #eaf3fb;
+  box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.35);
+}
+.game-page .how-to-play h2 { color: #ffd166; }
+.game-page .how-to-play b { color: #ffd166; }

@@ -109,7 +109,7 @@ function buildRoute(level) {
   }
   updateStats();
   setMessage('Deliver to the houses with papers — press Space or 📰 to throw!');
-  flash('ROUTE ' + state.level, '#7cf6d8');
+  flash('ROUTE ' + state.level, '#06655c');
 }
 
 function makeObstacle(worldX) {

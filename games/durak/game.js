@@ -63,6 +63,9 @@ function render() {
   const ch = $('#cpu-hand');
   ch.innerHTML = '';
   cpu.forEach(() => ch.appendChild(cardEl(null, true)));
+  const tc = $('#table-cards');
+  tc.innerHTML = '';
+  table.forEach((c) => tc.appendChild(cardEl(c, false)));
   updateHud();
 }
 

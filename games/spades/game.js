@@ -37,7 +37,10 @@ function estimateBid(hand) {
   return Math.max(1, Math.min(13, spades + Math.round(high / 3)));
 }
 
+var trickTimer = null;
+
 function init(diff) {
+  if (trickTimer) { clearTimeout(trickTimer); trickTimer = null; }
   var deck = makeDeck();
   state = {
     diff: diff || 'medium', hands: [[], [], [], []], bids: [0, 0, 0, 0], tricks: [0, 0, 0, 0],
@@ -74,7 +77,7 @@ function playCard(player, card) {
   state.trick.push({ player: player, card: card });
   if (state.trick.length === 4) {
     state.current = -1;
-    setTimeout(resolveTrick, 520);
+    trickTimer = setTimeout(resolveTrick, 520);
   } else {
     state.current = (state.current + 1) % 4;
     maybeAi();
@@ -83,6 +86,9 @@ function playCard(player, card) {
 }
 
 function resolveTrick() {
+  // Guard: a pending resolve timer can fire after init() reset the trick
+  // (Restart within the 520ms window) — QA round 7 caught the crash here.
+  if (!state || !state.trick || !state.trick.length) return;
   var lead = state.trick[0].card.suit;
   var winner = state.trick[0].player;
   var best = -1;
@@ -162,7 +168,8 @@ function cardNode(card, small) {
   var w = small ? 42 : 72, h = small ? 62 : 104;
   n.style.cssText = 'width:' + w + 'px;height:' + h + 'px;border-radius:10px;background:#fff;display:flex;flex-direction:column;' +
     'justify-content:space-between;padding:' + (small ? 3 : 6) + 'px;color:' + (isRed(card.suit) ? '#d64545' : '#33505e') + ';' +
-    'font:800 ' + (small ? '0.8rem' : '1.1rem') + ' "Baloo 2",sans-serif;box-shadow:0 4px 10px rgba(0,0,0,0.25);box-sizing:border-box;';
+    'font:800 ' + (small ? '0.8rem' : '1.1rem') + ' "Baloo 2",sans-serif;line-height:1;' +
+    'box-shadow:0 4px 10px rgba(0,0,0,0.25);box-sizing:border-box;';
   var top = el('span', null, card.rank + card.suit);
   var bottom = el('span', null, card.rank + card.suit);
   bottom.style.cssText = 'align-self:flex-end;transform:rotate(180deg);';

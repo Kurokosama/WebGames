@@ -13,8 +13,8 @@ function readBest() { try { var v = parseInt(localStorage.getItem(BEST_KEY), 10)
 function setMessage(t) { var m = document.getElementById('message'); if (m) m.textContent = t; }
 function isRed(s) { return s === '♥' || s === '♦'; }
 function updateStats() {
-  var map = { moves: state.tricksPlayed, best: state.best || readBest(), status: 'Trick ' + (state.tricksPlayed + 1) };
-  for (var k in map) { var el = document.getElementById(k); if (el) el.textContent = k === 'best' && !map[k] ? '—' : String(map[k]); }
+  var score = document.getElementById('score'); if (score) score.textContent = String(state.scores[0]);
+  var tricks = document.getElementById('tricks'); if (tricks) tricks.textContent = String(state.tricksPlayed);
 }
 function el(tag, cls, text) {
   var n = document.createElement(tag);
@@ -43,6 +43,7 @@ function init(diff) {
   render();
   updateStats();
   setMessage(state.current === 0 ? 'You lead the first trick.' : NAMES[state.current] + ' leads. Watch the Q♠!');
+  maybeAi();
 }
 
 function findStarter() {
@@ -83,6 +84,10 @@ function playCard(player, card) {
 }
 
 function resolveTrick() {
+  // Guard: a pending resolve timer can fire after init()/restart reset the trick
+  // (Restart within the 520ms window) — QA round 9 caught the crash here,
+  // same bug class as spades (fixed round 7).
+  if (!state || !state.trick || !state.trick.length) return;
   var lead = state.trick[0].card.suit;
   var winner = state.trick[0].player, best = state.trick[0].card.v;
   state.trick.forEach(function (t) {
@@ -159,14 +164,17 @@ function endRound() {
 function cardNode(card, small) {
   var n = el('div', null, '');
   var w = small ? 42 : 72, h = small ? 62 : 104;
-  n.style.cssText = 'width:' + w + 'px;height:' + h + 'px;border-radius:10px;background:#fff;display:flex;flex-direction:column;' +
-    'justify-content:space-between;padding:' + (small ? 3 : 6) + 'px;color:' + (isRed(card.suit) ? '#d64545' : '#33505e') + ';' +
-    'font:800 ' + (small ? '0.8rem' : '1.1rem') + ' "Baloo 2",sans-serif;box-shadow:0 4px 10px rgba(0,0,0,0.25);box-sizing:border-box;';
+  var pad = small ? 4 : 7;
+  n.style.cssText = 'position:relative;width:' + w + 'px;height:' + h + 'px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;' +
+    'color:' + (isRed(card.suit) ? '#d64545' : '#33505e') + ';' +
+    'font:800 ' + (small ? '0.72rem' : '1rem') + ' "Baloo 2",sans-serif;box-shadow:0 4px 10px rgba(0,0,0,0.25);box-sizing:border-box;';
+  var cornerCss = 'position:absolute;line-height:1;';
   var top = el('span', null, card.rank + card.suit);
+  top.style.cssText = cornerCss + 'top:' + pad + 'px;left:' + pad + 'px;';
   var bottom = el('span', null, card.rank + card.suit);
-  bottom.style.cssText = 'align-self:flex-end;transform:rotate(180deg);';
+  bottom.style.cssText = cornerCss + 'bottom:' + pad + 'px;right:' + pad + 'px;transform:rotate(180deg);';
   n.appendChild(top);
-  if (!small) { var mid = el('span', null, card.suit); mid.style.cssText = 'font-size:2rem;text-align:center;'; n.appendChild(mid); }
+  if (!small) { var mid = el('span', null, card.suit); mid.style.cssText = 'font-size:2rem;line-height:1;text-align:center;'; n.appendChild(mid); }
   n.appendChild(bottom);
   return n;
 }
@@ -211,11 +219,12 @@ function render() {
   var handWrap = el('div');
   handWrap.style.cssText = 'display:flex;gap:6px;justify-content:center;flex-wrap:wrap;max-width:640px;';
   state.hands[0].forEach(function (card) {
+    var myTurn = state.status === 'playing' && state.current === 0;
+    var legal = myTurn && legalCards(0).some(function (c) { return c.suit === card.suit && c.rank === card.rank; });
     var btn = el('button');
-    btn.style.cssText = 'border:none;background:none;padding:0;cursor:' + (state.status === 'playing' && state.current === 0 ? 'pointer' : 'default') + ';transition:transform .12s;';
+    btn.style.cssText = 'border:none;background:none;padding:0;cursor:' + (legal ? 'pointer' : 'default') + ';transition:transform .12s;';
     var node = cardNode(card, false);
-    var legal = state.current === 0 && state.status === 'playing' && legalCards(0).some(function (c) { return c.suit === card.suit && c.rank === card.rank; });
-    if (!legal) node.style.opacity = '0.5';
+    if (myTurn && !legal) node.style.opacity = '0.72';
     btn.addEventListener('mouseenter', function () { if (legal) btn.style.transform = 'translateY(-8px)'; });
     btn.addEventListener('mouseleave', function () { btn.style.transform = 'none'; });
     btn.addEventListener('click', function () { if (legal) playCard(0, card); });

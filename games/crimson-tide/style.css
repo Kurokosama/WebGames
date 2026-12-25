@@ -35,11 +35,11 @@ html, body { width: 100%; height: 100%; overflow: hidden;
 .subtitle i { width: 6px; height: 6px; background: #ff5a3c; border-radius: 50%; transform: rotate(45deg); display: inline-block; }
 
 .main-menu { display: flex; flex-direction: column; gap: 12px; width: 380px; margin: 34px auto 0; }
-.home-foot { margin-top: 30px; color: #5a7a86; font-size: 12px; letter-spacing: 1px; font-weight: 600; }
+.home-foot { margin-top: 30px; color: #33505c; font-size: 13px; letter-spacing: 1px; font-weight: 600; }
 .home-foot .faction-dot { font-size: 12px; margin: 0 2px 0 10px; }
 .faction-dot.allies { color: #4f9dff; } .faction-dot.soviet { color: #ff5b5b; } .faction-dot.empire { color: #e0a020; }
-.home-foot .foot-sep { margin: 0 6px; opacity: .5; }
-.version { margin-top: 28px; color: #7a9aa6; font-size: 12px; letter-spacing: 2px; }
+.home-foot .foot-sep { margin: 0 6px; opacity: .8; }
+.version { margin-top: 28px; color: #4a6a76; font-size: 12px; letter-spacing: 2px; }
 
 .menu-btn { position: relative; padding: 14px 22px; font-size: 17px; font-weight: 700;
   color: #1f4030; background: rgba(255,255,255,0.82); border: 1px solid rgba(150,200,170,0.8);
@@ -198,3 +198,15 @@ label { display: block; color: #3a7a55; font-size: 12px; font-weight: 800;
   box-shadow: 0 8px 22px rgba(40,70,50,0.22); pointer-events: none; }
 #tooltip b { color: #234634; font-size: 13px; }
 #tooltip .tcost { color: #b8860b; float: right; font-weight: 700; }
+
+/* QA r2 wave2 contrast fix: dark glass instruction card, body text >=4.5:1 */
+.game-page .howto, .howto {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 14px;
+  color: #f8fafc;
+}
+.game-page .howto h2, .game-page .howto h3, .howto h2, .howto h3 { color: #e2e8f0; }
+.game-page .howto p, .game-page .howto li, .game-page .howto span,
+.howto p, .howto li, .howto span { color: #f1f5f9; }
+.game-page .howto strong, .game-page .howto b, .howto strong, .howto b { color: #fde68a; }

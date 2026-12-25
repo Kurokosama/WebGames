@@ -20,12 +20,12 @@ function cardEl(card) {
 function layout() {
   const spots = [];
   const cols = [10, 6, 4];
-  let x = 0;
   cols.forEach((n, pi) => {
+    const width = 56 + (n - 1) * 38;
+    const startX = (420 - width) / 2;
     for (let i = 0; i < n; i++) {
-      spots.push({ pi, i, x: x + i * 18, y: pi * 70 });
+      spots.push({ pi, i, x: startX + i * 38, y: pi * 70 });
     }
-    x += n + 2;
   });
   return spots;
 }
@@ -35,7 +35,7 @@ function render() {
   area.innerHTML = '';
   peaks.forEach((p, i) => {
     const el = cardEl(p.card);
-    el.style.left = (p.x * 2.1) + 'px';
+    el.style.left = p.x + 'px';
     el.style.top = p.y + 'px';
     el.style.zIndex = p.i;
     if (p.i === peaks.length - 1 || p.free) el.addEventListener('click', () => tryTake(i));
@@ -43,7 +43,7 @@ function render() {
   });
 
   const st = $('#stock'); st.innerHTML = '';
-  stock.forEach((c, i) => { if (i < 2) { const e = cardEl(c); e.style.position = 'absolute'; e.style.left = (i * 2) + 'px'; st.appendChild(e); } });
+  stock.forEach((c, i) => { if (i < 2) { const e = cardEl(c); e.style.position = 'absolute'; e.style.left = (i * 2 - 2) + 'px'; st.appendChild(e); } });
   const ws = $('#waste'); ws.innerHTML = '';
   if (waste.length) { const e = cardEl(waste[waste.length - 1]); e.style.position = 'absolute'; ws.appendChild(e); }
 

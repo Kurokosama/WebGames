@@ -2,7 +2,7 @@
   'use strict';
 
   var W = 900, H = 560;
-  var COURT = { x: 110, y: 76, w: 680, h: 408 };
+  var COURT = { x: 110, y: 108, w: 680, h: 392 };
   var SQ_W = COURT.w / 2, SQ_H = COURT.h / 2;
   var Player = 0;
   // square index: 0 player (bottom-left), 1 top-left, 2 top-right, 3 bottom-right
@@ -262,7 +262,7 @@
       ctx.strokeStyle = 'rgba(255,255,255,0.75)';
       ctx.lineWidth = 3;
       if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(r.x + 6, r.y + 6, r.w - 12, r.h - 12, 18); ctx.stroke(); }
-      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.fillStyle = '#14293d';
       ctx.font = '700 30px ui-rounded, "Trebuchet MS", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(sq.tag, r.cx, r.y + r.h - 26);
@@ -324,17 +324,17 @@
   function drawHud() {
     ctx.save();
     ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(W - 250, 18, 226, 44, 22); ctx.fill(); } else ctx.fillRect(W - 250, 18, 226, 44);
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(W - 250, 10, 226, 40, 20); ctx.fill(); } else ctx.fillRect(W - 250, 10, 226, 40);
     ctx.fillStyle = '#20415e';
     ctx.font = '700 16px ui-rounded, "Trebuchet MS", sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('RALLY', W - 232, 46);
+    ctx.fillText('RALLY', W - 232, 36);
     ctx.font = '800 20px ui-rounded, "Trebuchet MS", sans-serif';
-    ctx.fillText(String(state.rally), W - 160, 47);
+    ctx.fillText(String(state.rally), W - 160, 37);
     ctx.font = '700 16px ui-rounded, "Trebuchet MS", sans-serif';
-    ctx.fillText('LIVES', W - 120, 46);
+    ctx.fillText('LIVES', W - 120, 36);
     ctx.fillStyle = state.lives <= 1 ? '#d63b2f' : '#20415e';
-    ctx.fillText('❤️'.repeat(Math.max(0, state.lives)), W - 66, 46);
+    ctx.fillText('❤️'.repeat(Math.max(0, state.lives)), W - 66, 36);
     ctx.restore();
   }
 
@@ -345,10 +345,10 @@
     ctx.font = '600 17px ui-rounded, "Trebuchet MS", sans-serif';
     var wd = Math.min(W - 60, ctx.measureText(text).width + 52);
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(W / 2 - wd / 2, 18, wd, 40, 20); ctx.fill(); }
-    ctx.fillStyle = state.msgColor === '#ffffff' ? '#20415e' : state.msgColor;
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(W / 2 - wd / 2, 56, wd, 40, 20); ctx.fill(); }
+    ctx.fillStyle = state.msgColor === '#ffffff' ? '#20415e' : '#7a2418';
     ctx.textAlign = 'center';
-    ctx.fillText(text, W / 2, 45);
+    ctx.fillText(text, W / 2, 83);
     ctx.restore();
   }
 

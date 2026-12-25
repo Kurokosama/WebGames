@@ -144,9 +144,11 @@
   font-size: .9rem;
   padding: 8px 14px;
   background: linear-gradient(180deg, #fff7e2, #f6d99b);
+  color: #4a2a00;
+  font-weight: 800;
   box-shadow: 0 4px 0 #d9b169;
 }
-.au-shuffle:disabled { opacity: .55; cursor: not-allowed; box-shadow: 0 2px 0 #d9b169; }
+.au-shuffle:disabled { opacity: .82; cursor: not-allowed; box-shadow: 0 2px 0 #d9b169; }
 
 .au-discard-pile {
   display: flex;

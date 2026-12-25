@@ -19,3 +19,12 @@
   .jacks-frame { border-width: 3px; border-radius: 14px; }
   .hint { font-size: 13px; }
 }
+
+/* How to Play: dark umber glass card with warm parchment text. */
+.game-page .how-to-play {
+  background: rgba(30, 20, 12, 0.9);
+  color: #fbf1e3;
+  box-shadow: inset 0 0 0 1px rgba(255, 209, 102, 0.32);
+}
+.game-page .how-to-play h2 { color: #ffd166; }
+.game-page .how-to-play b { color: #ffd166; }

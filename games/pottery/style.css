@@ -163,3 +163,21 @@ body.pottery-page {
     flex-basis: 100%;
   }
 }
+
+/* Keep the status pills fully clear of the sticky game header when the page scrolls. */
+.status-bar { position: sticky; top: 86px; z-index: 20; }
+@media (max-width: 680px) {
+  .status-bar { top: 112px; }
+}
+
+/* QA r2 wave2 contrast fix: dark glass instruction card, body text >=4.5:1 */
+.game-page .how-to-play, .how-to-play {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 14px;
+  color: #f8fafc;
+}
+.game-page .how-to-play h2, .game-page .how-to-play h3, .how-to-play h2, .how-to-play h3 { color: #e2e8f0; }
+.game-page .how-to-play p, .game-page .how-to-play li, .game-page .how-to-play span,
+.how-to-play p, .how-to-play li, .how-to-play span { color: #f1f5f9; }
+.game-page .how-to-play strong, .game-page .how-to-play b, .how-to-play strong, .how-to-play b { color: #fde68a; }

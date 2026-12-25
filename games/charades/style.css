@@ -37,3 +37,13 @@
   .c-options { grid-template-columns: repeat(2, 1fr); }
   .c-btn { padding: 13px 8px; font-size: 15px; }
 }
+
+/* Stage hint + How to Play: light text on the dark theatre backdrop. */
+.game-page .hint { color: #f3dcc8; }
+.game-page .how-to-play {
+  background: rgba(26, 10, 18, 0.92);
+  color: #fff1e2;
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 120, 0.38);
+}
+.game-page .how-to-play h2 { color: #ffc478; }
+.game-page .how-to-play b { color: #ffd166; }

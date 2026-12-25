@@ -108,17 +108,29 @@ const ctx = canvas.getContext("2d");
 // ========================================================
 // FUNZIONI DI SETUP DEL GIOCO
 // ========================================================
-function setupGame() {
-  let numPlayers = parseInt(prompt("Inserisci il numero di detective (min 3, max 6):", "3"));
-  if (isNaN(numPlayers) || numPlayers < 3 || numPlayers > 6) {
-    numPlayers = 3;
-    alert("Numero non valido! Si parte con 3 detective.");
+// Non-blocking toast (QA round 2: replaces prompt()/alert() dialogs that block
+// headless runs and spam players on a kids' site).
+function showToast(msg) {
+  let t = document.getElementById("qa-toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "qa-toast";
+    t.style.cssText = "position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#23433a;color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;z-index:3000;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .4s;opacity:0;";
+    document.body.appendChild(t);
   }
+  t.textContent = msg;
+  t.style.opacity = "1";
+  clearTimeout(t._h);
+  t._h = setTimeout(() => { t.style.opacity = "0"; }, 2200);
+}
+
+function setupGame() {
+  let numPlayers = 3; // QA round 2: fixed default, no blocking prompt
   cluedoPlayers = [];
   let availableSuspects = [...suspectsList];
   // Per ogni detective, assegna un sospetto casuale e posizionalo nella stanza corrispondente
   for (let i = 0; i < numPlayers; i++) {
-    let playerName = prompt(`Nome del Detective ${i + 1}:`, `Detective ${i + 1}`);
+    let playerName = `Detective ${i + 1}`; // QA round 2: default names, no blocking prompt
     const idx = Math.floor(Math.random() * availableSuspects.length);
     let assignedSuspect = availableSuspects.splice(idx, 1)[0];
     cluedoPlayers.push({
@@ -366,7 +378,7 @@ $("#moveConfirm").click(function() {
     $("#suggestBtn, #endTurnBtn").prop("disabled", false);
     updateCardsDisplay();
   } else {
-    alert("Seleziona una stanza!");
+    showToast("Seleziona una stanza!");
   }
   actionLock = false;
 });
@@ -375,7 +387,7 @@ $("#moveConfirm").click(function() {
 $("#suggestBtn").click(function() {
   if (actionLock) return;
   if (!moved) {
-    alert("Devi muoverti prima di poter effettuare un suggerimento!");
+    showToast("Devi muoverti prima di poter effettuare un suggerimento!");
     return;
   }
   disableActions();
@@ -424,7 +436,7 @@ $("#accuseConfirm").click(function() {
       accusedWeapon === solution.weapon.name &&
       accusedRoom === solution.room.name) {
     addLog(`${cluedoPlayers[currentPlayer].name} ha accusato correttamente e vince il mistero!`);
-    alert(`${cluedoPlayers[currentPlayer].name} ha risolto il mistero e vince!`);
+    showToast(`${cluedoPlayers[currentPlayer].name} ha risolto il mistero e vince!`);
   } else {
     addLog(`${cluedoPlayers[currentPlayer].name} ha accusato erroneamente ed è eliminato.`);
     cluedoPlayers.splice(currentPlayer, 1);

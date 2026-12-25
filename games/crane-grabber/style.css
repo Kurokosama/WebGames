@@ -17,6 +17,13 @@ body.game-page {
   gap: 10px;
 }
 
+/* Page-local dark chrome so the light theme text sits on dark surfaces */
+.game-page .game-header {
+  background: rgba(24, 14, 40, 0.95);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(255, 209, 102, 0.2);
+}
+
 .crane-frame {
   position: relative;
   width: 100%;
@@ -41,14 +48,19 @@ body.game-page {
 }
 
 .status-bar {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
   padding: 10px 16px;
   color: #e9defc;
 }
 
-.stat { color: #cbb9e8; }
+.stat {
+  color: #f3ecff;
+  background: #2b1746;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
 
 .stat b { color: #ffd166; }
 

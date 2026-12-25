@@ -91,3 +91,26 @@
       margin: 20px auto;
       max-width: 600px;
     }
+
+/* ---- Bootstrap-offline fallback + house pass (QA round 2, 2026-12-25) ---- */
+select, .form-select {
+  border: 2px solid #cfe3da;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  background: #fff;
+  color: #23433a;
+}
+.btn, button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 800;
+  cursor: pointer;
+  background: #58b09c;
+  color: #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+}
+.btn:hover, button:hover { filter: brightness(1.06); }
+.form-label, label { font-weight: 700; color: #23433a; }
+#gameStatus { color: #b3261e; font-weight: 800; }

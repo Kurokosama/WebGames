@@ -1,5 +1,7 @@
 /* Higher or Lower (Cards) — game-specific visuals */
 
+.game-area { flex-direction: column; align-items: center; }
+
 .hl-stage {
   display: flex;
   align-items: center;

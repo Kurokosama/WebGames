@@ -440,7 +440,9 @@
     ctx.stroke();
     ctx.restore();
     // "HIT" plate
-    ctx.fillStyle = 'rgba(255, 240, 200, 0.9)';
+    ctx.fillStyle = 'rgba(255, 240, 200, 0.92)';
+    ctx.beginPath(); ctx.roundRect(cx - 44, baseY - 64, 88, 28, 9); ctx.fill();
+    ctx.fillStyle = '#6b3a12';
     ctx.font = '800 22px Fredoka, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('HIT!', cx, baseY - 44);

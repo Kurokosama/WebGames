@@ -35,6 +35,8 @@
   height: 84%;
   border-radius: 50%;
   display: block;
+}
+.stone.stone-drop {
   animation: stone-drop 0.26s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .stone.dark {

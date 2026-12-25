@@ -5,6 +5,8 @@ const EMPTY = 0;
 const BLACK = 1;
 const WHITE = 2;
 const DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+// Standard hoshi (star points) for a 15x15 board.
+const STARS = new Set([3 * N + 3, 3 * N + 11, 7 * N + 7, 11 * N + 3, 11 * N + 11]);
 
 let state = null;
 let score = { you: 0, computer: 0 };
@@ -32,7 +34,9 @@ function render() {
     for (let c = 0; c < N; c++) {
       const cell = document.createElement('button');
       const v = state.board[r][c];
-      cell.className = 'cell' + (v === BLACK ? ' black taken' : v === WHITE ? ' white taken' : '');
+      cell.className = 'cell'
+        + (STARS.has(r * N + c) ? ' star' : '')
+        + (v === BLACK ? ' black taken' : v === WHITE ? ' white taken' : '');
       if (v === EMPTY && !state.gameOver && !state.thinking) cell.addEventListener('click', () => playerMove(r, c));
       board.appendChild(cell);
     }

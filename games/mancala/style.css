@@ -1,6 +1,8 @@
 /* ============================================================
    Mancala — game-specific styles
    ============================================================ */
+.game-area { flex-direction: column; align-items: center; }
+
 .mancala-board {
   display: flex;
   flex-direction: column;
@@ -16,23 +18,24 @@
 
 .row {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .pits {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
-  flex-wrap: wrap;
   flex: 1;
-  min-width: 260px;
+  min-width: 0;
 }
 
 .pit {
   font-family: var(--font);
   position: relative;
-  width: 96px;
+  width: 100%;
+  min-width: 0;
   min-height: 96px;
   display: flex;
   flex-direction: column;
@@ -127,7 +130,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-width: 110px;
+  flex: 0 0 104px;
+  min-width: 0;
   padding: 14px 16px;
   border: 3px solid rgba(76, 111, 128, 0.2);
   border-radius: 26px;
@@ -163,9 +167,13 @@
 
 @media (max-width: 640px) {
   .mancala-board { padding: 12px; }
-  .pit { width: 74px; min-height: 74px; border-radius: 18px; }
-  .stones { max-width: 64px; }
-  .stone { width: 11px; height: 11px; }
-  .store { min-width: 92px; font-size: 1.15rem; padding: 10px 12px; }
-  .row { gap: 8px; }
+  .row { gap: 6px; }
+  .pits { gap: 4px; }
+  .pit { min-height: 74px; padding: 5px 3px; border-radius: 14px; }
+  .pit-label { font-size: 0.56rem; }
+  .pit-count { font-size: 0.95rem; }
+  .stones { max-width: 100%; gap: 2px; }
+  .stone { width: 8px; height: 8px; }
+  .store { flex-basis: 58px; flex-direction: column; gap: 2px; font-size: 1rem; padding: 6px 4px; }
+  .store-count { font-size: 1rem; }
 }

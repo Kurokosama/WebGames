@@ -365,7 +365,7 @@ initGameFrame({
   ],
   defaultDifficulty: 'easy',
   onDifficulty: newPuzzle,
-  onRestart: function () { newPuzzle(state ? state.diff : 'medium'); }
+  onRestart: function () { newPuzzle(state ? state.diff : 'easy'); }
 });
 
-newPuzzle('medium');
+newPuzzle('easy');

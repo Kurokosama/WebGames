@@ -1,7 +1,9 @@
 /* Centipede — arcade cabinet styling */
 
 .game-main {
+  width: 100%;
   max-width: 760px;
+  margin-inline: auto;
 }
 
 .cp-cabinet {
@@ -42,4 +44,13 @@
 @media (max-width: 620px) {
   .cp-cabinet { border-radius: 16px; border-width: 2px; }
   .cp-banner { font-size: 0.78rem; padding: 6px 11px; }
+}
+
+/* Keep the status pills fully clear of the sticky game header when the page scrolls. */
+.status-bar { position: sticky; top: 86px; z-index: 20; }
+@media (max-width: 680px) {
+  .status-bar { top: 112px; }
+}
+@media (max-width: 330px) {
+  .status-bar { top: 158px; }
 }

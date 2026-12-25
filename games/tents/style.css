@@ -30,11 +30,17 @@
 
 /* Trees are shown; tents are what the player places. */
 .tent-cell.tree {
-  background: var(--mint-light);
-  border-color: #bfe6da;
+  background: #c4ecdc;
+  border-color: #4fae96;
   cursor: default;
+  opacity: 1;
 }
-.tent-cell.tree::after { content: '🌲'; }
+.tent-cell.tree::after {
+  content: '';
+  width: 2.5rem;
+  height: 2.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='28' y='48' width='8' height='12' rx='2' fill='%236b4423'/%3E%3Cpath d='M32 5 L48 27 H40 L54 43 H10 L24 27 H16 Z' fill='%230f5c3a'/%3E%3Cpath d='M32 5 L42 19 H22 Z' fill='%231f7a50'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 
 .tent-cell.tent {
   background: var(--cream-light);
@@ -70,4 +76,5 @@
   }
   .tent-cell { border-width: 2px; border-radius: 9px; }
   .tent-cell::after { font-size: 0.9rem; }
+  .tent-cell.tree::after { width: 1.8rem; height: 1.8rem; }
 }

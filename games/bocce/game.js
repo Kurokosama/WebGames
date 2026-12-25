@@ -488,7 +488,7 @@
   function drawScorePips() {
     for (let side = 0; side < 2; side++) {
       const x = side === 0 ? FIELD.left + 24 : FIELD.right - 24;
-      const y = FIELD.bottom + 16;
+      const y = FIELD.bottom + 30;
       ctx.textAlign = side === 0 ? 'left' : 'right';
       ctx.font = '700 16px "Baloo 2", sans-serif';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
@@ -497,7 +497,7 @@
     ctx.textAlign = 'center';
     ctx.font = '600 14px "Baloo 2", sans-serif';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-    ctx.fillText('first to roll closest — 3 rounds', W / 2, FIELD.bottom + 16);
+    ctx.fillText('first to roll closest — 3 rounds', W / 2, FIELD.bottom + 30);
     ctx.textAlign = 'left';
   }
 

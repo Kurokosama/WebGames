@@ -20,3 +20,12 @@
   .laser-frame { border-radius: 18px; border-width: 3px; }
   .status-bar { flex-wrap: wrap; gap: 8px; }
 }
+
+/* How to Play: neon-room dark glass card with bright, legible text. */
+.game-page .how-to-play {
+  background: rgba(10, 15, 28, 0.9);
+  color: #eef4ff;
+  box-shadow: inset 0 0 0 1px rgba(110, 160, 255, 0.4);
+}
+.game-page .how-to-play h2 { color: #8fd3ff; }
+.game-page .how-to-play b { color: #ffd166; }

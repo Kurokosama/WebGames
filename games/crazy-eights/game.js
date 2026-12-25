@@ -12,25 +12,32 @@ function buildDeck() {
   return shuffle(d);
 }
 
+function rankName(rank) {
+  if (rank === 14 || rank === 1) return 'A';
+  if (rank === 13) return 'K';
+  if (rank === 12) return 'Q';
+  if (rank === 11) return 'J';
+  return rank;
+}
+
 function cardEl(card, faceDown) {
   const d = document.createElement('div');
   d.className = 'card';
   if (faceDown) { d.classList.add('back'); return d; }
   if (RED.has(card.suit)) d.classList.add('red');
-  const label = card.rank === 14 ? 'A' : card.rank === 1 ? 'A' : card.rank;
-  d.innerHTML = '<div>' + label + '</div><div>' + card.suit + '</div>';
+  d.innerHTML = '<div>' + rankName(card.rank) + '</div><div>' + card.suit + '</div>';
   return d;
 }
 
 function canPlay(card) {
   const top = discard[discard.length - 1];
   if (!top) return true;
-  if (card.rank === 1) return true;             // 8 is wild
-  return card.suit === top.suit || card.rank === top.rank;
+  if (card.rank === 8) return true;             // 8 is wild
+  return card.suit === activeSuit || card.rank === top.rank;
 }
 
 function scoreOf(card) {
-  if (card.rank === 1) return 25;                 // eight
+  if (card.rank === 8) return 25;                 // eight
   if (card.rank === 14) return 20;                // ace
   if (card.rank === 13) return 10;
   if (card.rank === 12) return 10;
@@ -74,6 +81,8 @@ function drawCard(hand) {
     deck = shuffle(discard.splice(0, discard.length));
     // keep the top card on the pile
     if (deck.length) discard.push(deck.pop());
+    const top = discard[discard.length - 1];
+    if (top) activeSuit = top.suit;
   }
   if (!deck.length) return false;
   hand.push(deck.pop());
@@ -101,7 +110,7 @@ function playYou(i) {
   const card = you[i];
   if (!canPlay(card)) { message('That card does not match \u2014 try another!'); return; }
   busy = true;
-  if (card.rank === 1) {
+  if (card.rank === 8) {
     yourScore += scoreOf(card);
     you.splice(i, 1); discard.push(card);
     render(); message('8 played! Choose the next suit.');
@@ -121,11 +130,10 @@ function playYou(i) {
 function afterWild(suit) {
   activeSuit = suit;
   $('#suit-picker').classList.add('hidden');
-  busy = false;
   render();
   if (checkWin()) return;
   message('Suit set to ' + suit + '. Computer is thinking\u2026');
-  setTimeout(cpuTurn, 600);
+  setTimeout(() => { busy = false; cpuTurn(); }, 600);
 }
 
 $$('.suit-btn').forEach((b) => b.addEventListener('click', () => afterWild(b.dataset.s)));
@@ -140,12 +148,12 @@ function cpuTurn() {
   } else {
     // prefer dumping a card that empties the hand, else wild 8s, else first option
     let idx = options[0];
-    options.forEach((i) => { if (cpu[i].rank === 1) idx = i; });
+    options.forEach((i) => { if (cpu[i].rank === 8) idx = i; });
     if (cpu.length === 1) idx = options[0];
     const card = cpu.splice(idx, 1)[0];
     discard.push(card);
-    if (card.rank === 1) { activeSuit = pick(SUITS); message('Computer played an 8 \u2014 suit is now ' + activeSuit + '.'); }
-    else { activeSuit = card.suit; message('Computer played ' + card.rank + card.suit + '.'); }
+    if (card.rank === 8) { activeSuit = pick(SUITS); message('Computer played an 8 \u2014 suit is now ' + activeSuit + '.'); }
+    else { activeSuit = card.suit; message('Computer played ' + rankName(card.rank) + card.suit + '.'); }
   }
   render();
   if (checkWin()) return;

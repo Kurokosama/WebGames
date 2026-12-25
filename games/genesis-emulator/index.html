@@ -52,6 +52,11 @@
       .lds-spinner div:nth-child(11){transform:rotate(300deg);animation-delay:-.1s}
       .lds-spinner div:nth-child(12){transform:rotate(330deg);animation-delay:0s}
       @keyframes lds-spinner{0%{opacity:1}to{opacity:0}}
+      #gen-intro{position:fixed;left:0;right:0;top:7vh;display:flex;justify-content:center;z-index:50;pointer-events:none}
+      #gen-intro .card{pointer-events:auto;background:#fff;border-radius:16px;padding:20px 26px;max-width:430px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+      #gen-intro h1{font-size:1.25rem;margin:0 0 8px;color:#1f2d3d}
+      #gen-intro p{font-size:.9rem;line-height:1.55;color:#4a5a6a;margin:0}
+      #gen-intro a.back{display:inline-block;margin-top:10px;color:#0f766e;font-weight:600;text-decoration:none}
     </style>
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/genesis-emulator/">
@@ -77,6 +82,13 @@
         <div></div>
         <div></div>
         <div></div>
+      </div>
+    </div>
+    <div id="gen-intro">
+      <div class="card">
+        <h1>🎮 Genesis Emulator</h1>
+        <p>这里运行世嘉 MD 游戏。点击屏幕中间的 ⬆ 按钮选择一个 ROM 文件（.md / .bin / .smd）开始游戏；或点 ▶ 载入内置演示。</p>
+        <a class="back" href="../../index.html">← 返回游戏大厅</a>
       </div>
     </div>
     <div id="container">
@@ -112,6 +124,10 @@
       var fileSelector = document.getElementById("file-selector")
       var romFileInput = document.getElementById("romfile-input")
       var pleaseWait = document.querySelector(".pleasewait")
+      var genIntro = document.getElementById("gen-intro")
+      function hideGenIntro() { if (genIntro) genIntro.style.display = "none" }
+      fileSelector.addEventListener("click", hideGenIntro)
+      demoLoader.addEventListener("click", hideGenIntro)
 
       function isMobileDevice() {
         return !!(

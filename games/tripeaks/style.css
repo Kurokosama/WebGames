@@ -1,6 +1,6 @@
 /* TriPeaks */
 .board-area { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.tripeaks { position: relative; width: 420px; height: 300px; }
+.tripeaks { position: relative; width: 420px; height: 230px; }
 .peak { position: absolute; width: 56px; height: 80px; }
 .pcard {
   position: absolute;
@@ -20,6 +20,7 @@
 .stock-box { text-align: center; }
 .pile-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); margin-top: 6px; }
 .stack, .current-card {
+  position: relative;
   width: 56px; height: 80px;
   border-radius: 8px;
   border: 2px dashed rgba(91,122,134,0.4);
@@ -27,7 +28,7 @@
   display: flex; align-items: flex-start; justify-content: center;
   cursor: pointer;
 }
-.stack .pcard, .current-card .pcard { position: absolute; }
+.stack .pcard, .current-card .pcard { position: absolute; top: -2px; left: -2px; }
 @media (max-width: 560px) {
-  .tripeaks { transform: scale(0.8); transform-origin: top center; margin-bottom: -60px; }
+  .tripeaks { transform: scale(0.8); transform-origin: top center; margin-bottom: -46px; }
 }

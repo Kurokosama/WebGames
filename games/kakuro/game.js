@@ -167,6 +167,7 @@ function buildBoard() {
   for (let i = 0; i < state.size * state.size; i++) {
     const btn = document.createElement('button');
     btn.type = 'button';
+    btn.className = 'kak-cell';
     btn.dataset.index = String(i);
     btn.addEventListener('click', () => selectCell(i));
     wrap.appendChild(btn);

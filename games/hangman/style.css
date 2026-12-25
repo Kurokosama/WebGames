@@ -11,15 +11,16 @@
   height: 64px;
   border-radius: 12px;
   background: var(--white);
-  box-shadow: var(--shadow);
+  border: 3px solid #235a87;
+  box-shadow: 0 4px 12px rgba(31, 79, 122, 0.2);
   display: grid;
   place-items: center;
   font-size: 2rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--sky);
+  color: #123c61;
 }
-.word-letter.hidden { color: transparent; background: var(--sky-light); }
+.word-letter.hidden { color: transparent; background: #a8cdea; border-color: #235a87; }
 
 .keyboard {
   display: flex;
@@ -54,8 +55,9 @@
   min-height: 3rem;
   padding: 10px 26px;
   border-radius: 999px;
-  background: var(--sky-light);
-  color: var(--sky);
+  background: #cfe4f5;
+  color: #123c61;
+  border: 2px solid #4a90c4;
   font-size: 1.15rem;
   font-weight: 800;
   box-shadow: var(--shadow);

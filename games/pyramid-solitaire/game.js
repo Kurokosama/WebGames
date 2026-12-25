@@ -28,10 +28,10 @@ function render() {
   }
 
   const w = $('#waste'); w.innerHTML = '';
-  if (waste.length) w.appendChild(cardEl(waste[waste.length - 1], false));
+  if (waste.length) w.appendChild(cardEl(waste[waste.length - 1], true));
 
   const rm = $('#removed'); rm.innerHTML = '';
-  removed.forEach((c) => rm.appendChild(cardEl(c, false)));
+  removed.forEach((c) => rm.appendChild(cardEl(c, true)));
 
   const py = $('#pyramid'); py.innerHTML = '';
   pyramid.forEach((row, ri) => {
@@ -40,7 +40,7 @@ function render() {
     row.forEach((slot) => {
       if (slot.card) {
         const free = isFree(ri, slot.i);
-        const el = cardEl(slot.card, false);
+        const el = cardEl(slot.card, true);
         el.style.cursor = free ? 'pointer' : 'default';
         el.style.opacity = free ? '1' : '0.96';
         if (picked === slot) el.classList.add('picked');
@@ -131,6 +131,6 @@ $('#waste').addEventListener('click', () => {
   }
 });
 
-initGameFrame({ title: 'Pyramid Solitaire', emoji: '\uD83D\uDDE0', onRestart: newGame });
+initGameFrame({ title: 'Pyramid Solitaire', emoji: '🔺', onRestart: newGame });
 
 newGame();

@@ -25,3 +25,12 @@ body {
   .hula-frame { padding: 6px; border-radius: 16px; }
   .hula-frame canvas { width: 100%; height: auto; }
 }
+
+/* How to Play: deep-violet dark glass card with lavender-white text. */
+.game-page .how-to-play {
+  background: rgba(22, 17, 46, 0.9);
+  color: #f3eeff;
+  box-shadow: inset 0 0 0 1px rgba(207, 198, 242, 0.32);
+}
+.game-page .how-to-play h2 { color: #ffd166; }
+.game-page .how-to-play b { color: #ffd166; }

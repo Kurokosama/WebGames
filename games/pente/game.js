@@ -263,6 +263,7 @@ function ensureBoard() {
 
 function render() {
   if (!boardEl) return;
+  const prevBoard = state.renderedBoard;
   for (let i = 0; i < cells.length; i++) {
     const cell = cells[i];
     const stone = state.board[i];
@@ -273,6 +274,7 @@ function render() {
     if (stone) {
       const sprite = document.createElement('span');
       sprite.className = 'stone ' + (stone === PLAYER ? 'dark' : 'light');
+      if (!prevBoard || prevBoard[i] !== stone) sprite.classList.add('stone-drop');
       cell.appendChild(sprite);
     }
     if (state.captureFlash && state.captureFlash.indexOf(i) !== -1) {
@@ -281,6 +283,7 @@ function render() {
       cell.appendChild(flash);
     }
   }
+  state.renderedBoard = state.board.slice();
   document.body.classList.toggle('pente-thinking', state.turn === CPU && !state.winner);
 }
 
@@ -393,6 +396,7 @@ function init(diff) {
     playerPairs: 0,
     cpuPairs: 0,
     lastMove: null,
+    renderedBoard: null,
     winLine: null,
     captureFlash: null,
     winner: null,

@@ -26,7 +26,7 @@ function init(diff) {
     diff, cfg,
     word: null,
     typed: 0,
-    y: -30,
+    y: 0,
     score: 0,
     lives: 3,
     time: cfg.time,
@@ -48,7 +48,7 @@ function init(diff) {
 function spawnWord() {
   state.word = pick(WORDS[state.diff]);
   state.typed = 0;
-  state.y = -30;
+  state.y = 0;
 }
 
 function loop(now) {
@@ -72,7 +72,7 @@ function render() {
   area.innerHTML = '';
   const el = document.createElement('div');
   el.className = 'falling-word';
-  el.style.top = Math.max(-40, state.y) + 'px';
+  el.style.top = state.y + 'px';
   let html = '';
   for (let i = 0; i < state.word.length; i++) {
     html += i < state.typed ? `<span class="typed">${state.word[i]}</span>` : `<span>${state.word[i]}</span>`;

@@ -88,18 +88,35 @@ function keepsIslandWhole(grid, size, cell) {
 }
 
 // Repair a random island/sea layout until all Nurikabe rules hold.
-// Sea cells in a bad 2x2 become land; land cells bridging two seas become sea.
-function repair(grid, size) {
+// Sea cells in a bad 2x2 become land (but never merge two islands or exceed
+// maxIsland); land cells bridging two seas become sea.
+function repair(grid, size, maxIsland) {
   const isLand = (v) => v !== SEA;
   const isSea = (v) => v === SEA;
 
   for (let iter = 0; iter < 120; iter++) {
     const bad = blocks(grid, size, isSea);
     if (bad.length) {
-      const cell = pick(pick(bad));
       const nextId = Math.max(...grid) + 1;
-      const adj = neighbors(cell, size).filter((n) => grid[n] !== SEA);
-      grid[cell] = adj.length ? grid[adj[0]] : nextId;
+      const candidates = [];
+      for (const b of bad) {
+        for (const cell of b) {
+          if (grid[cell] !== SEA) continue;
+          const ids = new Set(neighbors(cell, size).filter((n) => grid[n] !== SEA).map((n) => grid[n]));
+          if (ids.size > 1) continue; // would join two islands into one
+          if (ids.size === 1) {
+            const id = [...ids][0];
+            let count = 0;
+            for (let i = 0; i < grid.length; i++) if (grid[i] === id) count++;
+            if (count >= maxIsland) continue;
+          }
+          candidates.push(cell);
+        }
+      }
+      if (!candidates.length) return false;
+      const cell = pick(candidates);
+      const ids = new Set(neighbors(cell, size).filter((n) => grid[n] !== SEA).map((n) => grid[n]));
+      grid[cell] = ids.size ? [...ids][0] : nextId;
       continue;
     }
     const seas = components(grid, size, isSea);
@@ -128,7 +145,8 @@ function generate(size, maxIsland) {
 
     while (landCount < total * 0.6 && islandId < 12) {
       const free = [];
-      for (let i = 0; i < total; i++) if (grid[i] === SEA) free.push(i);
+      // Never seed next to another island: touching islands would merge.
+      for (let i = 0; i < total; i++) if (grid[i] === SEA && neighbors(i, size).every((n) => grid[n] === SEA)) free.push(i);
       if (!free.length) break;
       const seed = pick(free);
       const target = randInt(1, maxIsland);
@@ -139,7 +157,11 @@ function generate(size, maxIsland) {
       while (cells.length < target) {
         const frontier = [];
         for (const c of cells) {
-          for (const n of neighbors(c, size)) if (grid[n] === SEA) frontier.push(n);
+          for (const n of neighbors(c, size)) {
+            if (grid[n] !== SEA) continue;
+            if (!neighbors(n, size).every((x) => grid[x] === SEA || grid[x] === id)) continue;
+            frontier.push(n);
+          }
         }
         if (!frontier.length) break;
         const n = pick(frontier);
@@ -149,14 +171,31 @@ function generate(size, maxIsland) {
       landCount += cells.length;
     }
 
-    if (!repair(grid, size)) continue;
+    if (!repair(grid, size, maxIsland)) continue;
     const islands = components(grid, size, (v) => v !== SEA);
     const seas = components(grid, size, (v) => v === SEA);
     // Every land component must be exactly one island (repair may have split one).
     const whole = islands.every((comp) => comp.every((i) => grid[i] === grid[comp[0]]));
     if (whole && islands.length >= 2 && seas.length === 1 && seas[0].length >= 4) return grid;
   }
-  return null;
+  return fallbackGrid(size);
+}
+
+// Guaranteed-valid layout for the supported sizes (maxIsland >= 4): 2x2
+// islands separated by one-cell sea rows/columns. Sea stays connected and
+// no 2x2 block is all sea.
+function fallbackGrid(size) {
+  const grid = new Array(size * size).fill(SEA);
+  let id = 0;
+  for (let r0 = 0; r0 < size; r0 += 3) {
+    for (let c0 = 0; c0 < size; c0 += 3) {
+      for (let r = r0; r < Math.min(r0 + 2, size); r++) {
+        for (let c = c0; c < Math.min(c0 + 2, size); c++) grid[r * size + c] = id;
+      }
+      id++;
+    }
+  }
+  return grid;
 }
 
 function buildBoard(size) {

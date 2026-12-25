@@ -376,12 +376,12 @@ function draw() {
   else ctx.rect(0, 0, boardPx, boardPx);
   ctx.fill();
 
-  // Grid dots make the lattice inviting rather than technical.
-  ctx.fillStyle = '#d8e9e2';
+  // Grid dots give the lattice a clearly visible, accessible structure.
+  ctx.fillStyle = '#6d8c85';
   for (let r = 0; r <= size; r++) {
     for (let c = 0; c <= size; c++) {
       ctx.beginPath();
-      ctx.arc(inset + c * cellSize, inset + r * cellSize, 1.6, 0, TAU);
+      ctx.arc(inset + c * cellSize, inset + r * cellSize, 2.2, 0, TAU);
       ctx.fill();
     }
   }

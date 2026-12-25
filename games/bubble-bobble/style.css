@@ -1,4 +1,15 @@
 /* Bubble Bobble — Kids Game Land game styles */
+
+/* The shared "gentle entrance" (css/games.css) animates the header, status
+   pills, game area and how-to card from opacity 0 with a backwards fill.
+   The canvas paints immediately, so a first-paint capture catches the whole
+   page mid-fade and it looks washed out. Skip the fade on this page so it is
+   at full contrast from the very first frame. */
+.game-page .game-header,
+.game-page .status-bar,
+.game-page .game-area,
+.game-page .how-to-play { animation: none; }
+
 .game-page .game-area {
   flex-direction: column;
   align-items: center;

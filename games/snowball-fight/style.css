@@ -9,6 +9,19 @@
   box-shadow: 0 18px 40px rgba(15, 26, 48, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.85);
 }
 .snow-frame canvas { width: 100%; height: auto; display: block; border-radius: 14px; touch-action: none; }
+.snow-area .hint {
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #f4f9ff;
+  color: #1d3350;
+  border: 2px solid #27496f;
+  box-shadow: 0 6px 16px rgba(15, 26, 48, 0.3);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
 .s-duck {
   width: min(100%, 900px);
   background: linear-gradient(180deg, #9fd0ff, #5aa8ef);

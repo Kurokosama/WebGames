@@ -34,8 +34,26 @@
 .grab-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #a81f45; }
 
 .game-page .game-header h1 { color: #f6ecff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
-.game-page .status-bar { color: #e9dcff; }
+.game-page .game-header {
+  background: rgba(20, 11, 36, 0.95);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.game-page .status-bar { color: #f4ecff; }
+.game-page .status-bar .stat {
+  background: #2a1840;
+  color: #f4ecff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
 .game-page .status-bar .stat b { color: #ffb3cc; }
+.game-page .how-to-play {
+  background: rgba(26, 14, 44, 0.88);
+  color: #eee4ff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.game-page .how-to-play h2 { color: #ffd166; }
+.game-page .how-to-play li { color: #eee4ff; }
 
 @media (max-width: 720px) {
   .chairs-frame { border-width: 3px; border-radius: 14px; }

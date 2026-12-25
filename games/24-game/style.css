@@ -1,7 +1,9 @@
 /* 24 Game — card merging puzzle */
 
 .game-main {
+  width: 100%;
   max-width: 820px;
+  margin-inline: auto;
 }
 
 .tf-panel {

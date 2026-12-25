@@ -1,7 +1,24 @@
 /* Dominoes — game-specific visuals (shared classes come from common.css / games.css) */
 
+/* Skip the shared entrance fade (css/games.css): a first-paint capture
+   otherwise shows the header, pills and board at partial opacity. */
+.game-page .game-header,
+.game-page .status-bar,
+.game-page .game-area,
+.game-page .how-to-play { animation: none; }
+
+/* Vertical play column: message → chain → hand. Without this the shared
+   flex row squeezes every block side by side. */
+.game-page .game-area {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  width: min(100%, 1000px);
+  max-width: 1000px;
+}
+
 .message {
-  margin: 0 0 14px;
+  margin: 0;
   padding: 12px 16px;
   background: var(--white);
   border-radius: var(--radius);
@@ -12,8 +29,16 @@
   text-align: center;
 }
 
+.game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
 .cpu-row {
-  margin: 0 0 14px;
+  margin: 0;
   padding: 10px 16px;
   background: var(--lavender);
   border-radius: var(--radius);
@@ -27,9 +52,11 @@
 .ends {
   display: flex;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin: 0;
 }
+
+.ends:empty { display: none; }
 
 .end-chip {
   display: flex;
@@ -60,6 +87,7 @@
   justify-content: center;
   align-content: flex-start;
   gap: 8px;
+  width: 100%;
   min-height: 120px;
   padding: 16px;
   background: var(--mint);
@@ -71,8 +99,8 @@
   width: 100%;
   text-align: center;
   font-family: var(--font);
-  font-weight: 600;
-  color: var(--ink-soft);
+  font-weight: 800;
+  color: #123c36;
 }
 
 /* Domino tile (shared shape for chain + hand) */
@@ -121,8 +149,15 @@
 }
 
 /* Hand */
+.hand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
 .hand-title {
-  margin: 18px 0 10px;
+  margin: 0;
   font-family: var(--font);
   font-weight: 700;
   color: var(--ink);
@@ -141,6 +176,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+  width: 100%;
   padding: 16px;
   background: var(--cream);
   border-radius: var(--radius);
@@ -148,6 +184,13 @@
 }
 
 .hand .tile {
+  margin: 0;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  font: inherit;
+  line-height: 0;
   cursor: default;
   opacity: 0.55;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -176,6 +219,7 @@
 }
 
 @media (max-width: 600px) {
+  .game-page .game-area { gap: 10px; }
   .domino .half {
     grid-template-columns: repeat(3, 10px);
     grid-template-rows: repeat(3, 10px);

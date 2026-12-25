@@ -449,6 +449,7 @@ test('kaboom catches bombs, breaks buckets and saves the best score', () => {
 
 test('skyscrapers builds Latin skylines and accepts its own solution', () => {
   const { context } = makeHarness('skyscrapers');
+  run(context, "newPuzzle('medium')");
   assert.equal(run(context, 'state.size'), 5);
   assert.equal(run(context, 'state.grid.length'), 5);
   for (let i = 0; i < 5; i++) {

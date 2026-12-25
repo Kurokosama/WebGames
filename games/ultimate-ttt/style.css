@@ -1,7 +1,9 @@
 /* Ultimate Tic-Tac-Toe */
 
 .game-main {
+  width: 100%;
   max-width: 780px;
+  margin-inline: auto;
 }
 
 .game-area {

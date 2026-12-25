@@ -19,3 +19,12 @@
   .ski-frame { border-width: 3px; border-radius: 14px; }
   .hint { font-size: 13px; }
 }
+
+/* How to Play: alpine-navy dark glass card with snow-white text. */
+.game-page .how-to-play {
+  background: rgba(9, 21, 36, 0.9);
+  color: #eef6ff;
+  box-shadow: inset 0 0 0 1px rgba(169, 196, 230, 0.32);
+}
+.game-page .how-to-play h2 { color: #ffd166; }
+.game-page .how-to-play b { color: #ffd166; }

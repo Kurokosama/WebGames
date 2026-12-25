@@ -623,8 +623,8 @@
     // crack meter (top right)
     ctx.textAlign = 'left';
     ctx.font = '800 14px "Nunito", sans-serif';
-    ctx.fillStyle = 'rgba(90, 45, 10, 0.6)';
-    ctx.fillText('PIÑATA', W - 196, 36);
+  ctx.fillStyle = 'rgba(90, 45, 10, 0.95)';
+  ctx.fillText('PIÑATA', W - 196, 36);
     for (let i = 0; i < state.cfg.cracks; i++) {
       const filled = i < state.cracks;
       ctx.font = '18px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';

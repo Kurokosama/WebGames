@@ -1,7 +1,9 @@
 /* Bubble Wrap — glossy bubble sheet, pop effects and progress bar */
 
 .game-main {
+  width: 100%;
   max-width: 860px;
+  margin-inline: auto;
 }
 
 .game-area {

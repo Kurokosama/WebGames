@@ -19,3 +19,12 @@
   .rlgl-frame { border-width: 3px; border-radius: 14px; }
   .hint { font-size: 13px; }
 }
+
+/* How to Play: forest-green dark glass card with mint-white text. */
+.game-page .how-to-play {
+  background: rgba(14, 30, 26, 0.9);
+  color: #eafff8;
+  box-shadow: inset 0 0 0 1px rgba(185, 225, 212, 0.3);
+}
+.game-page .how-to-play h2 { color: #ffd166; }
+.game-page .how-to-play b { color: #ffd166; }

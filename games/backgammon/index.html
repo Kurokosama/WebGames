@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Backgammon - Single Player vs Bot (Regolamento Completo)</title>
+  <title>Backgammon - Single Player vs Bot</title>
   <style>
     /* === RESET & GLOBAL STYLES === */
     * {
@@ -36,7 +36,7 @@
       position: absolute;
       right: 20px;
       top: 10px;
-      background-color: #007BFF;
+      background-color: #28a745;
       border: none;
       color: #fff;
       padding: 5px 10px;
@@ -46,7 +46,7 @@
       transition: background-color 0.3s ease;
     }
     .help-button:hover {
-      background-color: #0056b3;
+      background-color: #1e7e34;
     }
     /* === CONTAINER & CONTROLS === */
     .container {
@@ -135,6 +135,8 @@
       font-size: 0.7rem;
       color: #ccc;
       position: absolute;
+      z-index: 3;
+      text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 2px #000;
     }
     .top-label { top: 2px; left: 2px; }
     .bottom-label { bottom: 2px; right: 2px; }
@@ -146,13 +148,13 @@
       position: absolute;
     }
     /* Per i punti della riga superiore, le pedine si impilano dalla cima; per quelli della riga inferiore, in ordine inverso */
-    .top-row { top: 4px; display: flex; flex-direction: column; align-items: center; }
-    .bottom-row { bottom: 4px; display: flex; flex-direction: column-reverse; align-items: center; }
+    .top-row { top: 8px; display: flex; flex-direction: column; align-items: center; }
+    .bottom-row { bottom: 8px; display: flex; flex-direction: column-reverse; align-items: center; }
     .checker {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      margin: 2px 0;
+      margin: -8px 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -238,7 +240,7 @@
     /* === RESPONSIVE ADJUSTMENTS === */
     @media (max-width: 600px) {
       .point { width: 40px; height: 140px; }
-      .checker { width: 32px; height: 32px; }
+      .checker { width: 32px; height: 32px; margin: -6px 0; }
       #diceContainer .die { width: 32px; height: 32px; line-height: 32px; }
       .bar { width: 40px; height: 280px; }
     }
@@ -246,14 +248,14 @@
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/backgammon/">
 <meta name="description" content="Roll, move, and bear off against the computer!">
-<meta property="og:title" content="Backgammon - Single Player vs Bot (Regolamento Completo)">
+<meta property="og:title" content="Backgammon - Single Player vs Bot">
 <meta property="og:description" content="Roll, move, and bear off against the computer!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/backgammon/">
 <!--/seo:games-->
 </head>
 <body>
   <header>
-    <h1>Backgammon - Single Player vs Bot (Regolamento Completo)</h1>
+    <h1>Backgammon - Single Player vs Bot</h1>
     <button class="help-button" id="helpBtn">Help</button>
   </header>
   

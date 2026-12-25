@@ -84,8 +84,8 @@ function renderBoard() {
       el.dataset.key = keyOf(r, c);
       el.setAttribute('role', 'gridcell');
       el.setAttribute('tabindex', '0');
-      el.setAttribute('aria-label', 'Square ' + cell.number);
-      el.innerHTML = '<span class="num">' + cell.number + '</span><span class="letter"></span>';
+      el.setAttribute('aria-label', cell.number ? 'Square ' + cell.number : 'Square');
+      el.innerHTML = (cell.number ? '<span class="num">' + cell.number + '</span>' : '') + '<span class="letter"></span>';
       el.addEventListener('click', () => selectCell(keyOf(r, c)));
       cell.el = el;
       boardEl.appendChild(el);

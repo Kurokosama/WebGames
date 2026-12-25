@@ -9,6 +9,21 @@ body { background: linear-gradient(160deg, #eaf4ff 0%, #f7fbff 55%, #e8f7ee 100%
   background: #dcedfb;
 }
 
+.fs-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 16px auto 0;
+}
+
+.fs-area .hint {
+  margin: 0;
+  max-width: 640px;
+  text-align: center;
+}
+
 #game-canvas { display: block; width: 100%; height: auto; touch-action: manipulation; }
 
 .tap-btn {
@@ -26,3 +41,9 @@ body { background: linear-gradient(160deg, #eaf4ff 0%, #f7fbff 55%, #e8f7ee 100%
   .stat { padding: 8px 12px; }
   .stat-value { font-size: 20px; }
 }
+
+/* QA r2 wave2: title + outer stat row rendered washed-out (static, not fade);
+   force legible colors/chips regardless of inherited page tint */
+.game-page h1.game-title { color: #1e3a5f; }
+.game-page .stats .stat { color: #1f2937; background: rgba(255, 255, 255, 0.9); }
+.game-page .stats .stat b { color: #0f172a; }

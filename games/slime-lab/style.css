@@ -51,7 +51,7 @@
 .bowl-layer { display: block; flex: 0 0 auto; height: 40px; border-radius: 48% 48% 38% 38% / 58% 58% 42% 42%; animation: layer-pop 0.34s ease; box-shadow: inset 0 5px 0 rgba(255, 255, 255, 0.28); }
 .bowl-layer--glue { background: repeating-linear-gradient(55deg, #fff8e6 0 12px, #ffefc8 12px 24px); }
 .bowl-layer--addin { display: grid; place-items: center; font-size: 1.35rem; background: #fff0d2; }
-.bowl-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 34px; font-weight: 700; color: var(--ink-soft); opacity: 0.75; pointer-events: none; transition: opacity 0.2s ease; }
+.bowl-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 34px; font-weight: 700; color: #4b3621; opacity: 1; pointer-events: none; transition: opacity 0.2s ease; }
 .bowl.has-slime .bowl-empty { opacity: 0; }
 .bowl-spoon { position: absolute; right: 16px; top: 14px; font-size: 1.7rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
 .bowl.needs-stir .bowl-spoon { opacity: 1; animation: spoon-wiggle 1s ease-in-out infinite; }
@@ -107,3 +107,15 @@
   .bowl, .bowl-layer, .customer-emoji, .recipe-step { animation: none !important; transition: none; }
   .bowl.needs-stir .bowl-spoon { animation: none; }
 }
+
+/* QA r2 wave2 contrast fix: dark glass instruction card, body text >=4.5:1 */
+.game-page .how-to-play, .how-to-play {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 14px;
+  color: #f8fafc;
+}
+.game-page .how-to-play h2, .game-page .how-to-play h3, .how-to-play h2, .how-to-play h3 { color: #e2e8f0; }
+.game-page .how-to-play p, .game-page .how-to-play li, .game-page .how-to-play span,
+.how-to-play p, .how-to-play li, .how-to-play span { color: #f1f5f9; }
+.game-page .how-to-play strong, .game-page .how-to-play b, .how-to-play strong, .how-to-play b { color: #fde68a; }

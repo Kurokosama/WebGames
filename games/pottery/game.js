@@ -479,6 +479,8 @@
     roundRect(ctx, W - 246, 36, 210, 10, 5); ctx.fill();
     ctx.fillStyle = frac > 0.3 ? '#b6ff7a' : '#ff8f6b';
     roundRect(ctx, W - 246, 36, 210 * frac, 10, 5); ctx.fill();
+    ctx.fillStyle = 'rgba(90, 60, 30, 0.85)';
+    roundRect(ctx, W - 118, 60, 94, 22, 8); ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.font = '800 13px "Nunito", sans-serif';
     ctx.textAlign = 'right';

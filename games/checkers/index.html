@@ -87,6 +87,20 @@
   <!-- LIBRERIE JS -->
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script>
+    // Non-blocking toast (QA round 2: replaces game-end alert() modal spam).
+    function showToast(msg) {
+      var t = document.getElementById("qa-toast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "qa-toast";
+        t.style.cssText = "position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#23433a;color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;z-index:3000;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .4s;opacity:0;";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = "1";
+      clearTimeout(t._h);
+      t._h = setTimeout(function () { t.style.opacity = "0"; }, 2200);
+    }
     //#region Variabili Globali e Setup
     var boardState = [];  // Matrice 8x8: "w" o "b" per pedine; "W" o "B" per dame; null per casella vuota.
     var currentTurn = "w";  // "w" (Bianco) o "b" (Nero)
@@ -253,7 +267,7 @@
           stopClock();
           startClock();
           if (gameOver()) {
-            alert("Partita terminata! Vittoria di " + getWinner() + "!");
+            showToast("Partita terminata! Vittoria di " + getWinner() + "!");
           } else if (currentTurn !== playerColor) {
             setTimeout(function() { makeBotMove(); }, 500);
           }
@@ -362,10 +376,10 @@
         if (gameOver()) { stopClock(); return; }
         if (currentTurn === "w") {
           whiteTime--;
-          if (whiteTime < 0) { stopClock(); alert("Tempo esaurito per Bianco! Bot vince!"); return; }
+          if (whiteTime < 0) { stopClock(); showToast("Tempo esaurito per Bianco! Bot vince!"); return; }
         } else {
           blackTime--;
-          if (blackTime < 0) { stopClock(); alert("Tempo esaurito per Nero! Tu vinci!"); return; }
+          if (blackTime < 0) { stopClock(); showToast("Tempo esaurito per Nero! Tu vinci!"); return; }
         }
         updateClockDisplay();
       }, 1000);

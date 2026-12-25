@@ -1,6 +1,7 @@
 'use strict';
 
-var W = 620, H = 540, COLS = 6, ROWS = 6, CELL = 62, X0 = (W - COLS * CELL) / 2, Y0 = 96;
+var W = 1140, H = 570, COLS = 6, ROWS = 6, CELL = 50, X0 = 20, Y0 = (H - ROWS * CELL) / 2;
+var PIECE_SPOTS = [[470, 130], [735, 130], [1000, 130], [470, 420], [735, 420], [1000, 420]];
 var BEST_KEY = 'best-pentomino';
 
 var SHAPES = [
@@ -45,10 +46,9 @@ function bounds(cells) {
 }
 
 function makePieces() {
-  var spots = [[90, 430], [210, 430], [330, 430], [450, 430], [140, 500], [360, 500]];
   return SHAPES.map(function (def, i) {
     return { id: i, name: def.name, color: def.color, cells: def.cells, rot: 0,
-      x: spots[i][0], y: spots[i][1], placed: false, row: -1, col: -1 };
+      x: PIECE_SPOTS[i][0], y: PIECE_SPOTS[i][1], placed: false, row: -1, col: -1 };
   });
 }
 
@@ -158,7 +158,7 @@ function onUp() {
   if (left > X0 - CELL && left < X0 + COLS * CELL && top > Y0 - CELL && top < Y0 + ROWS * CELL && canPlace(p, row, col)) {
     placePiece(p, row, col);
   } else {
-    var spot = [[90, 430], [210, 430], [330, 430], [450, 430], [140, 500], [360, 500]][p.id];
+    var spot = PIECE_SPOTS[p.id];
     p.x = spot[0]; p.y = spot[1];
     setMessage('That does not fit there — try another spot.');
   }

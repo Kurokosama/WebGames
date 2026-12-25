@@ -15,7 +15,7 @@ let countdown = null;
 
 function init(diff) {
   cancelAnimationFrame(raf);
-  clearTimeout(spawnTimer);
+  clearInterval(spawnTimer);
   clearInterval(countdown);
   const cfg = DIFFS[diff];
   state = { diff, cfg, score: 0, time: cfg.time, over: false, balloons: [], last: performance.now(), areaW: 0, areaH: 0 };
@@ -28,6 +28,10 @@ function init(diff) {
   $('#score').textContent = '0';
   $('#time').textContent = state.time + 's';
 
+  // Seed a few balloons already inside the play area so the game is visibly
+  // live on load instead of waiting for the first spawn to float into view.
+  [0.18, 0.42, 0.68].forEach((f) => spawn(Math.round(state.areaH * f)));
+
   countdown = setInterval(() => {
     state.time--;
     $('#time').textContent = state.time + 's';
@@ -39,7 +43,7 @@ function init(diff) {
   raf = requestAnimationFrame(loop);
 }
 
-function spawn() {
+function spawn(startY) {
   if (state.over) return;
   const area = $('#area');
   const size = randInt(44, 66);
@@ -49,10 +53,11 @@ function spawn() {
   el.style.height = Math.round(size * 1.25) + 'px';
   el.style.left = randInt(10, Math.max(10, state.areaW - size - 10)) + 'px';
   el.style.background = pick(COLORS);
-  el.style.bottom = '0px';
+  const y = startY === undefined ? state.areaH + 40 : startY;
+  el.style.bottom = y + 'px';
   el.addEventListener('click', () => pop(el));
   area.appendChild(el);
-  state.balloons.push({ el, y: state.areaH + 40, speed: state.cfg.speed * (0.8 + Math.random() * 0.7) });
+  state.balloons.push({ el, y, speed: state.cfg.speed * (0.8 + Math.random() * 0.7) });
 }
 
 function loop(now) {
@@ -96,7 +101,7 @@ function pop(el) {
 function endGame() {
   state.over = true;
   cancelAnimationFrame(raf);
-  clearTimeout(spawnTimer);
+  clearInterval(spawnTimer);
   clearInterval(countdown);
   showModal('⏰ Time’s Up!', `You popped ${state.score} balloons!`, 'Play Again', () => init(state.diff));
 }

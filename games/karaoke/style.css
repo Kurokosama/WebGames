@@ -37,3 +37,13 @@
 @media (max-width: 680px) {
   .k-btn { padding: 14px 6px; font-size: 20px; min-height: 54px; }
 }
+
+/* Stage hint + How to Play: light text on the dark concert backdrop. */
+.game-page .hint { color: #e9d9ff; }
+.game-page .how-to-play {
+  background: rgba(16, 9, 30, 0.9);
+  color: #fbefff;
+  box-shadow: inset 0 0 0 1px rgba(255, 120, 220, 0.4);
+}
+.game-page .how-to-play h2 { color: #ff8fd6; }
+.game-page .how-to-play b { color: #ffd166; }

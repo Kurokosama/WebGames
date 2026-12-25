@@ -10,6 +10,13 @@
   margin-bottom: 5px;
 }
 
+.game-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
 .subtitle {
   color: #888;
   margin-bottom: 20px;

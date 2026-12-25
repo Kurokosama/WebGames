@@ -252,6 +252,63 @@ function audioPreload(callback)
 	}
 }
 
+// Bottom-menu / playback button sprites are baked onto a light wood texture
+// with pale gray/white/yellow glyphs, which makes them nearly unreadable on
+// the wood. Repaint those sprites at load time: dark espresso wood background
+// with cream / gold glyphs, preserving the original shapes and pixel edges.
+var highContrastPatternKeys = {
+	reset0: true, reset1: true, undo0: true, undo1: true,
+	redo0: true, redo1: true, hints0: true, hints1: true,
+	demoMode0: true, demoMode1: true, gameMode0: true, gameMode1: true,
+	first0: true, first1: true, back0: true, back1: true,
+	play0: true, play1: true, play2: true,
+	next0: true, next1: true, last0: true, last1: true,
+	test0: true, test1: true, save0: true, save1: true
+};
+
+function enhanceButtonImage(img)
+{
+	try {
+		var c = document.createElement('canvas');
+		c.width = img.naturalWidth || img.width;
+		c.height = img.naturalHeight || img.height;
+		if (!c.width || !c.height) return img;
+		var g = c.getContext('2d');
+		if (!g) return img;
+		g.drawImage(img, 0, 0);
+		var data = g.getImageData(0, 0, c.width, c.height);
+		var d = data.data;
+		for (var i = 0; i < d.length; i += 4) {
+			var r = d[i], gg = d[i + 1], b = d[i + 2];
+			var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+			var isNeutral = (mx - mn) <= 32 && mx >= 90;
+			var isYellow = r >= 235 && gg >= 225 && b <= 120;
+			if (isNeutral) {
+				// disabled gray -> warm cream, enabled white -> near-white
+				var t = Math.max(0, Math.min(1, ((0.299 * r + 0.587 * gg + 0.114 * b) - 190) / 65));
+				d[i]     = Math.round(214 + (255 - 214) * t);
+				d[i + 1] = Math.round(203 + (248 - 203) * t);
+				d[i + 2] = Math.round(184 + (234 - 184) * t);
+			} else if (isYellow) {
+				d[i] = 255; d[i + 1] = 216; d[i + 2] = 77;
+			} else {
+				// wood grain -> dark espresso retaining the grain shading
+				var l = (0.299 * r + 0.587 * gg + 0.114 * b) / 255;
+				var k = Math.max(0, Math.min(1, (l - 0.40) / 0.42));
+				d[i]     = Math.round(42 + 56 * k);
+				d[i + 1] = Math.round(28 + 40 * k);
+				d[i + 2] = Math.round(17 + 31 * k);
+			}
+		}
+		g.putImageData(data, 0, 0);
+		var out = new Image();
+		out.src = c.toDataURL('image/png');
+		return out;
+	} catch (e) {
+		return img;
+	}
+}
+
 function imagePreload(callback) 
 {
 	var loadedFiles = 0;
@@ -266,14 +323,38 @@ function imagePreload(callback)
 	
 	//preload image source
 	for(var src in imageSource) {
-		images[src] = new Image();
-		images[src].onload = function() {
-			debug("image loadedFiles = " + (loadedFiles+1));
-			if(++loadedFiles >= totalFiles) {
-				if(callback != null) callback();
+		(function(key) {
+			var img = new Image();
+			var finished = false;
+			function done() {
+				if (finished) return;
+				finished = true;
+				debug("image loadedFiles = " + (loadedFiles+1));
+				if(++loadedFiles >= totalFiles) {
+					if(callback != null) callback();
+				}
 			}
-		};
-		images[src].src = imageSource[src];
+			img.onload = function() {
+				if (highContrastPatternKeys[key]) {
+					var enhanced = enhanceButtonImage(img);
+					if (enhanced !== img) {
+						images[key] = enhanced;
+						enhanced.onload = done;
+						enhanced.onerror = done;
+						if (enhanced.complete && enhanced.naturalWidth) done();
+						return;
+					}
+				}
+				images[key] = img;
+				done();
+			};
+			img.onerror = function() {
+				images[key] = img;
+				done();
+			};
+			images[key] = img;
+			img.src = imageSource[key];
+		})(src);
 	}
 }
 

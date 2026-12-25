@@ -19,3 +19,12 @@
   .fence-frame { border-width: 3px; border-radius: 14px; }
   .hint { font-size: 13px; }
 }
+
+/* How to Play: slate dark glass card with steel-white text and gold accent. */
+.game-page .how-to-play {
+  background: rgba(16, 18, 26, 0.92);
+  color: #edf1fb;
+  box-shadow: inset 0 0 0 1px rgba(195, 201, 216, 0.32);
+}
+.game-page .how-to-play h2 { color: #f6c453; }
+.game-page .how-to-play b { color: #ffd166; }

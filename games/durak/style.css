@@ -11,9 +11,20 @@
 .table-row { margin-bottom: 14px; }
 .label { font-weight: 800; display: block; margin-bottom: 8px; }
 .hand { display: flex; gap: 7px; flex-wrap: wrap; min-height: 78px; }
+.table-hand {
+  min-height: 78px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px dashed rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.12);
+  align-items: center;
+  justify-content: center;
+}
+.table-hand .card { cursor: default; }
 .card {
   width: 54px; height: 74px; border-radius: 9px;
   background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+  color: var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   font-weight: 800; font-size: 0.95rem; cursor: pointer;
 }

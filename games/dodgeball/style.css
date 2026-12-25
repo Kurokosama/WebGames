@@ -19,3 +19,12 @@
   .dodge-frame { border-width: 3px; border-radius: 14px; }
   .hint { font-size: 13px; }
 }
+
+/* How to Play: gym-navy dark glass card with ice-white text. */
+.game-page .how-to-play {
+  background: rgba(8, 17, 32, 0.9);
+  color: #eaf2ff;
+  box-shadow: inset 0 0 0 1px rgba(159, 179, 214, 0.32);
+}
+.game-page .how-to-play h2 { color: #ffd166; }
+.game-page .how-to-play b { color: #ffd166; }

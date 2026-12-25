@@ -2,8 +2,8 @@
 
 /* Rapids Raft — steer down the river, dodge rocks and logs, and ride the current. */
 
-const RW = 480, RH = 640;
-const RAFT_Y = 470;            // the raft floats in the lower third of the river
+const RW = 960, RH = 560;
+const RAFT_Y = 410;            // the raft floats in the lower third of the river
 const MAX_LIVES = 3; const TAU = Math.PI * 2;
 const BEST_KEY = 'best-rafting';
 const EMOJI_FONT = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
@@ -12,17 +12,17 @@ const UI_FONT = '"Baloo 2", "Comic Sans MS", "Segoe UI", sans-serif';
 const DIFFS = {
   easy: {
     startSpeed: 150, maxSpeed: 330, ramp: 1.6, startInterval: 0.95, minInterval: 0.58,
-    pull: 120, pullRange: 120, logDrift: 22, bankAmp: 0, accel: 1500, maxVx: 250,
+    pull: 240, pullRange: 240, logDrift: 44, bankAmp: 0, accel: 3000, maxVx: 500,
     extraChance: 0.10, heartEvery: [13, 20]
   },
   medium: {
     startSpeed: 185, maxSpeed: 440, ramp: 3.0, startInterval: 0.80, minInterval: 0.44,
-    pull: 220, pullRange: 150, logDrift: 44, bankAmp: 0, accel: 1700, maxVx: 290,
+    pull: 440, pullRange: 300, logDrift: 88, bankAmp: 0, accel: 3400, maxVx: 580,
     extraChance: 0.24, heartEvery: [15, 23]
   },
   hard: {
     startSpeed: 220, maxSpeed: 560, ramp: 4.6, startInterval: 0.66, minInterval: 0.34,
-    pull: 380, pullRange: 180, logDrift: 82, bankAmp: 62, accel: 1900, maxVx: 330,
+    pull: 760, pullRange: 360, logDrift: 164, bankAmp: 124, accel: 3800, maxVx: 660,
     extraChance: 0.40, heartEvery: [15, 23]
   }
 };
@@ -69,7 +69,7 @@ function bankAt(s, y) {
   };
 }
 function spawnRange(s, type) {
-  const m = s.cfg.bankAmp ? 104 : 58; return type === 'log' ? [m + 42, RW - m - 42] : [m, RW - m];
+  const m = s.cfg.bankAmp ? 208 : 116; return type === 'log' ? [m + 84, RW - m - 84] : [m, RW - m];
 }
 
 function makeState(diff) {
@@ -123,9 +123,9 @@ function spawnWave(s) {
   if (Math.random() < s.cfg.extraChance) {
     const r2 = Math.random(); const t2 = r2 < 0.55 ? 'rock' : r2 < 0.82 ? 'log' : 'whirl';
     const second = spawnOne(s, t2, -124);
-    if (Math.abs(second.x - first.x) < 70) {
-      const range = spawnRange(s, t2); second.x = clamp(first.x + 104, range[0], range[1]);
-      if (Math.abs(second.x - first.x) < 64) second.x = clamp(first.x - 104, range[0], range[1]);
+    if (Math.abs(second.x - first.x) < 140) {
+      const range = spawnRange(s, t2); second.x = clamp(first.x + 208, range[0], range[1]);
+      if (Math.abs(second.x - first.x) < 128) second.x = clamp(first.x - 208, range[0], range[1]);
     }
   }
 }
@@ -323,7 +323,7 @@ function drawWater(s) {
     ctx.beginPath(); ctx.moveTo(col, baseY); ctx.quadraticCurveTo(col + 8, baseY + len / 2, col, baseY + len); ctx.stroke();
   }
   for (let i = 0; i < 6; i++) {
-    const y = ((i * 127 + off * 0.6) % (RH + 120)) - 60; const x = 60 + ((i * 173) % (RW - 120));
+    const y = ((i * 127 + off * 0.6) % (RH + 120)) - 60; const x = 70 + ((i * 173) % (RW - 140));
     ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.ellipse(x, y, 46, 16, 0, 0, TAU); ctx.stroke();
   }
@@ -402,7 +402,7 @@ function drawBanks(s) {
   ctx.beginPath(); edges.forEach((p, i) => i ? ctx.lineTo(p.r, p.y) : ctx.moveTo(p.r, p.y)); ctx.stroke();
 
   for (let i = 0; i < 6; i++) {
-    const y = 54 + i * 106, b = bankAt(s, y);
+    const y = 44 + i * 92, b = bankAt(s, y);
     emoji(i % 2 ? '🌿' : '🍃', Math.max(11, b.l - 15), y, 20, i % 2 ? 0.3 : -0.35);
     emoji(i % 2 ? '🍃' : '🌿', Math.min(RW - 11, b.r + 15), y + 46, 20, i % 2 ? -0.3 : 0.35);
   }

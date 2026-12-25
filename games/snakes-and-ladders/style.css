@@ -1,4 +1,12 @@
 /* Snakes and Ladders — a sunny board-game table */
+
+/* Skip the shared entrance fade (css/games.css): a first-paint capture
+   otherwise shows the header, pills and board at partial opacity. */
+.game-page .game-header,
+.game-page .status-bar,
+.game-page .game-area,
+.game-page .how-to-play { animation: none; }
+
 .sn-layout { flex-direction: column; align-items: center; gap: 16px; }
 
 .sn-layout .status-bar { margin-bottom: 0; }

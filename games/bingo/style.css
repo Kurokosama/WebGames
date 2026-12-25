@@ -1,11 +1,22 @@
 /* Bingo — game-specific visuals */
 
+.game-area {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 480px);
+  grid-template-rows: auto auto;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: center;
+}
+
 .caller {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  width: min(520px, 94vw);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 100%;
 }
 
 .last-call {
@@ -55,7 +66,9 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
-  width: min(480px, 92vw);
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
 }
 .bingo-letters span {
   aspect-ratio: 1.4;
@@ -77,7 +90,9 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 8px;
-  width: min(480px, 92vw);
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
   background: var(--white);
   padding: 12px;
   border-radius: var(--radius);
@@ -111,6 +126,18 @@
   background: var(--pink);
   font-size: 0.85rem;
   font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1;
+}
+.cell.free::after {
+  content: "✓";
+  position: static;
+  font-size: 0.85rem;
+  line-height: 1;
 }
 .cell.line-complete {
   background: var(--lavender);
@@ -121,4 +148,10 @@
   .last-call { width: 88px; height: 88px; font-size: 2rem; }
   .cell { font-size: 0.95rem; }
   .bingo-letters span { font-size: 1.4rem; }
+}
+
+@media (max-width: 860px) {
+  .game-area { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .caller { width: min(520px, 94vw); }
+  .bingo-letters, .bingo-card { width: min(480px, 92vw); }
 }

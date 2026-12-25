@@ -35,6 +35,7 @@
 }
 
 .uno-rival-row { justify-content: center; flex-direction: column; gap: 6px; }
+.uno-player-row { justify-content: center; flex-direction: column; gap: 6px; }
 .uno-label {
   font-family: var(--font);
   font-weight: 800;
@@ -256,11 +257,23 @@
 .uno-shout-btn:hover { transform: translateY(-2px); }
 .uno-shout-btn.waiting { animation: uno-shout 0.6s ease-in-out infinite alternate; }
 .uno-hint {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: rgba(255, 233, 168, 0.8);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #4a2e00;
+  background: #fff6d6;
+  border: 2px solid #c79a2e;
+  border-radius: 999px;
+  padding: 6px 14px;
   min-width: 150px;
   text-align: center;
+}
+
+/* Status line sits on the dark felt, so it needs a light ink. */
+.uno-stage .game-message {
+  margin: 10px 4px 0;
+  text-align: center;
+  font-weight: 700;
+  color: #ffe9a8;
 }
 
 @keyframes uno-shout {

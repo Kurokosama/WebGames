@@ -259,16 +259,16 @@
 
     // window
     g.fillStyle = '#9fc7e8';
-    roundRect(g, 700, 60, 130, 110, 12); g.fill();
+    roundRect(g, 700, 180, 130, 110, 12); g.fill();
     g.fillStyle = '#d9ecff';
-    roundRect(g, 708, 68, 54, 44, 8); g.fill();
-    roundRect(g, 708, 118, 54, 44, 8); g.fill();
+    roundRect(g, 708, 188, 54, 44, 8); g.fill();
+    roundRect(g, 708, 238, 54, 44, 8); g.fill();
     g.fillStyle = '#1a2a1e';
-    roundRect(g, 758, 60, 8, 110, 2); g.fill();
-    g.fillRect(765, 112, 65, 6);
+    roundRect(g, 758, 180, 8, 110, 2); g.fill();
+    g.fillRect(765, 232, 65, 6);
     // stars in window
     g.fillStyle = '#69809a';
-    g.beginPath(); g.arc(795, 90, 3, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(795, 210, 3, 0, Math.PI * 2); g.fill();
 
     // dresser with toys
     g.fillStyle = '#4a3423';
@@ -480,11 +480,11 @@
 
     // message
     g.fillStyle = 'rgba(8, 20, 12, .7)';
-    roundRect(g, 170, 400, 560, 44, 22); g.fill();
+    roundRect(g, 210, 20, 480, 42, 21); g.fill();
     g.fillStyle = state.msgColor;
     g.font = 'bold 15px system-ui, sans-serif';
     g.textAlign = 'center';
-    g.fillText(state.msg, 450, 428);
+    g.fillText(state.msg, 450, 47);
     g.textAlign = 'left';
 
     for (const f of state.floats) {

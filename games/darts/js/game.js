@@ -359,18 +359,16 @@ function onKeyDown(e)
 
 function onMouseMove(e)
 {
-    // DEBUG ONLY
-    // This is useful for moving the aim around using the mouse
-    /*
+    // aim with the mouse (scaled to canvas space; drawing is centre-origin)
     var rect = canvas.getBoundingClientRect();
-    input.x = (e.clientX - rect.left) - 300;
-    input.y = (e.clientY - rect.top) - 300;
-    */
+    input.x = (e.clientX - rect.left) * (canvas.width / rect.width) - 300;
+    input.y = (e.clientY - rect.top) * (canvas.height / rect.height) - 300;
 }
 
 function onMouseDown(e)
 {
-    //
+    // click/tap throws the dart through the existing event pipeline
+    canvas.dispatchEvent(new Event('throwDart'));
 }
 
 function onMouseOver(e)
@@ -600,16 +598,7 @@ function awake()
 // called when game is started
 function start()
 {
-    // simple prompt to set players' names (fallback to defaults in embedded contexts)
-    try {
-        var n1 = prompt('Name for ' + players.p1.name);
-        if (n1) players.p1.name = n1;
-        var n2 = prompt('Name for ' + players.p2.name);
-        if (n2) players.p2.name = n2;
-    } catch (e) {
-        // prompt not supported (e.g. embedded iframe) — keep default names
-    }
-    
+    // default player names — no prompt() dialogs (they block headless runs and are bad UX for kids)
     // starts the game
     game.gameStarted = true;
     game.setTurn(players.p1, false);

@@ -195,6 +195,8 @@ function draw() {
 
   // princess at the top
   ctx.font = '30px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+  ctx.beginPath(); ctx.arc(268, 118, 24, 0, 7); ctx.fill();
   ctx.fillText('👸', 268, 128);
 
   state.barrels.forEach(function (b) {

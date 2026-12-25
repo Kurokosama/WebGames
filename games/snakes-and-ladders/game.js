@@ -29,13 +29,21 @@ function cellCenter(n) {
 
 function buildBoard() {
   cellsEl.innerHTML = '';
-  for (var n = 1; n <= LAST; n++) {
-    var cell = document.createElement('div');
-    cell.className = 'sn-cell ' + (Math.floor((n - 1) / SIZE) % 2 === 0 ? 'tone-a' : 'tone-b');
-    if (n === LAST) cell.className += ' finish';
-    cell.textContent = String(n);
-    cell.dataset.n = String(n);
-    cellsEl.appendChild(cell);
+  // The visual grid is top-to-bottom, but the numbered path starts at the
+  // bottom-left and snakes up the board. Walk the grid in visual order and
+  // derive each cell's number from the same boustrophedon mapping that
+  // cellCenter() uses for pieces, snakes and ladders.
+  for (var visualRow = 0; visualRow < SIZE; visualRow++) {
+    var pathRow = SIZE - 1 - visualRow;
+    for (var col = 0; col < SIZE; col++) {
+      var n = pathRow * SIZE + (pathRow % 2 === 0 ? col + 1 : SIZE - col);
+      var cell = document.createElement('div');
+      cell.className = 'sn-cell ' + (pathRow % 2 === 0 ? 'tone-a' : 'tone-b');
+      if (n === LAST) cell.className += ' finish';
+      cell.textContent = String(n);
+      cell.dataset.n = String(n);
+      cellsEl.appendChild(cell);
+    }
   }
 }
 
@@ -116,8 +124,10 @@ function placeToken(player, n, bump) {
   var el = player === 0 ? playerToken : robotToken;
   var c = cellCenter(n);
   var side = player === 0 ? -2.4 : 2.4;
-  el.style.left = (c.x + side).toFixed(2) + '%';
-  el.style.top = c.y.toFixed(2) + '%';
+  // cellCenter() percentages refer to the 10px-inset cell grid (the same
+  // space as the svg overlay), not to the padded board box.
+  el.style.left = 'calc(10px + (100% - 20px) * ' + ((c.x + side) / 100).toFixed(4) + ')';
+  el.style.top = 'calc(10px + (100% - 20px) * ' + (c.y / 100).toFixed(4) + ')';
   if (bump) {
     el.classList.remove('hop');
     void el.offsetWidth;
