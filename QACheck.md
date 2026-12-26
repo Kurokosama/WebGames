@@ -52,6 +52,7 @@
 | 27 | 2026-12-26 | 323 | 32 动作 | 40 旗标（26 no-state-change + 17 canvas-blank）；exception 0；vs 轮26：新增=asteroids nsc + bomberman nsc（flaky 类；sheet-1 tile asteroids 星空+飞船+圆环完整、sheet-2 tile bomberman 迷宫完整渲染）、移除=chinese-checkers nsc + crimson-tide nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷（halma 白底棋盘=设计态；已知壳类同前） | — | ✅ |
 | 28 | 2026-12-26 | 323 | 32 动作 | 40 旗标（25 no-state-change + 18 canvas-blank）；exception 0；vs 轮27：新增=chinese-checkers nsc（flaky；sheet-4 tile 六角盘+棋子完整渲染）、移除=asteroids nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷（tower-defense/蜘蛛接龙等覆盖层态 tile 均渲染；已知壳类同前） | — | ✅ |
 | 29 | 2026-12-26 | 323 | 32 动作 | 39 旗标（24 no-state-change + 18 canvas-blank）；exception 0；vs 轮28：新增=无（首个零新增旗标轮）、移除=farkle nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷 | — | ✅ |
+| 30 | 2026-12-26 | 323 | 32 动作 | 39 旗标（24 no-state-change + 17 canvas-blank）；exception 0；vs 轮29：新增=farkle nsc（flaky 复现）、移除=bowling nsc（flaky）——零新增旗标 | 21 sheet 全 tile 复核：零新增渲染缺陷 | — | ✅ |
 
 **轮次政策修订（06:30）**：用户原始目标明确要求"完整的 15 轮 QA 检查，不许跳过和偷懒"——15 轮为硬性要求，不作收敛截断。此前 06:25 拟议的"轮 8–10 收敛窗口"作废：轮 11–15 照常执行。墙钟管理改为：每轮保持"引擎 + 分诊 + 逐 sheet 视觉复核"最小闭环，轮间隔不附加额外工作；负载下若单轮 >60min 则记录机器负载状况于本行而不缩减轮次。
 
