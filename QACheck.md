@@ -43,6 +43,11 @@
 | 18 | 2026-12-25 | 323 | 32 动作 | 39 旗标（nsc 24 + cb 17，2 页双旗标）；exception 0；vs 轮17：新增=asteroids nsc（键盘驱动射击；单页 shot 星空+飞船+HUD+按键提示条完整渲染=交互类伪影）、移除=bomberman/bowling/go nsc + tower-defense cb（均 flaky 类） | 21 sheet 逐 tile 复核：零新增渲染缺陷；tower-defense tile 完整棋盘+塔+HUD（sheet-20）；skyscrapers 4×4 原位维持 | — | ✅ |
 | 19 | 2026-12-25 | 323 | 32 动作 | 41 旗标（nsc 26 + cb 18）；exception 0；vs 轮18：新增=bowling nsc + farkle nsc（均已知键盘/骰子驱动 flaky 类；farkle tile 骰子+手牌完整、bowling tile 球道完整渲染=交互伪影），移除=无 | 21 sheet 逐 tile 复核：零新增渲染缺陷 | — | ✅ |
 | 20 | 2026-12-25 | 323 | 32 动作 | 41 旗标（nsc 26 + cb 17）；exception 0；vs 轮19：新增=bomberman nsc（终态 modal flaky 类）、移除=asteroids nsc（flaky）——两轮 diff 均为已知交互/终态伪影类 | 21 sheet 逐 tile 复核：零新增渲染缺陷；tower-defense 棋盘+塔+HUD 完整（sheet-20）；skyscrapers 4×4 原位 | — | ✅ |
+| 21 | 2026-12-25 | 323 | 32 动作 | 40 旗标（nsc 25 + cb 18）；exception 0；vs 轮20：新增=asteroids nsc（键盘驱动 flaky 类；r18 单页 shot 星空+飞船+HUD 完整=交互伪影）、移除=2048/bomberman nsc（flaky） | 21 sheet 逐 tile 复核：零新增渲染缺陷；预起始/intro 态 tile（typing-race 词+提示条、typing-speed 点击开始覆盖、ultimate-ttt 空棋盘网格、volleyball READY? 卡、xiangqi 玩家选择卡、whats-missing 题卡）均内容完整 | — | ✅ |
+| 22 | 2026-12-25 | 323 | 32 动作 | 41 旗标（nsc 26 + cb 18）；exception 0；vs 轮21：新增=2048 nsc + go nsc（flaky 类；sheet-19 tile 2048 四×四数字格完整、sheet-7 go 棋盘+星位完整渲染=交互伪影）、移除=asteroids nsc（flaky；sheet-19 tile 星空+飞船+HUD 完整） | 21 sheet 逐 tile 复核：零新增渲染缺陷；backgammon 单页 shot 复核（英文标题+棋盘+黑白子完整）；skyscrapers 4×4 原位 | — | ✅ |
+| 23 | 2026-12-25 | 323 | 32 动作 | 41 旗标（nsc 25 + cb 18）；exception 0；vs 轮22：新增=bomberman nsc + tower-defense cb（flaky 类；sheet-2 tile bomberman 完整迷宫渲染、sheet-19 tile tower-defense START 卡渲染）、移除=chinese-checkers nsc + go nsc（flaky） | 21 sheet 逐 tile 复核：零新增渲染缺陷 | — | ✅ |
+| 24 | 2026-12-25 | 323 | 32 动作 | 41 旗标（nsc 25 + cb 18）；exception 0；vs 轮23：新增=chinese-checkers nsc（flaky；sheet-4 tile 中国跳棋六角盘+棋子完整渲染）、移除=2048 nsc（flaky） | 21 sheet 逐 tile 复核：零新增渲染缺陷 | — | ✅ |
+| 25 | 2026-12-25 | 323 | 32 动作 | 42 旗标（nsc 27 + cb 18）；exception 0；vs 轮24：新增=2048 nsc + asteroids nsc（flaky 类；sheet-1 tile 2048 四×四数字格、asteroids 星空+飞船完整渲染）、移除=tower-defense cb（flaky） | 21 sheet 逐 tile 复核：零新增渲染缺陷 | — | ✅ |
 
 **轮次政策修订（06:30）**：用户原始目标明确要求"完整的 15 轮 QA 检查，不许跳过和偷懒"——15 轮为硬性要求，不作收敛截断。此前 06:25 拟议的"轮 8–10 收敛窗口"作废：轮 11–15 照常执行。墙钟管理改为：每轮保持"引擎 + 分诊 + 逐 sheet 视觉复核"最小闭环，轮间隔不附加额外工作；负载下若单轮 >60min 则记录机器负载状况于本行而不缩减轮次。
 
