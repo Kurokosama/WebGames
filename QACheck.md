@@ -54,6 +54,7 @@
 | 29 | 2026-12-26 | 323 | 32 动作 | 39 旗标（24 no-state-change + 18 canvas-blank）；exception 0；vs 轮28：新增=无（首个零新增旗标轮）、移除=farkle nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷 | — | ✅ |
 | 30 | 2026-12-26 | 323 | 32 动作 | 39 旗标（24 no-state-change + 17 canvas-blank）；exception 0；vs 轮29：新增=farkle nsc（flaky 复现）、移除=bowling nsc（flaky）——零新增旗标 | 21 sheet 全 tile 复核：零新增渲染缺陷 | — | ✅ |
 | 31 | 2026-12-26 | 323 | 32 动作 | 41 旗标（26 no-state-change + 17 canvas-blank）；exception 0；vs 轮30：新增=2048/asteroids/bowling nsc（flaky 类；sheet tile 均渲染完好=交互伪影）、移除=battleship nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷（sheet 4–21 逐 tile：charades…zuma 全部渲染完好；旗标 tile 均交互伪影） | — | ✅ |
+| 32 | 2026-12-26 | 323 | 32 动作 | 40 旗标（25 no-state-change + 18 canvas-blank；battle-city:、fruit-ninja:、spider-solitaire: 3 页双旗标）；exception 0；vs 轮31：新增=battleship nsc + fruit-ninja cb、移除=asteroids/bomberman/fruit-ninja nsc（全部 flaky 类） | 21 sheet 全 tile 复核：零新增渲染缺陷；battleship tile 海洋网格完好（nsc=交互假阳）、fruit-ninja tile 起始场景渲染完好（cb=暗画布均匀性启发式假阳）；已知壳复确认（mahjong/minecraft/minesweeper 中文/monopoly 大富翁/nes/ludo 意语/klotski 中文标） | — | ✅ |
 
 **轮次政策修订（06:30）**：用户原始目标明确要求"完整的 15 轮 QA 检查，不许跳过和偷懒"——15 轮为硬性要求，不作收敛截断。此前 06:25 拟议的"轮 8–10 收敛窗口"作废：轮 11–15 照常执行。墙钟管理改为：每轮保持"引擎 + 分诊 + 逐 sheet 视觉复核"最小闭环，轮间隔不附加额外工作；负载下若单轮 >60min 则记录机器负载状况于本行而不缩减轮次。
 
