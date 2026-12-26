@@ -542,9 +542,16 @@ async function processPage(cdp, w, page, waitLoad) {
       }, 9000);
     } catch {}
     await sleep(1800); // intro fades (canvas-internal, e.g. qix) finish within ~2s
-    // shot1 — the visual-review artifact for EVERY page
-    const shot = await cdp.send('Page.captureScreenshot', { format: 'png' }, 15000);
+    // shot1 — the visual-review artifact for EVERY page.
+    // Round 34: under 8-worker load a single 15s Page.captureScreenshot can time
+    // out (monopoly) and the silent skip left a MISSING SHOT tile in the sheet.
+    // Retry up to 3 times before giving up so a loaded machine still yields a shot.
     rec.shot1 = null;
+    let shot = null;
+    for (let attempt = 0; attempt < 3 && !(shot && shot.result && shot.result.data); attempt++) {
+      if (attempt > 0) await sleep(2500);
+      shot = await cdp.send('Page.captureScreenshot', { format: 'png' }, 15000);
+    }
     // CDP responses wrap the payload in { id, result } — unwrap before reading
     if (shot && shot.result && shot.result.data) {
       const p = join(OUT, fsSlug + '.png');

@@ -56,6 +56,7 @@
 | 31 | 2026-12-26 | 323 | 32 动作 | 41 旗标（26 no-state-change + 17 canvas-blank）；exception 0；vs 轮30：新增=2048/asteroids/bowling nsc（flaky 类；sheet tile 均渲染完好=交互伪影）、移除=battleship nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷（sheet 4–21 逐 tile：charades…zuma 全部渲染完好；旗标 tile 均交互伪影） | — | ✅ |
 | 32 | 2026-12-26 | 323 | 32 动作 | 40 旗标（25 no-state-change + 18 canvas-blank；battle-city:、fruit-ninja:、spider-solitaire: 3 页双旗标）；exception 0；vs 轮31：新增=battleship nsc + fruit-ninja cb、移除=asteroids/bomberman/fruit-ninja nsc（全部 flaky 类） | 21 sheet 全 tile 复核：零新增渲染缺陷；battleship tile 海洋网格完好（nsc=交互假阳）、fruit-ninja tile 起始场景渲染完好（cb=暗画布均匀性启发式假阳）；已知壳复确认（mahjong/minecraft/minesweeper 中文/monopoly 大富翁/nes/ludo 意语/klotski 中文标） | — | ✅ |
 | 33 | 2026-12-26 | 323 | 32 动作 | 39 旗标（24 no-state-change + 18 canvas-blank）；exception 0；chromeDied false；vs 轮32：新增=bombermam nsc（flaky 第3次）、移除=battleship nsc + farkle nsc | 21 sheet 全 tile 复核（子代理单图逐个读 + lead 亲验 sheet1–4）：零新增渲染缺陷；**spider-solitaire P1 当轮修复**：内嵌 prompt_difficulty PNG 截断（42 字节无 IEND）致 Phaser preloader 永停（r3–r33 每轮被旗标、此前误判假阳）→ 按布局数学（menuBG.width 居中 + 按钮 +264/+310/+342/+374）重建 400×420 白面板 PNG 回填；单页 QA 0 旗标 + 难度面板/新游戏按钮/牌桌+HUD 渲染（/tmp/qa-spider/spider-solitaire.png）；minecraft tile = Eaglecraft WebGL2 不兼容卡（headless 无 WebGL2 的优雅降级提示=环境性非缺陷） | regression 155/155、verify-games 321/36/321、verify-index 同步、verify-deploy 契约 OK | ✅ |
+| 34 | 2026-12-26 | 323 | 32 动作 | 40 旗标（24 nsc + 18 cb）；exception 0；vs 轮33：新增=battleship nsc + tower-defense cb（tile 为完好 start 卡=假阳）、移除=bowling nsc；fruit-ninja cb→nsc 类内浮动 | 21 sheet 逐 tile 复核（子代理单图逐个读 + lead 亲验 sheet1–4）：321/323 tile 渲染；两项 adjudication：**spider-solitaire** sheet tile=shot1 在 8-worker 负载下 caught mid-preload（spinner），after-shot 显示难度面板+New Game 三按钮+Score/Moves HUD 完好（与轮33 修复验证 shot 字节一致 sha256 b0ccca3e…）=轮33 修复生效、cb/nsc 旗标=负载时序伪影（durationMs 105590  starvation）；**monopoly** tile=MISSING SHOT 占位=harness Page.captureScreenshot 15s 超时静默跳过写文件（qa-harness.mjs:546-553 旧码），页面 results clean（stateChanged text/form true、errors []），单页 QA 0 旗标 + MONOPOLY 设置对话框完好（/tmp/qa-mono/monopoly.png）；harness 加固：shot1 捕获重试 3 次×2.5s 间隔（node --check ✓） | — | ✅ |
 
 **轮次政策修订（06:30）**：用户原始目标明确要求"完整的 15 轮 QA 检查，不许跳过和偷懒"——15 轮为硬性要求，不作收敛截断。此前 06:25 拟议的"轮 8–10 收敛窗口"作废：轮 11–15 照常执行。墙钟管理改为：每轮保持"引擎 + 分诊 + 逐 sheet 视觉复核"最小闭环，轮间隔不附加额外工作；负载下若单轮 >60min 则记录机器负载状况于本行而不缩减轮次。
 
@@ -107,6 +108,7 @@
 
 ### P3
 
+- [P3] 轮34 新：qa-harness shot1 捕获在 8-worker 负载下单次 15s Page.captureScreenshot 超时会静默跳过写文件（monopoly：/tmp/qa-r34 缺 shot1 → sheet MISSING SHOT 占位 tile，子代理误判 BROKEN）。加固（lead，轮34 当轮）：捕获重试 3 次×2.5s 间隔（qa-harness.mjs shot1 段）；单页复验 monopoly 0 旗标 + 设置对话框完好（/tmp/qa-mono/monopoly.png）。状态：已加固，轮35+ 观察 MISSING SHOT 是否再现
 - [P3] `games/klotski/klotskiDemo.html`、`games/klotski/klotski.time.html`（连同 queue/hashmap 占位页）— 上游遗留开发页面，未链接、不在 sitemap — 状态：已删除@R1修复（求解器 JS 库 queue.js/hashmap.js 保留，index.html 仍引用）
 - [P3] ice-cream-stacker（▶▶ 重复图标）、nes-emulator（标题断行生硬）、pente（落子后全部棋子重新淡入）、klotski（"怀旧游戏"浮层压标题首字）（轮1）— 状态：前三项已修复@fix-polish（待轮2复验）；klotski 浮层已修复@lead（fixed 徽章移至底部居中，避开标题首字；headless 截图确认新位置）
 - [P3] 轮2 新 · 轻微：dungeon-crawl（空小地图框透出 overlay）、curling/skydiving/whack-a-mole/zuma（装饰描边残影、低对比水印、重复箭头、被裁青蛙等）— 状态：待修复@wave2 fix-geometry2b（轻微项）
