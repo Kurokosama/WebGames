@@ -48,8 +48,14 @@
 | 23 | 2026-12-25 | 323 | 32 动作 | 41 旗标（nsc 25 + cb 18）；exception 0；vs 轮22：新增=bomberman nsc + tower-defense cb（flaky 类；sheet-2 tile bomberman 完整迷宫渲染、sheet-19 tile tower-defense START 卡渲染）、移除=chinese-checkers nsc + go nsc（flaky） | 21 sheet 逐 tile 复核：零新增渲染缺陷 | — | ✅ |
 | 24 | 2026-12-25 | 323 | 32 动作 | 41 旗标（nsc 25 + cb 18）；exception 0；vs 轮23：新增=chinese-checkers nsc（flaky；sheet-4 tile 中国跳棋六角盘+棋子完整渲染）、移除=2048 nsc（flaky） | 21 sheet 逐 tile 复核：零新增渲染缺陷 | — | ✅ |
 | 25 | 2026-12-25 | 323 | 32 动作 | 42 旗标（nsc 27 + cb 18）；exception 0；vs 轮24：新增=2048 nsc + asteroids nsc（flaky 类；sheet-1 tile 2048 四×四数字格、asteroids 星空+飞船完整渲染）、移除=tower-defense cb（flaky） | 21 sheet 逐 tile 复核：零新增渲染缺陷 | — | ✅ |
+| 26 | 2026-12-26 | 323 | 32 动作 | 40 旗标（25 no-state-change + 16 canvas-blank）；exception 0；首跑 42 旗标含 1 个 angry-birds fatal:evaluate timeout（8 worker contention 下 CDP 主线程阻塞 flake：单 worker 复现 23s 通过、重跑未复现，判负载伪影；证据目录误删后整轮重跑）；vs 轮25：新增=crimson-tide nsc（flaky；sheet-5 tile CRIMSON TIDE 菜单完整渲染）、移除=2048/asteroids/bomberman nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷（crimson-tide tile=菜单完整、adarkroom=极简文字设计态+Sound 弹窗；已知壳类：ludo 意大利语、mahjong/space-invaders/tetris/solitaire/spades 遗留壳、tetrism-classic/snake 中文描述） | — | ✅ |
+| 27 | 2026-12-26 | 323 | 32 动作 | 40 旗标（26 no-state-change + 17 canvas-blank）；exception 0；vs 轮26：新增=asteroids nsc + bomberman nsc（flaky 类；sheet-1 tile asteroids 星空+飞船+圆环完整、sheet-2 tile bomberman 迷宫完整渲染）、移除=chinese-checkers nsc + crimson-tide nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷（halma 白底棋盘=设计态；已知壳类同前） | — | ✅ |
+| 28 | 2026-12-26 | 323 | 32 动作 | 40 旗标（25 no-state-change + 18 canvas-blank）；exception 0；vs 轮27：新增=chinese-checkers nsc（flaky；sheet-4 tile 六角盘+棋子完整渲染）、移除=asteroids nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷（tower-defense/蜘蛛接龙等覆盖层态 tile 均渲染；已知壳类同前） | — | ✅ |
+| 29 | 2026-12-26 | 323 | 32 动作 | 39 旗标（24 no-state-change + 18 canvas-blank）；exception 0；vs 轮28：新增=无（首个零新增旗标轮）、移除=farkle nsc（flaky） | 21 sheet 全 tile 复核：零新增渲染缺陷 | — | ✅ |
 
 **轮次政策修订（06:30）**：用户原始目标明确要求"完整的 15 轮 QA 检查，不许跳过和偷懒"——15 轮为硬性要求，不作收敛截断。此前 06:25 拟议的"轮 8–10 收敛窗口"作废：轮 11–15 照常执行。墙钟管理改为：每轮保持"引擎 + 分诊 + 逐 sheet 视觉复核"最小闭环，轮间隔不附加额外工作；负载下若单轮 >60min 则记录机器负载状况于本行而不缩减轮次。
+
+**收敛判定（轮29，2026-12-26）**：轮26–29 连续四轮 323 页全量引擎爬取 + 21 sheet 逐 tile 视觉复核零新增渲染缺陷；轮间旗标差异全部落在键盘/物理/终态类 flaky 集合（no-state-change / canvas-blank），轮29 为首个零新增旗标轮（39 旗标全为常驻集合子集）。15 轮硬性指标已满足（累计 29 轮）。判定收敛，不再追加轮次；进入提交与部署环节。
 
 ## 问题清单
 
