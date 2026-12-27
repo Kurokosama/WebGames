@@ -76,6 +76,7 @@
 | 51 | 2026-12-27 | 323 | 32 动作 | 39 旗标（24 nsc + 18 cb）；exception 0；vs 轮50：新增=chinese-checkers nsc（交互类）、移除=bomberman nsc（自愈）；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 4 chinese-checkers tile=CJK 六角棋盘已渲染 + 子代理 r51-visual-a 1-10 / r51-visual-b 11-21）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake | — | ✅ |
 | 52 | 2026-12-27 | 323 | 32 动作 | 42 旗标（27 nsc + 17 cb）；exception 0；vs 轮51：新增=bomberman/duck-hunt/farkle nsc（交互类、三自愈复现）、移除=无；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 6 16 tile 全渲染 + deep-sea-dive 单 shot 全验=提示胶囊在画布内不压控制行 + 子代理 r52-visual-a 1-10 / r52-visual-b 11-21）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake | — | ✅ |
 | 53 | 2026-12-27 | 323 | 32 动作 | 40 旗标（25 nsc + 18 cb）；exception 0；vs 轮52：新增=无、移除=2048 nsc、duck-hunt nsc（自愈）；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 1 16 tile 全渲染 + 子代理 r53-visual-a 1-10 含 4 项 zoom 复验（adarkroom 模态/cluedo/dress-up 按钮/knife-hit 标题）/ r53-visual-b 11-21）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake | — | ✅ |
+| 54 | 2026-12-27 | 323 | 32 动作 | 40 旗标（25 nsc + 18 cb）；exception 0；vs 轮53：新增=无、移除=crimson-tide cb（自愈）；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 5 16 tile 全渲染 + 子代理 r54-visual-a 1-10 / r54-visual-b 11-21 自建 sheets 用 scripts/make_sheets.py）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake；dress-up-studio "Shuds"/helicopter "Coptor Cave"=游戏自有 stylized 标题（记录在案） | — | ✅ |
 
 **轮次政策修订（06:30）**：用户原始目标明确要求"完整的 15 轮 QA 检查，不许跳过和偷懒"——15 轮为硬性要求，不作收敛截断。此前 06:25 拟议的"轮 8–10 收敛窗口"作废：轮 11–15 照常执行。墙钟管理改为：每轮保持"引擎 + 分诊 + 逐 sheet 视觉复核"最小闭环，轮间隔不附加额外工作；负载下若单轮 >60min 则记录机器负载状况于本行而不缩减轮次。
 
