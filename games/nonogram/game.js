@@ -112,6 +112,7 @@ function buildBoard() {
 // ---------- Cell actions ----------
 function renderCell(idx) {
   const el = cellEls[idx];
+  if (!el) return; // stale timer from a previous board size
   el.classList.remove('filled', 'marked');
   if (cells[idx] === 'filled') {
     el.classList.add('filled');
@@ -202,6 +203,7 @@ function win() {
 
 // ---------- Game start ----------
 function startGame() {
+  clearTimeout(pressTimer); // cancel a pending long-press from the previous board
   puzzle = pick(PUZZLES);
   size = puzzle.art.length;
   cells = new Array(size * size).fill('empty');
