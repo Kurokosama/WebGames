@@ -31,7 +31,8 @@
   let soundOn = true;
   let pendingPromo = null;
 
-  const PIECE_SVG = { p: 'pc-p', n: 'pc-n', b: 'pc-b', r: 'pc-r', q: 'pc-q', k: 'pc-k' };
+  const PIECE_SVG = { p: 'p', n: 'n', b: 'b', r: 'r', q: 'q', k: 'k' };
+  const pieceId = (t, col) => `pc-${col === W ? 'w' : 'b'}${PIECE_SVG[t]}`;
   const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
   const NAME = { p: '', n: 'N', b: 'B', r: 'R', q: 'Q', k: 'K' };
 
@@ -452,7 +453,7 @@
   // ---------- rendering ----------
   function pieceSvg(p, extra) {
     const col = p.c === W ? 'white' : 'black';
-    return `<svg class="${extra} ${col}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${PIECE_SVG[p.t]}"/></svg>`;
+    return `<svg class="${extra} ${col}" viewBox="0 0 45 45" aria-hidden="true"><use href="#${pieceId(p.t, p.c)}"/></svg>`;
   }
   let squareEls = [];
   function buildBoard() {
@@ -644,7 +645,7 @@
     row.className = 'promo-pick';
     for (const t of ['q', 'r', 'b', 'n']) {
       const b = document.createElement('button');
-      b.innerHTML = `<svg class="${color === W ? 'white' : 'black'}" viewBox="0 0 100 100"><use href="#${PIECE_SVG[t]}"/></svg>`;
+      b.innerHTML = `<svg class="${color === W ? 'white' : 'black'}" viewBox="0 0 45 45"><use href="#${pieceId(t, color)}"/></svg>`;
       b.setAttribute('aria-label', t);
       b.addEventListener('click', () => {
         ov.remove();
