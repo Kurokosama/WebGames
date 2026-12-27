@@ -48,6 +48,10 @@ class FakeElement {
     if (!this.children.length) this.children.push(new FakeElement());
     return this.children[0];
   }
+  get lastChild() {
+    if (this.children.length < 2) this.children.push(new FakeElement(), new FakeElement());
+    return this.children[this.children.length - 1];
+  }
   addEventListener() {}
   focus() {}
   remove() {}
@@ -162,8 +166,12 @@ function makeHarness(slug, prepare) {
   context.window = context;
   context.matchMedia = () => ({ matches: false, addEventListener() {}, addListener() {} });
   vm.createContext(context);
-  const source = readFileSync(join(root, 'games', slug, 'game.js'), 'utf8');
-  vm.runInContext(source, context, { filename: `games/${slug}/game.js` });
+  // Some games split their logic across files; load them in page order.
+  const extra = { chess: ['engine.js', 'puzzles.js'] };
+  for (const file of [...(extra[slug] || []), 'game.js']) {
+    const source = readFileSync(join(root, 'games', slug, file), 'utf8');
+    vm.runInContext(source, context, { filename: `games/${slug}/${file}` });
+  }
   return { context, elements, activeTimers };
 }
 
@@ -220,13 +228,34 @@ for (const [slug, first, second, assertion] of [
   });
 }
 
-test('chess recognizes pawn attacks and preserves exact castling rights', () => {
+test('chess move generation matches the standard perft counts', () => {
   const { context } = makeHarness('chess');
-  assert.equal(run(context, "legalMoves(state.board, 'w', state.castling, state.enPassant).length"), 20);
-  assert.equal(run(context, "(() => { const b = Array.from({length:8}, () => Array(8).fill(null)); b[6][3] = 'P'; return isAttacked(b, 5, 2, 'w'); })()"), true);
-  assert.equal(run(context, "(() => { const b = Array.from({length:8}, () => Array(8).fill(null)); b[1][3] = 'p'; return isAttacked(b, 2, 2, 'b'); })()"), true);
-  assert.equal(run(context, "(() => { const b = Array.from({length:8}, () => Array(8).fill(null)); b[6][6] = 'b'; b[7][7] = 'R'; return applyMove(b, {r:6,c:6}, {r:7,c:7}, {K:true,Q:true,k:true,q:true}, null).castling.K; })()"), false);
-  assert.equal(run(context, "(() => { const b = Array.from({length:8}, () => Array(8).fill(null)); b[4][6] = 'N'; return applyMove(b, {r:4,c:6}, {r:4,c:7}, {K:true,Q:true,k:true,q:true}, null).castling.K; })()"), true);
+  assert.equal(run(context, 'new ChessEngine.Position().perft(3)'), 8902);
+  // castling, pins, en passant and promotions
+  assert.equal(run(context, "new ChessEngine.Position('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1').perft(2)"), 2039);
+  assert.equal(run(context, "new ChessEngine.Position('rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8').perft(2)"), 1486);
+});
+
+test('chess engine finds mate and every puzzle is solvable', () => {
+  const { context } = makeHarness('chess');
+  assert.equal(run(context, "ChessEngine.toUci(ChessEngine.search(new ChessEngine.Position('6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1'), { depth: 3 }).move)"), 'a1a8');
+  // exhaustive solver: each puzzle has exactly one first move that forces mate in n
+  const winners = run(context, `(() => {
+    const mates = (pos, n) => pos.legalMoves().filter((m) => {
+      pos.make(m);
+      const replies = pos.legalMoves();
+      const ok = !replies.length ? pos.inCheck() : n > 1 && replies.every((r) => {
+        pos.make(r);
+        const found = mates(pos, n - 1).length > 0;
+        pos.unmake();
+        return found;
+      });
+      pos.unmake();
+      return ok;
+    });
+    return CHESS_PUZZLES.map(([fen, n]) => mates(new ChessEngine.Position(fen), n).length);
+  })()`);
+  assert.deepEqual(Array.from(winners).filter((count) => count !== 1), []);
 });
 
 test('match-three always starts without matches and with a legal move', () => {

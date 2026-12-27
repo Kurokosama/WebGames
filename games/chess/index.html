@@ -19,72 +19,171 @@
 <header class="game-header chess-header">
   <a class="btn back-btn" href="/">🏠 Home</a>
   <div class="chess-title-wrap">
-    <h1 class="game-title" id="game-title">Chess</h1>
-    <span class="chess-subtitle">Classical board · full rules</span>
+    <h1 class="game-title" id="game-title">♟️ Chess</h1>
   </div>
   <div class="header-controls">
-    <div id="difficulty-wrap"></div>
     <button class="btn ghost-btn" id="sound-btn" aria-pressed="true">🔊 Sound</button>
-    <button class="btn restart-btn" id="restart-btn">🔄 New Game</button>
+    <button class="btn restart-btn" id="restart-btn">＋ New Game</button>
   </div>
 </header>
 
 <main class="game-main chess-main">
   <div class="chess-layout">
-    <section class="board-col">
-      <div class="board-frame" id="board-frame">
-        <div class="coords coords-ranks" aria-hidden="true">
-          <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
-        </div>
-        <div class="coords coords-files" aria-hidden="true">
-          <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
-        </div>
-        <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+    <section class="board-col" aria-label="Game">
+      <div class="player-bar" id="bar-top">
+        <span class="avatar"></span>
+        <span class="who"><span class="who-line"><b class="who-name"></b> <span class="who-rating"></span></span><span class="who-taken"></span></span>
+        <span class="clock hidden">0:00</span>
       </div>
-      <p class="how-to-play">💡 How to play: tap a piece, then tap a highlighted square, or drag a piece to its square. Full rules are enforced: castling, en passant, promotion, check and checkmate. White moves first.</p>
+
+      <div class="board-row">
+        <div class="eval-bar" id="eval-bar" role="img" aria-label="Evaluation">
+          <div class="eval-fill" id="eval-fill"></div>
+          <span class="eval-num" id="eval-num">0.0</span>
+        </div>
+        <div class="board-frame" id="board-frame">
+          <div class="coords coords-ranks" aria-hidden="true">
+            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+          </div>
+          <div class="coords coords-files" aria-hidden="true">
+            <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+          </div>
+          <div class="board-wrap" id="board-wrap">
+            <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+            <div class="pieces" id="pieces"></div>
+            <svg class="arrows" id="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
+            <div class="badge-layer" id="badges"></div>
+            <div class="promo-layer hidden" id="promo"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="player-bar" id="bar-bottom">
+        <span class="avatar"></span>
+        <span class="who"><span class="who-line"><b class="who-name"></b> <span class="who-rating"></span></span><span class="who-taken"></span></span>
+        <span class="clock hidden">0:00</span>
+      </div>
     </section>
 
     <aside class="side-col">
-      <div class="panel status-panel">
-        <div class="status-line"><span class="status-glyph" id="status-glyph">♙</span><b id="turn-label">White to move</b></div>
-        <div class="status-sub" id="status-sub">No check</div>
+      <div class="side-tabs" role="tablist">
+        <button class="side-tab active" id="tab-play" role="tab">♟ Play</button>
+        <button class="side-tab" id="tab-puzzles" role="tab">🧩 Puzzles</button>
       </div>
 
-      <div class="panel">
-        <h3 class="panel-title">Captured</h3>
-        <div class="tray-row"><span class="tray-label">You took</span><span class="tray" id="tray-by-you"></span></div>
-        <div class="tray-row"><span class="tray-label">They took</span><span class="tray" id="tray-by-cpu"></span></div>
+      <!-- choose opponent -->
+      <div class="view" id="view-setup">
+        <div class="bot-hero">
+          <span class="bot-face" id="bot-face"></span>
+          <div>
+            <div class="bot-name"><b id="bot-name"></b> <span id="bot-rating"></span></div>
+            <p class="bot-bio" id="bot-bio"></p>
+          </div>
+        </div>
+        <div class="bot-grid" id="bot-grid" role="radiogroup" aria-label="Opponent"></div>
+        <div class="opt-row">
+          <span class="opt-label">I play</span>
+          <div class="seg" id="color-seg">
+            <button data-v="w">♔ White</button><button data-v="r">🎲 Random</button><button data-v="b">♚ Black</button>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label">Clock</span>
+          <div class="seg" id="time-seg">
+            <button data-v="0">None</button><button data-v="3+2">3+2</button><button data-v="5+0">5 min</button><button data-v="10+0">10 min</button>
+          </div>
+        </div>
+        <button class="big-btn" id="start-btn">Play</button>
       </div>
 
-      <div class="panel">
-        <h3 class="panel-title">Move history</h3>
+      <!-- game in progress / finished -->
+      <div class="view hidden" id="view-game">
+        <div class="bubble" id="bubble" aria-live="polite"></div>
+        <div class="status-line"><b id="turn-label">Your move</b><span class="opening" id="opening"></span></div>
         <ol class="move-list" id="move-list"></ol>
+        <div class="nav-row">
+          <button data-nav="start" aria-label="First move">⏮</button>
+          <button data-nav="prev" aria-label="Previous move">◀</button>
+          <button data-nav="next" aria-label="Next move">▶</button>
+          <button data-nav="end" aria-label="Latest move">⏭</button>
+        </div>
+        <div class="action-row" id="live-actions">
+          <button class="act" id="undo-btn"><i>↩</i>Takeback</button>
+          <button class="act" id="hint-btn"><i>💡</i>Hint</button>
+          <button class="act" id="draw-btn"><i>½</i>Draw</button>
+          <button class="act" id="resign-btn"><i>🏳</i>Resign</button>
+        </div>
+        <div class="action-row hidden" id="over-actions">
+          <button class="act primary" id="review-btn"><i>🔍</i>Game Review</button>
+          <button class="act" id="rematch-btn"><i>🔁</i>Rematch</button>
+        </div>
       </div>
 
-      <div class="panel">
-        <h3 class="panel-title">Table</h3>
-        <div class="mode-bar">
-          <button class="mode-btn active" id="mode-ai">🤖 vs Computer</button>
-          <button class="mode-btn" id="mode-2p">👥 Two Players</button>
+      <!-- post-game review -->
+      <div class="view hidden" id="view-review">
+        <div class="review-progress" id="review-progress">
+          <b>Analysing your game…</b>
+          <div class="meter"><span id="review-meter"></span></div>
         </div>
-        <div class="mode-bar" id="play-as-wrap">
-          <button class="mode-btn active" id="play-white">Play White</button>
-          <button class="mode-btn" id="play-black">Play Black</button>
+        <div class="review-body hidden" id="review-body">
+          <div class="acc-row">
+            <div class="acc white"><span id="acc-w-name">White</span><b id="acc-w">–</b></div>
+            <div class="acc black"><span id="acc-b-name">Black</span><b id="acc-b">–</b></div>
+          </div>
+          <svg class="eval-graph" id="eval-graph" viewBox="0 0 300 70" preserveAspectRatio="none" aria-label="Evaluation graph"></svg>
+          <table class="class-table" id="class-table"></table>
+          <div class="review-comment" id="review-comment"></div>
+          <ol class="move-list" id="review-list"></ol>
+          <div class="nav-row">
+            <button data-nav="start" aria-label="First move">⏮</button>
+            <button data-nav="prev" aria-label="Previous move">◀</button>
+            <button data-nav="next" aria-label="Next move">▶</button>
+            <button data-nav="end" aria-label="Latest move">⏭</button>
+          </div>
         </div>
-        <div class="mode-bar">
-          <button class="ghost-btn" id="undo-btn">↩ Undo</button>
-          <button class="ghost-btn" id="flip-btn">⇅ Flip board</button>
+        <button class="big-btn secondary" id="review-done">Done</button>
+      </div>
+
+      <!-- puzzles -->
+      <div class="view hidden" id="view-puzzle">
+        <div class="puzzle-head">
+          <div class="puzzle-title" id="puzzle-title">Puzzle 1</div>
+          <div class="puzzle-goal" id="puzzle-goal">Mate in 1</div>
+        </div>
+        <div class="bubble" id="puzzle-msg" aria-live="polite"></div>
+        <div class="puzzle-stats">
+          <div><b id="puzzle-streak">0</b><span>🔥 Streak</span></div>
+          <div><b id="puzzle-solved">0</b><span>⭐ Solved</span></div>
+        </div>
+        <div class="action-row">
+          <button class="act" id="puzzle-hint"><i>💡</i>Hint</button>
+          <button class="act" id="puzzle-retry"><i>↺</i>Retry</button>
+          <button class="act" id="puzzle-prev"><i>◀</i>Previous</button>
+          <button class="act primary" id="puzzle-next"><i>▶</i>Next</button>
         </div>
       </div>
+
+      <div class="tool-row">
+        <button id="flip-btn">⇅ Flip</button>
+        <button id="eval-toggle" aria-pressed="true">📊 Eval bar</button>
+        <button id="two-btn">👥 Two players</button>
+      </div>
+      <p class="how-to-play">Tap or drag a piece. Right-click to draw arrows. ← → to look back.</p>
     </aside>
   </div>
 </main>
 
 <div class="modal hidden" id="modal">
   <div class="modal-box">
-    <h2 id="modal-title">🎉 Game Over</h2>
+    <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+    <div class="result-face" id="modal-face">🏆</div>
+    <h2 id="modal-title">Game Over</h2>
     <p id="modal-text"></p>
-    <button class="btn play-btn" id="modal-btn">Play Again</button>
+    <div class="modal-actions">
+      <button class="big-btn" id="modal-review">🔍 Game Review</button>
+      <button class="big-btn secondary" id="modal-btn">Rematch</button>
+      <button class="link-btn" id="modal-new">Choose another opponent</button>
+    </div>
   </div>
 </div>
 
@@ -104,6 +203,8 @@
 </defs></svg>
 
 <script src="/js/common.js"></script>
+<script src="engine.js"></script>
+<script src="puzzles.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
