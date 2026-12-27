@@ -70,6 +70,7 @@
 | 45 | 2026-12-27 | 323 | 32 动作 | 41 旗标（26 nsc + 18 cb）；exception 0；vs 轮44：新增=bowling nsc（交互类二现）、移除=无；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 3 bowling tile=start overlay 已渲染 + 子代理 r45-visual-a 1-10 / r45-visual-b 11-21）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake；ludo 黑带、tower-defense/sudoku 极简预启动 setup 页=已知可接受类 | — | ✅ |
 | 46 | 2026-12-27 | 323 | 32 动作 | 40 旗标（26 nsc + 18 cb）；exception 0；vs 轮45：新增=farkle nsc（交互类）、移除=asteroids nsc、chinese-checkers nsc（自愈）；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 5 16 tile 全渲染 + 子代理 r46-visual-a 1-10 160/160 含 farkle 渲染/crossword 底边裁切捕获伪影复验 / r46-visual-b 11-21）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake | — | ✅ |
 | 47 | 2026-12-27 | 323 | 32 动作 | 42 旗标（27 nsc + 18 cb）；exception 0；vs 轮46：新增=chinese-checkers nsc、go nsc（交互类三现）、移除=无；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 8 go tile=空棋盘+PASS 已渲染 + 子代理 r47-visual-a 1-10 160/160 / r47-visual-b 11-21）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake；jacks/horseshoes 抽屉底边=捕获折叠类 | — | ✅ |
+| 48 | 2026-12-27 | 323 | 32 动作 | 42 旗标（27 nsc + 18 cb）；exception 0；vs 轮47：新增=crimson-tide cb（负载类）、移除=go nsc（自愈）；shot1 缺失=0；spider 持续预加载类 | 21 sheet 逐 tile 复核（lead 亲验 sheet 5 16 tile 全渲染 + 子代理 r48-visual-a 1-10 / r48-visual-b 11-21 含 xiangqi/typing-race zoom 复验）：零 MISSING SHOT、零新增渲染缺陷、零 mojibake；sheet 框底边裁切（14 slug）=已知捕获类 | — | ✅ |
 
 **轮次政策修订（06:30）**：用户原始目标明确要求"完整的 15 轮 QA 检查，不许跳过和偷懒"——15 轮为硬性要求，不作收敛截断。此前 06:25 拟议的"轮 8–10 收敛窗口"作废：轮 11–15 照常执行。墙钟管理改为：每轮保持"引擎 + 分诊 + 逐 sheet 视觉复核"最小闭环，轮间隔不附加额外工作；负载下若单轮 >60min 则记录机器负载状况于本行而不缩减轮次。
 
