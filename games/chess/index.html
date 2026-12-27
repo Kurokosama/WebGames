@@ -4,48 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chess · Kids Game Land</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/common.css">
 <link rel="stylesheet" href="/css/games.css">
 <link rel="stylesheet" href="style.css">
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/chess/">
-<meta name="description" content="Classic chess with full rules — beat the computer!">
+<meta name="description" content="Classical chess with full rules — castling, en passant, promotion and a real computer opponent.">
 <meta property="og:title" content="Chess · Kids Game Land">
-<meta property="og:description" content="Classic chess with full rules — beat the computer!">
+<meta property="og:description" content="Classical chess with full rules — castling, en passant, promotion and a real computer opponent.">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/chess/">
 <!--/seo:games-->
 </head>
-<body class="game-page">
-<header class="game-header">
+<body class="game-page chess-page">
+<header class="game-header chess-header">
   <a class="btn back-btn" href="/">🏠 Home</a>
-  <h1 class="game-title" id="game-title">♟️ Chess</h1>
+  <div class="chess-title-wrap">
+    <h1 class="game-title" id="game-title">Chess</h1>
+    <span class="chess-subtitle">Classical board · full rules</span>
+  </div>
   <div class="header-controls">
     <div id="difficulty-wrap"></div>
-    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+    <button class="btn ghost-btn" id="sound-btn" aria-pressed="true">🔊 Sound</button>
+    <button class="btn restart-btn" id="restart-btn">🔄 New Game</button>
   </div>
 </header>
 
-<main class="game-main">
-  <div class="status-bar">
-    <div class="stat">Turn: <b id="turn">White</b></div>
-    <div class="stat" id="check-stat">Check: <b id="check">—</b></div>
-    <div class="stat">You: <b id="player">0</b></div>
-    <div class="stat">Computer: <b id="computer">0</b></div>
-  </div>
+<main class="game-main chess-main">
+  <div class="chess-layout">
+    <section class="board-col">
+      <div class="board-frame" id="board-frame">
+        <div class="coords coords-ranks" aria-hidden="true">
+          <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+        </div>
+        <div class="coords coords-files" aria-hidden="true">
+          <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+        </div>
+        <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+      </div>
+      <p class="how-to-play">💡 How to play: tap a piece, then tap a highlighted square, or drag a piece to its square. Full rules are enforced: castling, en passant, promotion, check and checkmate. White moves first.</p>
+    </section>
 
-  <div class="mode-bar">
-    <button class="mode-btn active" id="mode-ai" onclick="setMode('ai')">🤖 vs Computer</button>
-    <button class="mode-btn" id="mode-2p" onclick="setMode('2p')">👥 Two Players</button>
-  </div>
+    <aside class="side-col">
+      <div class="panel status-panel">
+        <div class="status-line"><span class="status-glyph" id="status-glyph">♙</span><b id="turn-label">White to move</b></div>
+        <div class="status-sub" id="status-sub">No check</div>
+      </div>
 
-  <div class="game-area">
-    <div class="board" id="board"></div>
-  </div>
+      <div class="panel">
+        <h3 class="panel-title">Captured</h3>
+        <div class="tray-row"><span class="tray-label">You took</span><span class="tray" id="tray-by-you"></span></div>
+        <div class="tray-row"><span class="tray-label">They took</span><span class="tray" id="tray-by-cpu"></span></div>
+      </div>
 
-  <p class="how-to-play">💡 How to play: Click a piece, then click a highlighted square to move it. White moves first. Capture the king to win! Castling, en passant, and promotion are all supported.</p>
+      <div class="panel">
+        <h3 class="panel-title">Move history</h3>
+        <ol class="move-list" id="move-list"></ol>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Table</h3>
+        <div class="mode-bar">
+          <button class="mode-btn active" id="mode-ai">🤖 vs Computer</button>
+          <button class="mode-btn" id="mode-2p">👥 Two Players</button>
+        </div>
+        <div class="mode-bar" id="play-as-wrap">
+          <button class="mode-btn active" id="play-white">Play White</button>
+          <button class="mode-btn" id="play-black">Play Black</button>
+        </div>
+        <div class="mode-bar">
+          <button class="ghost-btn" id="undo-btn">↩ Undo</button>
+          <button class="ghost-btn" id="flip-btn">⇅ Flip board</button>
+        </div>
+      </div>
+    </aside>
+  </div>
 </main>
 
 <div class="modal hidden" id="modal">
@@ -55,6 +87,53 @@
     <button class="btn play-btn" id="modal-btn">Play Again</button>
   </div>
 </div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="pc-base"><path d="M18 80h64l5 10H13z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="82" rx="26" ry="3" fill="rgba(255,255,255,.22)"/></g>
+  <symbol id="pc-p" viewBox="0 0 100 100">
+    <path d="M50 16a12 12 0 0 1 12 12c0 5.5-3.2 10-8 12 7 3.4 11.4 9.4 12.6 16.4L69 66H31l2.4-9.6C34.6 49.4 39 43.4 46 40c-4.8-2-8-6.5-8-12a12 12 0 0 1 12-12z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="44" cy="24" rx="4.5" ry="5.5" fill="rgba(255,255,255,.3)"/>
+    <use href="#pc-base"/>
+  </symbol>
+  <symbol id="pc-r" viewBox="0 0 100 100">
+    <path d="M26 16h12v9h8v-9h12v9h8v-9h12v17l-7 7v24l7 9H22l7-9V40l-7-7z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M29 44h42" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+    <ellipse cx="38" cy="26" rx="4" ry="5" fill="rgba(255,255,255,.25)"/>
+    <use href="#pc-base"/>
+  </symbol>
+  <symbol id="pc-n" viewBox="0 0 100 100">
+    <path d="M35 80c-2.5-15 1.5-26 10-33 5.4-4.4 8.4-8.6 8-13.4-.3-4-2.4-7-5.6-9l6.4-7.6 4.4 5.2c8.6 1.2 15.8 6.4 19.8 14.6 5 10.4 5 23.4.6 35l-2.6 8.2z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M56 19l-2.6-8.6 6.6 3.4z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="58" cy="30" r="2.6" fill="rgba(0,0,0,.55)"/>
+    <path d="M46 44c6-3 12-4 18-3" stroke="rgba(0,0,0,.28)" stroke-width="2" fill="none"/>
+    <use href="#pc-base"/>
+  </symbol>
+  <symbol id="pc-b" viewBox="0 0 100 100">
+    <circle cx="50" cy="12" r="4.5" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+    <path d="M50 18c4.6 5.6 7.6 10 7.6 14.6 0 4-1.8 7.2-4.4 9.4 8.4 5 13.4 13.4 13.4 21.6 0 10.6-7.2 18.6-16.6 20.4-9.4-1.8-16.6-9.8-16.6-20.4 0-8.2 5-16.6 13.4-21.6-2.6-2.2-4.4-5.4-4.4-9.4 0-4.6 3-9 7.6-14.6z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M50 38v16M42 46h16" stroke="rgba(0,0,0,.35)" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="44" cy="30" rx="3.6" ry="4.6" fill="rgba(255,255,255,.28)"/>
+    <use href="#pc-base"/>
+  </symbol>
+  <symbol id="pc-q" viewBox="0 0 100 100">
+    <circle cx="20" cy="26" r="4" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+    <circle cx="35" cy="19" r="4" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+    <circle cx="50" cy="15" r="4.5" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+    <circle cx="65" cy="19" r="4" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+    <circle cx="80" cy="26" r="4" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2"/>
+    <path d="M20 30l10 14 8-18 8 18 8-22 8 22 8-18 8 18 10-14 5 34H15z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M27 66h46" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+    <ellipse cx="42" cy="40" rx="5" ry="6" fill="rgba(255,255,255,.22)"/>
+    <use href="#pc-base"/>
+  </symbol>
+  <symbol id="pc-k" viewBox="0 0 100 100">
+    <path d="M46 6h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M24 42c6-9 16-14 26-14s20 5 26 14l-5 26H29z" fill="currentColor" stroke="rgba(0,0,0,.45)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M30 52h40" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+    <ellipse cx="42" cy="44" rx="5" ry="6" fill="rgba(255,255,255,.22)"/>
+    <use href="#pc-base"/>
+  </symbol>
+</defs></svg>
 
 <script src="/js/common.js"></script>
 <script src="game.js"></script>
