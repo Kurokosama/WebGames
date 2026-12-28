@@ -51,7 +51,7 @@ const sitemap = readFileSync('sitemap.xml', 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const badLocs = locs.filter((u) => !u.startsWith(`${BASE}/`));
 if (badLocs.length) fail(`sitemap.xml has ${badLocs.length} URL(s) outside ${BASE} (e.g. ${badLocs[0]})`);
-if (locs.length !== slugs.length + 2) fail(`sitemap.xml has ${locs.length} URLs, expected ${slugs.length + 2} (lobby + retro menu + games)`);
+if (locs.length !== slugs.length + 1) fail(`sitemap.xml has ${locs.length} URLs, expected ${slugs.length + 1} (lobby + games)`);
 
 // 4. robots.txt
 const robots = readFileSync('robots.txt', 'utf8');
@@ -59,7 +59,7 @@ if (!robots.includes(`Sitemap: ${BASE}/sitemap.xml`)) fail('robots.txt sitemap p
 
 // 5. No foreign origin anywhere in public pages / metadata
 const LEGACY = /kurokosama\.github\.io/i;
-const scan = ['index.html', 'retro-games.html', 'sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'README.md'];
+const scan = ['index.html', 'sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'README.md'];
 for (const slug of slugs) scan.push(join(gamesDir, slug, 'index.html'));
 for (const file of scan) {
   let text;

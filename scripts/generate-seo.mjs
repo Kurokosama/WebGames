@@ -9,7 +9,6 @@
  *   1. index.html         -> canonical, Open Graph, Twitter card, JSON-LD
  *                            (WebSite + ItemList of all games), sr-only <h1>,
  *                            and a subtitle that tracks the catalog size
- *   2. retro-games.html   -> the same treatment for the retro menu
  *   3. each games/<slug>/index.html -> canonical + description + OG tags
  *   4. robots.txt, sitemap.xml, css/common.css (.sr-only utility)
  *
@@ -146,43 +145,8 @@ if (!lobby.includes('sr-only')) {
 }
 writeFileSync(lobbyPath, lobby);
 
-// ----------------------------------------------------------- retro menu
-const retroPath = join(root, 'retro-games.html');
-if (existsSync(retroPath)) {
-  let retro = stripAll(readFileSync(retroPath, 'utf8'));
-  retro = retro.replace(/[ \t]*<title>[\s\S]*?<\/title>[ \t]*\r?\n?/g, '');
-  const retroGames = parseGames(retro, 'RETRO_GAMES').concat(parseGames(retro, 'BIG_GAMES'));
-  const rTitle = `Retro Games — ${retroGames.length} Classic 90s Games for Older Kids & Adults | Kids Game Land`;
-  const rDesc = `A curated menu of ${retroGames.length} classic games for older kids and adults: retro arcade, board games, card games, solitaire, emulators and deeper strategy games — all free in the browser.`;
-  const rJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Retro games on Kids Game Land',
-    numberOfItems: retroGames.length,
-    itemListElement: retroGames.map((g, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: plain(g.name),
-      url: `${BASE}/games/${g.slug}/`
-    }))
-  };
-  retro = retro.replace('</head>', `${headBlock({ title: rTitle, desc: rDesc, url: `${BASE}/retro-games.html`, jsonLd: rJsonLd })}\n</head>`);
-  if (!retro.includes('sr-only')) {
-    retro = retro.replace(
-      '<body class="lobby-page">',
-      '<body class="lobby-page">\n\n<h1 class="sr-only">怀旧游戏 · Retro games for older kids and adults</h1>'
-    );
-  }
-  writeFileSync(retroPath, retro);
-}
-
 // ----------------------------------------------------------- game pages
-/* Pages whose own description wins over the catalog copy. Both of these are
- * titled in Chinese, so an English description would not match the page. */
-const DESC_OVERRIDES = {
-  klotski: '華容道 Klotski Âne rouge 箱入り娘 Red Donkey javascript game algorithm',
-  'plants-vs-zombies': '植物大战僵尸超级无敌版 — 9 岁小男孩天马行空设计的爽快塔防游戏。'
-};
+const DESC_OVERRIDES = {};
 
 const descBySlug = new Map(games.map((g) => [g.slug, g.desc]));
 let patched = 0;
@@ -216,7 +180,7 @@ for (const slug of readdirSync(join(root, 'games'), { withFileTypes: true })
 writeFileSync(join(root, 'robots.txt'),
   `# Kids Game Land — free browser games\nUser-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 
-const urls = [`${BASE}/`, `${BASE}/retro-games.html`, ...games.map((g) => `${BASE}/games/${g.slug}/`)];
+const urls = [`${BASE}/`, ...games.map((g) => `${BASE}/games/${g.slug}/`)];
 writeFileSync(join(root, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n'
   + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

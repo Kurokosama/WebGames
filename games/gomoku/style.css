@@ -62,3 +62,8 @@
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14), 0 2px 3px rgba(0, 0, 0, 0.3);
 }
 .cell.taken { cursor: default; }
+
+.cell.last::after { content: ''; position: absolute; inset: 38%; border-radius: 50%; background: #ff5c5c; }
+.cell.last::before { animation: stone-drop 0.22s ease-out; }
+@keyframes stone-drop { from { transform: scale(1.7); opacity: 0.3; } }
+.cell.winning::before { box-shadow: 0 0 0 3px #ffd43b, 0 0 12px 4px #ffd43b; }

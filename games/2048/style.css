@@ -18,8 +18,11 @@
   font-size: 2rem;
   font-weight: 800;
   color: #fff;
-  animation: pop-in 0.18s ease;
 }
+.board { touch-action: none; }
+.cell.born { animation: pop-in 0.18s ease 0.08s backwards; }
+.cell.slide { position: relative; z-index: 1; animation: slide-in 0.13s ease-out; }
+@keyframes slide-in { from { transform: translate(calc(var(--dx) * (100% + 10px)), calc(var(--dy) * (100% + 10px))); } }
 .cell.v2 { background: #eee4da; color: #776e65; }
 .cell.v4 { background: #ede0c8; color: #776e65; }
 .cell.v8 { background: #f2b179; }

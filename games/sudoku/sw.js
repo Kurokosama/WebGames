@@ -5,7 +5,7 @@
  * serves a response when the network is unavailable, which is what the
  * PWA manifest intends. Scope is limited to /games/sudoku/.
  */
-const CACHE = 'sudoku-v1';
+const CACHE = 'sudoku-v2';
 const SHELL = [
   './',
   './index.html',

@@ -1,7 +1,7 @@
 {
-  "name": "数独 - Sudoku Pure",
-  "short_name": "数独",
-  "description": "经典数独游戏，支持简单/中等/困难/专家四个难度，30关闯关模式",
+  "name": "Sudoku",
+  "short_name": "Sudoku",
+  "description": "Classic Sudoku with levels, daily puzzles and hints",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

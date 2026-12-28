@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>弹珠台 · 额外游戏</title>
+<title>Pinball · Kids Game Land</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,40 +13,40 @@
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/pinball/">
 <meta name="description" content="Flip the flippers and pop the bumpers!">
-<meta property="og:title" content="弹珠台 · 额外游戏">
+<meta property="og:title" content="Pinball · Kids Game Land">
 <meta property="og:description" content="Flip the flippers and pop the bumpers!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/pinball/">
 <!--/seo:games-->
 </head>
 <body class="game-page">
 <header class="game-header">
-  <a class="btn back-btn" href="/retro-games.html">🕹️ 怀旧游戏</a>
-  <h1 class="game-title" id="game-title">🎯 弹珠台</h1>
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🎯 Pinball</h1>
   <div class="header-controls">
     <div id="difficulty-wrap"></div>
-    <button class="btn restart-btn" id="restart-btn">🔄 重新开始</button>
+    <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
   </div>
 </header>
 
 <main class="game-main">
   <div class="status-bar">
-    <div class="stat">分数: <b id="score">0</b></div>
-    <div class="stat">最高: <b id="best">0</b></div>
-    <div class="stat">球数: <b id="balls">3</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Best: <b id="best">0</b></div>
+    <div class="stat">Balls: <b id="balls">3</b></div>
   </div>
 
   <div class="game-area">
     <canvas id="canvas"></canvas>
   </div>
 
-  <p class="how-to-play">💡 玩法: 按 <b>空格键</b> 发射弹珠，<b>←→</b> 或 <b>A/D</b> 控制挡板。击中目标得分，别让球掉下去！</p>
+  <p class="how-to-play">💡 Press <b>Space</b> to launch, use <b>←→</b> or <b>A/D</b> for the flippers. Hit targets and keep the ball up!</p>
 </main>
 
 <div class="modal hidden" id="modal">
   <div class="modal-box">
-    <h2 id="modal-title">🎮 游戏结束</h2>
+    <h2 id="modal-title">🎮 Game Over</h2>
     <p id="modal-text"></p>
-    <button class="btn play-btn" id="modal-btn">再来一局</button>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
   </div>
 </div>
 

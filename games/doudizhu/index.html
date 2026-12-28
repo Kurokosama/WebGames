@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>斗地主 - 经典扑克游戏</title>
+    <title>Dou Dizhu - Card Game</title>
     <style>
         * {
             margin: 0;
@@ -325,20 +325,20 @@
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/doudizhu/">
 <meta name="description" content="Classic three-player card game!">
-<meta property="og:title" content="斗地主 - 经典扑克游戏">
+<meta property="og:title" content="Dou Dizhu - Card Game">
 <meta property="og:description" content="Classic three-player card game!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/doudizhu/">
 <!--/seo:games-->
 </head>
 <body>
-    <a href="/retro-games.html" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,0.5);color:#fff;text-decoration:none;font-size:13px;font-weight:700;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.2)">🕹️ 怀旧游戏</a>
-    <h1>🎴 斗地主</h1>
+    <a href="/" style="position:fixed;top:12px;left:12px;z-index:9999;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,0.5);color:#fff;text-decoration:none;font-size:13px;font-weight:700;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.2)">🏠 Home</a>
+    <h1>🎴 Dou Dizhu</h1>
     
     <div class="game-table">
         <!-- 游戏信息 -->
         <div class="game-info">
-            <div>当前回合: <span id="currentRound">1</span></div>
-            <div>倍数: <span id="multiple">1</span>x</div>
+            <div>Round: <span id="currentRound">1</span></div>
+            <div>Stakes: <span id="multiple">1</span>x</div>
         </div>
         
         <!-- 底牌 -->
@@ -351,25 +351,25 @@
         <!-- 上方玩家（电脑） -->
         <div class="player-area player-top">
             <div class="player-avatar">🤖</div>
-            <div class="player-name">电脑1</div>
+            <div class="player-name">Bot 1</div>
             <div class="player-role" id="role1">-</div>
-            <div class="card-count" id="count1">17张</div>
+            <div class="card-count" id="count1">17 cards</div>
         </div>
         
         <!-- 左侧玩家（电脑） -->
         <div class="player-area player-left">
             <div class="player-avatar">🤖</div>
-            <div class="player-name">电脑2</div>
+            <div class="player-name">Bot 2</div>
             <div class="player-role" id="role2">-</div>
-            <div class="card-count" id="count2">17张</div>
+            <div class="card-count" id="count2">17 cards</div>
         </div>
         
         <!-- 下方玩家（人类） -->
         <div class="player-area player-bottom">
             <div class="player-avatar">👤</div>
-            <div class="player-name">玩家</div>
+            <div class="player-name">You</div>
             <div class="player-role" id="role0">-</div>
-            <div class="card-count" id="count0">17张</div>
+            <div class="card-count" id="count0">17 cards</div>
         </div>
         
         <!-- 出牌区域 -->
@@ -385,22 +385,22 @@
         
         <!-- 控制按钮 -->
         <div class="controls" id="controls">
-            <button class="btn btn-primary" onclick="startGame()">开始游戏</button>
+            <button class="btn btn-primary" onclick="startGame()">Start Game</button>
         </div>
     </div>
     
     <!-- 计分板 -->
     <div class="score-board">
         <div class="score-item">
-            <div class="score-label">玩家</div>
+            <div class="score-label">You</div>
             <div class="score-value" id="score0">0</div>
         </div>
         <div class="score-item">
-            <div class="score-label">电脑1</div>
+            <div class="score-label">Bot 1</div>
             <div class="score-value" id="score1">0</div>
         </div>
         <div class="score-item">
-            <div class="score-label">电脑2</div>
+            <div class="score-label">Bot 2</div>
             <div class="score-value" id="score2">0</div>
         </div>
     </div>
@@ -434,8 +434,8 @@
                 }
             }
             // 添加大小王
-            deck.push({ suit: '🃏', rank: '小王', value: 13 });
-            deck.push({ suit: '🃏', rank: '大王', value: 14 });
+            deck.push({ suit: '🃏', rank: 'JK', value: 13 });
+            deck.push({ suit: '🃏', rank: 'JOKER', value: 14 });
             return deck;
         }
         
@@ -453,7 +453,7 @@
             let deck = shuffle(createDeck());
             gameState.players = [[], [], []];
             
-            // 每人17张
+            // 每人17 cards
             for (let i = 0; i < 51; i++) {
                 gameState.players[i % 3].push(deck[i]);
             }
@@ -616,7 +616,7 @@
             const selectedCards = getSelectedCards();
             
             if (!canPlay(selectedCards)) {
-                showMessage('出牌不符合规则！');
+                showMessage('That play is not allowed!');
                 return;
             }
             
@@ -646,11 +646,11 @@
         // 不出
         function pass() {
             if (gameState.lastPlayer === -1) {
-                showMessage('你必须出牌！');
+                showMessage('You must play a card!');
                 return;
             }
             
-            showMessage('不出');
+            showMessage('Pass');
             clearSelection();
             nextPlayer();
         }
@@ -676,7 +676,7 @@
         function updateCardCount() {
             for (let i = 0; i < 3; i++) {
                 document.getElementById(`count${i}`).textContent = 
-                    `${gameState.players[i].length}张`;
+                    `${gameState.players[i].length} cards`;
             }
         }
         
@@ -735,7 +735,7 @@
                 renderPlayedCards(playCards);
                 updateCardCount();
                 
-                showMessage(`${player === 1 ? '电脑1' : '电脑2'} 出牌`);
+                showMessage(`${player === 1 ? 'Bot 1' : 'Bot 2'} plays`);
                 
                 // 检查AI是否获胜
                 if (cards.length === 0) {
@@ -743,7 +743,7 @@
                     return;
                 }
             } else {
-                showMessage(`${player === 1 ? '电脑1' : '电脑2'} 不出`);
+                showMessage(`${player === 1 ? 'Bot 1' : 'Bot 2'} passes`);
             }
             
             nextPlayer();
@@ -777,7 +777,7 @@
             // 显示角色
             for (let i = 0; i < 3; i++) {
                 document.getElementById(`role${i}`).textContent = 
-                    i === landlord ? '地主' : '农民';
+                    i === landlord ? 'Landlord' : 'Farmer';
             }
             
             // 倍数
@@ -788,7 +788,7 @@
             renderHandCards();
             updateControls();
             
-            showMessage(`${landlord === 0 ? '你' : landlord === 1 ? '电脑1' : '电脑2'} 成为地主！`);
+            showMessage(`${landlord === 0 ? 'You' : landlord === 1 ? 'Bot 1' : 'Bot 2'} is the Landlord!`);
         }
         
         // 更新控制按钮
@@ -797,12 +797,12 @@
             
             if (gameState.currentPlayer === 0) {
                 controls.innerHTML = `
-                    <button class="btn btn-primary" onclick="playCards()">出牌</button>
-                    <button class="btn btn-secondary" onclick="pass()">不出</button>
-                    <button class="btn btn-warning" onclick="clearSelection()">重置</button>
+                    <button class="btn btn-primary" onclick="playCards()">Play</button>
+                    <button class="btn btn-secondary" onclick="pass()">Pass</button>
+                    <button class="btn btn-warning" onclick="clearSelection()">Clear</button>
                 `;
             } else {
-                controls.innerHTML = '<div style="color: #ffd700;">等待对手出牌...</div>';
+                controls.innerHTML = '<div style="color: #ffd700;">Waiting for the others...</div>';
             }
         }
         
@@ -842,15 +842,15 @@
                 document.getElementById(`score${i}`).textContent = gameState.scores[i];
             }
             
-            const winnerName = winner === 0 ? '你' : winner === 1 ? '电脑1' : '电脑2';
-            showMessage(`🎉 ${winnerName} 获胜！`);
+            const winnerName = winner === 0 ? 'You' : winner === 1 ? 'Bot 1' : 'Bot 2';
+            showMessage(`🎉 ${winnerName} won!`);
             
             document.getElementById('controls').innerHTML = `
-                <button class="btn btn-primary" onclick="startGame()">再来一局</button>
+                <button class="btn btn-primary" onclick="startGame()">Play Again</button>
             `;
         }
         
-        // 开始游戏
+        // Start Game
         function startGame() {
             gameState = {
                 players: [[], [], []],

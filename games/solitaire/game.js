@@ -1,8 +1,8 @@
-/* 纸牌接龙 Solitaire - Klondike */
+/* Solitaire Solitaire - Klondike */
 'use strict';
 
 initGameFrame({
-  title: '纸牌接龙',
+  title: 'Solitaire',
   emoji: '🃏',
   onRestart: () => newGame()
 });
@@ -264,7 +264,7 @@ function checkWin() {
   const total = foundations.reduce((s, f) => s + f.length, 0);
   if (total === 52) {
     clearInterval(timerInterval);
-    showModal('🎉 恭喜通关！', '用时 ' + Math.floor(seconds/60) + '分' + (seconds%60) + '秒，步数 ' + moves + '，分数 ' + score, '再来一局', newGame);
+    showModal('🎉 You did it!', 'Time ' + Math.floor(seconds/60) + 'm ' + (seconds%60) + 's, moves ' + moves + ', score ' + score, 'Play Again', newGame);
   }
 }
 

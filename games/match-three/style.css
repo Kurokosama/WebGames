@@ -22,3 +22,13 @@
 }
 .tile:hover { transform: scale(1.06); }
 .tile.selected { box-shadow: inset 0 0 0 3px var(--coral); background: var(--coral-light); }
+
+.tile { touch-action: none; }
+.tile.fall { animation: tile-fall 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes tile-fall { from { transform: translateY(-60%) scale(0.6); opacity: 0.2; } }
+.praise {
+  position: fixed; left: 50%; top: 38%; transform: translateX(-50%); z-index: 300; pointer-events: none;
+  font-size: 2.2rem; font-weight: 800; color: #e8590c; text-shadow: 0 3px 0 #fff, 0 0 18px #fff; white-space: nowrap;
+  animation: praise 0.9s ease-out forwards;
+}
+@keyframes praise { from { transform: translateX(-50%) scale(0.4); } 40% { transform: translateX(-50%) scale(1.15); } to { margin-top: -50px; opacity: 0; } }

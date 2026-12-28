@@ -5,11 +5,53 @@ let state = null;
 let sessionBest = 0;
 
 function init() {
+  motion = null;
+  history = null;
+  fresh = new Set();
   state = { grid: Array.from({ length: SIZE }, () => Array(SIZE).fill(0)), score: 0, over: false, won: false };
   $('#score').textContent = '0';
   $('#best').textContent = sessionBest;
   addRandomTile();
   addRandomTile();
+  render();
+}
+
+// where each tile on the board came from in the last move: { "r,c": [fromR, fromC] }
+let motion = null;
+let fresh = new Set();
+let history = null;
+
+function trackMoves(before, dir) {
+  const map = {};
+  const merged = [];
+  for (let i = 0; i < SIZE; i++) {
+    // cells of one line, ordered from the side the tiles slide towards
+    const line = Array.from({ length: SIZE }, (_, j) => {
+      const k = dir === 'right' || dir === 'down' ? SIZE - 1 - j : j;
+      return dir === 'left' || dir === 'right' ? [i, k] : [k, i];
+    });
+    const tiles = line.filter(([r, c]) => before[r][c]);
+    let out = 0;
+    for (let t = 0; t < tiles.length; t++, out++) {
+      const [r, c] = tiles[t];
+      const next = tiles[t + 1];
+      const key = line[out].join();
+      if (next && before[next[0]][next[1]] === before[r][c]) { map[key] = next; merged.push(key); t++; }
+      else map[key] = [r, c];
+    }
+  }
+  return { map, merged };
+}
+
+function undo() {
+  if (!history) return;
+  state.grid = history.grid;
+  state.score = history.score;
+  state.over = false;
+  history = null;
+  motion = null;
+  fresh = new Set();
+  $('#score').textContent = state.score;
   render();
 }
 
@@ -23,6 +65,7 @@ function addRandomTile() {
   if (empty.length === 0) return;
   const spot = pick(empty);
   state.grid[spot.r][spot.c] = Math.random() < 0.9 ? 2 : 4;
+  fresh.add(spot.r + ',' + spot.c);
 }
 
 function slideLine(line) {
@@ -51,6 +94,8 @@ function transpose(g) {
 
 function move(dir) {
   if (state.over) return;
+  const before = state.grid.map((row) => row.slice());
+  const scoreBefore = state.score;
   let newGrid;
   if (dir === 'left') newGrid = slideLeft(state.grid);
   else if (dir === 'right') newGrid = slideRight(state.grid);
@@ -59,6 +104,9 @@ function move(dir) {
   else return;
 
   if (JSON.stringify(newGrid) === JSON.stringify(state.grid)) return; // nothing moved
+  history = { grid: before, score: scoreBefore };
+  motion = trackMoves(before, dir);
+  fresh = new Set(motion.merged);
   state.grid = newGrid;
   $('#score').textContent = state.score;
   if (state.score > sessionBest) {
@@ -98,6 +146,15 @@ function render() {
       const v = state.grid[r][c];
       const cell = document.createElement('div');
       cell.className = 'cell' + (v ? ' v' + v : '');
+      const key = r + ',' + c;
+      const from = motion && motion.map[key];
+      if (v && from && (from[0] !== r || from[1] !== c)) {
+        cell.style.setProperty('--dx', from[1] - c);
+        cell.style.setProperty('--dy', from[0] - r);
+        cell.classList.add('slide');
+      } else if (v && fresh.has(key)) {
+        cell.classList.add('born');
+      }
       cell.textContent = v || '';
       board.appendChild(cell);
     }
@@ -111,6 +168,19 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowUp') { e.preventDefault(); move('up'); }
   else if (e.key === 'ArrowDown') { e.preventDefault(); move('down'); }
 });
+
+let swipeFrom = null;
+const boardEl = $('#board');
+boardEl.addEventListener('pointerdown', (e) => { swipeFrom = { x: e.clientX, y: e.clientY }; });
+window.addEventListener('pointerup', (e) => {
+  if (!swipeFrom) return;
+  const dx = e.clientX - swipeFrom.x, dy = e.clientY - swipeFrom.y;
+  swipeFrom = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+});
+const undoBtn = $('#undo-btn');
+if (undoBtn) undoBtn.addEventListener('click', undo);
 
 initGameFrame({
   title: '2048',

@@ -31,3 +31,6 @@
   line-height: 1.6;
   font-weight: 600;
 }
+
+#board-canvas, #next-canvas, #hold-canvas { background: #172a3a; }
+#hold-canvas { border-radius: 10px; box-shadow: var(--shadow); display: block; }

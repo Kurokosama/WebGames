@@ -18,7 +18,9 @@ function init(diff) {
     board: Array.from({ length: N }, () => Array(N).fill(EMPTY)),
     gameOver: false,
     thinking: false,
-    aiTimer: null
+    aiTimer: null,
+    moves: [],
+    winLine: new Set()
   };
   $('#you').textContent = score.you;
   $('#computer').textContent = score.computer;
@@ -36,7 +38,9 @@ function render() {
       const v = state.board[r][c];
       cell.className = 'cell'
         + (STARS.has(r * N + c) ? ' star' : '')
-        + (v === BLACK ? ' black taken' : v === WHITE ? ' white taken' : '');
+        + (v === BLACK ? ' black taken' : v === WHITE ? ' white taken' : '')
+        + (state.moves.length && state.moves[state.moves.length - 1] === r * N + c ? ' last' : '')
+        + (state.winLine.has(r * N + c) ? ' winning' : '');
       if (v === EMPTY && !state.gameOver && !state.thinking) cell.addEventListener('click', () => playerMove(r, c));
       board.appendChild(cell);
     }
@@ -46,6 +50,8 @@ function render() {
 function playerMove(r, c) {
   if (state.gameOver || state.thinking || state.board[r][c] !== EMPTY) return;
   state.board[r][c] = BLACK;
+  state.moves.push(r * N + c);
+  if (window.sfx) window.sfx('tap');
   render();
   if (checkWin(BLACK)) return win();
   if (isFull()) return draw();
@@ -60,6 +66,8 @@ function aiMove() {
   const move = findAIMove();
   if (move === null) return draw();
   state.board[move.r][move.c] = WHITE;
+  state.moves.push(move.r * N + move.c);
+  if (window.sfx) window.sfx('tap');
   render();
   if (checkWin(WHITE)) return lose();
   if (isFull()) return draw();
@@ -82,11 +90,25 @@ function checkWin(player) {
           if (rr < 0 || rr >= N || cc < 0 || cc >= N || state.board[rr][cc] !== player) { cnt = 0; break; }
           cnt++;
         }
-        if (cnt >= 5) return true;
+        if (cnt >= 5) {
+          state.winLine = new Set([0, 1, 2, 3, 4].map((k) => (r + dr * k) * N + c + dc * k));
+          render();
+          return true;
+        }
       }
     }
   }
   return false;
+}
+
+// take back your last stone and the computer's answer
+function undo() {
+  if (state.gameOver || state.thinking || state.moves.length < 2) return;
+  for (let i = 0; i < 2; i++) {
+    const at = state.moves.pop();
+    state.board[Math.floor(at / N)][at % N] = EMPTY;
+  }
+  render();
 }
 
 function makesFive(r, c, player) {
@@ -208,6 +230,9 @@ function draw() {
   $('#turn').textContent = '';
   showModal('🤝 It’s a Draw!', 'The board is full — nobody wins.', 'Play Again', () => init(state.diff));
 }
+
+const undoBtn = $('#undo-btn');
+if (undoBtn) undoBtn.addEventListener('click', undo);
 
 initGameFrame({
   title: 'Gomoku',

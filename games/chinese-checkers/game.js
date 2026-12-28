@@ -1,8 +1,8 @@
-/* 中国跳棋 Chinese Checkers */
+/* Chinese Checkers Chinese Checkers */
 'use strict';
 
 initGameFrame({
-  title: '中国跳棋',
+  title: 'Chinese Checkers',
   emoji: '⭐',
   onRestart: () => resetGame()
 });
@@ -19,7 +19,7 @@ const SQRT3 = Math.sqrt(3);
 // Hex grid: axial coordinates (q, r)
 // 15x15 star board
 const COLORS = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
-const COLOR_NAMES = ['红方', '蓝方', '绿方', '黄方', '紫方', '青方'];
+const COLOR_NAMES = ['Red', 'Blue', 'Green', 'Yellow', 'Purple', 'Teal'];
 
 let board = {}; // key: "q,r" -> player index or null
 let players = []; // array of {color, pieces: [{q,r}], home: [{q,r}], target: [{q,r}]}
@@ -220,7 +220,7 @@ function handleClick(e) {
       // Check win
       if (checkWin(currentPlayer)) {
         gameOver = true;
-        showModal('🎉 ' + COLOR_NAMES[currentPlayer] + ' 获胜！', '共 ' + moves + ' 步', '再来一局', resetGame);
+        showModal('🎉 ' + COLOR_NAMES[currentPlayer] + ' wins!', 'In ' + moves + ' moves', 'Play Again', resetGame);
         draw();
         return;
       }

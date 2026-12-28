@@ -1,7 +1,7 @@
 'use strict';
 
 const DIFFS = {
-  easy: { rows: 8, cols: 8, mines: 10 },
+  easy: { rows: 8, cols: 8, mines: 9, shields: 2 },
   medium: { rows: 10, cols: 10, mines: 15 },
   hard: { rows: 12, cols: 12, mines: 24 }
 };
@@ -21,7 +21,9 @@ function init(diff) {
     seconds: 0,
     revealed: 0,
     over: false,
-    timerId: null
+    timerId: null,
+    shields: DIFFS[diff].shields || 0,
+    shown: new Set()
   };
   $('#mines').textContent = mines;
   $('#time').textContent = '0s';
@@ -54,6 +56,30 @@ function placeMines(safeR, safeC) {
   }
 }
 
+let flagMode = false;
+
+function tap(r, c) {
+  const cell = state.grid[r][c];
+  if (cell.revealed) return chord(r, c);
+  if (flagMode) return toggleFlag(r, c);
+  reveal(r, c);
+}
+
+// tapping a number whose flags are all placed opens the other neighbours
+function chord(r, c) {
+  const cell = state.grid[r][c];
+  if (state.over || !cell.adj) return;
+  const around = [];
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      const rr = r + dr, cc = c + dc;
+      if (rr >= 0 && rr < state.rows && cc >= 0 && cc < state.cols && !state.grid[rr][cc].revealed) around.push([rr, cc]);
+    }
+  }
+  if (around.filter(([rr, cc]) => state.grid[rr][cc].flag).length !== cell.adj) return;
+  around.forEach(([rr, cc]) => reveal(rr, cc));
+}
+
 function reveal(r, c) {
   if (state.over) return;
   const cell = state.grid[r][c];
@@ -67,6 +93,17 @@ function reveal(r, c) {
       state.seconds++;
       $('#time').textContent = state.seconds + 's';
     }, 1000);
+  }
+
+  if (cell.mine && state.shields > 0) {
+    // on easy the first bombs are only marked, so the game goes on
+    state.shields--;
+    cell.flag = true;
+    if (window.sfx) window.sfx('bad');
+    const note = $('#note');
+    if (note) note.textContent = `🛡️ Shield saved you! ${state.shields} left`;
+    render();
+    return;
   }
 
   if (cell.mine) {
@@ -128,6 +165,8 @@ function render() {
   const board = $('#board');
   board.style.gridTemplateColumns = `repeat(${state.cols}, 1fr)`;
   board.innerHTML = '';
+  const flags = state.grid.reduce((n, row) => n + row.filter((x) => x.flag).length, 0);
+  $('#mines').textContent = state.mines - flags;
   for (let r = 0; r < state.rows; r++) {
     for (let c = 0; c < state.cols; c++) {
       const cell = state.grid[r][c];
@@ -142,14 +181,30 @@ function render() {
         cls += ' flag';
         text = '🚩';
       }
+      const key = r + ',' + c;
+      if (cell.revealed && !state.shown.has(key)) { state.shown.add(key); cls += ' opening'; }
       el.className = cls;
       el.textContent = text;
-      el.addEventListener('click', () => reveal(r, c));
-      el.addEventListener('contextmenu', (e) => { e.preventDefault(); toggleFlag(r, c); });
+      let press = null;
+      let held = false;
+      el.addEventListener('pointerdown', (e) => {
+        held = false;
+        if (e.pointerType === 'touch') press = setTimeout(() => { held = true; toggleFlag(r, c); }, 420);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => el.addEventListener(n, () => clearTimeout(press)));
+      el.addEventListener('click', () => { if (!held) tap(r, c); });
+      el.addEventListener('contextmenu', (e) => { e.preventDefault(); if (e.pointerType !== 'touch' && !held) toggleFlag(r, c); });
       board.appendChild(el);
     }
   }
 }
+
+const flagBtn = $('#flag-btn');
+if (flagBtn) flagBtn.addEventListener('click', () => {
+  flagMode = !flagMode;
+  flagBtn.textContent = flagMode ? '🚩 Flag mode: ON' : '🚩 Flag mode: off';
+  flagBtn.setAttribute('aria-pressed', String(flagMode));
+});
 
 initGameFrame({
   title: 'Minesweeper',

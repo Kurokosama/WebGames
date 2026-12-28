@@ -33,3 +33,8 @@
 .cell.n6 { color: #00838f; }
 .cell.n7 { color: #333; }
 .cell.n8 { color: #666; }
+
+.cell { touch-action: manipulation; -webkit-touch-callout: none; user-select: none; }
+.cell.opening { animation: cell-open 0.22s ease; }
+@keyframes cell-open { from { transform: scale(0.4); } }
+.minefield-tools { margin-top: 12px; text-align: center; }

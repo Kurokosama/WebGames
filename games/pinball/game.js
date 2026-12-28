@@ -1,8 +1,8 @@
-/* 弹珠台 Pinball */
+/* Pinball Pinball */
 'use strict';
 
 initGameFrame({
-  title: '弹珠台',
+  title: 'Pinball',
   emoji: '🎯',
   onRestart: () => resetGame()
 });
@@ -161,7 +161,7 @@ function update() {
     updateStatus();
     if (balls <= 0) {
       gameOver = true;
-      showModal('🎮 游戏结束', '最终分数: ' + score, '再来一局', resetGame);
+      showModal('🎮 Game Over', 'Final score: ' + score, 'Play Again', resetGame);
     } else {
       newBall();
     }

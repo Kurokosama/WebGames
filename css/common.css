@@ -283,3 +283,24 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .game-card.random-pick { animation: none !important; }
   .game-card { transition: none; }
 }
+
+/* most-played classics: a warmer card with a star ribbon */
+.game-card.is-popular {
+  background: linear-gradient(180deg, var(--card-bg, #fff) 0%, #fff 62%);
+  border-color: var(--card-bg, transparent);
+}
+.game-card.is-popular::after {
+  content: '⭐';
+  position: absolute; top: 10px; left: 12px;
+  font-size: 1rem; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+}
+
+.lobby-section { margin-bottom: 38px; }
+.lobby-section[hidden] { display: none; }
+.section-title { font-size: 1.9rem; font-weight: 800; color: var(--ink); margin: 0 0 16px; }
+.large-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.large-grid .card-icon { width: 108px; height: 108px; font-size: 3.4rem; }
+.card-out { margin-top: 6px; font-size: 0.76rem; font-weight: 700; color: var(--ink-soft); }
+
+.jump-large { display: inline-block; text-decoration: none; align-self: center; }
+#section-large { scroll-margin-top: 16px; }

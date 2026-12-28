@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>纸牌接龙 · 额外游戏</title>
+<title>Solitaire · Kids Game Land</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,33 +13,33 @@
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/solitaire/">
 <meta name="description" content="Classic Klondike solitaire — build the piles A to K!">
-<meta property="og:title" content="纸牌接龙 · 额外游戏">
+<meta property="og:title" content="Solitaire · Kids Game Land">
 <meta property="og:description" content="Classic Klondike solitaire — build the piles A to K!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/solitaire/">
 <!--/seo:games-->
 </head>
 <body class="game-page">
 <header class="game-header">
-  <a class="btn back-btn" href="/retro-games.html">🕹️ 怀旧游戏</a>
-  <h1 class="game-title" id="game-title">🃏 纸牌接龙</h1>
+  <a class="btn back-btn" href="/">🏠 Home</a>
+  <h1 class="game-title" id="game-title">🃏 Solitaire</h1>
   <div class="header-controls">
     <div id="difficulty-wrap"></div>
-    <button class="btn restart-btn" id="restart-btn">🔄 新游戏</button>
+    <button class="btn restart-btn" id="restart-btn">🔄 New Game</button>
   </div>
 </header>
 
 <main class="game-main">
   <div class="status-bar">
-    <div class="stat">分数: <b id="score">0</b></div>
-    <div class="stat">步数: <b id="moves">0</b></div>
-    <div class="stat">时间: <b id="timer">0:00</b></div>
+    <div class="stat">Score: <b id="score">0</b></div>
+    <div class="stat">Moves: <b id="moves">0</b></div>
+    <div class="stat">Time: <b id="timer">0:00</b></div>
   </div>
 
   <div class="game-area">
     <div id="solitaire-board">
       <div id="top-row">
-        <div class="pile" id="stock" title="牌堆"></div>
-        <div class="pile" id="waste" title="废牌堆"></div>
+        <div class="pile" id="stock" title="Deck"></div>
+        <div class="pile" id="waste" title="Drawn cards"></div>
         <div class="spacer"></div>
         <div class="pile foundation" id="found-0" data-suit="♠"></div>
         <div class="pile foundation" id="found-1" data-suit="♥"></div>
@@ -50,14 +50,14 @@
     </div>
   </div>
 
-  <p class="how-to-play">💡 玩法: 点击牌堆翻牌，将牌拖到同花色降序的牌堆上，目标是将所有牌按 A→K 排到四个基础堆上。</p>
+  <p class="how-to-play">💡 Tap the deck to draw. Stack cards downwards in alternating colours, and build the four top piles from Ace to King.</p>
 </main>
 
 <div class="modal hidden" id="modal">
   <div class="modal-box">
-    <h2 id="modal-title">🎉 恭喜通关！</h2>
+    <h2 id="modal-title">🎉 You did it!</h2>
     <p id="modal-text"></p>
-    <button class="btn play-btn" id="modal-btn">再来一局</button>
+    <button class="btn play-btn" id="modal-btn">Play Again</button>
   </div>
 </div>
 

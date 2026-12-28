@@ -9,7 +9,7 @@ canvas.width = COLS * CELL;
 canvas.height = ROWS * CELL;
 
 const DIFFS = {
-  easy: { speed: 170, lives: 4 },
+  easy: { speed: 170, lives: 4, wrap: true },
   medium: { speed: 130, lives: 3 },
   hard: { speed: 95, lives: 2 }
 };
@@ -17,6 +17,9 @@ const DIFFS = {
 let state = null;
 let timer = null;
 let sessionBest = 0;
+let lastStep = 0; // when the snake last moved, for smooth drawing
+let crumbs = [];
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 function init(diff) {
   clearTimeout(timer);
@@ -30,8 +33,13 @@ function init(diff) {
     score: 0,
     paused: false,
     over: false,
-    speed: DIFFS[diff].speed
+    speed: DIFFS[diff].speed,
+    queued: null,
+    bonus: null,
+    eaten: 0,
+    from: null
   };
+  crumbs = [];
   spawnFood();
   $('#score').textContent = '0';
   $('#best').textContent = sessionBest;
@@ -49,10 +57,15 @@ function schedule() {
 function tick() {
   if (state.paused || state.over) return;
   state.dir = state.nextDir;
+  if (state.queued) { state.nextDir = state.queued; state.queued = null; }
   const head = {
     x: state.snake[0].x + state.dir.x,
     y: state.snake[0].y + state.dir.y
   };
+  if (DIFFS[state.diff].wrap) {
+    head.x = (head.x + COLS) % COLS;
+    head.y = (head.y + ROWS) % ROWS;
+  }
 
   // wall collision
   if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) return loseLife();
@@ -61,8 +74,20 @@ function tick() {
   const body = eating ? state.snake : state.snake.slice(0, -1);
   if (body.some((s) => s.x === head.x && s.y === head.y)) return loseLife();
 
+  state.from = state.snake.map((s) => ({ x: s.x, y: s.y }));
+  lastStep = now();
   state.snake.unshift(head);
+  if (state.bonus && head.x === state.bonus.x && head.y === state.bonus.y) {
+    state.score += 3;
+    burst(head, '#ffd43b');
+    state.bonus = null;
+    $('#score').textContent = state.score;
+  } else if (state.bonus && --state.bonus.steps <= 0) {
+    state.bonus = null;
+  }
   if (eating) {
+    burst(head, '#ff7e67');
+    state.eaten++;
     state.score++;
     $('#score').textContent = state.score;
     if (state.score > sessionBest) {
@@ -72,6 +97,7 @@ function tick() {
     // speed up a little
     state.speed = Math.max(60, state.speed - 4);
     spawnFood();
+    if (state.eaten % 5 === 0) spawnBonus();
   } else {
     state.snake.pop();
   }
@@ -90,6 +116,22 @@ function spawnFood() {
   state.food = pick(free);
 }
 
+// a golden star that only waits a little while
+function spawnBonus() {
+  for (let tries = 0; tries < 60; tries++) {
+    const spot = { x: randInt(1, COLS - 2), y: randInt(1, ROWS - 2) };
+    const taken = state.snake.concat(state.food).some((s) => s.x === spot.x && s.y === spot.y);
+    if (!taken) { state.bonus = { x: spot.x, y: spot.y, steps: 45 }; return; }
+  }
+}
+
+function burst(cell, color) {
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    crumbs.push({ x: (cell.x + 0.5) * CELL, y: (cell.y + 0.5) * CELL, vx: Math.cos(a) * 2.4, vy: Math.sin(a) * 2.4, life: 22, color });
+  }
+}
+
 function loseLife() {
   if (!state || state.over) return;
   if (state.lives <= 1) {
@@ -103,6 +145,8 @@ function loseLife() {
   state.snake = [{ x: 10, y: 10 }];
   state.dir = { x: 1, y: 0 };
   state.nextDir = { x: 1, y: 0 };
+  state.queued = null;
+  state.from = null;
   state.speed = Math.min(DIFFS[state.diff].speed, state.speed + 20);
   if (state.food && state.food.x === 10 && state.food.y === 10) spawnFood();
   draw();
@@ -139,6 +183,15 @@ function draw() {
     ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(canvas.width, i * CELL); ctx.stroke();
   }
 
+  if (state.bonus) {
+    const glow = 1 + Math.sin(now() / 130) * 0.12;
+    ctx.font = `${Math.round(CELL * glow)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('⭐', (state.bonus.x + 0.5) * CELL, (state.bonus.y + 0.5) * CELL);
+    ctx.textBaseline = 'alphabetic';
+  }
+
   // food
   if (state.food) {
     ctx.fillStyle = '#ff7e67';
@@ -152,13 +205,37 @@ function draw() {
   }
 
   // snake
-  state.snake.forEach((seg, i) => {
-    const pad = i === 0 ? 1 : 2;
-    ctx.fillStyle = i === 0 ? '#2e8b7a' : '#4caf9b';
+  const t = state.over || state.paused ? 1 : Math.min(1, (now() - lastStep) / state.speed);
+  for (let i = state.snake.length - 1; i >= 0; i--) {
+    const seg = state.snake[i];
+    const was = state.from && state.from[Math.min(i, state.from.length - 1)];
+    // glide from the previous cell, except across a wrapped edge
+    const glide = was && Math.abs(was.x - seg.x) <= 1 && Math.abs(was.y - seg.y) <= 1;
+    const x = (glide ? was.x + (seg.x - was.x) * t : seg.x) * CELL;
+    const y = (glide ? was.y + (seg.y - was.y) * t : seg.y) * CELL;
+    const pad = i === 0 ? 0.5 : 1.5;
+    ctx.fillStyle = i === 0 ? '#2e8b7a' : i % 2 ? '#4caf9b' : '#63c6b1';
     ctx.beginPath();
-    ctx.roundRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 6);
+    ctx.roundRect(x + pad, y + pad, CELL - pad * 2, CELL - pad * 2, i === 0 ? 9 : 7);
     ctx.fill();
+    if (i === 0) {
+      const cx = x + CELL / 2 + state.dir.x * 4, cy = y + CELL / 2 + state.dir.y * 4;
+      for (const side of [-1, 1]) {
+        const ex = cx + state.dir.y * side * 5, ey = cy + state.dir.x * side * 5;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(ex, ey, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#14332d';
+        ctx.beginPath(); ctx.arc(ex + state.dir.x, ey + state.dir.y, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+
+  crumbs.forEach((c) => {
+    ctx.globalAlpha = c.life / 22;
+    ctx.fillStyle = c.color;
+    ctx.fillRect(c.x - 2.5, c.y - 2.5, 5, 5);
   });
+  ctx.globalAlpha = 1;
 
   // remaining hearts
   ctx.font = '700 18px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
@@ -179,9 +256,33 @@ function draw() {
 
 function setDirection(dx, dy) {
   if (!state || state.over) return;
+  const pending = state.nextDir.x !== state.dir.x || state.nextDir.y !== state.dir.y;
+  const base = pending ? state.nextDir : state.dir;
   // prevent reversing
-  if (state.dir.x === -dx && state.dir.y === -dy) return;
-  state.nextDir = { x: dx, y: dy };
+  if (base.x === -dx && base.y === -dy) return;
+  // a second quick turn waits for the next step instead of replacing the first
+  if (pending) state.queued = { x: dx, y: dy };
+  else state.nextDir = { x: dx, y: dy };
+}
+
+// swipe on touch screens
+let swipeFrom = null;
+canvas.addEventListener('pointerdown', (e) => { swipeFrom = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointermove', (e) => {
+  if (!swipeFrom) return;
+  const dx = e.clientX - swipeFrom.x, dy = e.clientY - swipeFrom.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  if (Math.abs(dx) > Math.abs(dy)) setDirection(Math.sign(dx), 0); else setDirection(0, Math.sign(dy));
+  swipeFrom = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('pointerup', () => { swipeFrom = null; });
+if (canvas.style) canvas.style.touchAction = 'none';
+
+function frame() {
+  crumbs.forEach((c) => { c.x += c.vx; c.y += c.vy; c.life--; });
+  crumbs = crumbs.filter((c) => c.life > 0);
+  if (state && !state.over) draw();
+  requestAnimationFrame(frame);
 }
 
 document.addEventListener('keydown', (e) => {
@@ -214,3 +315,4 @@ initGameFrame({
 });
 
 init('easy');
+if (typeof requestAnimationFrame === 'function') requestAnimationFrame(frame);

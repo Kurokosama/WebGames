@@ -40,14 +40,26 @@
     <div class="side-panel">
       <div class="next-label">Next</div>
       <canvas id="next-canvas"></canvas>
+      <div class="next-label">Saved</div>
+      <canvas id="hold-canvas" width="112" height="112"></canvas>
       <div class="controls-hint">
         <div>⬅ ➡ Move</div>
         <div>⬆ Rotate</div>
         <div>⬇ Soft drop</div>
         <div>Space Hard drop</div>
+        <div>C Save piece</div>
         <div>P Pause</div>
       </div>
     </div>
+  </div>
+
+  <div class="touch-pad">
+    <button class="btn" data-pad="left" aria-label="Move left">⬅</button>
+    <button class="btn" data-pad="rotate" aria-label="Rotate">⟳</button>
+    <button class="btn" data-pad="right" aria-label="Move right">➡</button>
+    <button class="btn" data-pad="down" aria-label="Soft drop">⬇</button>
+    <button class="btn" data-pad="drop" aria-label="Hard drop">⤓</button>
+    <button class="btn" data-pad="hold" aria-label="Save piece">⇄</button>
   </div>
 
   <p class="how-to-play">💡 How to play: Arrange the falling blocks to fill full rows — they disappear and you earn points!</p>

@@ -22,6 +22,7 @@ canvas.height = H;
 let state = null;
 let raf = null;
 let mouseAngle = -Math.PI / 2;
+let pops = [];
 
 function bubbleX(r, c) {
   return S / 2 + c * S + (r % 2 === 1 ? S / 2 : 0);
@@ -45,6 +46,8 @@ function init(diff) {
     last: performance.now()
   };
   state.currentColor = randInt(0, cfg.colors - 1);
+  state.nextColor = randInt(0, cfg.colors - 1);
+  pops = [];
   for (let r = 0; r < cfg.rows; r++) {
     for (let c = 0; c < maxCols(r); c++) {
       if (Math.random() < 0.85) {
@@ -82,6 +85,9 @@ function loop(now) {
       const b = state.bullet;
       b.x += b.vx * (dt / 16.6);
       b.y += b.vy * (dt / 16.6);
+      // bounce off the side walls
+      if (b.x < S / 2) { b.x = S / 2; b.vx = Math.abs(b.vx); }
+      if (b.x > W - S / 2) { b.x = W - S / 2; b.vx = -Math.abs(b.vx); }
       // hit top
       if (b.y <= S / 2) { land(b); }
       else {
@@ -94,10 +100,6 @@ function loop(now) {
           }
         }
         if (hit) land(b);
-      }
-      if (!state.over && state.bullet) {
-        // bullet out of bounds side
-        if (b.x < S / 2 || b.x > W - S / 2) land(b);
       }
     }
   }
@@ -115,7 +117,12 @@ function land(bullet) {
   resolve(cell);
   $('#left').textContent = state.bubbles.length;
   if (state.bubbles.length === 0) win();
-  else if (!state.over) state.currentColor = randInt(0, state.colors - 1);
+  else if (!state.over) {
+    // only hand out colours that are still on the board
+    const left = [...new Set(state.bubbles.map((b) => b.color))];
+    state.currentColor = left.includes(state.nextColor) ? state.nextColor : pick(left);
+    state.nextColor = pick(left);
+  }
 }
 
 function snapCell(x, y) {
@@ -187,13 +194,23 @@ function resolve(cell) {
   if (cluster.length >= 3) {
     state.bubbles = state.bubbles.filter((b) => !cluster.some((c) => c.r === b.r && c.c === b.c));
     state.score += cluster.length * 10;
+    cluster.forEach((c) => splash(c, color));
+    if (window.sfx) window.sfx('slice');
     // drop floating bubbles
     const floating = findFloating();
     if (floating.length) {
+      floating.forEach((c) => splash(c, color));
       state.bubbles = state.bubbles.filter((b) => !floating.some((c) => c.r === b.r && c.c === b.c));
       state.score += floating.length * 20;
     }
     $('#score').textContent = state.score;
+  }
+}
+
+function splash(cell, color) {
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2;
+    pops.push({ x: bubbleX(cell.r, cell.c), y: bubbleY(cell.r), vx: Math.cos(a) * 2.6, vy: Math.sin(a) * 2.6, life: 24, color: COLORS[color] });
   }
 }
 
@@ -243,7 +260,14 @@ function draw() {
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(W / 2, SHOOTER_Y);
-  ctx.lineTo(W / 2 + Math.cos(mouseAngle) * 60, SHOOTER_Y + Math.sin(mouseAngle) * 60);
+  let gx = W / 2, gy = SHOOTER_Y, step = Math.cos(mouseAngle) * 9;
+  for (let i = 0; i < 90; i++) {
+    gx += step;
+    gy += Math.sin(mouseAngle) * 9;
+    if (gx < S / 2 || gx > W - S / 2) { step = -step; gx = Math.max(S / 2, Math.min(W - S / 2, gx)); }
+    ctx.lineTo(gx, gy);
+    if (gy < S / 2 || state.bubbles.some((b) => Math.hypot(gx - bubbleX(b.r, b.c), gy - bubbleY(b.r)) < S - 2)) break;
+  }
   ctx.stroke();
   ctx.setLineDash([]);
 
@@ -255,8 +279,17 @@ function draw() {
   // flying bullet
   if (state.bullet) drawBubble(state.bullet.x, state.bullet.y, COLORS[state.bullet.color]);
 
-  // shooter
+  pops.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.life--; ctx.globalAlpha = Math.max(0, p.life / 24); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill(); });
+  pops = pops.filter((p) => p.life > 0);
+  ctx.globalAlpha = 1;
+
+  // shooter, with the colour that comes next beside it
   drawBubble(W / 2, SHOOTER_Y, COLORS[state.currentColor]);
+  drawBubble(W / 2 + 74, SHOOTER_Y + 8, COLORS[state.nextColor]);
+  ctx.fillStyle = '#33505e';
+  ctx.font = '700 13px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('Next', W / 2 + 74, SHOOTER_Y - 16);
   ctx.fillStyle = '#33505e';
   ctx.beginPath();
   ctx.roundRect(W / 2 - 26, SHOOTER_Y + 16, 52, 12, 6);
@@ -274,7 +307,7 @@ function drawBubble(x, y, color) {
   ctx.fill();
 }
 
-canvas.addEventListener('mousemove', (e) => {
+function aim(e) {
   const rect = canvas.getBoundingClientRect();
   const mx = (e.clientX - rect.left) * (W / rect.width);
   const my = (e.clientY - rect.top) * (H / rect.height);
@@ -282,9 +315,11 @@ canvas.addEventListener('mousemove', (e) => {
   // keep pointing up
   if (mouseAngle > -0.1) mouseAngle = -0.1;
   if (mouseAngle < -Math.PI + 0.1) mouseAngle = -Math.PI + 0.1;
-});
-
-canvas.addEventListener('click', fire);
+}
+canvas.addEventListener('pointermove', aim);
+canvas.addEventListener('pointerdown', aim);
+canvas.addEventListener('pointerup', (e) => { aim(e); fire(); });
+if (canvas.style) canvas.style.touchAction = 'none';
 
 initGameFrame({
   title: 'Bubble Shooter',

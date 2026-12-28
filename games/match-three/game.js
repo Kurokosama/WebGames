@@ -3,9 +3,9 @@
 const SIZE = 8;
 const EMOJIS = ['🍎', '🍇', '🍋', '🍓', '🫐', '🍊', '🍒', '🥝', '🍉'];
 const DIFFS = {
-  easy: { types: 5, time: 60 },
-  medium: { types: 6, time: 50 },
-  hard: { types: 6, time: 40 }
+  easy: { types: 5, time: 90 },
+  medium: { types: 6, time: 70 },
+  hard: { types: 6, time: 55 }
 };
 
 let state = null;
@@ -96,7 +96,21 @@ function resolve() {
   }
   state.score += total * 10;
   $('#score').textContent = state.score;
+  if (total) {
+    state.time += Math.floor(total / 3);
+    $('#time').textContent = state.time + 's';
+    praise(guard > 2 ? '🌟 Amazing combo!' : total >= 5 ? '🎉 Great!' : total >= 4 ? '👍 Nice!' : '');
+  }
   if (!hasMove()) reshuffle();
+}
+
+function praise(text) {
+  if (!text || !document.body) return;
+  const el = document.createElement('div');
+  el.className = 'praise';
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
 }
 
 function hasMove() {
@@ -165,16 +179,34 @@ function render() {
   const board = $('#board');
   board.style.gridTemplateColumns = `repeat(${SIZE}, 1fr)`;
   board.innerHTML = '';
+  const previous = state.painted;
+  state.painted = state.grid.map((row) => row.slice());
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
       const tile = document.createElement('button');
       tile.className = 'tile' + (state.selected === r + ',' + c ? ' selected' : '');
       tile.textContent = EMOJIS[state.grid[r][c]];
+      if (previous && previous[r][c] !== state.grid[r][c]) tile.className += ' fall';
       tile.addEventListener('click', () => clickTile(r, c));
+      tile.addEventListener('pointerdown', (e) => { swipe = { r, c, x: e.clientX, y: e.clientY }; });
       board.appendChild(tile);
     }
   }
 }
+
+let swipe = null;
+window.addEventListener('pointerup', (e) => {
+  const from = swipe;
+  swipe = null;
+  if (!from || !state) return;
+  const dx = e.clientX - from.x, dy = e.clientY - from.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+  const r = from.r + (Math.abs(dy) > Math.abs(dx) ? Math.sign(dy) : 0);
+  const c = from.c + (Math.abs(dx) >= Math.abs(dy) ? Math.sign(dx) : 0);
+  if (r < 0 || r >= SIZE || c < 0 || c >= SIZE) return;
+  state.selected = from.r + ',' + from.c;
+  clickTile(r, c);
+});
 
 initGameFrame({
   title: 'Match Three',

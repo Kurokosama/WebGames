@@ -52,3 +52,9 @@
 }
 .cell.p1 { background: radial-gradient(circle at 35% 30%, #ff9d8a, #e53935 70%); }
 .cell.p2 { background: radial-gradient(circle at 35% 30%, #ffe27a, #f9a825 70%); }
+
+.grid .cell { cursor: pointer; }
+.cell.falling { animation: disc-fall 0.32s cubic-bezier(0.5, 0, 0.8, 1); }
+@keyframes disc-fall { from { transform: translateY(calc(var(--fall) * -110%)); } }
+.cell.winning { animation: disc-win 0.5s ease infinite alternate; }
+@keyframes disc-win { to { box-shadow: 0 0 0 5px #fff59d, 0 0 18px 6px #ffd43b; } }

@@ -21,12 +21,18 @@ function reset() {
 
 function loadLevel() {
   const L = LEVELS[level];
-  blocks = L.blocks.map(([x, row]) => ({ x, y: GROUND - (row + 1) * 30, w: 40, h: 30, hp: 2, angle: 0 }));
-  pigs = L.pigs.map(([x, row]) => ({ x, y: GROUND - (row + 1) * 30 - 14, r: 14, hp: 2 }));
-  birdsLeft = 3;
+  blocks = L.blocks.map(([x, row]) => ({ x, y: GROUND - (row + 1) * 30, w: 40, h: 30, hp: 1, angle: 0 }));
+  pigs = L.pigs.map(([x, row]) => ({ x, y: GROUND - (row + 1) * 30 - 14, r: 20, hp: 1 }));
+  birdsLeft = 6;
   bird = { x: 110, y: GROUND - 22, vx: 0, vy: 0, r: 16, launched: false };
   dragging = false; trail = []; particles = []; done = false;
   updateHud();
+}
+
+// put the next bird back in the sling
+function reload() {
+  bird = { x: 110, y: GROUND - 22, vx: 0, vy: 0, r: 16, launched: false };
+  trail = [];
 }
 
 function updateHud() {
@@ -71,9 +77,9 @@ function update() {
     // ground
     if (bird.y + bird.r > GROUND) {
       bird.y = GROUND - bird.r; bird.vx *= 0.5; bird.vy *= -0.35;
-      if (Math.abs(bird.vy) < 1.2) bird.launched = false;
+      if (Math.abs(bird.vy) < 1.2 && Math.abs(bird.vx) < 0.6) { bird.launched = false; if (birdsLeft > 0) reload(); }
     }
-    if (bird.x < 0 || bird.x > W) bird.launched = false;
+    if (bird.x < 0 || bird.x > W) { bird.launched = false; if (birdsLeft > 0) reload(); }
 
     // blocks
     blocks.forEach((b) => {
@@ -109,13 +115,9 @@ function update() {
     }
   }
 
-  if (!done && !bird.launched && birdsLeft <= 0 &&
-      Math.abs(bird.vx) < 0.5 && bird.y + bird.r >= GROUND - 1) {
-    setTimeout(() => {
-      if (pigs.some((p) => p.hp > 0) && !done) {
-        showModal('\uD83D\uDE22 Out of birds', 'Try this level again!', 'Retry', () => { level--; loadLevel(); level++; });
-      }
-    }, 1200);
+  if (!done && !bird.launched && birdsLeft <= 0) {
+    done = true;
+    setTimeout(() => showModal('\uD83E\uDD14 So close!', 'Have another go at this level.', 'Retry', loadLevel), 900);
   }
 }
 
@@ -136,6 +138,17 @@ function draw() {
   // slingshot
   ctx.strokeStyle = '#795241'; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.moveTo(110, GROUND); ctx.lineTo(104, GROUND - 50); ctx.moveTo(104, GROUND - 50); ctx.lineTo(90, GROUND - 70); ctx.moveTo(104, GROUND - 50); ctx.lineTo(124, GROUND - 70); ctx.stroke();
+
+  // aiming guide: where the bird is about to fly
+  if (dragging) {
+    let x = 110, y = GROUND - 22, vx = (110 - bird.x) * 0.22, vy = (GROUND - 22 - bird.y) * 0.22;
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    for (let i = 1; i <= 36; i++) {
+      vy += 0.45; x += vx; y += vy;
+      if (y > GROUND) break;
+      if (i % 3 === 0) { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill(); }
+    }
+  }
 
   // trail
   if (bird.launched && trail.length) {

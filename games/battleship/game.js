@@ -1,15 +1,15 @@
 /* ============================================================
-   Battleship 海战棋 — game logic
+   Battleship Battleship — game logic
    ============================================================ */
 'use strict';
 
 const SIZE = 10;
 const SHIPS = [
-  { name: '航母', size: 5, emoji: '🛳️' },
-  { name: '战列舰', size: 4, emoji: '🚢' },
-  { name: '巡洋舰', size: 3, emoji: '⛴️' },
-  { name: '潜艇', size: 3, emoji: '🛥️' },
-  { name: '驱逐舰', size: 2, emoji: '🚤' }
+  { name: 'Carrier', size: 5, emoji: '🛳️' },
+  { name: 'Battleship', size: 4, emoji: '🚢' },
+  { name: 'Cruiser', size: 3, emoji: '⛴️' },
+  { name: 'Submarine', size: 3, emoji: '🛥️' },
+  { name: 'Destroyer', size: 2, emoji: '🚤' }
 ];
 
 let state = null;
@@ -101,7 +101,7 @@ function renderBoard(gridEl, grid, showShips) {
 function renderAll() {
   renderBoard($('#player-board'), state.playerGrid, true);
   renderBoard($('#enemy-board'), state.enemyGrid, false);
-  $('#turn').textContent = state.turn === 'player' ? '你' : '电脑';
+  $('#turn').textContent = state.turn === 'player' ? 'You' : 'Computer';
   $('#hits').textContent = state.playerHits;
   $('#sunk').textContent = state.enemySunk + ' / 5';
   updatePhasePanel();
@@ -114,9 +114,9 @@ function updatePhasePanel() {
     panel.style.display = 'block';
     if (state.placingIndex < SHIPS.length) {
       const ship = SHIPS[state.placingIndex];
-      text.textContent = `🚢 布置舰队 (${state.placingIndex + 1}/5)：放置「${ship.emoji} ${ship.name}」(${ship.size}格) — 点击格子放置，点「随机布置」一键完成`;
+      text.textContent = `🚢 Place your fleet (${state.placingIndex + 1}/5): ${ship.emoji} ${ship.name} (${ship.size} squares). Tap a square, or press Random.`;
     } else {
-      text.textContent = '✅ 舰队布置完成！点击「开始战斗」';
+      text.textContent = '✅ Fleet ready! Press Start Battle.';
     }
     $('#auto-place-btn').style.display = 'inline-block';
     $('#start-btn').style.display = 'inline-block';
@@ -141,7 +141,7 @@ function setupPlacement() {
       state.placingIndex++;
       renderAll();
       if (state.placingIndex >= SHIPS.length) {
-        $('#phase-text').textContent = '✅ 舰队布置完成！点击「开始战斗」';
+        $('#phase-text').textContent = '✅ Fleet ready! Press Start Battle.';
       }
     }
   });
@@ -162,7 +162,7 @@ function setupPlacement() {
     randomPlace(state.playerGrid, state.playerShips);
     state.placingIndex = SHIPS.length;
     renderAll();
-    $('#phase-text').textContent = '✅ 舰队布置完成！点击「开始战斗」';
+    $('#phase-text').textContent = '✅ Fleet ready! Press Start Battle.';
   });
 
   $('#start-btn').addEventListener('click', () => {
@@ -266,9 +266,9 @@ function endGame(playerWon) {
   state.phase = 'over';
   if (playerWon) {
     burstConfetti();
-    showModal('🎉 你赢了！', `你击沉了电脑的全部 5 艘舰船，只用了 ${state.playerHits} 次命中！`, '再来一局', restart);
+    showModal('🎉 You won!', `You sank all 5 ships with ${state.playerHits} hits!`, 'Play Again', restart);
   } else {
-    showModal('💀 你输了…', `电脑击沉了你的全部舰队。再试一次，指挥官！`, '再来一局', restart);
+    showModal('🌊 Fleet sunk', `The computer sank your fleet. Try again, Captain!`, 'Play Again', restart);
   }
 }
 
@@ -291,7 +291,7 @@ function restart() {
 }
 
 initGameFrame({
-  title: '海战棋',
+  title: 'Battleship',
   emoji: '🚢',
   onRestart: restart
 });

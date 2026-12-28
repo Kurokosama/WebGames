@@ -15,7 +15,9 @@ function init(diff) {
     grid: Array.from({ length: ROWS }, () => Array(COLS).fill(0)),
     over: false,
     thinking: false,
-    aiTimer: null
+    aiTimer: null,
+    last: null,
+    winCells: new Set()
   };
   $('#you').textContent = score.you;
   $('#computer').textContent = score.computer;
@@ -27,6 +29,7 @@ function dropDisc(col, player) {
   for (let r = ROWS - 1; r >= 0; r--) {
     if (state.grid[r][col] === 0) {
       state.grid[r][col] = player;
+      state.last = [r, col];
       return r;
     }
   }
@@ -51,6 +54,7 @@ function aiTurn() {
   const col = aiMove();
   if (col === -1) return draw();
   dropDisc(col, P2);
+  if (window.sfx) window.sfx('tap');
   render();
   if (checkWin(P2)) return lose();
   if (isFull()) return draw();
@@ -125,6 +129,23 @@ function checkWin(player) {
   return false;
 }
 
+// light up the four that won
+function markWin(player) {
+  const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      for (const [dr, dc] of dirs) {
+        const cells = [0, 1, 2, 3].map((k) => [r + dr * k, c + dc * k]);
+        if (cells.every(([y, x]) => y >= 0 && y < ROWS && x >= 0 && x < COLS && state.grid[y][x] === player)) {
+          state.winCells = new Set(cells.map((x) => x.join()));
+          render();
+          return;
+        }
+      }
+    }
+  }
+}
+
 function isFull() {
   return state.grid.every((row) => row.every((v) => v !== 0));
 }
@@ -137,6 +158,13 @@ function render() {
       const cell = document.createElement('div');
       const v = state.grid[r][c];
       cell.className = 'cell' + (v === P1 ? ' p1' : v === P2 ? ' p2' : '');
+      cell.addEventListener('click', () => playerDrop(c));
+      if (state.winCells.has(r + ',' + c)) cell.className += ' winning';
+      if (state.last && state.last[0] === r && state.last[1] === c) {
+        cell.className += ' falling';
+        cell.style.setProperty('--fall', r + 1);
+        state.last = null;
+      }
       gridEl.appendChild(cell);
     }
   }
@@ -153,6 +181,7 @@ function render() {
 }
 
 function win() {
+  markWin(P1);
   state.over = true;
   score.you++;
   $('#you').textContent = score.you;
@@ -162,6 +191,7 @@ function win() {
 }
 
 function lose() {
+  markWin(P2);
   state.over = true;
   score.computer++;
   $('#computer').textContent = score.computer;

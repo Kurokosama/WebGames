@@ -5,11 +5,12 @@ const H = 540;
 const BIRD_X = 90;
 const BIRD_R = 14;
 const GROUND_H = 60;
+const PIPE_W = 54;
 
 const DIFFS = {
-  easy: { gap: 160, speed: 2.2, gravity: 0.35, flap: -6.5, lives: 4 },
-  medium: { gap: 130, speed: 2.8, gravity: 0.42, flap: -6.8, lives: 3 },
-  hard: { gap: 100, speed: 3.4, gravity: 0.5, flap: -7.0, lives: 2 }
+  easy: { gap: 200, speed: 1.9, gravity: 0.26, flap: -5.6, lives: 5 },
+  medium: { gap: 160, speed: 2.8, gravity: 0.42, flap: -6.8, lives: 3 },
+  hard: { gap: 125, speed: 3.4, gravity: 0.5, flap: -7.0, lives: 2 }
 };
 
 const canvas = $('#canvas');
@@ -60,7 +61,7 @@ function loop(now) {
 
       // spawn pipes
       state.pipeTimer += dt;
-      if (state.pipeTimer > 1650) {
+      if (state.pipeTimer > 1900) {
         state.pipeTimer = 0;
         const gapY = randInt(90, H - GROUND_H - state.cfg.gap - 90);
         state.pipes.push({ x: W + 20, gapY, gap: state.cfg.gap, passed: false });
@@ -71,7 +72,7 @@ function loop(now) {
 
       // score + collision
       for (const p of state.pipes) {
-        if (!p.passed && p.x + 26 < BIRD_X) {
+        if (!p.passed && p.x + PIPE_W < BIRD_X) {
           p.passed = true;
           state.score++;
           $('#score').textContent = state.score;
@@ -81,9 +82,8 @@ function loop(now) {
           }
         }
         // pipe collision
-        const pipeW = 26;
         if (performance.now() >= state.invulnUntil &&
-            BIRD_X + BIRD_R > p.x && BIRD_X - BIRD_R < p.x + pipeW) {
+            BIRD_X + BIRD_R > p.x && BIRD_X - BIRD_R < p.x + PIPE_W) {
           const birdTop = b.y - BIRD_R;
           const birdBottom = b.y + BIRD_R;
           if (birdTop < p.gapY || birdBottom > p.gapY + p.gap) {
@@ -122,28 +122,6 @@ function updateLives() {
   if (el) el.textContent = String(state.lives);
 }
 
-function loseLife() {
-  if (!state || state.over) return;
-  if (state.lives <= 1) {
-    state.lives = 0;
-    updateLives();
-    gameOver();
-    return;
-  }
-  state.lives--;
-  updateLives();
-  state.invulnUntil = performance.now() + 1400;
-  state.bird.y = H / 2;
-  state.bird.vy = 0;
-  state.pipes = state.pipes.filter((p) => p.x > BIRD_X + 240);
-  state.pipeTimer = 0;
-}
-
-function updateLives() {
-  const el = $('#lives');
-  if (el) el.textContent = String(state.lives);
-}
-
 function gameOver() {
   state.over = true;
   cancelAnimationFrame(raf);
@@ -153,14 +131,33 @@ function gameOver() {
 function draw() {
   ctx.clearRect(0, 0, W, H);
 
-  // pipes
+  const scroll = state.started ? performance.now() / 18 : 0;
+  ctx.fillStyle = '#8fd3f4';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  for (let i = 0; i < 4; i++) {
+    const x = ((i * 150 - scroll * 0.3) % 600 + 600) % 600 - 80;
+    const y = 60 + (i % 3) * 70;
+    ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.arc(x + 26, y - 8, 28, 0, Math.PI * 2); ctx.arc(x + 54, y, 20, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = '#b7e4a8';
+  for (let i = 0; i < 6; i++) {
+    const x = ((i * 100 - scroll * 0.6) % 600 + 600) % 600 - 80;
+    ctx.beginPath(); ctx.arc(x, H - GROUND_H + 14, 62, Math.PI, 0); ctx.fill();
+  }
+
+  // pipes: what you see is exactly what you can bump into
   state.pipes.forEach((p) => {
+    const low = p.gapY + p.gap;
     ctx.fillStyle = '#43a047';
-    ctx.fillRect(p.x, 0, 26, p.gapY - 40);
-    ctx.fillRect(p.x, p.gapY + p.gap + 40, 26, H - GROUND_H - (p.gapY + p.gap + 40));
+    ctx.fillRect(p.x, 0, PIPE_W, p.gapY);
+    ctx.fillRect(p.x, low, PIPE_W, H - GROUND_H - low);
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.fillRect(p.x + 8, 0, 9, p.gapY);
+    ctx.fillRect(p.x + 8, low, 9, H - GROUND_H - low);
     ctx.fillStyle = '#66bb6a';
-    ctx.fillRect(p.x - 3, p.gapY - 52, 32, 14);
-    ctx.fillRect(p.x - 3, p.gapY + p.gap + 38, 32, 14);
+    ctx.fillRect(p.x - 4, p.gapY - 18, PIPE_W + 8, 18);
+    ctx.fillRect(p.x - 4, low, PIPE_W + 8, 18);
   });
 
   // bird
@@ -187,6 +184,13 @@ function draw() {
   ctx.fill();
   ctx.restore();
 
+  if (!state.started) {
+    ctx.fillStyle = '#20343a';
+    ctx.textAlign = 'center';
+    ctx.font = '800 26px "Baloo 2", sans-serif';
+    ctx.fillText('Tap or press Space to fly!', W / 2, H / 2 - 70);
+  }
+
   // ground
   ctx.fillStyle = '#d8b36a';
   ctx.fillRect(0, H - GROUND_H, W, GROUND_H);
@@ -200,7 +204,8 @@ function draw() {
   ctx.fillText('❤️'.repeat(Math.max(0, state.lives)), 12, 30);
 }
 
-canvas.addEventListener('click', flap);
+canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); flap(); });
+if (canvas.style) canvas.style.touchAction = 'none';
 document.addEventListener('keydown', (e) => {
   if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); flap(); }
 });

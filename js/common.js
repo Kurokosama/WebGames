@@ -106,3 +106,162 @@ window.pick = pick;
 window.shuffle = shuffle;
 window.burstConfetti = burstConfetti;
 window.initGameFrame = initGameFrame;
+
+// ---------- Sounds, big-screen fit, frame extras ----------
+// Wrapped so these names never clash with a game's own.
+(() => {
+const SOUND_KEY = 'kgl.sound';
+let soundOn = true;
+let audioCtx = null;
+try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) { /* private mode */ }
+
+function sfx(kind) {
+  if (!soundOn) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  // [frequency, start, length, volume, wave]
+  const notes = {
+    tap: [[520, 0, 0.05, 0.05, 'triangle']],
+    slice: [[900, 0, 0.07, 0.07, 'sawtooth'], [420, 0.03, 0.09, 0.08, 'triangle']],
+    good: [[660, 0, 0.1, 0.08, 'triangle'], [880, 0.08, 0.14, 0.08, 'triangle']],
+    bad: [[220, 0, 0.16, 0.09, 'square'], [165, 0.1, 0.2, 0.07, 'square']],
+    win: [[523, 0, 0.18, 0.09, 'triangle'], [659, 0.11, 0.18, 0.09, 'triangle'], [784, 0.22, 0.18, 0.09, 'triangle'], [1047, 0.33, 0.35, 0.1, 'triangle']],
+  }[kind] || [];
+  for (const [freq, start, length, volume, wave] of notes) {
+    const at = audioCtx.currentTime + start;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = wave;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(volume, at);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(at);
+    osc.stop(at + length + 0.02);
+  }
+}
+
+// ---------- Big-screen fit ----------
+// Grow the play area to use the window. Only when the browser's `zoom` keeps
+// pointer coordinates and element rects consistent (checked once).
+function fitGameArea() {
+  const main = document.querySelector('.game-main');
+  if (!main) return;
+  const own = main.querySelector('.game-area');
+  // most games have one .game-area; the rest are a few blocks between the score bar and the help text
+  const parts = own ? [own] : Array.from(main.children)
+    .filter((el) => !el.matches('.status-bar, .how-to-play, .modal, .game-actions, script'));
+  if (!parts.length) return;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;width:100px;height:10px;zoom:2;visibility:hidden';
+  document.body.appendChild(probe);
+  const reliable = Math.round(probe.getBoundingClientRect().width) === 200;
+  probe.remove();
+  if (!reliable) return;
+  // what actually takes up room: the blocks themselves, or what is inside the full-width .game-area
+  const boxes = () => (own ? Array.from(own.children) : parts.flatMap((el) => (el.children.length ? Array.from(el.children) : [el])))
+    .map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+  const apply = () => {
+    parts.forEach((el) => { el.style.zoom = ''; });
+    const rects = boxes();
+    if (!rects.length) return;
+    const width = Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
+    const top = Math.min(...rects.map((r) => r.top)) + window.scrollY;
+    const height = Math.max(...rects.map((r) => r.bottom)) + window.scrollY - top;
+    const scale = Math.min(1.8, (window.innerWidth - 40) / width, (window.innerHeight - top - 24) / height);
+    if (scale > 1.06) parts.forEach((el) => { el.style.zoom = String(Math.floor(scale * 20) / 20); });
+  };
+  let timer = 0;
+  const later = () => { clearTimeout(timer); timer = setTimeout(apply, 150); };
+  window.addEventListener('resize', later);
+  // boards are often built after load, and change size with the difficulty
+  if (window.ResizeObserver) {
+    let last = '';
+    const watched = own ? Array.from(own.children) : parts;
+    const observer = new ResizeObserver(() => {
+      const size = watched.map((el) => `${Math.round(el.offsetWidth / 4)}x${Math.round(el.offsetHeight / 4)}`).join();
+      if (size !== last) { last = size; later(); }
+    });
+    watched.forEach((el) => observer.observe(el));
+  }
+  later();
+}
+
+// ---------- Frame extras: sound button, tap/win sounds, easy start ----------
+const baseInitGameFrame = window.initGameFrame;
+window.initGameFrame = function (options = {}) {
+  baseInitGameFrame(options);
+  const controls = document.querySelector('.header-controls');
+  if (controls) {
+    const button = document.createElement('button');
+    button.className = 'btn sound-btn';
+    const paint = () => {
+      button.textContent = soundOn ? '🔊' : '🔇';
+      button.setAttribute('aria-label', soundOn ? 'Mute sounds' : 'Turn sounds on');
+    };
+    button.addEventListener('click', () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (e) { /* private mode */ }
+      paint();
+      sfx('tap');
+    });
+    paint();
+    controls.prepend(button);
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest && e.target.closest('button, .game-area [role="gridcell"]')) sfx('tap');
+  });
+  const show = window.showModal;
+  window.showModal = (title, ...rest) => {
+    sfx(/over|lose|lost|oops|try again|wins|💥|💔|😢/i.test(title) && !/you win/i.test(title) ? 'bad' : 'win');
+    show(title, ...rest);
+  };
+  // Start gently: games that offer "easy" open on it.
+  const select = document.querySelector('.difficulty-select');
+  if (select && options.onDifficulty && Array.from(select.options).some((o) => o.value === 'easy') && select.value !== 'easy') {
+    setTimeout(() => { select.value = 'easy'; options.onDifficulty('easy'); }, 0);
+  }
+  watchStats();
+  fitGameArea();
+};
+window.sfx = sfx;
+
+// Score going up pops and floats "+N"; losing a heart shakes the play area.
+function watchStats() {
+  if (!window.MutationObserver) return;
+  let lastBlip = 0;
+  document.querySelectorAll('.status-bar .stat b').forEach((el) => {
+    const label = (el.parentElement.textContent || '').toLowerCase();
+    const isScore = /score|points|coins|stars|matches|lines/.test(label) && !/best|high|target|goal/.test(label);
+    const isLife = /lives|hearts/.test(label);
+    let last = parseInt(el.textContent, 10);
+    new MutationObserver(() => {
+      const now = parseInt(el.textContent, 10);
+      const diff = now - last;
+      last = now;
+      if (!Number.isFinite(diff) || !diff) return;
+      el.parentElement.classList.remove('stat-pop', 'stat-hurt');
+      void el.parentElement.offsetWidth; // restart the animation
+      if (isScore && diff > 0) {
+        el.parentElement.classList.add('stat-pop');
+        const float = document.createElement('span');
+        float.className = 'score-float';
+        float.textContent = '+' + diff;
+        const box = el.getBoundingClientRect();
+        float.style.left = box.left + box.width / 2 + 'px';
+        float.style.top = box.top + window.scrollY + 'px';
+        document.body.appendChild(float);
+        setTimeout(() => float.remove(), 800);
+        if (Date.now() - lastBlip > 120) { lastBlip = Date.now(); sfx('good'); }
+      } else if (isLife && diff < 0) {
+        el.parentElement.classList.add('stat-hurt');
+        const area = document.querySelector('.game-main');
+        if (area) { area.classList.remove('shake'); void area.offsetWidth; area.classList.add('shake'); }
+        sfx('bad');
+      }
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+}
+})();

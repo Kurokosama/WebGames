@@ -49,7 +49,11 @@ function init() {
     paused: false,
     over: false,
     current: null,
-    nextKey: null
+    nextKey: null,
+    hold: null,
+    held: false,
+    landed: false,
+    flash: null
   };
   $('#score').textContent = '0';
   $('#lines').textContent = '0';
@@ -76,7 +80,27 @@ function spawnPiece() {
     return;
   }
   state.current = piece;
+  state.landed = false;
   drawNext();
+}
+
+// swap the falling piece with the saved one (once per piece)
+function hold() {
+  if (state.over || state.paused || state.held) return;
+  const keep = state.current.key;
+  const back = state.hold;
+  state.hold = keep;
+  state.held = true;
+  if (back) {
+    const shape = SHAPES[back].m;
+    state.current = { key: back, m: shape.map((row) => row.slice()), color: SHAPES[back].color, x: Math.floor((COLS - shape[0].length) / 2), y: 0 };
+    state.landed = false;
+  } else {
+    spawnPiece();
+  }
+  drawHold();
+  draw();
+  schedule();
 }
 
 function collides(piece) {
@@ -103,6 +127,8 @@ function lockPiece() {
       state.color[y][p.x + c] = p.color;
     }
   }
+  state.held = false;
+  drawHold();
   clearLines();
   spawnPiece();
   schedule();
@@ -110,6 +136,8 @@ function lockPiece() {
 
 function clearLines() {
   let cleared = 0;
+  const full = [];
+  state.grid.forEach((row, y) => { if (row.every((v) => v === 1)) full.push(y); });
   for (let y = ROWS - 1; y >= 0; y--) {
     if (state.grid[y].every((v) => v === 1)) {
       state.grid.splice(y, 1);
@@ -121,6 +149,9 @@ function clearLines() {
     }
   }
   if (cleared > 0) {
+    state.flash = { rows: full, until: Date.now() + 180 };
+    setTimeout(() => { state.flash = null; if (!state.over) draw(); }, 190);
+    if (window.sfx) window.sfx(cleared >= 4 ? 'win' : 'good');
     const points = [0, 100, 300, 500, 800][cleared];
     state.score += points * state.level;
     state.lines += cleared;
@@ -132,7 +163,7 @@ function clearLines() {
 }
 
 function dropInterval() {
-  return Math.max(90, 700 - (state.level - 1) * 60);
+  return Math.max(120, 850 - (state.level - 1) * 55);
 }
 
 function schedule() {
@@ -141,7 +172,7 @@ function schedule() {
   dropTimer = setTimeout(() => {
     if (state.over || state.paused) return;
     moveDown();
-  }, dropInterval());
+  }, state.landed ? 500 : dropInterval());
 }
 
 function moveDown() {
@@ -149,7 +180,12 @@ function moveDown() {
   const test = { ...p, y: p.y + 1 };
   if (!collides(test)) {
     state.current = test;
+    state.landed = false;
     draw();
+    schedule();
+  } else if (!state.landed) {
+    // a short pause on the floor so there is time to slide or turn
+    state.landed = true;
     schedule();
   } else {
     lockPiece();
@@ -229,14 +265,28 @@ function draw() {
     }
   }
 
-  // current piece
+  // current piece, with a shadow showing where it will land
   if (state.current) {
     const p = state.current;
+    let low = p.y;
+    while (!collides({ ...p, y: low + 1 })) low++;
+    boardCtx.globalAlpha = 0.25;
+    for (let r = 0; r < p.m.length; r++) {
+      for (let c = 0; c < p.m[r].length; c++) {
+        if (p.m[r][c] && low + r >= 0) drawCell(boardCtx, p.x + c, low + r, p.color);
+      }
+    }
+    boardCtx.globalAlpha = 1;
     for (let r = 0; r < p.m.length; r++) {
       for (let c = 0; c < p.m[r].length; c++) {
         if (p.m[r][c] && p.y + r >= 0) drawCell(boardCtx, p.x + c, p.y + r, p.color);
       }
     }
+  }
+
+  if (state.flash && Date.now() < state.flash.until) {
+    boardCtx.fillStyle = 'rgba(255, 220, 90, 0.75)';
+    state.flash.rows.forEach((y) => boardCtx.fillRect(0, y * CELL, boardCanvas.width, CELL));
   }
 
   if (state.paused) {
@@ -259,6 +309,17 @@ function drawCell(ctx, x, y, color) {
   ctx.beginPath();
   ctx.roundRect(x * CELL + pad + 2, y * CELL + pad + 2, CELL - pad * 2 - 4, 5, 3);
   ctx.fill();
+}
+
+function drawHold() {
+  const canvas = $('#hold-canvas');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = 4 * CELL;
+  canvas.height = 4 * CELL;
+  if (!state.hold) return;
+  const { m, color } = SHAPES[state.hold];
+  m.forEach((row, r) => row.forEach((v, c) => { if (v) drawCell(ctx, (4 - m[0].length) / 2 + c, (4 - m.length) / 2 + r, color); }));
 }
 
 function drawNext() {
@@ -284,6 +345,7 @@ document.addEventListener('keydown', (e) => {
   else if (key === 'ArrowDown') { e.preventDefault(); if (!state.over && !state.paused) softDrop(); }
   else if (key === 'ArrowUp') { e.preventDefault(); if (!state.over && !state.paused) rotate(); }
   else if (key === ' ') { e.preventDefault(); if (!state.over && !state.paused) hardDrop(); }
+  else if (key === 'c' || key === 'C' || key === 'Shift') { e.preventDefault(); hold(); }
   else if (key === 'p' || key === 'P') {
     e.preventDefault();
     if (state.over) return;
@@ -293,11 +355,16 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+const PAD = { left: () => moveSide(-1), right: () => moveSide(1), rotate, down: softDrop, drop: hardDrop, hold };
+Array.from(document.querySelectorAll('[data-pad]')).forEach((button) => {
+  button.addEventListener('click', () => { if (!state.over && !state.paused) PAD[button.dataset.pad](); });
+});
+
 initGameFrame({
   title: 'Tetris',
   emoji: '🧩',
   difficulties: [],
-  onRestart: init
+  onRestart: () => { init(); drawHold(); }
 });
 
 init();

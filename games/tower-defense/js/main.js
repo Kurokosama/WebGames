@@ -107,7 +107,7 @@ const showMenu = () => {
     start.className = 'td-start'
     start.innerHTML = `
         <div class="td-start-card">
-            <h1>🗼 塔防</h1>
+            <h1>🗼 Tower Defense</h1>
             <p>Build towers and stop the waves of enemies!</p>
             <button class="td-start-btn" type="button">▶ Play</button>
         </div>`

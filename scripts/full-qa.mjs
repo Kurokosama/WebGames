@@ -69,7 +69,7 @@ const slugs = readdirSync(join(ROOT, 'games'), { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(ROOT, 'games', d.name, 'index.html')))
   .map((d) => d.name)
   .sort();
-const pages = ['/', '/retro-games.html', ...slugs.map((s) => '/games/' + s + '/')];
+const pages = ['/', ...slugs.map((s) => '/games/' + s + '/')];
 
 /* ----------------------------- link integrity ----------------------------- */
 async function checkLinks() {

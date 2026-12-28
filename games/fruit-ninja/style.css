@@ -3,7 +3,8 @@
    ============================================================ */
 .fruit-canvas-wrap {
   position: relative;
-  max-width: 900px;
+  width: min(96vw, calc((100vh - 190px) * 16 / 9));
+  min-width: min(96vw, 560px);
   margin: 0 auto;
   border-radius: var(--radius);
   overflow: hidden;

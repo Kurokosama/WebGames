@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="数独">
+<meta name="apple-mobile-web-app-title" content="Sudoku">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='38' fill='%231565c0'/><text x='96' y='128' font-size='135' font-weight='bold' fill='white' text-anchor='middle' font-family='sans-serif'>9</text></svg>">
 <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='38' fill='%231565c0'/><text x='96' y='128' font-size='135' font-weight='bold' fill='white' text-anchor='middle' font-family='sans-serif'>9</text></svg>">
-<title>数独 - Sudoku Pure</title>
+<title>Sudoku</title>
 <style>
 *, *::before, *::after {
     box-sizing: border-box;
@@ -991,7 +991,7 @@ body {
 }
 .smart-hint-close:active { transform: scale(0.9); }
 
-/* 宽屏（电脑）：提示框显示在棋盘右侧，避免遮挡 */
+/* 宽屏（电脑）：Hint框显示在棋盘右侧，避免遮挡 */
 @media (min-width: 901px) {
     #smart-hint {
         left: auto;
@@ -1120,7 +1120,7 @@ body {
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/sudoku/">
 <meta name="description" content="Classic Sudoku with six difficulty levels!">
-<meta property="og:title" content="数独 - Sudoku Pure">
+<meta property="og:title" content="Sudoku">
 <meta property="og:description" content="Classic Sudoku with six difficulty levels!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/sudoku/">
 <!--/seo:games-->
@@ -1128,46 +1128,46 @@ body {
 <body>
 
 <div id="start-screen">
-    <!-- 主页 -->
+    <!-- Home -->
     <div id="tab-home" class="tab-page">
-        <h1 class="home-title">数独</h1>
+        <h1 class="home-title">Sudoku</h1>
         <div class="daily-card" id="home-daily-card">
             <div class="daily-card-icon">📅</div>
             <div class="daily-card-info">
-                <div class="daily-card-title">每日挑战</div>
+                <div class="daily-card-title">Daily Puzzle</div>
                 <div class="daily-card-date" id="home-daily-date"></div>
             </div>
             <div class="daily-card-status" id="home-daily-status"></div>
-            <button class="daily-card-btn" id="btn-daily-play">开始游戏</button>
+            <button class="daily-card-btn" id="btn-daily-play">Play</button>
         </div>
         <div class="home-stats" id="home-stats"></div>
         <button class="home-btn primary" id="btn-continue" style="display:none">
-            <span class="home-btn-main">继续游戏</span>
+            <span class="home-btn-main">Continue</span>
             <span class="home-btn-sub" id="continue-sub"></span>
         </button>
         <button class="home-btn secondary" id="btn-new-game-home">
-            <span class="home-btn-main">新游戏</span>
+            <span class="home-btn-main">New Game</span>
         </button>
     </div>
 
-    <!-- 当日挑战 -->
+    <!-- Today -->
     <div id="tab-daily" class="tab-page" style="display:none">
-        <h2 class="tab-title">每日挑战</h2>
+        <h2 class="tab-title">Daily Puzzle</h2>
         <div class="daily-streak" id="daily-streak"></div>
         <div class="daily-month-title" id="daily-month-title"></div>
         <div class="daily-calendar" id="daily-calendar"></div>
-        <button class="home-btn primary" id="btn-daily-play2"><span class="home-btn-main" id="daily-play-label">开始今日挑战</span></button>
+        <button class="home-btn primary" id="btn-daily-play2"><span class="home-btn-main" id="daily-play-label">Start Today's Puzzle</span></button>
     </div>
 
-    <!-- 选关 -->
+    <!-- Levels -->
     <div id="tab-levels" class="tab-page" style="display:none">
-        <h2 class="tab-title">选择难度</h2>
+        <h2 class="tab-title">Choose Difficulty</h2>
         <div class="diff-list" id="diff-list"></div>
     </div>
 
-    <!-- 战绩统计 -->
+    <!-- Stats -->
     <div id="tab-stats" class="tab-page" style="display:none">
-        <h2 class="tab-title">战绩统计</h2>
+        <h2 class="tab-title">Stats</h2>
         <div id="stats-content"></div>
     </div>
 
@@ -1178,32 +1178,32 @@ body {
             <h2 id="level-title" class="level-title"></h2>
         </div>
         <div class="level-scroll">
-            <button class="start-random-btn" id="btn-random">🎲 随机数独</button>
+            <button class="start-random-btn" id="btn-random">🎲 Random Puzzle</button>
             <div id="level-grid" class="level-grid"></div>
         </div>
     </div>
 
     <!-- 底部导航 -->
     <nav id="bottom-nav">
-        <button class="nav-item active" data-tab="home"><span class="nav-icon">🏠</span><span>主页</span></button>
-        <button class="nav-item" data-tab="daily"><span class="nav-icon">📅</span><span>当日挑战</span></button>
-        <button class="nav-item" data-tab="levels"><span class="nav-icon">🎯</span><span>选关</span></button>
-        <button class="nav-item" data-tab="stats"><span class="nav-icon">📊</span><span>战绩统计</span></button>
+        <button class="nav-item active" data-tab="home"><span class="nav-icon">🏠</span><span>Home</span></button>
+        <button class="nav-item" data-tab="daily"><span class="nav-icon">📅</span><span>Today</span></button>
+        <button class="nav-item" data-tab="levels"><span class="nav-icon">🎯</span><span>Levels</span></button>
+        <button class="nav-item" data-tab="stats"><span class="nav-icon">📊</span><span>Stats</span></button>
     </nav>
 </div>
 
 <div id="top-nav" style="display:none">
     <div class="nav-left">
-        <button class="tool-btn" id="btn-home" title="主页">⌂</button>
+        <button class="tool-btn" id="btn-home" title="Home">⌂</button>
     </div>
     <div class="nav-right">
-        <button class="tool-btn" id="btn-settings" title="设置">⚙</button>
+        <button class="tool-btn" id="btn-settings" title="Settings">⚙</button>
     </div>
 </div>
 
 <div id="info-bar" style="display:none">
     <div class="info-left">
-        <span id="difficulty-label">中等</span>
+        <span id="difficulty-label">Medium</span>
     </div>
     <div class="info-center">
         <span id="hearts-display"></span>
@@ -1211,19 +1211,19 @@ body {
     <div class="info-right">
         <span class="timer-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
         <span id="timer-display">00:00</span>
-        <button class="tool-btn" id="btn-pause" title="暂停"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg></button>
+        <button class="tool-btn" id="btn-pause" title="Pause"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg></button>
     </div>
 </div>
 
 <div id="board-container" style="display:none">
     <div id="pause-overlay">
         <div class="pause-panel">
-            <button class="pause-close-btn pause-home-btn" id="btn-pause-home" title="主页">⌂</button>
+            <button class="pause-close-btn pause-home-btn" id="btn-pause-home" title="Home">⌂</button>
             <button class="pause-close-btn" id="btn-pause-close">×</button>
-            <h2>暂停</h2>
-            <div class="pause-btn-row"><button class="dialog-btn primary" id="btn-resume">继续游戏</button></div>
-            <div class="pause-btn-row"><button class="dialog-btn secondary" id="btn-restart">重新开始</button></div>
-            <div class="pause-btn-row"><button class="dialog-btn secondary" id="btn-new-from-pause">新游戏</button></div>
+            <h2>Pause</h2>
+            <div class="pause-btn-row"><button class="dialog-btn primary" id="btn-resume">Continue</button></div>
+            <div class="pause-btn-row"><button class="dialog-btn secondary" id="btn-restart">Restart</button></div>
+            <div class="pause-btn-row"><button class="dialog-btn secondary" id="btn-new-from-pause">New Game</button></div>
         </div>
     </div>
     <canvas id="board-canvas"></canvas>
@@ -1232,21 +1232,21 @@ body {
         <div class="smart-hint-steps" id="smart-hint-steps"></div>
         <div class="smart-hint-text" id="smart-hint-reason"></div>
         <div class="smart-hint-nav">
-            <button class="smart-hint-prev" id="smart-hint-prev">上一步</button>
-            <button class="smart-hint-btn" id="smart-hint-apply">应用</button>
+            <button class="smart-hint-prev" id="smart-hint-prev">Back</button>
+            <button class="smart-hint-btn" id="smart-hint-apply">Apply</button>
         </div>
         <button class="smart-hint-close" id="smart-hint-close">×</button>
     </div>
 </div>
 
 <div id="toolbar-actions" style="display:none">
-    <button class="action-btn" id="btn-undo"><span class="icon">↩</span><span>撤销</span></button>
-    <button class="action-btn" id="btn-erase"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="10" rx="1.5" transform="rotate(-15 10 12)"/><line x1="7" y1="16" x2="18" y2="6"/></svg></span><span>擦除</span></button>
-    <button class="action-btn" id="btn-note"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span><span>笔记</span></button>
-    <button class="action-btn" id="btn-autonote"><span class="icon" id="btn-autonote-icon">✍</span><span id="btn-autonote-text">一键笔记</span></button>
-    <button class="action-btn" id="btn-hint"><span class="icon">💡</span><span>提示</span><span id="hint-count">3</span></button>
-    <button class="action-btn" id="btn-note-mark"><span class="icon">📌</span><span id="btn-note-mark-text">标记笔记</span></button>
-    <button class="action-btn" id="btn-note-restore"><span class="icon" id="btn-note-restore-icon">⏪</span><span id="btn-note-restore-text">回溯笔记</span></button>
+    <button class="action-btn" id="btn-undo"><span class="icon">↩</span><span>Undo</span></button>
+    <button class="action-btn" id="btn-erase"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="10" rx="1.5" transform="rotate(-15 10 12)"/><line x1="7" y1="16" x2="18" y2="6"/></svg></span><span>Erase</span></button>
+    <button class="action-btn" id="btn-note"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span><span>Notes</span></button>
+    <button class="action-btn" id="btn-autonote"><span class="icon" id="btn-autonote-icon">✍</span><span id="btn-autonote-text">Auto Notes</span></button>
+    <button class="action-btn" id="btn-hint"><span class="icon">💡</span><span>Hint</span><span id="hint-count">3</span></button>
+    <button class="action-btn" id="btn-note-mark"><span class="icon">📌</span><span id="btn-note-mark-text">Mark Notes</span></button>
+    <button class="action-btn" id="btn-note-restore"><span class="icon" id="btn-note-restore-icon">⏪</span><span id="btn-note-restore-text">Rewind Notes</span></button>
 </div>
 
 <div id="numpad" style="display:none">
@@ -1265,81 +1265,81 @@ body {
 
 <div id="dialog-overlay">
     <div class="dialog" id="dialog-difficulty">
-        <h2>选择难度</h2>
+        <h2>Choose Difficulty</h2>
         <div class="diff-grid">
-            <button class="diff-btn" data-difficulty="easy">简单</button>
-            <button class="diff-btn" data-difficulty="medium">中等</button>
-            <button class="diff-btn" data-difficulty="hard">困难</button>
-            <button class="diff-btn" data-difficulty="expert">专家</button>
-            <button class="diff-btn" data-difficulty="master">大师</button>
-            <button class="diff-btn" data-difficulty="extreme">极限</button>
+            <button class="diff-btn" data-difficulty="easy">Easy</button>
+            <button class="diff-btn" data-difficulty="medium">Medium</button>
+            <button class="diff-btn" data-difficulty="hard">Hard</button>
+            <button class="diff-btn" data-difficulty="expert">Expert</button>
+            <button class="diff-btn" data-difficulty="master">Master</button>
+            <button class="diff-btn" data-difficulty="extreme">Extreme</button>
         </div>
     </div>
     <div class="dialog" id="dialog-pause">
-        <h2>暂停</h2>
-        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-resume">继续</button></div>
+        <h2>Pause</h2>
+        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-resume">Resume</button></div>
         <div class="dialog-btn-row">
-            <button class="dialog-btn secondary" id="btn-restart">重新开始</button>
-            <button class="dialog-btn secondary" id="btn-new-from-pause">更换难度</button>
+            <button class="dialog-btn secondary" id="btn-restart">Restart</button>
+            <button class="dialog-btn secondary" id="btn-new-from-pause">Change Difficulty</button>
         </div>
     </div>
     <div class="dialog" id="dialog-gameover">
-        <h2>游戏结束</h2>
-        <p>红心已用完，挑战失败</p>
+        <h2>Game Over</h2>
+        <p>No hearts left</p>
         <div id="gameover-time">00:00</div>
-        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-gameover-retry">重新开始</button></div>
-        <div class="dialog-btn-row"><button class="dialog-btn secondary" id="btn-gameover-home">返回主页</button></div>
+        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-gameover-retry">Restart</button></div>
+        <div class="dialog-btn-row"><button class="dialog-btn secondary" id="btn-gameover-home">Back Home</button></div>
     </div>
 
     <div class="dialog" id="dialog-victory">
-        <h2>恭喜通关！</h2>
+        <h2>Puzzle solved!</h2>
         <div id="victory-difficulty"></div>
         <div id="victory-time">00:00</div>
-        <div id="victory-best" style="display:none">新纪录！</div>
-        <div class="dialog-btn-row victory-level-only" style="display:none"><button class="dialog-btn primary" id="btn-victory-next">下一关</button></div>
-        <div class="dialog-btn-row victory-random-only"><button class="dialog-btn primary" id="btn-victory-new">更换难度</button></div>
-        <div class="dialog-btn-row victory-level-only" style="display:none"><button class="dialog-btn secondary" id="btn-victory-restart">重新开始</button></div>
-        <div class="dialog-btn-row victory-random-only"><button class="dialog-btn secondary" id="btn-victory-replay">再来一局</button></div>
-        <div class="dialog-btn-row victory-level-only" style="display:none"><button class="dialog-btn secondary" id="btn-victory-home">主页</button></div>
+        <div id="victory-best" style="display:none">New record!</div>
+        <div class="dialog-btn-row victory-level-only" style="display:none"><button class="dialog-btn primary" id="btn-victory-next">Next Level</button></div>
+        <div class="dialog-btn-row victory-random-only"><button class="dialog-btn primary" id="btn-victory-new">Change Difficulty</button></div>
+        <div class="dialog-btn-row victory-level-only" style="display:none"><button class="dialog-btn secondary" id="btn-victory-restart">Restart</button></div>
+        <div class="dialog-btn-row victory-random-only"><button class="dialog-btn secondary" id="btn-victory-replay">Play Again</button></div>
+        <div class="dialog-btn-row victory-level-only" style="display:none"><button class="dialog-btn secondary" id="btn-victory-home">Home</button></div>
     </div>
     <div class="dialog" id="dialog-level-info">
         <h2 id="level-info-title"></h2>
         <div id="level-info-body" style="margin-bottom:12px"></div>
-        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-level-info-play">再次挑战</button></div>
-        <div class="dialog-btn-row"><button class="dialog-btn secondary" id="btn-level-info-close">返回</button></div>
+        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-level-info-play">Play Again</button></div>
+        <div class="dialog-btn-row"><button class="dialog-btn secondary" id="btn-level-info-close">Back</button></div>
     </div>
     <div class="dialog" id="dialog-confirm">
         <h2 id="confirm-title"></h2>
         <p id="confirm-message"></p>
         <div class="dialog-btn-row">
-            <button class="dialog-btn secondary" id="confirm-cancel">取消</button>
-            <button class="dialog-btn primary" id="confirm-ok">确定</button>
+            <button class="dialog-btn secondary" id="confirm-cancel">Cancel</button>
+            <button class="dialog-btn primary" id="confirm-ok">OK</button>
         </div>
     </div>
     <div class="dialog" id="dialog-settings">
-        <h2>设置</h2>
+        <h2>Settings</h2>
         <div class="setting-row">
-            <label for="setting-theme">主题</label>
-            <select id="setting-theme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+            <label for="setting-theme">Theme</label>
+            <select id="setting-theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
         </div>
         <div class="setting-row">
-            <label for="setting-mute">音效</label>
+            <label for="setting-mute">Sound</label>
             <label class="toggle"><input type="checkbox" id="setting-mute"><span class="slider"></span></label>
         </div>
         <div class="setting-row">
-            <label for="setting-disable">数字禁用</label>
+            <label for="setting-disable">Lock finished numbers</label>
             <label class="toggle"><input type="checkbox" id="setting-disable"><span class="slider"></span></label>
         </div>
         <div class="setting-row">
-            <label for="setting-fontsize">字体大小</label>
+            <label for="setting-fontsize">Text size</label>
             <select id="setting-fontsize">
-                <option value="small">小</option>
-                <option value="medium" selected>中</option>
-                <option value="large">大</option>
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
             </select>
         </div>
         <div class="setting-row">
-            <label for="setting-hearts">红心数</label>
+            <label for="setting-hearts">Hearts</label>
             <select id="setting-hearts">
                 <option value="1">1</option>
                 <option value="2">2</option>
@@ -1348,7 +1348,7 @@ body {
                 <option value="5">5</option>
             </select>
         </div>
-        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-close-settings">确定</button></div>
+        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-close-settings">OK</button></div>
     </div>
 </div>
 
@@ -1536,14 +1536,14 @@ class Solver {
 
 // === hint engine: technique-based hint with explanation ===
 class HintEngine {
-    static BOX_NAMES = ['左上', '正上', '右上', '左中', '正中', '右中', '左下', '正下', '右下'];
+    static BOX_NAMES = ['top-left', 'top-middle', 'top-right', 'middle-left', 'centre', 'middle-right', 'bottom-left', 'bottom-middle', 'bottom-right'];
 
-    static _cellName(r, c) { return '第' + (r + 1) + '行第' + (c + 1) + '列'; }
+    static _cellName(r, c) { return 'row ' + (r + 1) + ' column ' + (c + 1); }
 
     static _unitDesc(type, idx) {
-        if (type === 'row') return '第' + (idx + 1) + '行';
-        if (type === 'col') return '第' + (idx + 1) + '列';
-        return this.BOX_NAMES[idx] + '宫';
+        if (type === 'row') return 'row ' + (idx + 1);
+        if (type === 'col') return 'column ' + (idx + 1);
+        return 'the ' + this.BOX_NAMES[idx] + ' box';
     }
 
     static _units() {
@@ -1664,7 +1664,7 @@ class HintEngine {
             cands.push(row);
         }
 
-        // steps: [{ text, region?, cells?, target? }] — 分步提示（sudoku.com 式）
+        // steps: [{ text, region?, cells?, target? }] — 分步Hint（sudoku.com 式）
         const steps = [];
         for (let iter = 0; iter < 40; iter++) {
             const ns = this._findNakedSingle(cands);
@@ -1673,7 +1673,7 @@ class HintEngine {
                 if (stepList.length === 0) {
                     // 唯一候选：高亮目标格所在的行、列、宫 + 行列宫内已填数字格（原因格）
                     stepList.push({
-                        text: '【唯一候选】' + this._cellName(ns.r, ns.c) + ' 所在行、列、宫已出现其余 8 个数字，只剩 ' + ns.digit + ' 可填，因此必须填 ' + ns.digit,
+                        text: 'Only one choice: ' + this._cellName(ns.r, ns.c) + ' already sees the other 8 numbers, so it must be ' + ns.digit,
                         region: {
                             cells: [[ns.r, ns.c]],
                             lines: [
@@ -1687,9 +1687,9 @@ class HintEngine {
                         targetDigit: ns.digit
                     });
                 } else {
-                    stepList.push({ text: '因此' + this._cellName(ns.r, ns.c) + '必须填 ' + ns.digit, target: [ns.r, ns.c], targetDigit: ns.digit });
+                    stepList.push({ text: 'So ' + this._cellName(ns.r, ns.c) + ' is ' + ns.digit, target: [ns.r, ns.c], targetDigit: ns.digit });
                 }
-                const desc = '【唯一候选】' + this._cellName(ns.r, ns.c) + '只剩 ' + ns.digit + ' 可填';
+                const desc = 'Only one choice: ' + this._cellName(ns.r, ns.c) + ' must be ' + ns.digit;
                 return { r: ns.r, c: ns.c, digit: ns.digit, explanation: desc, steps: stepList };
             }
             const hs = this._findHiddenSingle(cands);
@@ -1748,7 +1748,7 @@ class HintEngine {
                         litSources = scan.litSources;
                     }
                     stepList.push({
-                        text: '【唯余法】' + unitDesc + '中，除' + this._cellName(hs.r, hs.c) + '外，其他空格都被数字 ' + hs.digit + ' 排除，因此' + this._cellName(hs.r, hs.c) + '必须填 ' + hs.digit,
+                        text: 'Only place: in ' + unitDesc + ', every empty square except ' + this._cellName(hs.r, hs.c) + ' is blocked for ' + hs.digit + ', so it goes there',
                         lines,
                         fillCells: litSources,
                         exclCells,
@@ -1757,9 +1757,9 @@ class HintEngine {
                         targetDigit: hs.digit
                     });
                 } else {
-                    stepList.push({ text: '因此' + this._cellName(hs.r, hs.c) + '必须填 ' + hs.digit, target: [hs.r, hs.c], targetDigit: hs.digit });
+                    stepList.push({ text: 'So ' + this._cellName(hs.r, hs.c) + ' is ' + hs.digit, target: [hs.r, hs.c], targetDigit: hs.digit });
                 }
-                const desc = '【唯余法】' + unitDesc + '只有' + this._cellName(hs.r, hs.c) + '能填 ' + hs.digit;
+                const desc = 'Only place: ' + this._cellName(hs.r, hs.c) + ' is the only spot for ' + hs.digit + ' in ' + unitDesc;
                 return { r: hs.r, c: hs.c, digit: hs.digit, explanation: desc, steps: stepList };
             }
             const adv = this._findLocked(cands) || this._findNakedPair(cands) || this._findNakedTriple(cands)
@@ -1780,7 +1780,7 @@ class HintEngine {
             });
             if (adv.elim.length > 0) {
                 steps.push({
-                    text: '因此 ' + adv.elim.map(e => this._cellName(e.r, e.c) + ' 的 ' + e.digit).join('、') + ' 被排除',
+                    text: 'So we can rule out: ' + adv.elim.map(e => e.digit + ' at ' + this._cellName(e.r, e.c)).join(', '),
                     elimCells: adv.elim.map(e => [e.r, e.c]),
                     elimDigits,
                     tempNotes: true
@@ -1806,11 +1806,11 @@ class HintEngine {
                         const answer = cands[0] === trial ? cands[1] : cands[0];
                         return {
                             r, c, digit: answer,
-                            explanation: '【矛盾试探】若' + this._cellName(r, c) + '填 ' + trial + '，则经推导后会产生矛盾（某格无候选数），因此' + this._cellName(r, c) + '必须填 ' + answer,
+                            explanation: 'Trial: putting ' + trial + ' in ' + this._cellName(r, c) + ' leads to a dead end, so it must be ' + answer,
                             steps: [
-                                { text: '【矛盾试探】先假设' + this._cellName(r, c) + '填 ' + trial, region: { cells: [[r, c]] } },
-                                { text: '顺着唯一候选/唯余法推导，' + this._cellName(contradiction[0], contradiction[1]) + '将没有任何可填的数字，与数独规则矛盾', cells: [contradiction] },
-                                { text: '所以假设不成立，' + this._cellName(r, c) + '必须填 ' + answer, target: [r, c], targetDigit: answer },
+                                { text: 'Suppose ' + this._cellName(r, c) + ' is ' + trial, region: { cells: [[r, c]] } },
+                                { text: 'Following the simple steps, ' + this._cellName(contradiction[0], contradiction[1]) + ' would have no number left', cells: [contradiction] },
+                                { text: 'So that was wrong: ' + this._cellName(r, c) + ' must be ' + answer, target: [r, c], targetDigit: answer },
                             ]
                         };
                     }
@@ -1820,7 +1820,7 @@ class HintEngine {
         return null;
     }
 
-    // 返回矛盾格 [r,c]（或 null），供分步提示定位矛盾位置
+    // Back矛盾格 [r,c]（或 null），供分步Hint定位矛盾位置
     static _propagateToContradiction(grid) {
         for (let iter = 0; iter < 30; iter++) {
             const ns = this._findNakedSingleInGrid(grid);
@@ -1896,7 +1896,7 @@ class HintEngine {
                     if (elim.length) {
                         const pattern = [];
                         for (let c = bc; c < bc + 3; c++) if (cands[r][c].has(d)) pattern.push([r, c]);
-                        return { elim, region: { type: 'box', index: b }, patternCells: pattern, desc: '【宫内排除】' + this.BOX_NAMES[b] + '宫中数字 ' + d + ' 只出现在第' + (r + 1) + '行，所以第' + (r + 1) + '行其余宫格排除 ' + d };
+                        return { elim, region: { type: 'box', index: b }, patternCells: pattern, desc: 'Box trick: in the ' + this.BOX_NAMES[b] + ' box, ' + d + ' only fits in row ' + (r + 1) + ', so remove ' + d + ' from the rest of that row' };
                     }
                 }
                 if (cols.size === 1) {
@@ -1907,7 +1907,7 @@ class HintEngine {
                     if (elim.length) {
                         const pattern = [];
                         for (let r = br; r < br + 3; r++) if (cands[r][c].has(d)) pattern.push([r, c]);
-                        return { elim, region: { type: 'box', index: b }, patternCells: pattern, desc: '【宫内排除】' + this.BOX_NAMES[b] + '宫中数字 ' + d + ' 只出现在第' + (c + 1) + '列，所以第' + (c + 1) + '列其余宫格排除 ' + d };
+                        return { elim, region: { type: 'box', index: b }, patternCells: pattern, desc: 'Box trick: in the ' + this.BOX_NAMES[b] + ' box, ' + d + ' only fits in column ' + (c + 1) + ', so remove ' + d + ' from the rest of that column' };
                     }
                 }
             }
@@ -1929,7 +1929,7 @@ class HintEngine {
                 if (elim.length) {
                     const pattern = [];
                     for (const [r, c] of u.cells) if (cands[r][c].has(d)) pattern.push([r, c]);
-                    return { elim, region: { type: u.type, index: u.index }, patternCells: pattern, desc: '【行列排除】' + this._unitDesc(u.type, u.index) + '中数字 ' + d + ' 只出现在' + this.BOX_NAMES[b] + '宫，所以该宫其余格排除 ' + d };
+                    return { elim, region: { type: u.type, index: u.index }, patternCells: pattern, desc: 'Line trick: in ' + this._unitDesc(u.type, u.index) + ', ' + d + ' only fits in the ' + this.BOX_NAMES[b] + ' box, so remove it from the rest of that box' };
                 }
             }
         }
@@ -1955,7 +1955,7 @@ class HintEngine {
                     if ((r === cells[0][0] && c === cells[0][1]) || (r === cells[1][0] && c === cells[1][1])) continue;
                     for (const d of [a, b]) if (cands[r][c].has(d)) elim.push({ r, c, digit: d });
                 }
-                if (elim.length) return { elim, region: { type: u.type, index: u.index }, patternCells: [[cells[0][0], cells[0][1]], [cells[1][0], cells[1][1]]], desc: '【数对】' + this._unitDesc(u.type, u.index) + '中' + this._cellName(cells[0][0], cells[0][1]) + '与' + this._cellName(cells[1][0], cells[1][1]) + '的候选都只有 ' + a + '、' + b + '，两数必占这两格，所以其余格排除 ' + a + '、' + b };
+                if (elim.length) return { elim, region: { type: u.type, index: u.index }, patternCells: [[cells[0][0], cells[0][1]], [cells[1][0], cells[1][1]]], desc: 'Pair: in ' + this._unitDesc(u.type, u.index) + ', ' + this._cellName(cells[0][0], cells[0][1]) + ' and ' + this._cellName(cells[1][0], cells[1][1]) + ' can only be ' + a + ' or ' + b + ', so no other square there can' };
             }
         }
         return null;
@@ -1982,7 +1982,7 @@ class HintEngine {
                                 elim,
                                 region: { type: u.type, index: u.index },
                                 patternCells: [[empty[i].r, empty[i].c], [empty[j].r, empty[j].c], [empty[k].r, empty[k].c]],
-                                desc: '【三链数】' + this._unitDesc(u.type, u.index) + '中' + this._cellName(empty[i].r, empty[i].c) + '、' + this._cellName(empty[j].r, empty[j].c) + '、' + this._cellName(empty[k].r, empty[k].c) + '的候选恰好只有 ' + digits.join('、') + ' 三个数，构成三链数，其余格排除 ' + digits.join('、')
+desc: 'Triple: three squares in ' + this._unitDesc(u.type, u.index) + ' share only ' + digits.join(', ') + ', so remove those numbers elsewhere in it'
                             };
                         }
                     }
@@ -2009,7 +2009,7 @@ class HintEngine {
                         for (const [r, c] of c1)
                             for (const d of [...cands[r][c]])
                                 if (d !== digits[i] && d !== digits[j]) elim.push({ r, c, digit: d });
-                        if (elim.length) return { elim, region: { type: u.type, index: u.index }, patternCells: [[c1[0][0], c1[0][1]], [c1[1][0], c1[1][1]]], desc: '【隐数对】' + this._unitDesc(u.type, u.index) + '中数字 ' + digits[i] + '、' + digits[j] + ' 只能放在' + this._cellName(c1[0][0], c1[0][1]) + '和' + this._cellName(c1[1][0], c1[1][1]) + '，所以这两格排除其他候选' };
+                        if (elim.length) return { elim, region: { type: u.type, index: u.index }, patternCells: [[c1[0][0], c1[0][1]], [c1[1][0], c1[1][1]]], desc: 'Hidden pair: in ' + this._unitDesc(u.type, u.index) + ', ' + digits[i] + ' and ' + digits[j] + ' only fit in two squares, so those squares hold nothing else' };
                     }
                 }
             }
@@ -2033,7 +2033,7 @@ class HintEngine {
                         for (const c of a.cols)
                             for (let r = 0; r < 9; r++)
                                 if (r !== a.r && r !== b.r && cands[r][c].has(d)) elim.push({ r, c, digit: d });
-                        if (elim.length) return { elim, region: { cells: [[a.r, a.cols[0]], [a.r, a.cols[1]], [b.r, a.cols[0]], [b.r, a.cols[1]]] }, patternCells: [[a.r, a.cols[0]], [a.r, a.cols[1]], [b.r, a.cols[0]], [b.r, a.cols[1]]], desc: '【X-Wing】数字 ' + d + ' 在第' + (a.r + 1) + '行和第' + (b.r + 1) + '行都只能放在第' + (a.cols[0] + 1) + '、' + (a.cols[1] + 1) + '列，形成矩形，所以第' + (a.cols[0] + 1) + '、' + (a.cols[1] + 1) + '列其余格排除 ' + d };
+                        if (elim.length) return { elim, region: { cells: [[a.r, a.cols[0]], [a.r, a.cols[1]], [b.r, a.cols[0]], [b.r, a.cols[1]]] }, patternCells: [[a.r, a.cols[0]], [a.r, a.cols[1]], [b.r, a.cols[0]], [b.r, a.cols[1]]], desc: 'X-Wing: ' + d + ' is locked into a rectangle across rows ' + (a.r + 1) + ' and ' + (b.r + 1) + ', so remove it from the rest of columns ' + (a.cols[0] + 1) + ' and ' + (a.cols[1] + 1) };
                     }
                 }
             }
@@ -2051,7 +2051,7 @@ class HintEngine {
                         for (const r of a.rows)
                             for (let c = 0; c < 9; c++)
                                 if (c !== a.c && c !== b.c && cands[r][c].has(d)) elim.push({ r, c, digit: d });
-                        if (elim.length) return { elim, region: { cells: [[a.rows[0], a.c], [a.rows[1], a.c], [a.rows[0], b.c], [a.rows[1], b.c]] }, patternCells: [[a.rows[0], a.c], [a.rows[1], a.c], [a.rows[0], b.c], [a.rows[1], b.c]], desc: '【X-Wing】数字 ' + d + ' 在第' + (a.c + 1) + '列和第' + (b.c + 1) + '列都只能放在第' + (a.rows[0] + 1) + '、' + (a.rows[1] + 1) + '行，形成矩形，所以第' + (a.rows[0] + 1) + '、' + (a.rows[1] + 1) + '行其余格排除 ' + d };
+                        if (elim.length) return { elim, region: { cells: [[a.rows[0], a.c], [a.rows[1], a.c], [a.rows[0], b.c], [a.rows[1], b.c]] }, patternCells: [[a.rows[0], a.c], [a.rows[1], a.c], [a.rows[0], b.c], [a.rows[1], b.c]], desc: 'X-Wing: ' + d + ' is locked into a rectangle across columns ' + (a.c + 1) + ' and ' + (b.c + 1) + ', so remove it from the rest of rows ' + (a.rows[0] + 1) + ' and ' + (a.rows[1] + 1) };
                     }
                 }
             }
@@ -2082,7 +2082,7 @@ class HintEngine {
                             if (elim.length) {
                                 const pattern = [];
                                 for (const r of rows) for (const c of cols) if (cands[r][c].has(d)) pattern.push([r, c]);
-                                return { elim, region: { cells: pattern }, patternCells: pattern, desc: '【Swordfish】数字 ' + d + ' 在第' + (rows[0] + 1) + '、' + (rows[1] + 1) + '、' + (rows[2] + 1) + '行中都只能放在第' + (cols[0] + 1) + '、' + (cols[1] + 1) + '、' + (cols[2] + 1) + '列，形成三行三列结构，这三列其余格排除 ' + d };
+                                return { elim, region: { cells: pattern }, patternCells: pattern, desc: 'Swordfish: ' + d + ' is locked into three rows and three columns, so remove it from the rest of those columns' };
                             }
                         }
                     }
@@ -2109,7 +2109,7 @@ class HintEngine {
                             if (elim.length) {
                                 const pattern = [];
                                 for (const r of rows) for (const c of cols) if (cands[r][c].has(d)) pattern.push([r, c]);
-                                return { elim, region: { cells: pattern }, patternCells: pattern, desc: '【Swordfish】数字 ' + d + ' 在第' + (cols[0] + 1) + '、' + (cols[1] + 1) + '、' + (cols[2] + 1) + '列中都只能放在第' + (rows[0] + 1) + '、' + (rows[1] + 1) + '、' + (rows[2] + 1) + '行，形成三列三行结构，这三行其余格排除 ' + d };
+                                return { elim, region: { cells: pattern }, patternCells: pattern, desc: 'Swordfish: ' + d + ' is locked into three columns and three rows, so remove it from the rest of those rows' };
                             }
                         }
                     }
@@ -2157,7 +2157,7 @@ class HintEngine {
                     const elim = this._skyscraperElims(cands, d, a.r, r1c1, b.r, r2c2);
                     if (elim.length) {
                         const pattern = [[a.r, r1c1], [b.r, r2c2], [a.r, base], [b.r, base]];
-                        return { elim, region: { cells: pattern }, patternCells: pattern, desc: '【摩天楼】数字 ' + d + ' 在第' + (a.r + 1) + '行只能放在第' + (base + 1) + '、' + (r1c1 + 1) + '列，第' + (b.r + 1) + '行只能放在第' + (base + 1) + '、' + (r2c2 + 1) + '列，两行共用第' + (base + 1) + '列作底墙，顶层' + this._cellName(a.r, r1c1) + '与' + this._cellName(b.r, r2c2) + '必有一个是 ' + d + '，所以同时看到这两格的格子排除 ' + d };
+                        return { elim, region: { cells: pattern }, patternCells: pattern, desc: 'Skyscraper: one of ' + this._cellName(a.r, r1c1) + ' or ' + this._cellName(b.r, r2c2) + ' must be ' + d + ', so squares seeing both cannot be' };
                     }
                 }
             }
@@ -2178,7 +2178,7 @@ class HintEngine {
                     const elim = this._skyscraperElims(cands, d, r1c1, a.c, r2c2, b.c);
                     if (elim.length) {
                         const pattern = [[r1c1, a.c], [r2c2, b.c], [base, a.c], [base, b.c]];
-                        return { elim, region: { cells: pattern }, patternCells: pattern, desc: '【摩天楼】数字 ' + d + ' 在第' + (a.c + 1) + '列只能放在第' + (base + 1) + '、' + (r1c1 + 1) + '行，第' + (b.c + 1) + '列只能放在第' + (base + 1) + '、' + (r2c2 + 1) + '行，两列共用第' + (base + 1) + '行作底墙，顶层' + this._cellName(r1c1, a.c) + '与' + this._cellName(r2c2, b.c) + '必有一个是 ' + d + '，所以同时看到这两格的格子排除 ' + d };
+                        return { elim, region: { cells: pattern }, patternCells: pattern, desc: 'Skyscraper: one of ' + this._cellName(r1c1, a.c) + ' or ' + this._cellName(r2c2, b.c) + ' must be ' + d + ', so squares seeing both cannot be' };
                     }
                 }
             }
@@ -2205,7 +2205,7 @@ class HintEngine {
                             if (cands[cr2][rc2].has(d)) {
                                 const boxName = this.BOX_NAMES[Math.floor(cr / 3) * 3 + Math.floor(rc / 3)];
                                 const pattern = [[row.r, rc], [row.r, rc2], [cr, col.c], [cr2, col.c]];
-                                return { elim: [{ r: cr2, c: rc2, digit: d }], region: { cells: pattern }, patternCells: pattern, desc: '【风筝】数字 ' + d + ' 在第' + (row.r + 1) + '行和第' + (col.c + 1) + '列各有两个候选位，其中一处同在' + boxName + '宫形成弱连接，故' + this._cellName(cr2, rc2) + '排除 ' + d };
+                                return { elim: [{ r: cr2, c: rc2, digit: d }], region: { cells: pattern }, patternCells: pattern, desc: 'Kite: two chains of ' + d + ' meet in a box, so ' + this._cellName(cr2, rc2) + ' cannot be ' + d };
                             }
                         }
                     }
@@ -2262,7 +2262,7 @@ class HintEngine {
                                 const elim = [];
                                 const pattern = [];
                                 for (const k of colored[ci]) { elim.push({ r: Math.floor(k / 9), c: k % 9, digit: d }); pattern.push([Math.floor(k / 9), k % 9]); }
-                                if (elim.length) return { elim, region: { cells: pattern }, patternCells: pattern, desc: '【单色链】数字 ' + d + ' 的强链着色中，' + this._cellName(r1, c1) + '和' + this._cellName(r2, c2) + '同色却位于同一约束区域（产生矛盾），故所有该颜色格排除 ' + d };
+                                if (elim.length) return { elim, region: { cells: pattern }, patternCells: pattern, desc: 'Colouring: ' + this._cellName(r1, c1) + ' and ' + this._cellName(r2, c2) + ' clash, so no square of that colour can be ' + d };
                             }
                         }
                     }
@@ -2284,7 +2284,7 @@ class HintEngine {
                         }
                         if (sees1) {
                             const pattern = [...colored[0].map(k => [Math.floor(k / 9), k % 9]), ...colored[1].map(k => [Math.floor(k / 9), k % 9])];
-                            return { elim: [{ r, c, digit: d }], region: { cells: pattern }, patternCells: pattern, desc: '【单色链】' + this._cellName(r, c) + '同时"看到"数字 ' + d + ' 的两种着色格，无论哪种色为真，该格都不能填 ' + d };
+                            return { elim: [{ r, c, digit: d }], region: { cells: pattern }, patternCells: pattern, desc: 'Colouring: ' + this._cellName(r, c) + ' sees both colours of ' + d + ', so it cannot be ' + d };
                         }
                     }
                 }
@@ -2341,7 +2341,7 @@ class HintEngine {
                                     elim,
                                     region: { cells: [[r, c], [pr, pc], [qr, qc]] },
                                     patternCells: [[r, c], [pr, pc], [qr, qc]],
-                                    desc: '【XY-Wing】' + this._cellName(r, c) + '为轴心（候选 ' + x + '、' + y + '），' + this._cellName(pr, pc) + '为翼（候选 ' + shared + '、' + z + '），' + this._cellName(qr, qc) + '为翼（候选 ' + excl + '、' + z + '）。无论轴心取值如何，必有一翼为 ' + z + '，故同时看到两翼的格排除 ' + z
+desc: 'XY-Wing: with pivot ' + this._cellName(r, c) + ', one of the wings ' + this._cellName(pr, pc) + ' or ' + this._cellName(qr, qc) + ' must be ' + z + ', so squares seeing both cannot be'
                                 };
                             }
                         }
@@ -2368,12 +2368,12 @@ class SeededRNG {
 
 class Generator {
     static DIFFICULTY = {
-        easy:    { label: '简单', labelEn: 'Easy',    givenMin: 45, givenMax: 53 },
-        medium:  { label: '中等', labelEn: 'Medium',  givenMin: 38, givenMax: 46 },
-        hard:    { label: '困难', labelEn: 'Hard',    givenMin: 31, givenMax: 39 },
-        expert:  { label: '专家', labelEn: 'Expert',  givenMin: 27, givenMax: 32 },
-        master:  { label: '大师', labelEn: 'Master',  givenMin: 24, givenMax: 27 },
-        extreme: { label: '极限', labelEn: 'Extreme', givenMin: 21, givenMax: 24 },
+        easy:    { label: 'Easy', labelEn: 'Easy',    givenMin: 45, givenMax: 53 },
+        medium:  { label: 'Medium', labelEn: 'Medium',  givenMin: 38, givenMax: 46 },
+        hard:    { label: 'Hard', labelEn: 'Hard',    givenMin: 31, givenMax: 39 },
+        expert:  { label: 'Expert', labelEn: 'Expert',  givenMin: 27, givenMax: 32 },
+        master:  { label: 'Master', labelEn: 'Master',  givenMin: 24, givenMax: 27 },
+        extreme: { label: 'Extreme', labelEn: 'Extreme', givenMin: 21, givenMax: 24 },
     };
 
     static DIFFICULTY_ORDER = ['easy', 'medium', 'hard', 'expert', 'master', 'extreme'];
@@ -3548,7 +3548,7 @@ class DailyManager {
 }
 
 // === js/game/hints.js ===
-// 测试模式：URL 带 ?unlimited 时取消每局提示次数限制（仅浏览器测试用，APK 内永不触发）
+// 测试模式：URL 带 ?unlimited 时Cancel每局Hint次数限制（仅浏览器测试用，APK 内永不触发）
 const HINT_UNLIMITED = typeof location !== 'undefined' && /[?&]unlimited/.test(location.search);
 
 class Hints {
@@ -3892,7 +3892,7 @@ class Renderer {
             }
         }
 
-        // 提示目标格：空格上闪烁显示待填数字（深蓝底上白色数字）
+        // Hint目标格：空格上闪烁显示待填数字（深蓝底上白色数字）
         if (state.hintStep && state.hintStep.target && state.hintStep.targetDigit) {
             const [tr, tc] = state.hintStep.target;
             if (board.getCell(tr, tc) === 0) {
@@ -3957,7 +3957,7 @@ class Renderer {
             ctx.globalAlpha = 1;
         }
 
-        // 提示临时笔记：仅多步排除法步骤显示候选数字（覆盖同位置正常笔记，不落盘）
+        // Hint临时Notes：仅多步排除法步骤显示候选数字（覆盖同位置正常Notes，不落盘）
         if (state.hintStep && state.hintStep.tempNotes) {
             const hs = state.hintStep;
             const tempCells = (hs.cells || []).concat(hs.target ? [hs.target] : []);
@@ -4277,7 +4277,7 @@ class InputHandler {
         document.getElementById('btn-note-mark')?.addEventListener('click', () => this.game.markNotes());
         document.getElementById('btn-note-restore')?.addEventListener('click', () => this.game.restoreNotes());
         document.getElementById('btn-pause')?.addEventListener('click', () => {
-            // 暂停按钮可切换：已暂停则继续游戏
+            // Pause按钮可切换：已Pause则Continue
             if (this.game.paused) {
                 this.game.resume();
             } else {
@@ -4331,7 +4331,7 @@ class InputHandler {
         document.getElementById('btn-restart')?.addEventListener('click', () => {
             this.game.dialogs.hide();
             this.game.dialogs.showConfirm(
-                '重新开始', '确定要重新开始吗？进度将丢失。', () => {
+                'Restart', 'Restart? Your progress will be lost.', () => {
                 this.game.restartGame();
             });
         });
@@ -4570,46 +4570,46 @@ class Stats {
 // === js/data/i18n.js ===
 const texts = {
     zh: {
-        title: '数独',
-        easy: '简单',
-        medium: '中等',
-        hard: '困难',
-        expert: '专家',
-        newGame: '新游戏',
-        pause: '暂停',
-        resume: '继续',
-        restart: '重新开始',
-        settings: '设置',
-        undo: '撤销',
-        note: '笔记',
-        erase: '擦除',
-        hint: '提示',
-        mute: '静音',
-        theme: '主题',
-        light: '浅色',
-        dark: '深色',
-        victory: '恭喜通关！',
-        time: '用时',
-        newBest: '新纪录！',
-        playAgain: '再来一局',
-        changeDifficulty: '更换难度',
-        confirmRestart: '确定要重新开始吗？当前进度将丢失。',
-        confirmNew: '确定要开始新游戏吗？当前进度将丢失。',
-        hintUsed: '提示已使用',
-        hintRemaining: '剩余提示',
-        hintNoneLeft: '今日提示已用完',
-        noHints: '提示次数不足',
-        selectDifficulty: '选择难度',
-        cancel: '取消',
-        confirm: '确定',
-        stats: '统计',
-        totalGames: '总局数',
-        totalWins: '胜利',
-        winRate: '胜率',
-        bestTime: '最佳用时',
-        avgTime: '平均用时',
-        streak: '连胜',
-        bestStreak: '最长连胜',
+        title: 'Sudoku',
+        easy: 'Easy',
+        medium: 'Medium',
+        hard: 'Hard',
+        expert: 'Expert',
+        newGame: 'New Game',
+        pause: 'Pause',
+        resume: 'Resume',
+        restart: 'Restart',
+        settings: 'Settings',
+        undo: 'Undo',
+        note: 'Notes',
+        erase: 'Erase',
+        hint: 'Hint',
+        mute: 'Mute',
+        theme: 'Theme',
+        light: 'Light',
+        dark: 'Dark',
+        victory: 'Puzzle solved!',
+        time: 'Time',
+        newBest: 'New record!',
+        playAgain: 'Play Again',
+        changeDifficulty: 'Change Difficulty',
+        confirmRestart: 'Restart? Your progress will be lost.',
+        confirmNew: 'Start a new game? Your progress will be lost.',
+        hintUsed: 'Hints used',
+        hintRemaining: 'Hints left',
+        hintNoneLeft: 'No more hints today',
+        noHints: 'No hints left',
+        selectDifficulty: 'Choose Difficulty',
+        cancel: 'Cancel',
+        confirm: 'OK',
+        stats: 'Stats',
+        totalGames: 'Games',
+        totalWins: 'Wins',
+        winRate: 'Win rate',
+        bestTime: 'Best time',
+        avgTime: 'Average time',
+        streak: 'Streak',
+        bestStreak: 'Best streak',
     },
     en: {
         title: 'Sudoku',
@@ -4708,7 +4708,7 @@ class SudokuGame {
         this.lives = 3;
         this.maxLives = 3;
         this.disableImpossible = false;
-        this.autoNoteEnabled = true; // 一键笔记默认可用，每局仅一次
+        this.autoNoteEnabled = true; // Auto Notes默认可用，每局仅一次
         this.levelManager = new LevelManager();
         this.dailyManager = new DailyManager();
         this.gameMode = 'random'; // 'level' or 'random'
@@ -4806,15 +4806,15 @@ class SudokuGame {
     _showLevelInfo(difficulty, level) {
         const rec = this.levelManager.getRecord(difficulty, level);
         const cfg = Generator.DIFFICULTY[difficulty];
-        document.getElementById('level-info-title').textContent = cfg.label + ' · 第 ' + level + ' 关';
+        document.getElementById('level-info-title').textContent = cfg.label + ' · Level ' + level;
         const fmt = (sec) => {
             if (sec == null) return '--';
             return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
         };
-        let html = '<div class="stat-row"><span class="stat-label">最佳时间</span><span>' + fmt(rec && rec.bestTime) + '</span></div>';
-        html += '<div class="stat-row"><span class="stat-label">最近用时</span><span>' + fmt(rec && rec.lastTime) + '</span></div>';
-        html += '<div class="stat-row"><span class="stat-label">星级</span><span style="color:#f59e0b">' + '★'.repeat(rec ? rec.stars : 0) + '</span></div>';
-        html += '<div class="stat-row"><span class="stat-label">挑战次数</span><span>' + (rec && rec.plays ? rec.plays : 1) + ' 次</span></div>';
+        let html = '<div class="stat-row"><span class="stat-label">Best time</span><span>' + fmt(rec && rec.bestTime) + '</span></div>';
+        html += '<div class="stat-row"><span class="stat-label">Last time</span><span>' + fmt(rec && rec.lastTime) + '</span></div>';
+        html += '<div class="stat-row"><span class="stat-label">Stars</span><span style="color:#f59e0b">' + '★'.repeat(rec ? rec.stars : 0) + '</span></div>';
+        html += '<div class="stat-row"><span class="stat-label">Plays</span><span>' + (rec && rec.plays ? rec.plays : 1) + '</span></div>';
         document.getElementById('level-info-body').innerHTML = html;
         document.getElementById('btn-level-info-play').onclick = () => {
             this.dialogs.hide();
@@ -4842,14 +4842,14 @@ class SudokuGame {
         const info = this.dailyManager.getInfo(todayKey);
         const d = new Date();
         document.getElementById('home-daily-date').textContent =
-            (d.getMonth() + 1) + '月' + d.getDate() + '日 · ' + Generator.DIFFICULTY[info.difficulty].label;
+            (d.getMonth() + 1) + '/' + d.getDate() + ' · ' + Generator.DIFFICULTY[info.difficulty].label;
         document.getElementById('home-daily-status').textContent = info.completed ? '✅' : '';
-        document.getElementById('btn-daily-play').textContent = info.completed ? '再玩一次' : '开始游戏';
+        document.getElementById('btn-daily-play').textContent = info.completed ? 'Play Again' : 'Play';
 
         const streak = this.dailyManager.getStreak();
         const wins = this.stats.data.totalWins;
         document.getElementById('home-stats').innerHTML =
-            '已连续挑战 <b>' + streak + '</b> 天 · 累计通关 <b>' + wins + '</b> 局';
+            'Streak <b>' + streak + '</b> days · <b>' + wins + '</b> wins';
 
         const saved = Storage.loadGame();
         const btn = document.getElementById('btn-continue');
@@ -4859,7 +4859,7 @@ class SudokuGame {
             const t = String(Math.floor(el / 60)).padStart(2, '0') + ':' + String(el % 60).padStart(2, '0');
             let label = Generator.DIFFICULTY[saved.difficulty] ? Generator.DIFFICULTY[saved.difficulty].label : '';
             if (saved.gameMode === 'level') label += ' #' + saved.currentLevel;
-            else if (saved.gameMode === 'daily') label = '每日挑战 · ' + label;
+            else if (saved.gameMode === 'daily') label = 'Daily Puzzle · ' + label;
             document.getElementById('continue-sub').textContent = '🕐 ' + t + ' · ' + label;
         } else {
             btn.style.display = 'none';
@@ -4869,9 +4869,9 @@ class SudokuGame {
     _renderDailyTab() {
         const now = new Date();
         const y = now.getFullYear(), m = now.getMonth();
-        document.getElementById('daily-month-title').textContent = y + '年' + (m + 1) + '月';
+        document.getElementById('daily-month-title').textContent = (m + 1) + ' / ' + y;
         document.getElementById('daily-streak').textContent =
-            '🔥 连续挑战 ' + this.dailyManager.getStreak() + ' 天';
+            '🔥 Streak: ' + this.dailyManager.getStreak() + ' days';
 
         const cal = document.getElementById('daily-calendar');
         cal.innerHTML = '';
@@ -4901,7 +4901,7 @@ class SudokuGame {
 
         const info = this.dailyManager.getInfo(todayKey);
         document.getElementById('daily-play-label').textContent =
-            info.completed ? '重玩今日挑战' : '开始今日挑战';
+            info.completed ? "Replay Today's Puzzle" : "Start Today's Puzzle";
     }
 
     _renderLevelsTab() {
@@ -4929,14 +4929,14 @@ class SudokuGame {
         const fmt = (sec) => {
             if (sec == null) return '--';
             const mm = Math.floor(sec / 60), ss = sec % 60;
-            return (mm ? mm + '分' : '') + ss + '秒';
+            return (mm ? mm + 'm ' : '') + ss + 's';
         };
-        let html = '<div class="stat-section">总体</div>';
-        html += '<div class="stat-row"><span class="stat-label">累计通关</span><span>' + s.totalWins + ' 局</span></div>';
-        html += '<div class="stat-row"><span class="stat-label">最佳连胜</span><span>' + s.bestStreak + ' 局</span></div>';
-        html += '<div class="stat-row"><span class="stat-label">每日挑战连续</span><span>' + this.dailyManager.getStreak() + ' 天</span></div>';
-        html += '<div class="stat-row"><span class="stat-label">每日挑战累计</span><span>' + Object.keys(this.dailyManager.records).length + ' 天</span></div>';
-        html += '<div class="stat-section">各难度（最佳时间 · 胜率 · 过关数）</div>';
+        let html = '<div class="stat-section">Overall</div>';
+        html += '<div class="stat-row"><span class="stat-label">Total wins</span><span>' + s.totalWins + '</span></div>';
+        html += '<div class="stat-row"><span class="stat-label">Best streak</span><span>' + s.bestStreak + '</span></div>';
+        html += '<div class="stat-row"><span class="stat-label">Daily streak</span><span>' + this.dailyManager.getStreak() + ' days</span></div>';
+        html += '<div class="stat-row"><span class="stat-label">Daily total</span><span>' + Object.keys(this.dailyManager.records).length + ' days</span></div>';
+        html += '<div class="stat-section">By difficulty (best time · win rate · levels)</div>';
         for (const diff of Generator.DIFFICULTY_ORDER) {
             const cfg = Generator.DIFFICULTY[diff];
             const best = s.bestTimes[diff];
@@ -4944,14 +4944,14 @@ class SudokuGame {
             const rate = bd.played ? Math.round(bd.won * 100 / bd.played) + '%' : '--';
             const levelsDone = this.levelManager.getProgressSummary(diff);
             html += '<div class="stat-row"><span class="stat-label">' + cfg.label + '</span><span>' +
-                fmt(best) + ' · ' + rate + ' · ' + levelsDone + '关</span></div>';
+                fmt(best) + ' · ' + rate + ' · ' + levelsDone + ' levels</span></div>';
         }
 
         if (s.history && s.history.length) {
-            html += '<div class="stat-section">最近通关 · 随机（点击重玩该题）</div>';
+            html += '<div class="stat-section">Recent random wins (tap to replay)</div>';
             const fmtDate = (ts) => {
                 const dd = new Date(ts);
-                return (dd.getMonth() + 1) + '月' + dd.getDate() + '日 ' +
+                return (dd.getMonth() + 1) + '/' + dd.getDate() + ' ' +
                     String(dd.getHours()).padStart(2, '0') + ':' + String(dd.getMinutes()).padStart(2, '0');
             };
             const fmtT = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
@@ -4967,7 +4967,7 @@ class SudokuGame {
             row.addEventListener('click', () => {
                 const h = s.history[parseInt(row.dataset.idx, 10)];
                 if (!h) return;
-                this.dialogs.showConfirm('重新挑战', '以相同的题目重新挑战这一局？', () => {
+                this.dialogs.showConfirm('Try Again', 'Play this same puzzle again?', () => {
                     this.startGame(h.difficulty, 'random', 1, { p: h.p, s: h.s });
                 });
             });
@@ -5087,8 +5087,8 @@ class SudokuGame {
                 document.getElementById('confirm-cancel').onclick = null;
             };
             this.dialogs.showConfirm(
-                '确认修改红心数',
-                '已错误' + errors + '次，改为最大' + newMax + '颗心将立即结束游戏。确定修改吗？',
+                'Change hearts?',
+                'You already made ' + errors + ' mistakes. Setting ' + newMax + ' hearts would end this game now. Change it?',
                 () => {
                     this.maxLives = newMax;
                     try { localStorage.setItem('sudoku_maxLives', newMax); } catch (e) {}
@@ -5257,7 +5257,7 @@ class SudokuGame {
         this.hints.autoNoteCleared = saved.autoNoteCleared ?? false;
         this.lives = saved.lives ?? this.maxLives;
         this.maxLives = saved.maxLives ?? 3;
-        this.autoNoteEnabled = true; // 一键笔记默认可用（旧存档缺字段也不会失效）
+        this.autoNoteEnabled = true; // Auto Notes默认可用（旧存档缺字段也不会失效）
         this.gameMode = saved.gameMode || 'random';
         this.currentLevel = saved.currentLevel || 1;
         this.dailyDateKey = saved.dailyDateKey;
@@ -5533,14 +5533,14 @@ class SudokuGame {
                     steps = contMove.steps;
                 } else {
                     const cands = Validator.getCandidates(this.board.grid, r, c);
-                    explanation = '【候选分析】' + HintEngine._cellName(r, c) + '当前候选数为[' + cands.join(',') + ']，该格受行列宫多重交叉约束，需组合排除法推导。建议先用候选笔记辅助分析。';
+                    explanation = 'Look closer: ' + HintEngine._cellName(r, c) + ' could be ' + cands.join(', ') + '. Try pencil notes first.';
                     steps = [
                         {
-                            text: '【候选分析】' + HintEngine._cellName(r, c) + ' 的候选数字是 [' + cands.join(',') + ']，当前没有单一技巧能直接确定',
+                            text: HintEngine._cellName(r, c) + ' could be ' + cands.join(', ') + '. No single trick settles it yet.',
                             region: { cells: [[r, c]] },
                             fillCells: HintEngine._filledNeighbors(this.board.grid, r, c)
                         },
-                        { text: '建议先用一键笔记记录候选，再配合上面的技巧逐步推导' },
+                        { text: 'Fill in pencil notes, then look for pairs and only places.' },
                     ];
                 }
             }
@@ -5580,13 +5580,13 @@ class SudokuGame {
             const cellName = HintEngine._cellName(row, col);
             const filled = HintEngine._filledNeighbors(this.board.grid, row, col);
             let text;
-            if (rowEmpty === 1) text = '【唯余法】第'+(row+1)+'行只剩这一格未填，必须填'+answer;
-            else if (colEmpty === 1) text = '【唯余法】第'+(col+1)+'列只剩这一格未填，必须填'+answer;
-            else if (boxEmpty === 1) text = '【唯余法】该宫只剩这一格未填，必须填'+answer;
-            else text = '【唯一候选】该格所在行、列、宫已包含其他8个数字，必须填'+answer;
+            if (rowEmpty === 1) text = 'This is the last empty square in row '+(row+1)+', so it is '+answer;
+            else if (colEmpty === 1) text = 'This is the last empty square in column '+(col+1)+', so it is '+answer;
+            else if (boxEmpty === 1) text = 'This is the last empty square in the box, so it is '+answer;
+            else text = 'The other 8 numbers are already in its row, column or box, so it is '+answer;
             const steps = [
                 {
-                    text: '【' + (rowEmpty === 1 ? '唯余法' : colEmpty === 1 ? '唯余法' : boxEmpty === 1 ? '唯余法' : '唯一候选') + '】' + cellName + ' 所在行已有[' + [...rowNums].join(',') + ']、列已有[' + [...colNums].join(',') + ']、宫已有[' + [...boxNums].join(',') + ']，只剩 ' + answer + ' 没出现过，因此必须填 ' + answer,
+                    text: cellName + ': the row has [' + [...rowNums].join(',') + '], the column has [' + [...colNums].join(',') + '], the box has [' + [...boxNums].join(',') + ']. Only ' + answer + ' is missing.',
                     region: {
                         cells: [[row, col]],
                         lines: [
@@ -5752,7 +5752,7 @@ class SudokuGame {
 
         setTimeout(() => {
             this.sound.play('over_fail');
-            document.getElementById('gameover-time').textContent = '用时 ' + timeStr;
+            document.getElementById('gameover-time').textContent = 'Time ' + timeStr;
             this.dialogs.show('dialog-gameover');
         }, 600);
         this._render();
@@ -5929,7 +5929,7 @@ class SudokuGame {
                         dots += '<span class="smart-hint-step-dot' + (i === idx ? ' active' : '') + '"></span>';
                     }
                     stepsEl.textContent = '';
-                    stepsEl.innerHTML = '步骤 ' + (idx + 1) + '/' + total;
+                    stepsEl.innerHTML = 'Step ' + (idx + 1) + '/' + total;
                     const dotWrap = document.createElement('span');
                     dotWrap.style.display = 'inline-flex';
                     dotWrap.style.gap = '4px';
@@ -5954,7 +5954,7 @@ class SudokuGame {
             const prevBtn = document.getElementById('smart-hint-prev');
             const applyBtn = document.getElementById('smart-hint-apply');
             if (prevBtn) prevBtn.style.visibility = idx > 0 ? 'visible' : 'hidden';
-            if (applyBtn) applyBtn.textContent = (this._hintSteps && idx < total - 1) ? '下一步' : '应用';
+            if (applyBtn) applyBtn.textContent = (this._hintSteps && idx < total - 1) ? 'Next' : 'Apply';
         };
 
         document.getElementById('smart-hint-apply').onclick = () => {
@@ -6030,7 +6030,7 @@ class SudokuGame {
         if (backdrop) backdrop.classList.remove('active');
     }
 
-    // 标记当前棋盘笔记为快照；已有标记则替换为当前状态
+    // 标记当前棋盘Notes为快照；已有标记则替换为当前状态
     markNotes() {
         if (this.paused || this.completed) return;
         this.noteMark = this._snapshotNotes(this.board.notes);
@@ -6042,12 +6042,12 @@ class SudokuGame {
         this._save();
     }
 
-    // 回溯笔记：恢复标记快照；已回溯时变为撤销回溯，回到回溯前的笔记状态
+    // Rewind Notes：恢复标记快照；已回溯时变为Undo Rewind，回到回溯前的Notes状态
     restoreNotes() {
         if (this.paused || this.completed) return;
         if (!this.noteMark) return;
         if (this.noteMarkRestored) {
-            // 撤销回溯：当前（标记快照）笔记数字全部收回到标记按钮
+            // Undo Rewind：当前（标记快照）Notes数字全部收回到标记按钮
             this._animateMarkToButton();
             this.board.notes = this.noteMarkBackup ? this._snapshotNotes(this.noteMarkBackup) : this.board.notes;
             this.noteMarkRestored = false;
@@ -6080,7 +6080,7 @@ class SudokuGame {
         return notes.map(row => row.map(s => new Set(s)));
     }
 
-    // 正确数字填入空格时自动取消标记（也不能回溯）
+    // 正确数字填入空格时自动Cancel标记（也不能回溯）
     _clearNoteMarkOnCorrectFill() {
         if (!this.noteMark) return;
         this.noteMark = null;
@@ -6098,18 +6098,18 @@ class SudokuGame {
         if (!this.noteMark) {
             restoreBtn.classList.add('disabled');
             restoreBtn.classList.remove('active');
-            restoreText.textContent = '回溯笔记';
+            restoreText.textContent = 'Rewind Notes';
         } else if (this.noteMarkRestored) {
             restoreBtn.classList.remove('disabled');
             restoreBtn.classList.add('active');
-            restoreText.textContent = '撤销回溯';
+            restoreText.textContent = 'Undo Rewind';
         } else {
             restoreBtn.classList.remove('disabled', 'active');
-            restoreText.textContent = '回溯笔记';
+            restoreText.textContent = 'Rewind Notes';
         }
     }
 
-    // ── 笔记粒子动效（覆盖层 canvas，棋盘不动）──
+    // ── Notes粒子动效（覆盖层 canvas，棋盘不动）──
 
     _ensureParticleLayer() {
         if (this._pLayer) return;
@@ -6171,7 +6171,7 @@ class SudokuGame {
         requestAnimationFrame(run);
     }
 
-    // 标记动效：每个笔记数字复制一份，从格子飞向标记按钮（吸收），棋盘不动
+    // 标记动效：每个Notes数字复制一份，从格子飞向标记按钮（吸收），棋盘不动
     _animateMarkToButton() {
         const canvas = this.renderer.canvas;
         const btn = document.getElementById('btn-note-mark');
@@ -6182,7 +6182,7 @@ class SudokuGame {
         const btnRect = btn.getBoundingClientRect();
         const cx = btnRect.left + btnRect.width / 2;
         const cy = btnRect.top + btnRect.height / 2;
-        // 先收集全部笔记数字；超上限时均匀抽样（覆盖全盘，避免只有上三宫有动效）
+        // 先收集全部Notes数字；超上限时均匀抽样（覆盖全盘，避免只有上三宫有动效）
         const MAX = 100;
         const all = [];
         for (let r = 0; r < 9; r++) {
@@ -6205,7 +6205,7 @@ class SudokuGame {
         this._animateParticles(particles, 560);
     }
 
-    // 回溯动效：恢复的笔记数字从按钮吐回原格；消失的笔记数字四散逃出屏幕；未动的无动画
+    // 回溯动效：恢复的Notes数字从按钮吐回原格；消失的Notes数字四散逃出屏幕；未动的无动画
     _animateRestoreParticles(marked, onComplete) {
         const canvas = this.renderer.canvas;
         const btn = document.getElementById('btn-note-restore');
@@ -6261,16 +6261,16 @@ class SudokuGame {
         if (this.hints.autoNoteUsed && !this.hints.autoNoteCleared) {
             btn.classList.remove('disabled', 'auto-note-disabled');
             if (icon) icon.textContent = '🧹';
-            if (text) text.textContent = '一键擦除';
+            if (text) text.textContent = 'Clear Notes';
         } else if (this.hints.autoNoteUsed && this.hints.autoNoteCleared) {
             btn.classList.add('disabled');
             btn.classList.remove('auto-note-disabled');
             if (icon) icon.textContent = '✍';
-            if (text) text.textContent = '一键笔记';
+            if (text) text.textContent = 'Auto Notes';
         } else {
             btn.classList.remove('disabled', 'auto-note-disabled');
             if (icon) icon.textContent = '✍';
-            if (text) text.textContent = '一键笔记';
+            if (text) text.textContent = 'Auto Notes';
         }
     }
 
@@ -6280,7 +6280,7 @@ class SudokuGame {
         const rect = btn.getBoundingClientRect();
         const tooltip = document.createElement('div');
         tooltip.className = 'auto-note-tooltip';
-        tooltip.textContent = '每局仅可使用一次';
+        tooltip.textContent = 'Once per game';
         tooltip.style.left = (rect.left + rect.width / 2) + 'px';
         tooltip.style.top = (rect.top - 10) + 'px';
         tooltip.style.transform = 'translate(-50%, -100%)';
@@ -6333,7 +6333,7 @@ class SudokuGame {
         if (this.gameMode === 'level') {
             label += ' #' + this.currentLevel;
         } else if (this.gameMode === 'daily') {
-            label = '每日挑战 · ' + label;
+            label = 'Daily Puzzle · ' + label;
         }
         document.getElementById('difficulty-label').textContent = label;
     }
