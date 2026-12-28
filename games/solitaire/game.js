@@ -94,7 +94,7 @@ function renderWaste() {
   el.innerHTML = '';
   if (waste.length > 0) {
     const c = makeCardEl(waste[waste.length - 1], true);
-    c.addEventListener('mousedown', (e) => startDrag(e, 'waste', waste.length - 1));
+    c.addEventListener('pointerdown', (e) => startDrag(e, 'waste', waste.length - 1));
     el.appendChild(c);
   }
 }
@@ -122,7 +122,7 @@ function renderTableau() {
       c.style.top = (row * 24) + 'px';
       c.style.zIndex = row + 1;
       if (faceUp) {
-        c.addEventListener('mousedown', (e) => startDrag(e, 'tableau', col, row));
+        c.addEventListener('pointerdown', (e) => startDrag(e, 'tableau', col, row));
       }
       colEl.appendChild(c);
     });
@@ -201,6 +201,7 @@ function startDrag(e, source, col, row) {
   el.classList.add('dragging');
 
   function onMove(ev) {
+    if (ev.pointerType === 'touch') ev.preventDefault();
     ghost.style.left = (ev.clientX - dragOffset.x) + 'px';
     ghost.style.top = (ev.clientY - dragOffset.y) + 'px';
   }
@@ -221,7 +222,9 @@ function startDrag(e, source, col, row) {
 
     if (pileEl && pileEl.classList.contains('foundation')) {
       const fi = parseInt(pileEl.id.split('-')[1]);
-      if (cards.length === 1 && canPlaceOnFoundation(cards[0], fi)) {
+      const suitGate = foundations[fi].length === 0 ? pileEl.dataset.suit : null;
+      if (cards.length === 1 && canPlaceOnFoundation(cards[0], fi)
+          && (!suitGate || suitGate === cards[0].suit)) {
         removeCardsFromSource();
         foundations[fi].push(cards[0]);
         score += 10;
@@ -252,8 +255,9 @@ function startDrag(e, source, col, row) {
     }
   }
 
-  document.addEventListener('mousemove', onMove);
-  document.addEventListener('mouseup', onUp);
+  document.addEventListener('pointermove', onMove);
+  document.addEventListener('pointerup', onUp);
+  document.addEventListener('pointercancel', onUp);
 }
 
 function removeCardsFromSource() {

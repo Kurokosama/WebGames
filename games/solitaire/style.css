@@ -36,6 +36,7 @@
 }
 
 .card {
+  touch-action: none;
   width: 64px; height: 90px;
   border-radius: 8px;
   position: absolute;

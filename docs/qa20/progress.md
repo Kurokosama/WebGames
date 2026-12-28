@@ -30,3 +30,8 @@ Spec: /Users/arthur/Github/WebGames/QA-8H.md (supersedes QA-20-ROUNDS.md).
 - r02 unverified queue all verified (verifier-a + verifier-b): space-invaders, fruit-ninja, tower-defense, battle-city, retro-racers, spider-solitaire, pvz planting, crimson-tide. Details: docs/qa20/phase3-verify.md.
 - R2-01 residual fixed (ttt pendingMove single-slot → queue + drainPending) and re-verified same-tick.
 - Local server replaced with no-cache variant (/tmp/nocache-server.py on 8765) after stale-subresource cache invalided several earlier checks.
+
+## Phase 2b — DONE 21:59 CST
+- R1-06 closed: css/games.css .modal z-index 1000 -> 1100 so modals paint above the sticky header (1001). Verified: chess #confirm-modal and minesweeper #modal both above header (elementFromPoint + screenshots /tmp/qa2-chess-confirm.png, /tmp/qa2-ms-modal.png).
+- R2-02 closed: solitaire drag now pointer events (touch works) + empty-foundation suit gate (no unwinnable mis-ace). Verified: real bsk element-selector drag A(clubs) -> found-3, score 15 moves 1; synthetic touch-pointer drag of mismatched ace rejected.
+- Gates green: verify-games/verify-index/verify-deploy/regression-tests.

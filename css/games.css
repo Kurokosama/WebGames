@@ -94,7 +94,7 @@
    Modal (win / lose)
    ============================================================ */
 .modal {
-  position: fixed; inset: 0; z-index: 1000;
+  position: fixed; inset: 0; z-index: 1100;
   display: grid; place-items: center;
   background: rgba(51, 80, 94, 0.45);
 }
