@@ -65,7 +65,7 @@
 }
 .key .note { font-size: 1.05rem; }
 .key .hint {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink-soft);
   background: rgba(76, 111, 128, 0.1);
@@ -110,7 +110,7 @@
   .piano { padding: 10px; gap: 5px; }
   .key { min-width: 34px; height: 118px; border-radius: 10px; }
   .key .note { font-size: 0.85rem; }
-  .key .hint { font-size: 0.62rem; }
+  .key .hint { font-size: 0.75rem; }
   .melody-track { padding: 10px; gap: 6px; }
   .dot { width: 14px; height: 14px; }
 }

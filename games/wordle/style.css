@@ -40,9 +40,9 @@
 .cell.filled { border-color: #8fa8b3; animation: pop 0.2s ease; }
 @keyframes pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
 
-.cell.correct { background: #06a05a; border-color: #06a05a; color: #fff; animation: flip 0.5s ease; }
-.cell.present { background: #f9a825; border-color: #f9a825; color: #fff; animation: flip 0.5s ease; }
-.cell.absent { background: #9aa8b0; border-color: #9aa8b0; color: #fff; animation: flip 0.5s ease; }
+.cell.correct { background: #057a45; border-color: #057a45; color: #fff; animation: flip 0.5s ease; }
+.cell.present { background: #f9a825; border-color: #f9a825; color: #3d2800; animation: flip 0.5s ease; }
+.cell.absent { background: #9aa8b0; border-color: #9aa8b0; color: #1b262c; animation: flip 0.5s ease; }
 @keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
 
 .keyboard {
@@ -68,9 +68,9 @@
 }
 .kb-key:hover { transform: translateY(-2px); }
 .kb-key.wide { width: 58px; }
-.kb-key.correct { background: #06a05a; color: #fff; }
-.kb-key.present { background: #f9a825; color: #fff; }
-.kb-key.absent { background: #9aa8b0; color: #fff; }
+.kb-key.correct { background: #057a45; color: #fff; }
+.kb-key.present { background: #f9a825; color: #3d2800; }
+.kb-key.absent { background: #9aa8b0; color: #1b262c; }
 
 @media (max-width: 420px) {
   .cell {
@@ -81,4 +81,14 @@
   .kb-row { gap: min(5px, 1vw); }
   .kb-key { width: min(38px, 8vw); font-size: 0.9rem; }
   .kb-key.wide { width: min(58px, 13vw); font-size: 0.78rem; }
+}
+
+@media (max-height: 760px) {
+  .hint { margin-bottom: 6px; padding: 4px 16px; min-height: 0; font-size: 0.9rem; }
+  .grid { gap: 4px; margin-bottom: 8px; }
+  .cell { width: 46px; height: 46px; font-size: 1.4rem; }
+  .keyboard { gap: 4px; }
+  .kb-row { gap: 4px; }
+  .kb-key { padding: 6px 0; width: 34px; font-size: 0.85rem; }
+  .kb-key.wide { width: 50px; }
 }

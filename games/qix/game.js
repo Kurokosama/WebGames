@@ -3,6 +3,7 @@
 
 let state = null;
 let keysBound = false;
+let padsBound = false;
 
 const CELL = 8;
 const COLS = 83;
@@ -420,6 +421,8 @@ function onKeyDown(e) {
   if (handled && e.preventDefault) e.preventDefault();
 }
 function bindPads() {
+  if (padsBound) return;
+  padsBound = true;
   const map = [['pad-up', 0, -1], ['pad-right', 1, 0], ['pad-down', 0, 1], ['pad-left', -1, 0]];
   map.forEach(([id, dx, dy]) => {
     const el = $('#' + id);

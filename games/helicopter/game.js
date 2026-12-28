@@ -325,7 +325,9 @@ function gameOver(reason) {
   }
   updateStats();
   setMessage('Crash! You flew ' + metres + ' m.');
-  showModal('💥 Copter Down!', reason + ' You flew ' + metres + ' metres. Best ' + state.best + ' m. Try again!');
+  showModal('💥 Copter Down!', reason + ' You flew ' + metres + ' metres. Best ' + state.best + ' m. Try again!', 'Play Again', function () {
+    init(state.diff);
+  });
 }
 
 function addBurst(x, y, color, count) {

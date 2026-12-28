@@ -1,4 +1,18 @@
-z    //#region Variabili Globali e Setup
+// Non-blocking toast (replaces game-end alert() so the game clock never freezes).
+    function showToast(msg) {
+      var t = document.getElementById("qa-toast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "qa-toast";
+        t.style.cssText = "position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#23433a;color:#fff;padding:10px 22px;border-radius:999px;font-weight:700;z-index:3000;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .4s;opacity:0;";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = "1";
+      clearTimeout(t._h);
+      t._h = setTimeout(function () { t.style.opacity = "0"; }, 2200);
+    }
+    //#region Variabili Globali e Setup
     var boardState = [];  // Matrice 8x8: "w" o "b" per pedine; "W" o "B" per dame; null per casella vuota.
     var currentTurn = "w";  // "w" (Bianco) o "b" (Nero)
     var moveHistory = [];
@@ -164,7 +178,7 @@ z    //#region Variabili Globali e Setup
           stopClock();
           startClock();
           if (gameOver()) {
-            alert("Game over! " + getWinner() + " wins!");
+            showToast("Game over! " + getWinner() + " wins!");
           } else if (currentTurn !== playerColor) {
             setTimeout(function() { makeBotMove(); }, 500);
           }
@@ -273,10 +287,10 @@ z    //#region Variabili Globali e Setup
         if (gameOver()) { stopClock(); return; }
         if (currentTurn === "w") {
           whiteTime--;
-          if (whiteTime < 0) { stopClock(); alert("White ran out of time! Bot wins!"); return; }
+          if (whiteTime < 0) { stopClock(); showToast("White ran out of time! Bot wins!"); return; }
         } else {
           blackTime--;
-          if (blackTime < 0) { stopClock(); alert("Black ran out of time! You win!"); return; }
+          if (blackTime < 0) { stopClock(); showToast("Black ran out of time! You win!"); return; }
         }
         updateClockDisplay();
       }, 1000);

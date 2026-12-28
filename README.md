@@ -19,7 +19,7 @@ A hobby project — a clean, simple place for kids to play classics like Tetris,
 - 🚫 **No tracking or analytics** — we don't collect anything
 - 🚫 **No accounts, logins, or sign-ups**
 - 🚫 **No data leaves the browser** — scores stay in the page until you close it
-- 🌐 The only external request is the Google Fonts stylesheet, and the site works just fine without it
+- 🌐 External requests are the optional Google Fonts stylesheet (the site works fine without it) plus, in three legacy games (checkers, ludo, 8-ball-pool), CSS/JS libraries loaded from public CDNs
 
 ## 🎮 The Games
 
@@ -259,4 +259,3 @@ Special thanks to these developers whose work made this project possible:
 ---
 
 <p align="center">Made with 💚 for curious kids everywhere</p>
-

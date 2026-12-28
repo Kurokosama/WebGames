@@ -17,6 +17,11 @@
 }
 .balloon:hover { transform: scale(1.08); }
 
+.balloon[role="button"]:focus-visible {
+  outline: 3px solid #102a43;
+  outline-offset: 3px;
+}
+
 .balloon::after {
   content: '';
   position: absolute;

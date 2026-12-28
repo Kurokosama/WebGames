@@ -26,6 +26,19 @@
 .tile { touch-action: none; }
 .tile.fall { animation: tile-fall 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
 @keyframes tile-fall { from { transform: translateY(-60%) scale(0.6); opacity: 0.2; } }
+
+@media (max-width: 520px) {
+  .game-page .game-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .game-page .game-title { font-size: 1.1rem; padding: 0 2px; }
+  .game-page .header-controls { gap: 6px; }
+  .game-page .btn { padding: 8px 10px; font-size: 0.85rem; }
+  .game-page .difficulty-select { padding: 6px 24px 6px 8px; font-size: 0.8rem; max-width: 118px; }
+  .board { box-sizing: border-box; width: min(420px, 94vw); padding: 8px; gap: 3px; }
+}
 .praise {
   position: fixed; left: 50%; top: 38%; transform: translateX(-50%); z-index: 300; pointer-events: none;
   font-size: 2.2rem; font-weight: 800; color: #e8590c; text-shadow: 0 3px 0 #fff, 0 0 18px #fff; white-space: nowrap;

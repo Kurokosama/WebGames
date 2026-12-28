@@ -868,6 +868,44 @@ html, body {
   .panel { max-height: 200px; }
   .key-hints { display: none; }
 }
+@media (max-width: 520px) {
+  .app { padding: 8px; gap: 6px; }
+  .topbar { flex-wrap: wrap; gap: 6px; padding: 4px 2px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 16px; }
+  .brand-name { font-size: 18px; }
+  .brand-sub { font-size: 8px; letter-spacing: 1.5px; }
+  .topbar-center { order: 3; width: 100%; justify-content: center; }
+  .turn-indicator { padding: 4px 10px; gap: 6px; }
+  .turn-label { font-size: 9px; letter-spacing: 1px; }
+  .turn-name { font-size: 13px; }
+  .topbar-right { margin-left: auto; gap: 4px; }
+  .icon-btn { width: 30px; height: 30px; font-size: 12px; }
+  .main { gap: 8px; }
+  .panel { padding: 10px; gap: 8px; max-height: 150px; }
+  .hud-bottom {
+    position: static;
+    bottom: auto; left: auto;
+    transform: none;
+    width: 100%; max-width: 100%;
+    flex-wrap: wrap; gap: 6px 10px;
+    white-space: normal;
+    justify-content: center;
+    padding: 6px 0;
+  }
+  .readout-group { min-width: 52px; }
+  .readout-value { font-size: 12px; }
+  .power-bar { width: min(180px, 45vw); }
+  .micro-badge { padding: 3px 6px; }
+  .btn { padding: 8px 14px; font-size: 13px; }
+  .replay-bar { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  .replay-info, .replay-scrub, .shot-detail { min-width: 0; width: 100%; }
+  .toast-container { top: 8px; right: 8px; left: 8px; }
+  .toast { min-width: 0; max-width: 100%; }
+  .game-over-card { margin: 0 8px; padding: 20px; max-width: calc(100vw - 32px); }
+  .game-over-title { font-size: 28px; }
+  .game-over-actions { flex-wrap: wrap; }
+}
 </style>
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/8-ball-pool/">
@@ -891,7 +929,7 @@ html, body {
     <div class="brand">
       <div class="brand-mark">8</div>
       <div class="brand-text">
-        <div class="brand-name">8-Ball Pool</div>
+        <h1 class="brand-name" style="margin:0">8-Ball Pool</h1>
         <div class="brand-sub">Fun Table for Kids</div>
       </div>
     </div>
@@ -1111,9 +1149,9 @@ html, body {
       <div class="shot-tags" id="shotTags"></div>
     </div>
     <div class="replay-controls">
-      <button class="replay-btn" id="prevShot"><i class="fas fa-step-backward"></i></button>
-      <button class="replay-btn play" id="playShot"><i class="fas fa-play"></i></button>
-      <button class="replay-btn" id="nextShot"><i class="fas fa-step-forward"></i></button>
+      <button class="replay-btn" id="prevShot" aria-label="Previous shot"><i class="fas fa-step-backward"></i></button>
+      <button class="replay-btn play" id="playShot" aria-label="Play shot replay"><i class="fas fa-play"></i></button>
+      <button class="replay-btn" id="nextShot" aria-label="Next shot"><i class="fas fa-step-forward"></i></button>
     </div>
   </footer>
 </div>

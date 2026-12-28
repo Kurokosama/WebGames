@@ -53,12 +53,12 @@ html, body { width: 100%; height: 100%; overflow: hidden;
 .menu-btn:hover::before { opacity: 1; }
 .menu-btn:hover .mb-arrow { opacity: 1; transform: translateX(0); }
 .menu-btn .mb-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
-.menu-btn .mb-txt small { font-size: 11px; font-weight: 600; color: #6a8a76; letter-spacing: .3px; }
+.menu-btn .mb-txt small { font-size: 12px; font-weight: 600; color: #6a8a76; letter-spacing: .3px; }
 .menu-btn .mb-arrow { margin-left: auto; color: #2fa862; opacity: 0; transform: translateX(-6px); transition: all .18s; font-size: 18px; }
-.menu-btn.primary { background: linear-gradient(135deg, #4fd089, #2fa862); border-color: #2fa862; color: #fff;
+.menu-btn.primary { background: linear-gradient(135deg, #4fd089, #2fa862); border-color: #2fa862; color: #062616;
   box-shadow: 0 6px 20px rgba(47,168,98,0.45); }
-.menu-btn.primary .mb-txt small { color: rgba(255,255,255,0.85); }
-.menu-btn.primary .mb-arrow { color: #fff; }
+.menu-btn.primary .mb-txt small { color: #062616; }
+.menu-btn.primary .mb-arrow { color: #062616; }
 .menu-btn.primary::before { background: #fff; }
 .menu-btn.primary:hover { background: linear-gradient(135deg, #5be098, #38b870); }
 .menu-btn.danger { border-color: #e2a0a0; color: #c0453f; background: linear-gradient(#fff, #fbe9e9); }
@@ -180,9 +180,9 @@ label { display: block; color: #3a7a55; font-size: 12px; font-weight: 800;
 .card.poor .cost { color: #d05a3c; }
 .card.active { border-color: #e0a020; box-shadow: 0 0 9px rgba(224,160,32,0.6); }
 .card .glyph { font-size: 27px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15)); }
-.card .nm { font-size: 11px; margin-top: 3px; color: #2b4636; font-weight: 700; line-height: 1.1; }
-.card .cost { font-size: 10px; color: #b8860b; margin-top: 2px; font-weight: 700; }
-.card .badge { position: absolute; top: 2px; right: 4px; font-size: 10px; color: #2f8fd0; font-weight: 800; }
+.card .nm { font-size: 12px; margin-top: 3px; color: #2b4636; font-weight: 700; line-height: 1.1; }
+.card .cost { font-size: 12px; color: #b8860b; margin-top: 2px; font-weight: 700; }
+.card .badge { position: absolute; top: 2px; right: 4px; font-size: 12px; color: #2f8fd0; font-weight: 800; }
 .card .prog { position: absolute; bottom: 0; left: 0; height: 4px; width: 0; background: #3fb45e; transition: width .1s; }
 .card .prog.ready { background: #e0a020; box-shadow: 0 0 8px #e0a020; }
 
@@ -190,7 +190,7 @@ label { display: block; color: #3a7a55; font-size: 12px; font-weight: 800;
   font-size: 12px; color: #3c5a48; line-height: 1.6; background: #f4f9f3; }
 #sel-info b { color: #234634; }
 .si-name { font-size: 14px; margin-bottom: 3px; }
-.hint { opacity: .6; font-size: 11px; }
+.hint { opacity: .6; font-size: 12px; }
 
 #tooltip { position: absolute; right: 240px; bottom: 14px; width: 212px;
   background: rgba(255,255,255,0.97); border: 1px solid #2fa862; border-radius: 10px;

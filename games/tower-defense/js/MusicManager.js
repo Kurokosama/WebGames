@@ -10,7 +10,8 @@ class MusicManager {
     }
     
     play(){
-        this.sound.play()
+        const promise = this.sound.play()
+        if (promise && typeof promise.catch === 'function') promise.catch(() => {})
     }
     
     pause(){

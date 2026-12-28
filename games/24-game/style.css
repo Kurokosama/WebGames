@@ -85,7 +85,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-size: 0.72em;
+  font-size: 0.75em;
   line-height: 1.05;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .tf-op.selected {
-  background: linear-gradient(160deg, #4dabf7, #2f80c9);
+  background: linear-gradient(160deg, #1f6fb2, #155582);
   color: #fff;
   box-shadow: 0 5px 0 #1f66a3, 0 0 0 4px rgba(77, 171, 247, 0.25);
 }

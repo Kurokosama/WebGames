@@ -15,7 +15,7 @@
   display: grid;
   place-items: center;
   font-weight: 800;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: rgba(0,0,0,0.45);
   transition: transform 0.2s ease;
 }

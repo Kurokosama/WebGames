@@ -141,6 +141,14 @@ function buildCages(solution, size, maxCage) {
 }
 
 /* ---------- rendering ---------- */
+function cellLabel(i) {
+  const cage = state.cageOwner[i];
+  const opName = { '+': 'plus', '-': 'minus', '*': 'times', '/': 'divided by' }[state.cages[cage].op];
+  const clue = state.cages[cage].anchor === i ? `, cage clue ${state.cages[cage].clue} ${opName}` : '';
+  const v = state.grid[i];
+  return `Row ${Math.floor(i / state.size) + 1}, column ${(i % state.size) + 1}${clue}, ${v ? 'value ' + v : 'empty'}`;
+}
+
 function buildBoard() {
   const board = $('#board');
   board.innerHTML = '';
@@ -153,6 +161,7 @@ function buildBoard() {
     btn.className = 'kk-cell tint-' + cage.tint;
     btn.dataset.index = String(i);
     btn.setAttribute('role', 'gridcell');
+    btn.setAttribute('aria-label', cellLabel(i));
     if (state.cages[cage].anchor === i) {
       const clue = document.createElement('span');
       clue.className = 'kk-clue';
@@ -225,6 +234,7 @@ function paint() {
   state.cellEls.forEach((btn, i) => {
     const v = state.grid[i];
     btn.querySelector('.kk-val').textContent = v ? String(v) : '';
+    btn.setAttribute('aria-label', cellLabel(i));
     btn.classList.toggle('filled', !!v);
     btn.classList.toggle('selected', i === state.selected);
     btn.classList.toggle('peer', i !== state.selected && (

@@ -71,7 +71,7 @@
 }
 
 .pit-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink-soft);
   letter-spacing: 0.5px;
@@ -170,7 +170,7 @@
   .row { gap: 6px; }
   .pits { gap: 4px; }
   .pit { min-height: 74px; padding: 5px 3px; border-radius: 14px; }
-  .pit-label { font-size: 0.56rem; }
+  .pit-label { font-size: 0.75rem; }
   .pit-count { font-size: 0.95rem; }
   .stones { max-width: 100%; gap: 2px; }
   .stone { width: 8px; height: 8px; }

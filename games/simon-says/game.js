@@ -53,6 +53,7 @@ function buildPads() {
   PADS.forEach((pad, i) => {
     const el = document.createElement('button');
     el.className = 'pad ' + pad.key;
+    el.setAttribute('aria-label', pad.key.charAt(0).toUpperCase() + pad.key.slice(1) + ' pad');
     el.addEventListener('click', () => padClick(i));
     grid.appendChild(el);
   });

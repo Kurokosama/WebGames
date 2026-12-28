@@ -96,8 +96,7 @@
   padding: 0 18px;
   border: 3px solid rgba(255, 255, 255, 0.3);
   border-radius: 16px;
-  background: linear-gradient(180deg, #2b9fd8, rgba(0, 0, 0, 0.25));
-  background-blend-mode: multiply;
+  background: linear-gradient(180deg, #1b6fa0, #124f78);
   color: #fff;
   font-family: var(--font);
   font-size: 1.25rem;

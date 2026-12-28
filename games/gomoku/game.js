@@ -36,6 +36,8 @@ function render() {
     for (let c = 0; c < N; c++) {
       const cell = document.createElement('button');
       const v = state.board[r][c];
+      const stone = v === BLACK ? 'Black stone' : v === WHITE ? 'White stone' : 'Empty';
+      cell.setAttribute('aria-label', `Row ${r + 1}, column ${c + 1}, ${stone}`);
       cell.className = 'cell'
         + (STARS.has(r * N + c) ? ' star' : '')
         + (v === BLACK ? ' black taken' : v === WHITE ? ' white taken' : '')

@@ -66,6 +66,14 @@ function buildPuzzle() {
 }
 
 /* ---------- Rendering ---------- */
+function cellLabel(cell, r, c) {
+  const dirs = cell.words.map((wi) => words[wi].dir === 'A' ? 'across' : 'down').join(' and ');
+  return (cell.number ? 'Square ' + cell.number : 'Square') +
+    ', row ' + (r + 1) + ', column ' + (c + 1) +
+    (dirs ? ', ' + dirs : '') +
+    (cell.value ? ', letter ' + cell.value : '');
+}
+
 function renderBoard() {
   boardEl.innerHTML = '';
   boardEl.style.gridTemplateColumns = 'repeat(' + COLS + ', 1fr)';
@@ -84,9 +92,12 @@ function renderBoard() {
       el.dataset.key = keyOf(r, c);
       el.setAttribute('role', 'gridcell');
       el.setAttribute('tabindex', '0');
-      el.setAttribute('aria-label', cell.number ? 'Square ' + cell.number : 'Square');
+      el.setAttribute('aria-label', cellLabel(cell, r, c));
       el.innerHTML = (cell.number ? '<span class="num">' + cell.number + '</span>' : '') + '<span class="letter"></span>';
       el.addEventListener('click', () => selectCell(keyOf(r, c)));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); selectCell(keyOf(r, c)); }
+      });
       cell.el = el;
       boardEl.appendChild(el);
     }
@@ -157,6 +168,7 @@ function putLetter(letter) {
   if (!cell) return;
   cell.value = letter;
   cell.el.querySelector('.letter').textContent = letter;
+  cell.el.setAttribute('aria-label', cellLabel(cell, cell.r, cell.c));
   cell.el.classList.remove('correct', 'wrong');
 
   const word = words[activeWord];
@@ -170,6 +182,7 @@ function removeLetter() {
   if (!cell) return;
   cell.value = '';
   cell.el.querySelector('.letter').textContent = '';
+  cell.el.setAttribute('aria-label', cellLabel(cell, cell.r, cell.c));
   cell.el.classList.remove('correct', 'wrong');
 
   const word = words[activeWord];

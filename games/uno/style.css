@@ -161,11 +161,11 @@
 }
 .uno-deck:hover { transform: translateY(-3px); background: rgba(255, 233, 168, 0.14); }
 .uno-deck span { font-size: 2.4rem; line-height: 1; }
-.uno-deck em { font-size: 0.68rem; font-weight: 800; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; }
+.uno-deck em { font-size: 0.75rem; font-weight: 800; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; }
 
 .uno-discard-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .uno-pile-label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: rgba(255, 233, 168, 0.7);
@@ -187,7 +187,7 @@
   position: absolute;
   right: 7px;
   bottom: 5px;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   opacity: 0.8;
   font-style: italic;

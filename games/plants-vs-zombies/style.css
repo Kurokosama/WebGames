@@ -251,7 +251,7 @@ body {
 }
 
 .seed-cost {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   color: white;
   text-shadow: 1px 1px 0 #000;
@@ -330,7 +330,7 @@ body {
   right: 2px;
   background: rgba(0, 0, 0, 0.75);
   color: #f1c40f;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: bold;
   padding: 1px 4px;
   border-radius: 4px;
@@ -1434,7 +1434,7 @@ body {
   right: 2px;
   background: rgba(0, 0, 0, 0.78);
   color: #ffd54f;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   padding: 1px 4px;
   border-radius: 4px;
@@ -1598,7 +1598,7 @@ body {
   right: 2px;
   background: rgba(0, 0, 0, 0.78);
   color: #84ffff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   padding: 1px 4px;
   border-radius: 4px;
@@ -1681,7 +1681,7 @@ body {
 
 #card-picker .cp-name {
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: bold;
   color: #fff;
   text-shadow: 1px 1px 0 #000;
@@ -2452,7 +2452,7 @@ body {
   right: 2px;
   background: rgba(0, 0, 0, 0.78);
   color: #ffcc80;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   padding: 1px 4px;
   border-radius: 4px;
@@ -2785,7 +2785,7 @@ body {
   right: 2px;
   background: rgba(0, 0, 0, 0.8);
   color: #e1bee7;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   padding: 1px 4px;
   border-radius: 4px;
@@ -2873,7 +2873,7 @@ body {
   right: 2px;
   background: rgba(0, 0, 0, 0.78);
   color: #81d4fa;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   padding: 1px 4px;
   border-radius: 4px;
@@ -3146,7 +3146,7 @@ body {
   border-bottom-width: 2px;
   border-radius: 4px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: #fff;
 }
 
@@ -3998,7 +3998,7 @@ button:active {
 
 .boss-state {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: bold;
   color: #fff;
   background: rgba(0, 0, 0, 0.6);

@@ -25,6 +25,7 @@
 }
 
 .kk-cell:hover { transform: translateY(-1px); }
+.kk-cell:focus-visible { outline: 3px solid #1f5a85; outline-offset: 2px; z-index: 2; }
 
 .tint-0 { background: #e6f6ef; }
 .tint-1 { background: #fdeee6; }
@@ -118,4 +119,10 @@
 
 @media (max-width: 680px) {
   .run-info { padding: 10px 14px; font-size: 0.9rem; }
+}
+
+@media (max-height: 760px) {
+  .kenken-pad { margin: 8px auto 2px; gap: 6px; }
+  .kk-key { width: 40px; height: 40px; font-size: 17px; }
+  .run-info { margin-top: 8px; padding: 8px 12px; }
 }

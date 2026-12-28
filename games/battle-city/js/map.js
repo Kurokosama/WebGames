@@ -1,4 +1,7 @@
 
+var MAP_LEVELS = [map1, map2, map3, map4, map5, map6, map7, map8, map9, map10, map11,
+	map12, map13, map14, map15, map16, map17, map18, map19, map20, map21];
+
 var Map = function(wCtx,gCtx){
 	this.level = 1;
 	this.mapLevel = null; 
@@ -17,7 +20,7 @@ var Map = function(wCtx,gCtx){
 	
 	this.setMapLevel = function(level){
 		this.level = level;
-		var tempMap = eval("map"+this.level);
+		var tempMap = MAP_LEVELS[this.level - 1] || MAP_LEVELS[0];
 		this.mapLevel = new Array();
 		for(var i=0;i<tempMap.length;i++){
 			this.mapLevel[i] = new Array();

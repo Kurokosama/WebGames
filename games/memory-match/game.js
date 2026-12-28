@@ -39,6 +39,7 @@ function render() {
   state.cards.forEach((card) => {
     const el = document.createElement('button');
     el.className = 'card';
+    el.setAttribute('aria-label', `Card ${card.id + 1}, face down`);
     el.addEventListener('click', () => flip(card.id));
     card.el = el;
     board.appendChild(el);
@@ -53,6 +54,7 @@ function flip(id) {
   state.open.push(id);
   card.el.classList.add('open');
   card.el.textContent = card.emoji;
+  card.el.setAttribute('aria-label', `Card ${id + 1}, face up`);
 
   if (state.open.length === 2) {
     state.lock = true;
@@ -66,6 +68,8 @@ function flip(id) {
       $('#score').textContent = state.matched;
       state.cards[a].el.classList.add('matched');
       state.cards[b].el.classList.add('matched');
+      state.cards[a].el.setAttribute('aria-label', `Card ${a + 1}, matched`);
+      state.cards[b].el.setAttribute('aria-label', `Card ${b + 1}, matched`);
       if (state.matched === state.cards.length / 2) win();
     } else {
       flipTimer = setTimeout(() => {
@@ -73,6 +77,8 @@ function flip(id) {
         state.cards[b].el.classList.remove('open');
         state.cards[a].el.textContent = '';
         state.cards[b].el.textContent = '';
+        state.cards[a].el.setAttribute('aria-label', `Card ${a + 1}, face down`);
+        state.cards[b].el.setAttribute('aria-label', `Card ${b + 1}, face down`);
         state.open = [];
         state.lock = false;
       }, 800);

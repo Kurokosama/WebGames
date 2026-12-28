@@ -55,6 +55,15 @@
 .scene-cell:hover { background: rgba(255, 255, 255, 0.55); }
 .scene-cell:active { background: #fff3c4; }
 .scene-cell:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; z-index: 4; border-radius: 8px; }
+.scene-cell:disabled,
+.scene-cell.disabled,
+.hunt-panel .btn:disabled,
+.hunt-panel .btn.disabled,
+.check-item.disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 .cell-emoji {
   position: relative; z-index: 1; display: inline-block; line-height: 1;
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
@@ -110,10 +119,10 @@
   .checklist { gap: 4px 5px; }
   .check-item { font-size: 0.82rem; padding: 3px 9px 3px 6px; gap: 3px; }
   .check-emoji { font-size: 1rem; }
-  .check-mark { font-size: 0.7rem; }
+  .check-mark { font-size: 0.75rem; }
   .feedback { font-size: 0.9rem; }
   .scene { border-radius: 14px; }
-  .scene-cell.found::after { font-size: 0.6rem; right: 1px; }
+  .scene-cell.found::after { font-size: 0.75rem; right: 1px; }
 }
 
 @media (max-width: 420px) {

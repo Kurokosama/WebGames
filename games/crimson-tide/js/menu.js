@@ -26,6 +26,54 @@ function enterGame() {
   menuMode = false;
 }
 
+// ---------- Non-blocking in-page dialogs ----------
+let ctToastEl = null;
+let ctConfirmEl = null, ctConfirmMsgEl = null, ctConfirmOkBtn = null, ctConfirmCancelBtn = null;
+function showCtToast(msg) {
+  if (!ctToastEl) {
+    ctToastEl = document.createElement('div');
+    ctToastEl.id = 'ct-toast';
+    ctToastEl.setAttribute('role', 'status');
+    ctToastEl.style.cssText = 'position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#23433a;color:#fff;padding:10px 22px;border-radius:999px;font:700 14px system-ui,sans-serif;z-index:6000;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:opacity .4s;opacity:0;pointer-events:none;';
+    document.body.appendChild(ctToastEl);
+  }
+  ctToastEl.textContent = msg;
+  ctToastEl.style.opacity = '1';
+  clearTimeout(ctToastEl._t);
+  ctToastEl._t = setTimeout(() => { ctToastEl.style.opacity = '0'; }, 2200);
+}
+function showCtConfirm(msg, confirmLabel, onConfirm) {
+  if (!ctConfirmEl) {
+    ctConfirmEl = document.createElement('div');
+    ctConfirmEl.id = 'ct-confirm';
+    ctConfirmEl.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:5000;';
+    const card = document.createElement('div');
+    card.style.cssText = 'background:#1d2729;color:#f3efe6;border:1px solid #7c5b47;border-radius:10px;padding:20px 24px;max-width:360px;text-align:center;font:15px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    ctConfirmMsgEl = document.createElement('div');
+    ctConfirmMsgEl.style.cssText = 'margin-bottom:16px';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:10px;justify-content:center';
+    ctConfirmCancelBtn = document.createElement('button');
+    ctConfirmCancelBtn.type = 'button';
+    ctConfirmCancelBtn.textContent = 'Cancel';
+    ctConfirmCancelBtn.style.cssText = 'padding:8px 16px;border-radius:6px;border:1px solid #667;background:#2b3538;color:#fff;cursor:pointer';
+    ctConfirmOkBtn = document.createElement('button');
+    ctConfirmOkBtn.type = 'button';
+    ctConfirmOkBtn.style.cssText = 'padding:8px 16px;border-radius:6px;border:1px solid #a55;background:#7a2f2f;color:#fff;cursor:pointer';
+    row.appendChild(ctConfirmCancelBtn);
+    row.appendChild(ctConfirmOkBtn);
+    card.appendChild(ctConfirmMsgEl);
+    card.appendChild(row);
+    ctConfirmEl.appendChild(card);
+    document.body.appendChild(ctConfirmEl);
+  }
+  ctConfirmMsgEl.textContent = msg;
+  ctConfirmOkBtn.textContent = confirmLabel;
+  ctConfirmOkBtn.onclick = () => { ctConfirmEl.style.display = 'none'; onConfirm(); };
+  ctConfirmCancelBtn.onclick = () => { ctConfirmEl.style.display = 'none'; };
+  ctConfirmEl.style.display = 'flex';
+}
+
 // ---------- Home ----------
 function buildHome() {
   document.getElementById('btn-skirmish').onclick = () => showScreen('skirmish');
@@ -115,7 +163,13 @@ function renderSettings() {
   renderChoice('set-scroll', [['Slow', 10], ['Normal', 16], ['Fast', 24]], SETTINGS.scrollSpeed, v => { SETTINGS.scrollSpeed = v; saveSettings(); renderSettings(); });
   renderChoice('set-hp', [['On', true], ['Off', false]], SETTINGS.showHealthAlways, v => { SETTINGS.showHealthAlways = v; saveSettings(); renderSettings(); });
   document.getElementById('btn-keybinds').onclick = () => showScreen('keybinds');
-  document.getElementById('btn-reset-progress').onclick = () => { if (confirm('Reset campaign progress?')) { campaignProgress = 1; localStorage.setItem('ct_campaign', '1'); flash && 0; alert('Campaign progress reset.'); } };
+  document.getElementById('btn-reset-progress').onclick = () => {
+    showCtConfirm('Reset campaign progress?', 'Reset', () => {
+      campaignProgress = 1;
+      localStorage.setItem('ct_campaign', '1');
+      showCtToast('Campaign progress reset.');
+    });
+  };
 }
 
 // ---------- Keybinds ----------
@@ -169,7 +223,13 @@ function setupResultButtons() {
 // ---------- in-game menu button ----------
 function setupInGameButtons() {
   document.getElementById('btn-pause').onclick = () => { G.paused = !G.paused; document.getElementById('btn-pause').textContent = G.paused ? '▶' : '⏸'; };
-  document.getElementById('btn-quit').onclick = () => { if (confirm('Abandon battle and return to menu?')) { G.running = false; G.over = true; showScreen('home'); } };
+  document.getElementById('btn-quit').onclick = () => {
+    showCtConfirm('Abandon battle and return to menu?', 'Abandon', () => {
+      G.running = false;
+      G.over = true;
+      showScreen('home');
+    });
+  };
 }
 
 // ============================================================

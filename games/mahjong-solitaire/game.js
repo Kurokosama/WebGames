@@ -521,7 +521,10 @@ function init(diff) {
     shuffle._bound = true;
     shuffle.addEventListener('click', shuffleRemaining);
   }
-  window.addEventListener('resize', fitBoard);
+  if (!window._fitBoardBound) {
+    window._fitBoardBound = true;
+    window.addEventListener('resize', fitBoard);
+  }
 }
 
 initGameFrame({

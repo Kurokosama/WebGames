@@ -19,6 +19,29 @@ const shuffle = (arr) => {
   return a;
 };
 
+// ---------- Private-mode / sandboxed storage guard ----------
+// Many games read/write high scores without try/catch. In private browsing or
+// sandboxed iframes, localStorage throws SecurityError and would stop the game
+// on boot. Swallow only storage-access / quota errors, keep everything else.
+if (typeof Storage !== 'undefined' && !Object.prototype.hasOwnProperty.call(Storage.prototype, '_kglGuarded')) {
+  ['getItem', 'setItem', 'removeItem'].forEach((method) => {
+    const original = Storage.prototype[method];
+    Object.defineProperty(Storage.prototype, method, {
+      configurable: true,
+      writable: true,
+      value: function (...args) {
+      try {
+        return original.apply(this, args);
+      } catch (err) {
+        if (err && (err.name === 'SecurityError' || err.name === 'QuotaExceededError')) return null;
+        throw err;
+      }
+      }
+    });
+  });
+  Object.defineProperty(Storage.prototype, '_kglGuarded', { value: true });
+}
+
 // ---------- Confetti ----------
 function burstConfetti() {
   const colors = ['#ff7e67', '#ffd166', '#06d6a0', '#4cc9f0', '#9b7edb', '#f47ba1'];
@@ -60,6 +83,17 @@ function initGameFrame(options = {}) {
   document.title = (emoji ? emoji + ' ' : '') + title + ' · Kids Game Land';
   const titleEl = $('#game-title');
   if (titleEl) titleEl.textContent = (emoji ? emoji + ' ' : '') + title;
+
+  // Announce score/status and message updates to screen readers across games.
+  $$('.status-bar, #message, #feedback, #banner, #toast, #status, #msg, .message, .feedback, .toast')
+    .forEach((el) => {
+      if (!el.hasAttribute('aria-live')) el.setAttribute('aria-live', 'polite');
+      const isStatus = el.classList.contains('status-bar')
+        || /^(status|message|feedback|banner|toast)$/.test(el.id);
+      if (isStatus && !el.hasAttribute('role')) {
+        el.setAttribute('role', 'status');
+      }
+    });
 
   // Difficulty selector (accepts both `difficulties` and legacy `difficulty`)
   const wrap = $('#difficulty-wrap');
@@ -115,16 +149,55 @@ function initGameFrame(options = {}) {
     }
   }
 
-  // Modal helpers
+  // Modal helpers — guarded because a few standalone pages have no #modal markup.
+  let modalReturnFocus = null;
+  let modalKeyHandler = null;
   window.showModal = (title, text = '', btnText = 'Play Again', onPlayAgain) => {
-    $('#modal-title').textContent = title;
-    $('#modal-text').textContent = text;
+    // Tolerate legacy calls that passed the restart callback in the btnText slot.
+    if (typeof btnText === 'function' && onPlayAgain === undefined) {
+      onPlayAgain = btnText;
+      btnText = 'Play Again';
+    }
+    const modal = $('#modal');
+    if (!modal) return;
+    const heading = $('#modal-title');
+    const body = $('#modal-text');
     const btn = $('#modal-btn');
-    btn.textContent = btnText;
-    btn.onclick = () => { hideModal(); if (onPlayAgain) onPlayAgain(); };
-    $('#modal').classList.remove('hidden');
+    if (heading) heading.textContent = title;
+    if (body) body.textContent = text;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    if (heading) modal.setAttribute('aria-labelledby', 'modal-title');
+    if (body) modal.setAttribute('aria-describedby', 'modal-text');
+    if (btn) {
+      btn.textContent = btnText;
+      btn.onclick = () => { hideModal(); if (onPlayAgain) onPlayAgain(); };
+    }
+    modalReturnFocus = document.activeElement || null;
+    modal.classList.remove('hidden');
+    if (btn && typeof btn.focus === 'function') btn.focus();
+    if (typeof document.addEventListener === 'function') {
+      if (modalKeyHandler) document.removeEventListener('keydown', modalKeyHandler);
+      modalKeyHandler = (e) => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') { e.preventDefault(); hideModal(); }
+        else if (e.key === 'Tab' && btn) { e.preventDefault(); btn.focus(); }
+      };
+      document.addEventListener('keydown', modalKeyHandler);
+    }
   };
-  window.hideModal = () => $('#modal').classList.add('hidden');
+  window.hideModal = () => {
+    const modal = $('#modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    if (modalKeyHandler && typeof document.removeEventListener === 'function') {
+      document.removeEventListener('keydown', modalKeyHandler);
+      modalKeyHandler = null;
+    }
+    const back = modalReturnFocus;
+    modalReturnFocus = null;
+    if (back && back.isConnected !== false && typeof back.focus === 'function') back.focus();
+  };
 }
 
 // ---------- Expose globals ----------

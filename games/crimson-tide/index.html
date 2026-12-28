@@ -8,12 +8,13 @@
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/crimson-tide/">
 <meta name="description" content="Big RTS battle — base, army, campaign!">
-<meta property="og:title" content="Crimson Tide — RTS">
+<meta property="og:title" content="🌊 Crimson Tide · Kids Game Land">
 <meta property="og:description" content="Big RTS battle — base, army, campaign!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/crimson-tide/">
 <!--/seo:games-->
 </head>
 <body>
+<a class="btn back-btn" href="/" style="position:fixed;top:8px;left:8px;z-index:99999;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,0.65);color:#fff;text-decoration:none;font-size:12px;font-weight:700;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.25)">🏠 Home</a>
 
 <!-- ===================== MENU ROOT ===================== -->
 <div id="menu-root">
@@ -45,11 +46,11 @@
   <section id="screen-skirmish" class="screen">
     <div class="panel-screen">
       <h2 class="ph">⚔ Skirmish Setup</h2>
-      <div class="setup-block"><label>Choose your Faction</label><div id="sk-factions" class="factions"></div></div>
+      <div class="setup-block"><label id="lbl-sk-factions">Choose your Faction</label><div id="sk-factions" class="factions" role="group" aria-labelledby="lbl-sk-factions"></div></div>
       <div class="setup-row">
-        <div class="setup-block"><label>Enemies</label><div id="sk-enemies" class="chips"></div></div>
-        <div class="setup-block"><label>Difficulty</label><div id="sk-diff" class="chips"></div></div>
-        <div class="setup-block"><label>Fog of War</label><div id="sk-fog" class="chips"></div></div>
+        <div class="setup-block"><label id="lbl-sk-enemies">Enemies</label><div id="sk-enemies" class="chips" role="group" aria-labelledby="lbl-sk-enemies"></div></div>
+        <div class="setup-block"><label id="lbl-sk-diff">Difficulty</label><div id="sk-diff" class="chips" role="group" aria-labelledby="lbl-sk-diff"></div></div>
+        <div class="setup-block"><label id="lbl-sk-fog">Fog of War</label><div id="sk-fog" class="chips" role="group" aria-labelledby="lbl-sk-fog"></div></div>
       </div>
       <div class="screen-actions">
         <button class="menu-btn back-home">◀ Back</button>
@@ -87,12 +88,12 @@
     <div class="panel-screen">
       <h2 class="ph">⚙ Settings</h2>
       <div class="settings-grid">
-        <div class="setting"><label>Default Difficulty</label><div id="set-diff" class="chips"></div></div>
-        <div class="setting"><label>Fog of War</label><div id="set-fog" class="chips"></div></div>
-        <div class="setting"><label>Game Speed</label><div id="set-speed" class="chips"></div></div>
-        <div class="setting"><label>Edge Scrolling</label><div id="set-edge" class="chips"></div></div>
-        <div class="setting"><label>Scroll Speed</label><div id="set-scroll" class="chips"></div></div>
-        <div class="setting"><label>Always Show Health Bars</label><div id="set-hp" class="chips"></div></div>
+        <div class="setting"><label id="lbl-set-diff">Default Difficulty</label><div id="set-diff" class="chips" role="group" aria-labelledby="lbl-set-diff"></div></div>
+        <div class="setting"><label id="lbl-set-fog">Fog of War</label><div id="set-fog" class="chips" role="group" aria-labelledby="lbl-set-fog"></div></div>
+        <div class="setting"><label id="lbl-set-speed">Game Speed</label><div id="set-speed" class="chips" role="group" aria-labelledby="lbl-set-speed"></div></div>
+        <div class="setting"><label id="lbl-set-edge">Edge Scrolling</label><div id="set-edge" class="chips" role="group" aria-labelledby="lbl-set-edge"></div></div>
+        <div class="setting"><label id="lbl-set-scroll">Scroll Speed</label><div id="set-scroll" class="chips" role="group" aria-labelledby="lbl-set-scroll"></div></div>
+        <div class="setting"><label id="lbl-set-hp">Always Show Health Bars</label><div id="set-hp" class="chips" role="group" aria-labelledby="lbl-set-hp"></div></div>
       </div>
       <div class="screen-actions">
         <button class="menu-btn back-home">◀ Back</button>
@@ -134,7 +135,7 @@
   <!-- RESULT -->
   <section id="screen-result" class="screen">
     <div class="panel-screen result-card">
-      <h1 id="res-title" class="win">VICTORY</h1>
+      <h2 id="res-title" class="win">VICTORY</h2>
       <p id="res-text"></p>
       <div class="screen-actions">
         <button id="res-next" class="menu-btn primary hidden">▶ Next Mission</button>
@@ -156,8 +157,8 @@
     <div class="res" id="faction-name"></div>
     <div class="spacer"></div>
     <div class="res" id="status-msg">Destroy all enemy forces</div>
-    <button id="btn-pause" class="hud-btn">⏸</button>
-    <button id="btn-quit" class="hud-btn">⏻</button>
+    <button id="btn-pause" class="hud-btn" aria-label="Pause game">⏸</button>
+    <button id="btn-quit" class="hud-btn" aria-label="Quit to main menu">⏻</button>
   </div>
 
   <div id="sidebar">

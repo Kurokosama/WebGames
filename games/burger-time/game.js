@@ -3,6 +3,7 @@
 
 let state = null;
 let keysBound = false;
+let padsBound = false;
 
 const W = 720, H = 540;
 const FLOORS = [110, 200, 290, 380, 460];
@@ -494,6 +495,8 @@ function onKeyUp(e) {
   else if (k === 'ArrowDown' || k === 's' || k === 'S') state.keys.down = false;
 }
 function bindPads() {
+  if (padsBound) return;
+  padsBound = true;
   const map = [['pad-left', 'left'], ['pad-right', 'right'], ['pad-up', 'up'], ['pad-down', 'down']];
   map.forEach(([id, key]) => {
     const el = $('#' + id);

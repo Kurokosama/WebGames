@@ -167,10 +167,10 @@ function popGroup(group) {
       score += 1000;
       updateScore();
       burstConfetti();
-      showModal('🎉 You Win!', 'Every star popped! +1000 bonus — final score ' + score + '.', 'Play Again');
+      showModal('🎉 You Win!', 'Every star popped! +1000 bonus — final score ' + score + '.', 'Play Again', start);
     } else if (!anyMove()) {
       over = true;
-      showModal('No more stars to pop', 'Score ' + score + '. Best ' + best + '. Try bigger groups next time!', 'Play Again');
+      showModal('No more stars to pop', 'Score ' + score + '. Best ' + best + '. Try bigger groups next time!', 'Play Again', start);
     } else {
       setHint('Pick a group of matching stars to pop them!');
     }

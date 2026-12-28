@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,7 +12,7 @@
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/ludo/">
 <meta name="description" content="Roll the dice and race your tokens home!">
-<meta property="og:title" content="Ludo Webgame – By Bocaletto Luca">
+<meta property="og:title" content="Ludo · Kids Game Land">
 <meta property="og:description" content="Roll the dice and race your tokens home!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/ludo/">
 <!--/seo:games-->
@@ -20,6 +20,7 @@
 <body>
   <!-- HEADER -->
   <header>
+    <a class="btn back-btn" href="/">🏠 Home</a>
     <h1>Ludo</h1>
   </header>
 
@@ -53,7 +54,7 @@
       <!-- Colonna destra: Pannello di controllo -->
       <div class="col-lg-4">
         <div id="controlPanel" class="card shadow p-3">
-          <h5 id="turnIndicator">Turn: </h5>
+          <h3 id="turnIndicator" style="font-size:1.25rem">Turn: </h3>
           <button id="rollDiceBtn" class="btn btn-success mb-2">Roll Dice</button>
           <p id="diceResult" class="fs-4"></p>
           <button id="nextTurnBtn" class="btn btn-secondary mt-2" style="display:none;">Pass Turn</button>
@@ -71,7 +72,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="rulesModalLabel">Rules – Ludo</h5>
+          <h2 class="modal-title" id="rulesModalLabel">Rules – Ludo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -96,7 +97,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="winModalLabel">Congratulations!</h5>
+          <h2 class="modal-title" id="winModalLabel">Congratulations!</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">

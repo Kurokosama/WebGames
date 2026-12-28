@@ -321,11 +321,47 @@
             font-weight: bold;
             color: #ffd700;
         }
+
+        @media (max-width: 960px) {
+            .game-table {
+                width: calc(100vw - 24px);
+                height: min(600px, calc(100vh - 88px));
+                min-height: 420px;
+            }
+        }
+        @media (max-width: 520px) {
+            body { padding: 4px 6px; }
+            h1 { font-size: 20px; margin: 6px 0; }
+            .game-table {
+                width: calc(100vw - 12px);
+                height: min(600px, calc(100vh - 88px));
+                min-height: 420px;
+                border-width: 2px;
+            }
+            .player-left { left: 4px; }
+            .player-avatar { width: 42px; height: 42px; font-size: 20px; }
+            .player-name { font-size: 11px; }
+            .player-role, .card-count { font-size: 10px; }
+            .game-info { top: 6px; left: 6px; padding: 6px 8px; font-size: 10px; max-width: 42%; }
+            .bottom-cards { top: 6px; right: 6px; gap: 2px; }
+            .bottom-card { width: 24px; height: 34px; font-size: 12px; }
+            .hand-cards { bottom: 58px; max-width: calc(100% - 12px); gap: 0; }
+            .card { width: 38px; height: 54px; margin-left: -14px; }
+            .card-rank { font-size: 14px; }
+            .card-suit { font-size: 16px; }
+            .play-area { min-width: 120px; min-height: 60px; top: 48%; }
+            .played-card { width: 32px; height: 46px; }
+            .controls { bottom: 6px; gap: 6px; width: calc(100% - 12px); flex-wrap: wrap; }
+            .btn { padding: 7px 12px; font-size: 12px; }
+            .message { width: calc(100% - 24px); padding: 12px 14px; font-size: 18px; }
+            .score-board { gap: 10px; padding: 6px 10px; max-width: calc(100vw - 12px); }
+            .score-value { font-size: 16px; }
+        }
     </style>
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/doudizhu/">
 <meta name="description" content="Classic three-player card game!">
-<meta property="og:title" content="Dou Dizhu - Card Game">
+<meta property="og:title" content="🎴 Dou Dizhu · Kids Game Land">
 <meta property="og:description" content="Classic three-player card game!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/doudizhu/">
 <!--/seo:games-->

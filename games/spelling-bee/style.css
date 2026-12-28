@@ -41,9 +41,8 @@
   padding: 0 18px;
   border: 3px solid rgba(255, 255, 255, 0.3);
   border-radius: 16px;
-  background: linear-gradient(180deg, #f0a500, rgba(0, 0, 0, 0.25));
-  background-blend-mode: multiply;
-  color: #fff;
+  background: linear-gradient(180deg, #f0a500, #d98a00);
+  color: #3a2400;
   font-family: var(--font);
   font-size: 1.25rem;
   font-weight: 800;
@@ -176,8 +175,8 @@
 
 .sb-center {
   background: radial-gradient(circle at 30% 18%, #ffe68f, #f7b500 45%, #d87d00 100%);
-  color: #fff;
-  text-shadow: 0 2px 2px rgba(90, 45, 0, 0.35);
+  color: #3a2400;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
   box-shadow: 0 6px 0 #b96a00, 0 0 26px rgba(255, 186, 0, 0.55), inset 0 3px 2px rgba(255, 255, 255, 0.6);
 }
 
@@ -209,7 +208,7 @@
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.sb-action span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; }
+.sb-action span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
 .sb-action:hover { transform: translateY(-2px); }
 .sb-action:active { transform: translateY(2px); box-shadow: 0 2px 0 #d3b56e; }
 .sb-action:focus-visible { outline: 3px solid #7a5814; outline-offset: 2px; }

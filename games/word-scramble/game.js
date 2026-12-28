@@ -240,7 +240,7 @@ function finish() {
   if (score >= 1600) title = '🏆 Word Whiz!';
   else if (score >= 800) title = '🎉 Great Spelling!';
   updateHud();
-  showModal('Time\'s Up!', title + ' You unscrambled ' + state.wordsDone + ' words for ' + score + ' points.', function () {
+  showModal('Time\'s Up!', title + ' You unscrambled ' + state.wordsDone + ' words for ' + score + ' points.', 'Play Again', function () {
     init(state.difficulty);
   });
   setFeedback('Time is up!');

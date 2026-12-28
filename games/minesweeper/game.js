@@ -185,6 +185,10 @@ function render() {
       if (cell.revealed && !state.shown.has(key)) { state.shown.add(key); cls += ' opening'; }
       el.className = cls;
       el.textContent = text;
+      const desc = cell.revealed
+        ? (cell.mine ? 'mine' : cell.adj > 0 ? `${cell.adj} adjacent ${cell.adj === 1 ? 'mine' : 'mines'}` : 'empty')
+        : (cell.flag ? 'flagged' : 'hidden');
+      el.setAttribute('aria-label', `Row ${r + 1}, column ${c + 1}, ${desc}`);
       let press = null;
       let held = false;
       el.addEventListener('pointerdown', (e) => {

@@ -328,7 +328,9 @@
     updateHud();
     showModal(
       state.score >= 2500 ? '🏆 Laser Master!' : state.score >= 1200 ? '🎉 Bright Spark!' : '🔋 Nice Lighting!',
-      'You scored ' + Math.round(state.score) + ' points across ' + state.level + ' puzzles. Best: ' + state.best
+      'You scored ' + Math.round(state.score) + ' points across ' + state.level + ' puzzles. Best: ' + state.best,
+      'Play Again',
+      function () { init(state.difficulty); }
     );
     if (state.score >= 1200) burstConfetti();
   }
@@ -624,7 +626,6 @@
     cacheEls();
     setupCanvas();
     els.canvas.addEventListener('pointerdown', onClick);
-    if (els.modalBtn) els.modalBtn.addEventListener('click', () => init(state.difficulty));
     initGameFrame({
       title: 'Laser Maze',
       emoji: '🔋',

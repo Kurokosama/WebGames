@@ -27,7 +27,7 @@
 }
 .tile {
   width: 56px; height: 60px; border-radius: 14px; border: none;
-  background: linear-gradient(180deg, #58b7f0, #2d8fd0);
+  background: linear-gradient(180deg, #1c6fa8, #135380);
   color: #fff; font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800; font-size: 1.6rem;
   box-shadow: 0 5px 0 #1e6d9f, 0 8px 14px rgba(30,90,140,.3);
   cursor: pointer; transition: transform .08s, opacity .12s;
@@ -39,6 +39,15 @@
 .scramble-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
 .scramble-controls .btn { font-size: .95rem; }
 .scramble-controls .start-btn { font-size: 1.05rem; padding: 10px 26px; }
+
+.scramble-controls .btn:disabled,
+.scramble-controls .btn.disabled,
+.tile.disabled,
+.answer-slot.disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 @media (max-width: 480px) {
   .clue-emoji { font-size: 48px; }
   .answer-slot { width: 42px; height: 48px; font-size: 1.25rem; }

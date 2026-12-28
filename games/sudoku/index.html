@@ -1126,6 +1126,7 @@ body {
 <!--/seo:games-->
 </head>
 <body>
+<a class="btn back-btn" href="/" style="position:fixed;top:6px;left:6px;z-index:99999;padding:5px 11px;border-radius:999px;background:rgba(26,26,46,0.85);color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.3)">🏠 Home</a>
 
 <div id="start-screen">
     <!-- Home -->
@@ -1174,7 +1175,7 @@ body {
     <!-- 关卡网格页 -->
     <div id="level-screen" style="display:none">
         <div class="level-header">
-            <button class="level-back" id="btn-level-back">←</button>
+            <button class="level-back" id="btn-level-back" aria-label="Back to levels">←</button>
             <h2 id="level-title" class="level-title"></h2>
         </div>
         <div class="level-scroll">
@@ -1219,7 +1220,7 @@ body {
     <div id="pause-overlay">
         <div class="pause-panel">
             <button class="pause-close-btn pause-home-btn" id="btn-pause-home" title="Home">⌂</button>
-            <button class="pause-close-btn" id="btn-pause-close">×</button>
+            <button class="pause-close-btn" id="btn-pause-close" aria-label="Close pause menu">×</button>
             <h2>Pause</h2>
             <div class="pause-btn-row"><button class="dialog-btn primary" id="btn-resume">Continue</button></div>
             <div class="pause-btn-row"><button class="dialog-btn secondary" id="btn-restart">Restart</button></div>
@@ -1235,7 +1236,7 @@ body {
             <button class="smart-hint-prev" id="smart-hint-prev">Back</button>
             <button class="smart-hint-btn" id="smart-hint-apply">Apply</button>
         </div>
-        <button class="smart-hint-close" id="smart-hint-close">×</button>
+        <button class="smart-hint-close" id="smart-hint-close" aria-label="Close hint">×</button>
     </div>
 </div>
 

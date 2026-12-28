@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Retro Racers - 2 Multiplayer</title>
     <style>
         body {
@@ -232,6 +233,43 @@
             text-align: center;
             line-height: 1.6;
         }
+
+        @media (max-width: 520px) {
+            .hud-top { padding: 8px 10px; font-size: 12px; }
+            .p1-stats span, .p2-stats span { font-size: 18px !important; }
+            .nitro-bar { width: 80px; }
+            #countdown { font-size: 90px; }
+            #pauseScreen { font-size: 40px; letter-spacing: 4px; }
+            #winScreen { padding: 20px; max-width: calc(100vw - 24px); }
+            #winTitle { font-size: 26px; }
+            .btn { padding: 10px 20px; font-size: 14px; }
+            #replayIndicator { top: 8px; right: 8px; padding: 6px 12px; font-size: 13px; }
+            #skipIntro { padding: 8px 20px; font-size: 14px; }
+            .controls {
+                bottom: 8px;
+                left: 8px;
+                right: 8px;
+                max-width: calc(100% - 16px);
+                padding: 8px;
+                font-size: 10px;
+            }
+            #mainMenu {
+                padding: 48px 8px 16px;
+                justify-content: flex-start;
+                overflow-y: auto;
+            }
+            #menuSubtitle { font-size: 13px; margin-bottom: 14px; }
+            .menu-buttons {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: calc(100% - 16px);
+                max-width: 360px;
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+            .menu-btn { padding: 8px 10px; font-size: 12px; }
+            .menu-small { font-size: 11px; padding: 0 8px; }
+            .menu-keys { font-size: 11px; padding: 0 8px; }
+        }
     </style>
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/retro-racers/">
@@ -242,6 +280,7 @@
 <!--/seo:games-->
 </head>
 <body>
+<a class="btn back-btn" href="/" style="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:10001;padding:5px 14px;border-radius:999px;background:rgba(0,0,0,0.75);color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.3)">🏠 Home</a>
 
 <!-- INTRO -->
 <video id="introVideo"
@@ -262,7 +301,7 @@
     <audio id="sndNitro"  src="sounds/nitro.wav" preload="auto"></audio>
 
     <div id="mainMenu">
-        <div id="menuTitle">RETRO RACERS</div>
+        <h1 id="menuTitle" style="margin:0 0 10px;font-size:clamp(26px,8vw,52px)">RETRO RACERS</h1>
         <div id="menuSubtitle">2 Multiplayer • Nitro • Drift • Replay</div>
 
         <div class="menu-buttons">

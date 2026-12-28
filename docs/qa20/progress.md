@@ -62,3 +62,10 @@ Spec: /Users/arthur/Github/WebGames/QA-8H.md (supersedes QA-20-ROUNDS.md).
 - 全量 129 页短视口审计（/tmp/audit-scan.sh → /tmp/layout-audit.txt）：23 页 playBottom>550；逐页检测交互元素越界，17 页有按钮/画布越界。js/common.js fitGameArea 在 innerHeight<620 时 floor 0.6→0.45，复测 23 页 playBottom≤514、交互元素越界=0（截图 /tmp/final-robot-programming.png 确认 0.45 下按钮/棋盘仍完整可见）。其余页 scrollHeight>546 仅因 .how-to-play 说明块在首屏下，属页面正常滚动（QA-8H 既定行为）。
 - 门禁全绿：verify-games 129 ✅、verify-index 129 ✅、verify-deploy OK ✅、regression-tests 60/60 ✅、node --check OK。
 - 线上全量 129 页与首页抽验结果见 docs/qa20/live-full-check.md。
+
+## Phase 6 — 整站深度 QA 与打磨（用户 m00377："你再去QA和打磨整站去"）— DONE 14:55 CST
+- 4 条只读审计 + 4 条文件互斥修复流并行；全站 129 游戏 + 首页，详见 docs/qa20/phase6-polish.md。
+- 真缺陷修复：solitaire 拖拽事件名不匹配（P0）、bowling Restart 空 modal 异常（P0）、common.js 模态无障碍/焦点/Escape + aria-live + Storage 守卫、tower-defense body 清空删 Home + autoplay 拒绝、battle-city eval、checkers/crimson-tide 阻塞弹窗、4 处监听器泄漏与 5 处 showModal 调用形参、bowling HUD 与导航重叠、tangram 文案与难度不符。
+- 视觉/可访问性：32 HTML 语义与 Home/aria/meta、35 CSS 对比度/焦点/字号/动效、6 JS 动态 aria-label + 键盘；移动端横向溢出 6→0、平板 1→0（516 组四视口复验）。
+- 复验：门禁全绿（129/129/OK/60/full-qa 130 页 0 错误）；harness r16 130/130、exception 0（r15 1→0）、标记 23（探针误报）；130 张真实交互截图 4 路视觉 QA，2 处疑点均已闭环。
+

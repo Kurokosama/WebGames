@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,14 +17,15 @@
 </head>
   <body>
     <div id="game-container">
+      <a class="btn back-btn" href="/" style="position:absolute;top:6px;right:8px;z-index:200;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,0.7);color:#fff;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.3)">🏠 Home</a>
       <!-- HUD Layer -->
       <div id="ui-layer">
         <div id="sun-counter">
           <span id="sun-icon">☀️</span>
           <span id="sun-amount">∞</span>
         </div>
-        <button id="sound-toggle" data-tip="Sound on/off">🔊</button>
-        <button id="home-btn" data-tip="Back to home">🏠</button>
+        <button id="sound-toggle" data-tip="Sound on/off" aria-label="Toggle sound">🔊</button>
+        <button id="home-btn" data-tip="Back to home" aria-label="Back to home">🏠</button>
 
         <div id="seed-row">
           <div id="seed-bank">
@@ -208,9 +209,9 @@
             <div class="seed-cost">Shovel</div>
           </div>
           <div id="plant-count-ctrl">
-            <button id="plant-count-dec">−</button>
-            <input id="plant-count-input" type="number" min="1" max="1000000" value="1" />
-            <button id="plant-count-inc">+</button>
+            <button id="plant-count-dec" aria-label="Decrease plant count">−</button>
+            <input id="plant-count-input" type="number" min="1" max="1000000" value="1" aria-label="Plant count" />
+            <button id="plant-count-inc" aria-label="Increase plant count">+</button>
           </div>
           </div>
         </div>
@@ -379,12 +380,12 @@
       </div>
 
       <div id="game-over-screen" class="overlay hidden">
-        <h1>The zombies ate your brains!</h1>
+        <h2 style="font-size:36px;text-shadow:2px 2px 4px rgba(0,0,0,0.5)">The zombies ate your brains!</h2>
         <button id="restart-btn">🔄 Restart</button>
       </div>
 
       <div id="victory-screen" class="overlay hidden">
-        <h1>Victory!</h1>
+        <h2 style="color:#f1c40f;font-size:48px;text-shadow:2px 2px 4px rgba(0,0,0,0.5)">Victory!</h2>
         <p class="subtitle">You repelled every zombie!</p>
         <button id="play-again-btn">Play again</button>
       </div>

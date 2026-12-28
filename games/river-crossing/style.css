@@ -86,7 +86,7 @@ body.river-page {
 .boat:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(122, 74, 0, 0.28); }
 .boat:disabled { cursor: default; filter: saturate(0.85); }
 .boat-emoji { display: block; font-size: 3rem; line-height: 1; }
-.boat-tag { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.boat-tag { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* Riders stack upward above the boat so two never get clipped at the river's edge. */
 .cargo { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; }
@@ -141,7 +141,7 @@ body.river-page {
   .boat-wrap.right { left: 73%; }
   .boat { padding: 6px 8px 5px; border-radius: 16px; }
   .boat-emoji { font-size: 2.3rem; }
-  .boat-tag { font-size: 0.6rem; }
+  .boat-tag { font-size: 0.75rem; }
   .cargo { gap: 3px; }
   .cargo-chip { width: 34px; height: 34px; font-size: 1.25rem; border-width: 2px; }
   .ohno { top: 10px; font-size: 0.9rem; padding: 8px 14px; border-radius: 18px; }

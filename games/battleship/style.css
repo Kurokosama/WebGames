@@ -52,18 +52,28 @@
 }
 .cell:hover { transform: scale(1.08); }
 
+.battleship-layout .btn:disabled,
+.battleship-layout .btn.disabled,
+#start-btn:disabled,
+#start-btn.disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.25);
+}
+
 /* Enemy board cells */
 #enemy-board .cell { background: #eaf6ff; }
-#enemy-board .cell.hit { background: #ff7e67; color: #fff; cursor: default; }
-#enemy-board .cell.miss { background: #d8e8f5; color: #7a9bb5; cursor: default; }
+#enemy-board .cell.hit { background: #ff7e67; color: #4a140c; cursor: default; }
+#enemy-board .cell.miss { background: #d8e8f5; color: #3c5a70; cursor: default; }
 #enemy-board .cell.sunk { background: #c2452f; color: #fff; cursor: default; }
 #enemy-board .cell:hover { transform: scale(1.08); }
 
 /* Player board cells */
 #player-board .cell { cursor: default; }
 #player-board .cell.ship { background: #4caf9b; border-color: #3a8f7e; }
-#player-board .cell.hit { background: #ff7e67; color: #fff; }
-#player-board .cell.miss { background: #d8e8f5; color: #7a9bb5; }
+#player-board .cell.hit { background: #ff7e67; color: #4a140c; }
+#player-board .cell.miss { background: #d8e8f5; color: #3c5a70; }
 #player-board .cell.sunk { background: #c2452f; color: #fff; }
 
 /* Placement mode */

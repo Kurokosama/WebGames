@@ -207,8 +207,9 @@ function startDrag(e, source, col, row) {
   }
 
   function onUp(ev) {
-    document.removeEventListener('mousemove', onMove);
-    document.removeEventListener('mouseup', onUp);
+    document.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerup', onUp);
+    document.removeEventListener('pointercancel', onUp);
     ghost.remove();
     el.classList.remove('dragging');
 

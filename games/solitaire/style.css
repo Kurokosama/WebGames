@@ -84,3 +84,22 @@
 .pile .card:nth-child(3) { z-index: 3; }
 
 #stock .card-back { cursor: pointer; }
+
+@media (max-width: 520px) {
+  .game-page .game-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .game-page .game-title { font-size: 1.1rem; padding: 0 2px; }
+  .game-page .btn { padding: 8px 10px; font-size: 0.85rem; }
+  .game-page .difficulty-select { padding: 6px 24px 6px 8px; font-size: 0.8rem; }
+  #solitaire-board { padding: 6px; gap: 8px; }
+  #top-row { gap: 6px; }
+  #tableau { gap: 6px; min-height: 320px; }
+  .spacer, .pile, .tableau-col, .card { width: 40px; height: 58px; }
+  .tableau-col { min-height: 58px; }
+  .card-rank { font-size: 0.85rem; }
+  .card-suit { font-size: 1.05rem; }
+  .pile.foundation::after { font-size: 1.2rem; }
+}

@@ -96,10 +96,10 @@ button { font-family: inherit; }
 .diff-tag {
   display: inline-block; margin-top: 10px; padding: 3px 14px; border-radius: 999px;
   font-size: 0.82rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
-  background: var(--mint-light); color: #2f7d6b;
+  background: var(--mint-light); color: #1f6354;
 }
-.diff-tag.medium { background: var(--cream-light); color: #a87c12; }
-.diff-tag.hard { background: var(--coral-light); color: #c2452f; }
+.diff-tag.medium { background: var(--cream-light); color: #7c5806; }
+.diff-tag.hard { background: var(--coral-light); color: #a63320; }
 
 .lobby-footer { position: relative; z-index: 1; text-align: center; padding: 20px; color: var(--ink-soft); font-size: 0.95rem; }
 
@@ -225,7 +225,7 @@ button { font-family: inherit; }
   position: absolute; top: 10px; right: 10px;
   font-size: 0.66rem; font-weight: 800; letter-spacing: 1.4px;
   color: var(--white); padding: 3px 9px 3px 10px; border-radius: 999px;
-  background: linear-gradient(135deg, var(--coral), #ff5c8a);
+  background: linear-gradient(135deg, #c94833, #c32e60);
   box-shadow: 0 3px 8px rgba(255, 126, 103, 0.4);
   animation: new-wiggle 2.6s ease-in-out infinite;
 }
@@ -244,7 +244,7 @@ button { font-family: inherit; }
   margin-top: 10px; border: 0; cursor: pointer;
   font-family: inherit; font-size: 1rem; font-weight: 800; color: var(--white);
   padding: 11px 24px; border-radius: 999px;
-  background: linear-gradient(135deg, var(--mint), #3d9f8f);
+  background: linear-gradient(135deg, #288070, #206658);
   box-shadow: 0 5px 14px rgba(76, 175, 155, 0.35);
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
@@ -266,7 +266,7 @@ button { font-family: inherit; }
 }
 
 a:focus-visible, button:focus-visible, input:focus-visible {
-  outline: 3px solid var(--sky);
+  outline: 3px solid #1f5a85;
   outline-offset: 3px;
 }
 

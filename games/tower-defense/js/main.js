@@ -240,8 +240,6 @@ const init = function(){
 	stage.appendChild( canvas )
 	stage.appendChild( fcanvas )
 	
-	document.body.innerHTML = ""
-	
 	document.body.appendChild( stage )
 	
 	enemies = []
