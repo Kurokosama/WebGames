@@ -23,23 +23,23 @@ export function setupEventListeners(game) {
         }
         if (e.code === 'KeyF' && game.isRunning) {
             game.plantSpeedMultiplier = (game.plantSpeedMultiplier || 1) * 3;
-            game.showNotEnoughFeedback(`⚡ 植物加速 ×${game.plantSpeedMultiplier}`);
+            game.showNotEnoughFeedback(`⚡ Plant speed x${game.plantSpeedMultiplier}`);
         }
         if (e.code === 'KeyG') {
             game.zombieSpeedBoost = (game.zombieSpeedBoost || 1) * 3;
-            game.showNotEnoughFeedback(`💨 僵尸加速 ×${game.zombieSpeedBoost}`);
+            game.showNotEnoughFeedback(`💨 Zombie speed x${game.zombieSpeedBoost}`);
         }
         if (e.code === 'KeyH') {
             game.zombieSpeedBoost = (game.zombieSpeedBoost || 1) / 3;
             // 顺带把报纸将王低头的节奏也压慢
             game.bossSpawnRate = (game.bossSpawnRate || 1) / 3;
             game.showNotEnoughFeedback(
-                `🐢 僵尸减速 ×${game.zombieSpeedBoost.toFixed(3)} · 将王低头 ×${game.bossSpawnRate.toFixed(3)}`);
+                `🐢 Zombie slow x${game.zombieSpeedBoost.toFixed(3)} · boss duck x${game.bossSpawnRate.toFixed(3)}`);
         }
         if (e.code === 'KeyJ') {
             game.bossSpawnRate = (game.bossSpawnRate || 1) * 3;
             game.showNotEnoughFeedback(
-                `🤖 将王低头节奏 ×${game.bossSpawnRate}`);
+                `🤖 Boss duck rhythm x${game.bossSpawnRate}`);
         }
         if (e.code === 'Escape') {
             returnHeldPlant(game);   // 手里还攥着植物就先放回原处
@@ -85,7 +85,7 @@ export function setupEventListeners(game) {
     // Zombie speed slider
     const speedSlider = document.getElementById('zombie-speed');
     const speedLabel = document.getElementById('speed-label');
-    const speedNames = { '0.5': '很慢', '1': '正常', '1.5': '快', '2': '很快', '2.5': '极快', '3': '噩梦' };
+    const speedNames = { '0.5': 'Very slow', '1': 'Normal', '1.5': 'Fast', '2': 'Very fast', '2.5': 'Insane', '3': 'Nightmare' };
     if (speedSlider) {
         speedSlider.addEventListener('input', () => {
             speedLabel.textContent = speedNames[speedSlider.value] || `×${speedSlider.value}`;
@@ -122,7 +122,7 @@ export function setupEventListeners(game) {
 
         if (handleCornCannonClick(game, e, row, col)) return;
 
-        // 绿叶素大招期间点超级机枪：每点一下连发数 +1，点几下加几连
+        // Green叶素大招期间点超级机枪：每点一下x-burst发数 +1，点几下加几x-burst
         if (!game.selectedPlant && mgClickUpgrade(game, row, col)) return;
 
         // 空手点阳光帝果：回血 + 召唤一颗越来越大的坚果保龄球

@@ -1,16 +1,16 @@
-// 超级电能机枪豌豆 ⚡ —— 青色的豌豆，戴着和超级机枪一样的那顶钢盔。
+// 超级电能机枪豌豆 ⚡ —— Cyan色的豌豆，戴着和超级机枪一样的那顶钢盔。
 //
-// 常规：每 0.5 秒泼出一梭子电能弹，6 颗。对普通僵尸是无限点伤害，而且无限贯穿 ——
+// 常规：每 0.5 s泼出一梭子电能弹，6 peas。对普通僵尸是无限点伤害，而且无限贯穿 ——
 //       命中不消失，一路穿到屏幕右边，一梭子能把整行清空。
-// 大招：每打满 5 轮自动触发，向前扇形喷出 150 颗电能散射弹，同样无限贯穿。
-//       每开一次大招，这一株的常规连发数还会永久 +1（6 → 7 → 8 …），越打越密。
-//       150 颗一次性把伤害递增计数推得很高，之后这一株基本发发顶格。
+// 大招：每打满 5 轮自动触发，向前扇形喷出 150 peas电能散射弹，同样无限贯穿。
+//       每开一次大招，这一株的常规x-burst发数还会永久 +1（6 → 7 → 8 …），越打越密。
+//       150 peas一次性把伤害递增计数推得很高，之后这一株基本发发顶格。
 // 将王：电能弹打报纸将王时 1800 起步（Projectile 的 bossDamage），和别的子弹一样
 //       吃逐发 +15% 的伤害递增，封顶 18000。
 
 import { spawnProjectile } from './CombatManager.js';
 
-const PEAS_PER_VOLLEY = 6;    // 起步 6 颗，每开一次大招 +1
+const PEAS_PER_VOLLEY = 6;    // 起步 6 peas，每开一次大招 +1
 const SCATTER_COUNT = 150;
 const SCATTER_SPREAD = 3.2;   // 散射弹的最大纵向速度（px/帧）
 const LANE_SIZE = 8;          // 一条弹链最多几颗，超了另起一条
@@ -27,8 +27,8 @@ export function elecVolley(game, plant) {
     const n = elecPeaCount(plant);
 
     for (let i = 0; i < n; i++) {
-        // x 上错开成一条弹链、y 上小幅交错，看起来像一梭子连发。
-        // 涨到 8 颗以上就另起一条弹链往上下铺，不然会一路排到屏幕右边去。
+        // x 上错开成一条弹链、y 上小幅交错，看起来像一梭子x-burst发。
+        // 涨到 8 peas以上就另起一条弹链往上下铺，不然会一路排到屏幕右边去。
         const lane = Math.floor(i / LANE_SIZE);
         const laneDy = Math.min(MAX_DY, lane * LANE_DY) * (lane % 2 ? -1 : 1);
         const dx = (i % LANE_SIZE) * 13;
@@ -50,7 +50,7 @@ export function elecScatter(game, plant) {
         p.vy = t * SCATTER_SPREAD;
     }
 
-    // 每开一次大招，这一株的常规连发数就永久 +1（6 → 7 → 8 …）
+    // 每开一次大招，这一株的常规x-burst发数就永久 +1（6 → 7 → 8 …）
     plant._elecPeas = elecPeaCount(plant) + 1;
     if (plant.element) {
         let badge = plant.element.querySelector('.elec-badge');
@@ -59,7 +59,7 @@ export function elecScatter(game, plant) {
             badge.className = 'elec-badge';
             plant.element.appendChild(badge);
         }
-        badge.textContent = `${plant._elecPeas}连`;
+        badge.textContent = `${plant._elecPeas}x`;
     }
 
     game.sound.playExplosion();
@@ -72,7 +72,7 @@ export function elecScatter(game, plant) {
     }
 }
 
-// 蓝白色的电弧枪口焰，和超级机枪的橙黄枪口焰区分开
+// Blue白色的电弧枪口焰，和超级机枪的OrangeYellow枪口焰区分开
 function muzzle(game, plant) {
     const el = document.createElement('div');
     el.className = 'elec-muzzle';

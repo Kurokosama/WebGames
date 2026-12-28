@@ -46,6 +46,7 @@ function init() {
     score: 0,
     lines: 0,
     level: 1,
+    baseSpeed: 850,
     paused: false,
     over: false,
     current: null,
@@ -163,7 +164,7 @@ function clearLines() {
 }
 
 function dropInterval() {
-  return Math.max(120, 850 - (state.level - 1) * 55);
+  return Math.max(120, state.baseSpeed - (state.level - 1) * 55);
 }
 
 function schedule() {
@@ -363,7 +364,14 @@ Array.from(document.querySelectorAll('[data-pad]')).forEach((button) => {
 initGameFrame({
   title: 'Tetris',
   emoji: '🧩',
-  difficulties: [],
+  difficulties: [
+    { value: 'easy', label: 'Easy' },
+    { value: 'medium', label: 'Medium' }
+  ],
+  onDifficulty: (value) => {
+    state.baseSpeed = value === 'easy' ? 1150 : 850;
+    if (!state.over && !state.paused) schedule();
+  },
   onRestart: () => { init(); drawHold(); }
 });
 

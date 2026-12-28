@@ -1235,14 +1235,27 @@
   }
 
   on('#start-btn', () => startGame(false));
-  on('#two-btn', () => {
-    if (mode === 'game' && !game.over && game.ucis.length && !confirmLeave('Start a two-player game? The current game will be lost.')) return;
+  on('#two-btn', async () => {
+    if (mode === 'game' && !game.over && game.ucis.length && !(await confirmLeave('Start a two-player game? The current game will be lost.'))) return;
     startGame(false, true);
     persist();
   });
-  const confirmLeave = (text) => (window.confirm ? window.confirm(text) : true);
-  on('#restart-btn', () => {
-    if (mode === 'game' && !game.over && game.ucis.length > 1 && !confirmLeave('Leave this game and start a new one?')) return;
+  const confirmLeave = (text) => new Promise((resolve) => {
+    const cm = $('#confirm-modal');
+    if (!cm) { resolve(true); return; }
+    $('#confirm-text').textContent = text;
+    cm.classList.remove('hidden');
+    const done = (yes) => {
+      cm.classList.add('hidden');
+      $('#confirm-yes').onclick = null;
+      $('#confirm-no').onclick = null;
+      resolve(yes);
+    };
+    $('#confirm-yes').onclick = () => done(true);
+    $('#confirm-no').onclick = () => done(false);
+  });
+  on('#restart-btn', async () => {
+    if (mode === 'game' && !game.over && game.ucis.length > 1 && !(await confirmLeave('Leave this game and start a new one?'))) return;
     newGame();
   });
   on('#modal-btn', () => startGame(false, game.two));
@@ -1260,16 +1273,16 @@
   });
   on('#undo-btn', takeback);
   on('#hint-btn', askHint);
-  on('#resign-btn', () => {
-    if (game.over || !confirmLeave('Resign this game?')) return;
+  on('#resign-btn', async () => {
+    if (game.over || !(await confirmLeave('Resign this game?'))) return;
     finish(game.two ? -game.pos.turn : -game.human, 'resignation');
     render();
     persist();
   });
-  on('#draw-btn', () => {
+  on('#draw-btn', async () => {
     if (game.over) return;
     if (game.two) {
-      if (!confirmLeave('Do both players agree to a draw?')) return;
+      if (!(await confirmLeave('Do both players agree to a draw?'))) return;
     } else if (evalScore * -game.human < -80 || game.ucis.length < 20) {
       say('No draw yet — let’s keep playing!');
       return;

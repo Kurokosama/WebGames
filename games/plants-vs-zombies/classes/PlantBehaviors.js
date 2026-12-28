@@ -121,7 +121,7 @@ function potatoTick(plant, game) {
         plant.armTimer += game.deltaTime;
         if (plant.armTimer >= 3000) {
             plant.armed = true;
-            // 装好了：给 .potato-mine 加 armed，土豆升起来、探出红引信（见 style.css）
+            // 装好了：给 .potato-mine 加 armed，土豆升起来、探出Red引信（见 style.css）
             if (plant.element) plant.element.querySelector('.potato-mine')?.classList.add('armed');
         }
         return;
@@ -141,7 +141,7 @@ function potatoTick(plant, game) {
     }
 }
 
-// 炸 3×3 —— 以自己那一格为中心，周围八格连同自己，每只僵尸 1800 点。
+// 炸 3×3 —— 以自己那一格为中心，周围八格x-burst同自己，每只僵尸 1800 damage。
 // 直接扣血，绕过报纸 / 铁门那套护盾判定。
 function potatoBoom(game, plant, row, col) {
     const POTATO_DAMAGE = 1800;
@@ -173,7 +173,7 @@ function potatoBoom(game, plant, row, col) {
     setTimeout(() => boom.remove(), 520);
 
     game.sound?.playExplosion();
-    if (hit) game.showNotEnoughFeedback(`🥔 3×3 爆炸! ${hit} 只吃了 ${POTATO_DAMAGE} 点`);
+    if (hit) game.showNotEnoughFeedback(`🥔 3×3 blast! ${hit}took ${POTATO_DAMAGE} damage`);
     plant.remove();
 }
 
@@ -191,9 +191,9 @@ function cabbagepultTick(plant, game) {
     cabbageLob(game, plant);
 }
 
-// 超级机枪：0.5 秒一轮 6 连发，每打满 5 轮自动喷一次 150 颗散射豌豆
+// 超级机枪：0.5 s一轮 6 x-burst发，每打满 5 轮自动喷一次 150 peas散射豌豆
 function supermgTick(plant, game) {
-    // 绿叶素：连发数永久 +1。一次绿叶素只加一次，所以用标志位卡住，
+    // Green叶素：x-burst发数永久 +1。一次Green叶素只加一次，所以用标志位卡住，
     // 大招结束（ultimateMs 归零）后才允许下一次。
     if (plant.ultimateMs > 0) {
         if (!plant._mgUlt) {
@@ -219,8 +219,8 @@ function supermgTick(plant, game) {
     }
 }
 
-// 超级电能机枪豌豆：0.5 秒一轮 6 连发无限贯穿电能弹，每打满 5 轮自动喷一次
-// 150 颗电能散射弹
+// 超级电能机枪豌豆：0.5 s一轮 6 x-burst发无限贯穿电能弹，每打满 5 轮自动喷一次
+// 150 peas电能散射弹
 function elecmgTick(plant, game) {
     if (plant.timer < 500) return;
     plant.timer = 0;
@@ -237,8 +237,8 @@ function elecmgTick(plant, game) {
     }
 }
 
-// 寒冰菇：每 5 秒全场寒冰爆炸（2 点伤害 + 冻住全场）；
-// 绿叶素大招是冰暴，每放一次这株的间隔就永久缩短 1 秒
+// 寒冰菇：每 5 s全场寒冰爆炸（2 damage伤害 + 冻住全场）；
+// Green叶素大招是冰暴，每放一次这株的间隔就永久缩短 1 s
 function iceshroomTick(plant, game) {
     if (plant.ultimateMs > 0) {
         if (!plant._iceUlt) {
@@ -254,8 +254,8 @@ function iceshroomTick(plant, game) {
     iceBlast(game, plant);
 }
 
-// 毁灭菇：每 5 秒紫色蘑菇云爆炸一次，全场 1800 点伤害；
-// 绿叶素大招每放一次，这株的爆炸伤害永久 +1800，云也跟着长大
+// 毁灭菇：每 5 sPurple色蘑菇云爆炸一次，全场 1800 damage伤害；
+// Green叶素大招每放一次，这株的爆炸伤害永久 +1800，云也跟着长大
 function doomshroomTick(plant, game) {
     // 每帧都长一点，肉眼可见地越长越大，不封顶
     doomGrow(plant, game);
@@ -274,9 +274,9 @@ function doomshroomTick(plant, game) {
     doomBlast(game, plant);
 }
 
-// 西瓜投手：每 1.2 秒朝同行最前面那只僵尸抛一颗西瓜（100 伤，越过障碍物）；
-// 绿叶素变成西瓜狙击炮，场上几只僵尸就打几发巨型西瓜（700 伤）；
-// 红叶素改打巨型红樱桃（一万伤）
+// 西瓜投手：每 1.2 s朝同行最前面那只僵尸抛一颗西瓜（100 伤，越过障碍物）；
+// Green叶素变成西瓜狙击炮，场上几只僵尸就打几发巨型西瓜（700 伤）；
+// Red叶素改打巨型Red樱桃（一万伤）
 function melonpultTick(plant, game) {
     if (plant.redMs > 0) {
         if (!plant._melonRed) {
@@ -301,8 +301,8 @@ function melonpultTick(plant, game) {
     melonLob(game, plant);
 }
 
-// 玉米投手：每 1.2 秒抛一块越过障碍物的黄油（50 伤 + 定住 5 秒）；
-// 绿叶素几只僵尸就几块巨型黄油（100 伤）；红叶素改抛红樱桃（1500 伤）
+// 玉米投手：每 1.2 s抛一块越过障碍物的Yellow油（50 伤 + 定住 5 s）；
+// Green叶素几只僵尸就几块巨型Yellow油（100 伤）；Red叶素改抛Red樱桃（1500 伤）
 function kernelpultTick(plant, game) {
     if (plant.redMs > 0) {
         if (!plant._kernelRed) {
@@ -327,7 +327,7 @@ function kernelpultTick(plant, game) {
     kernelLob(game, plant);
 }
 
-// 超级投手：三合一抛射，砸中后在同排里一路弹下去；绿叶素对全场各来一发巨大的
+// 超级投手：三合一抛射，砸中后在同排里一路弹下去；Green叶素对全场各来一发巨大的
 function superpultTick(plant, game) {
     if (plant.ultimateMs > 0) {
         if (!plant._superUlt) {
@@ -343,8 +343,8 @@ function superpultTick(plant, game) {
     superLob(game, plant);
 }
 
-// 大喷菇：前方三排有僵尸就朝前喷一股紫雾（70 点）；
-// 绿叶素连喷 3 秒，每 0.3 秒熏一次、每次 100 点
+// 大喷菇：前方三排有僵尸就朝前喷一股Purple雾（70 damage）；
+// Green叶素x-burst喷 3 s，每 0.3 s熏一次、每次 100 damage
 function fumeshroomTick(plant, game) {
     if (plant.ultimateMs > 0) {
         if (!plant._fumeUlt) {
@@ -384,13 +384,13 @@ function nutbowlingTick(plant, game) {
 
 export const PLANT_BEHAVIORS = {
     peashooter:    { interval: 100,  kind: 'row',         shots: [['normal', 20]],
-                     ult: (p, g) => g.showNotEnoughFeedback(`🌱 ${shooterVolley(g, p, 'normal')} 颗豌豆齐发!`) },
+                     ult: (p, g) => g.showNotEnoughFeedback(`🌱 ${shooterVolley(g, p, 'normal')} peas launched!`) },
     glue:          { interval: 500,  kind: 'row',         shots: [['glue', 20]] },
     iceshooter:    { interval: 100,  kind: 'row',         shots: [['ice', 20]],
-                     ult: (p, g) => g.showNotEnoughFeedback(`❄️ ${shooterVolley(g, p, 'ice')} 颗寒冰弹齐发!`) },
+                     ult: (p, g) => g.showNotEnoughFeedback(`❄️ ${shooterVolley(g, p, 'ice')} ice peas launched!`) },
     doubleshooter: { interval: 100,  kind: 'row',         shots: [['normal', 15], ['normal', 35]],
                      ult: (p, g) => { const n = shooterVolley(g, p, 'normal'); giantPea(g, p);
-                         g.showNotEnoughFeedback(`🌿 ${n} 颗豌豆 + 一枚巨型豌豆（贯穿 200/只）!`); } },
+                         g.showNotEnoughFeedback(`🌿 ${n} peas plus one giant pea (200 pierce each)!`); } },
     waterdrop:     { interval: 1000, kind: 'row',         shots: [['waterdrop', 20]] },
     primitivepea:  { interval: 100,  kind: 'row',         shots: [['primitivepea', 20]] },
     triplepea:     { interval: 100,  kind: 'tri',         shots: [['normal', 20]] },
@@ -427,7 +427,7 @@ export function runPlantBehavior(plant, game) {
     const b = PLANT_BEHAVIORS[plant.type];
     if (!b) return;
 
-    // 声明式植物的绿叶素大招：写在行为表的 ult 里，一次绿叶素只放一次
+    // 声明式植物的Green叶素大招：写在行为表的 ult 里，一次Green叶素只放一次
     if (b.ult) {
         if (plant.ultimateMs > 0) {
             if (!plant._ultFired) { plant._ultFired = true; b.ult(plant, game); }

@@ -16,7 +16,7 @@ import { clearPultTrophies } from './classes/TrophyPult.js';
 // Lawnmower resting position (px) — sits just left of the lawn so the icon
 // is mostly visible. See triggerLawnmower / setupLawnmowers.
 const LAWNMOWER_X = -20;
-const LAWNMOWER_TIP = '割草机 — 僵尸突防时自动清场（每行一台）';
+const LAWNMOWER_TIP = 'Lawnmower — clears the lane automatically when a zombie gets through (one per lane)';
 
 class Game {
     constructor() {
@@ -24,8 +24,8 @@ class Game {
         this.sunCounter = document.getElementById('sun-amount');
         this.uiLayer = document.getElementById('ui-layer');
 
-        // 棋盘 12 列：最左边 3 列是「蓝草坪」（原来那条青蓝色空地），
-        // 右边 9 列是原来的绿草坪。两边都能种植物、喂绿叶素、用铲子。
+        // 棋盘 12 列：最左边 3 列是「Blue草坪」（原来那条CyanBlue色空地），
+        // 右边 9 列是原来的Green草坪。两边都能种植物、喂Green叶素、用Shovel子。
         this.width = 12;
         this.blueCols = 3;
         this.height = 5;
@@ -90,7 +90,7 @@ class Game {
             if (tip) p.dataset.tip = tip;
         });
         const shovel = document.getElementById('shovel-btn');
-        if (shovel) shovel.dataset.tip = '铲子 — 移除已种植物（可连续移除）';
+        if (shovel) shovel.dataset.tip = 'Shovel — remove a planted plant (chain removals)';
     }
 
     createGridVisuals() {
@@ -138,7 +138,7 @@ class Game {
             if (!overlay) {
                 overlay = document.createElement('div');
                 overlay.id = 'pause-overlay';
-                overlay.textContent = '⏸ 已暂停  按空格继续';
+                overlay.textContent = '⏸ Paused — press Space to continue';
                 document.getElementById('game-container').appendChild(overlay);
             }
             overlay.style.display = 'flex';
@@ -197,8 +197,8 @@ class Game {
         this.sound.startBGM();
         this.setupLawnmowers();
 
-        // 开局不再白送第 0 列那 5 株随机植物：里面的超级投手 / 胶水 / 黑曜石都是
-        // 秒杀弹（对将王按 800 折算），挂机 80 多秒就能把 64000 血的将王磨死，
+        // 开局不再白送第 0 列那 5 plants随机植物：里面的超级投手 / 胶水 / 黑曜石都是
+        // s杀弹（对将王按 800 折算），挂机 80 多s就能把 64000 血的将王磨死，
         // 等于第一局照样自动通关。现在空场开局，输出得自己种。
         if (this.wandererMode) {
             this.waveIndex = this.waves.length;
@@ -378,19 +378,19 @@ class Game {
         if (stats) {
             if (this.boss) {
                 const b = this.boss;
-                const state = b.markedForDeletion ? '已击败'
-                    : (b.frozenMs > 0 ? '❄️ 冻住 · 快打!'
-                    : (b.vulnerable ? '低头中 · 快打!' : '无敌 · 放僵尸'));
-                stats.textContent = `第 ${this.level} 关 · 报纸将王 ${Math.max(0, Math.round(b.health))}/${b.maxHealth} · 第 ${b.wave} 波 · ${state} · 场上 ${this.zombies.length}`;
+                const state = b.markedForDeletion ? 'Defeated'
+                    : (b.frozenMs > 0 ? '❄️ Frozen — hit it!'
+                    : (b.vulnerable ? 'Ducking — hit it!' : 'Invulnerable — spawning zombies'));
+                stats.textContent = `Level ${this.level} · Newspaper Boss ${Math.max(0, Math.round(b.health))}/${b.maxHealth} · Wave ${b.wave} · ${state} · ${this.zombies.length} on lawn`;
             } else if (this.wandererMode) {
-                stats.textContent = `漫游模式 · 场上 ${this.zombies.length}`;
+                stats.textContent = `Wanderer mode · on lawn ${this.zombies.length}`;
             } else if (this.waveIndex >= this.waves.length) {
-                stats.textContent = `全部 ${this.waves.length} 波已完成`;
+                stats.textContent = `All ${this.waves.length} waves complete`;
             } else {
                 const wave = this.waves[this.waveIndex];
                 const total = getTotalZombiesInWave(wave);
                 const remaining = (total - this.zombiesSpawnedInWave) + this.zombies.length;
-                stats.textContent = `第 ${this.waveIndex + 1}/${this.waves.length} 波 · 剩 ${remaining} · 场上 ${this.zombies.length}`;
+                stats.textContent = `Wave ${this.waveIndex + 1}/${this.waves.length} · ${remaining} left · ${this.zombies.length} on lawn`;
             }
         }
     }

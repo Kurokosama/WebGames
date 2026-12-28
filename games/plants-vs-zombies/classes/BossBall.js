@@ -1,7 +1,7 @@
 // 报纸将王低头时吐出来的球 —— 熔岩球 🔴 和寒冰球 🔵。
 //
 // 低头那阵子他会张嘴，随机挑一行吐一个球出来。球贴着那一行往左滚，
-// 把沿途的植物**压扁**（直接铲掉），只有坚果和血量无限的植物压不动。
+// 把沿途的植物**压扁**（直接Shovel掉），只有坚果和血量无限的植物压不动。
 // 寒冰菇每爆炸一次，会把场上所有的球一起消掉。
 //
 // 球速是固定的，不跟 J / H 的节奏倍率走。
@@ -28,7 +28,7 @@ export function spitBall(game, boss, kind) {
     game.bossBalls = game.bossBalls || [];
     game.bossBalls.push({ el, x: boss.x + 40, y, row, kind });
 
-    // 张嘴吐球的动作。连发时后一颗要把前一颗的收嘴定时器顶掉，
+    // 张嘴吐球的动作。x-burst发时后一颗要把前一颗的收嘴定时器顶掉，
     // 否则嘴会在还在喷的时候提前合上
     boss.element?.classList.add('boss-spit');
     clearTimeout(boss._spitFxT);

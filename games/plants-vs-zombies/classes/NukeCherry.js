@@ -1,19 +1,19 @@
-// 核爆樱桃 ☢️ —— 一颗红樱桃摞在一朵红色的毁灭菇上。
+// 核爆樱桃 ☢️ —— 一颗Red樱桃摞在一朵Red色的毁灭菇上。
 //
-// 种下 3 秒后自爆：先掀起一朵**红色的巨型蘑菇云**，云脚下甩出一圈红烟。
-// 红烟会一圈圈往外扩散，扫到哪只僵尸，哪只僵尸头上就再炸一朵小一号的蘑菇云，
-// 造成 1800 点伤害（直接扣血，绕过报纸 / 铁门护盾）。
+// 种下 3 s后自爆：先掀起一朵**Red色的巨型蘑菇云**，云脚下甩出一圈Red烟。
+// Red烟会一圈圈往外扩散，扫到哪只僵尸，哪只僵尸头上就再炸一朵小一号的蘑菇云，
+// 造成 1800 damage伤害（直接扣血，绕过报纸 / 铁门护盾）。
 //
-// 绿叶素大招：满地召唤会爆炸的植物 —— 樱桃炸弹 / 土豆地雷 / 毁灭菇 / 豌豆炸弹，
+// Green叶素大招：满地召唤会爆炸的植物 —— 樱桃炸弹 / 土豆地雷 / 毁灭菇 / 豌豆炸弹，
 // 唯独不召唤它自己。
 
 const FUSE_MS = 3000;          // 种下到自爆
-const BLAST_DAMAGE = 1800;     // 红烟扫到的伤害
+const BLAST_DAMAGE = 1800;     // Red烟扫到的伤害
 const SMOKE_R0 = 70;           // 起始半径
 const SMOKE_SPEED = 0.26;      // 扩散速度（px/ms）—— 一直往外扩，不会中途停下
 const BOOM_PLANTS = ['cherry', 'potato', 'doomshroom', 'peabomb'];
 
-// 僵尸的「体型」：越壮，被红烟点着时炸出来的烟越多、越大。
+// 僵尸的「体型」：越壮，被Red烟点着时炸出来的烟越多、越大。
 // 大家的碰撞盒都是 80×100，所以这里按种类给个块头系数。
 // 甩出来的烟股数 = 四舍五入后的系数，所以档位拉开一点才看得出区别：
 // 普通 1 股 · 报纸 / 撑杆 2 股 · 路障 2 股 · 铁桶 3 股 · 铁门 4 股 · 将王 6 股
@@ -23,7 +23,7 @@ const ZOMBIE_BULK = {
 };
 const BOSS_BULK = 6;
 
-// 同时最多这么多股烟，免得连锁反应把帧率拖死
+// 同时最多这么多股烟，免得x-burst锁反应把帧率拖死
 const MAX_PUFFS = 28;
 let livePuffs = 0;
 
@@ -34,7 +34,7 @@ function bulkOf(z) {
 export function nukeCherryTick(plant, game) {
     if (plant._nukeDone) return;
 
-    // 绿叶素：满地召唤会爆炸的植物（不含自己）
+    // Green叶素：满地召唤会爆炸的植物（不含自己）
     if (plant.ultimateMs > 0) {
         plant._nukeDone = true;
         summonBoomGarden(game, plant);
@@ -57,11 +57,11 @@ function detonate(game, plant) {
     spreadSmoke(game, cx, cy);
 
     game.sound?.playExplosion();
-    game.showNotEnoughFeedback('☢️ 核爆樱桃! 红烟正在扩散…');
+    game.showNotEnoughFeedback('☢️ Nuke cherry! Red smoke spreading…');
     plant.remove();
 }
 
-// 红色巨型蘑菇云：底下一根云柱 + 顶上又扁又宽的伞盖 + 全屏红闪
+// Red色巨型蘑菇云：底下一根云柱 + 顶上又扁又宽的伞盖 + 全屏Red闪
 function bigCloud(game, cx, cy) {
     const size = 260;
     const stemH = size * 0.62;
@@ -87,7 +87,7 @@ function bigCloud(game, cx, cy) {
     setTimeout(() => flash.remove(), 700);
 }
 
-// 一圈红烟往外扩散：扫到谁，谁头上再炸一朵小蘑菇云。
+// 一圈Red烟往外扩散：扫到谁，谁头上再炸一朵小蘑菇云。
 // 它不会半路停下 —— 一直往外扩，直到把整片棋盘扫完才散。
 function spreadSmoke(game, cx, cy, opts = {}) {
     const { chain = true, r0 = SMOKE_R0, speed = SMOKE_SPEED, cls = 'nuke-smoke' } = opts;
@@ -134,7 +134,7 @@ function spreadSmoke(game, cx, cy, opts = {}) {
             }
         }
 
-        // 报纸将王也在红烟范围里的话，照他自己的规矩来
+        // 报纸将王也在Red烟范围里的话，照他自己的规矩来
         const b = game.boss;
         if (b && !b.markedForDeletion && !hit.has(b)) {
             const bx = b.x + b.width / 2;
@@ -156,7 +156,7 @@ function spreadSmoke(game, cx, cy, opts = {}) {
 }
 
 // 一只僵尸被点着时甩出来的二次烟：块头越大，甩出来的股数越多、扩得越远。
-// 这些烟只负责点火，不再往下连锁（chain=false），免得一路炸到天荒地老。
+// 这些烟只负责点火，不再往下x-burst锁（chain=false），免得一路炸到天荒地老。
 function puffFrom(game, cx, cy, bulk, chain) {
     if (!chain) return;
     const n = Math.max(1, Math.round(bulk));
@@ -195,7 +195,7 @@ function miniCloud(game, cx, cy, bulk = 1) {
     setTimeout(() => cap.remove(), 800);
 }
 
-// ---------- 绿叶素：满地会爆炸的植物 ----------
+// ---------- Green叶素：满地会爆炸的植物 ----------
 
 function summonBoomGarden(game, plant) {
     // 这里晚一点再 import，避免和 PlantManager 绕成循环依赖
@@ -207,7 +207,7 @@ function summonBoomGarden(game, plant) {
                 if (spawnPlant(game, r, c, t)) n++;
             }
         }
-        game.showNotEnoughFeedback(`☢️ 满地爆炸物! 召唤了 ${n} 株`);
+        game.showNotEnoughFeedback(`☢️ Explosives everywhere! Summoned  ${n} plants`);
     });
 
     bigCloud(game, plant.x + 40, plant.y + 50);

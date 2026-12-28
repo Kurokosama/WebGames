@@ -1,20 +1,20 @@
 // 毁灭菇 ☠️ —— 灰色的菌柄，黑色的伞盖。
 //
-// 普通攻击：每 5 秒爆炸一次，掀起一朵紫色蘑菇云，对全场僵尸造成 1800 点伤害。
+// 普通攻击：每 5 s爆炸一次，掀起一朵Purple色蘑菇云，对全场僵尸造成 1800 damage伤害。
 //           报纸将王也在打击范围里（他没低头也没被冻住的时候照样够不着，
 //           伤害会被他自己吞掉）。
-// 绿叶素大招：每放一次，这一株的爆炸伤害永久 +1800（1800 → 3600 → 5400 …），
+// Green叶素大招：每放一次，这一株的爆炸伤害永久 +1800（1800 → 3600 → 5400 …），
 //           蘑菇云也跟着长大一圈，没有上限。喂几次涨几次。
-// 长个儿：这株蘑菇本身还会肉眼可见地慢慢变大 —— 每秒 +4%，一直长不封顶，
+// 长个儿：这株蘑菇本身还会肉眼可见地慢慢变大 —— 每s +4%，一直长不封顶，
 //           每开一次大招再直接窜一截。
 
 const BASE_DAMAGE = 1800;
 const DAMAGE_STEP = 1800;      // 每次大招加多少
-const INTERVAL = 5000;         // 5 秒炸一次
+const INTERVAL = 5000;         // 5 s炸一次
 const CLOUD_BASE = 150;        // 蘑菇云基础直径（px）
 const CLOUD_STEP = 40;         // 每升一级大多少
 const BASE_FONT = 40;          // .plant 的基准字号，蘑菇整株按 em 跟着缩放
-const GROW_PER_MS = 0.00004;   // 每毫秒长 0.004%，也就是每秒 +4%
+const GROW_PER_MS = 0.00004;   // 每毫s长 0.004%，也就是每s +4%
 const ULT_GROW = 0.5;          // 每开一次大招额外窜一截
 
 export const DOOM_INTERVAL = INTERVAL;
@@ -66,7 +66,7 @@ export function doomBlast(game, plant) {
     return hits;
 }
 
-// 绿叶素大招：伤害永久 +1800，蘑菇云跟着长大
+// Green叶素大招：伤害永久 +1800，蘑菇云跟着长大
 export function doomUpgrade(game, plant) {
     plant._doomDamage = doomDamage(plant) + DAMAGE_STEP;
     plant._doomScale = (plant._doomScale || 1) + ULT_GROW;
@@ -85,10 +85,10 @@ export function doomUpgrade(game, plant) {
         badge.textContent = doomDamage(plant);
     }
 
-    flash(game, `☠️ 毁灭菇长大了! 伤害 → ${doomDamage(plant)} · 个头 ×${(plant._doomScale).toFixed(1)} · 炸到 ${hits} 只`);
+    flash(game, `☠️ Doom-shroom grew! Damage → ${doomDamage(plant)} · size ×${(plant._doomScale).toFixed(1)} · hit ${hits} zombies`);
 }
 
-// 紫色蘑菇云：底下一根往上顶的柱子，顶上扣一朵又扁又宽的伞状云
+// Purple色蘑菇云：底下一根往上顶的柱子，顶上扣一朵又扁又宽的伞状云
 function cloud(game, plant, level) {
     const size = CLOUD_BASE + (level - 1) * CLOUD_STEP;
     const cx = plant.x + 40;           // 植物中心
@@ -116,7 +116,7 @@ function cloud(game, plant, level) {
     game.board.appendChild(el);
     setTimeout(() => el.remove(), 900);
 
-    // 全屏紫闪，等级越高越亮
+    // 全屏Purple闪，等级越高越亮
     const flashEl = document.createElement('div');
     flashEl.className = 'doom-flash';
     flashEl.style.opacity = `${Math.min(0.75, 0.28 + level * 0.06)}`;

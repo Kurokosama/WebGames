@@ -10,6 +10,7 @@ let score = { you: 0, draws: 0, computer: 0 };
 let aiTimer = null;
 let resultTimer = null;
 let aiThinking = false;
+let pendingMove = null;
 
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -38,13 +39,16 @@ function render() {
     const cell = document.createElement('button');
     cell.className = 'cell' + (val ? ' taken ' + (val === HUMAN ? 'x' : 'o') : '');
     cell.textContent = val === HUMAN ? '✕' : val === AI ? '◯' : '';
-    if (!val && !gameOver && !aiThinking) cell.addEventListener('click', () => humanMove(i));
+    if (!val && !gameOver) cell.addEventListener('click', () => humanMove(i));
     boardEl.appendChild(cell);
   });
 }
 
 function humanMove(i) {
-  if (gameOver || aiThinking || board[i]) return;
+  if (gameOver || board[i]) return;
+  // Buffer a click that lands while the computer is thinking instead of
+  // silently dropping it: rapid taps used to feel like a dead board.
+  if (aiThinking) { pendingMove = i; return; }
   board[i] = HUMAN;
   if (checkEnd()) return;
   aiThinking = true;
@@ -57,6 +61,7 @@ function humanMove(i) {
       board[move] = AI;
       checkEnd();
     }
+    if (!gameOver && pendingMove !== null) { const m = pendingMove; pendingMove = null; humanMove(m); }
   }, 450);
 }
 

@@ -84,7 +84,11 @@ function initGameFrame(options = {}) {
 
   // Restart button
   const restartBtn = $('#restart-btn');
-  if (restartBtn) restartBtn.addEventListener('click', () => { if (onRestart) onRestart(); });
+  if (restartBtn) restartBtn.addEventListener('click', () => {
+    // A modal overlay would otherwise keep covering the board after a restart.
+    if (typeof window.hideModal === 'function') window.hideModal();
+    if (onRestart) onRestart();
+  });
 
   // Modal helpers
   window.showModal = (title, text = '', btnText = 'Play Again', onPlayAgain) => {

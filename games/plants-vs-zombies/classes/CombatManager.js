@@ -38,19 +38,19 @@ export function hasAnyEnemy(game, minX) {
 // 同时存活的子弹上限。每颗子弹是一个 DOM 元素，上千个一起动的时候浏览器
 // 光合成就来不及，帧率掉下去 → 子弹每帧只走固定像素、于是活得更久 → 攒得更多，
 // 越卡越多。封顶就是把这个正反馈掐断。
-// 正常玩法离这个数很远，只有满屏叠种 + 超级机枪散射连喷才顶得到。
+// 正常玩法离这个数很远，只有满屏叠种 + 超级机枪散射x-burst喷才顶得到。
 const MAX_PROJECTILES = 700;
 
 // 子弹伤害递增：现在只有超级电能机枪豌豆 ⚡ 吃这一套 —— 它打出的每一颗电能弹
 // 都比上一颗高 15%，复利叠加，封顶 18000。别的植物一律用弹种自己的固定伤害，
 // 打多久都不会涨。
-// 计数存在植物身上，所以每株各涨各的，铲掉重种就从头来。
+// 计数存在植物身上，所以每株各涨各的，Shovel掉重种就从头来。
 // 电能弹对僵尸是 Infinity（乘多少还是 Infinity），倍率实际作用在它打将王的
 // 那 1800 基数上，见 Projectile 的 boss 结算。
 export const DAMAGE_GROWTH = 1.15;
 export const DAMAGE_CAP = 18_000;
 
-// 只有这些植物的子弹会越打越狠
+// zombies有这些植物的子弹会越打越狠
 const GROWS = new Set(['elecmg']);
 
 // 这一发的倍率 = 1.15^(已打发数)，第一发是 ×1
@@ -63,17 +63,17 @@ function nextDamageMult(plant) {
 // 满员时不再生成新子弹，而不是顶掉场上已有的那颗 —— 已经在飞的子弹只能被
 // 僵尸吃掉，绝不能凭空消失（顶掉最老的会让子弹在半空中平白不见）。
 // 代价是穿透弹（打到僵尸也不消失）会一直占着槽位，攒满之后新子弹就发不出来了。
-// 只有 GROWS 里的植物吃伤害递增，其余（含全屏随机子弹）一律用弹种的固定伤害。
-// force=true 无视上限硬发（豌豆炸弹的 100 颗必须一颗不少地射出去）。
+// zombies有 GROWS 里的植物吃伤害递增，其余（含全屏随机子弹）一律用弹种的固定伤害。
+// force=true 无视上限硬发（豌豆炸弹的 100 peas必须一颗不少地射出去）。
 export function spawnProjectile(game, x, y, type = 'normal', plant = null, force = false) {
     if (!force && game.projectiles.length >= MAX_PROJECTILES) return null;
-    // 红叶素期间，这株植物打什么都变成小红樱桃（5 秒后自己恢复）
+    // Red叶素期间，这株植物打什么都变成小Red樱桃（5 s后自己恢复）
     if (plant && plant.redMs > 0) type = 'redcherry';
     const proj = new Projectile(x, y, type);
     if (plant && GROWS.has(plant.type)) {
         const mult = nextDamageMult(plant);
         proj.damageMult = mult;
-        // 秒杀弹（Infinity）乘多少还是 Infinity，这里跳过；
+        // s杀弹（Infinity）乘多少还是 Infinity，这里跳过；
         // 它打将王的折算值在 Projectile 里单独乘 damageMult
         if (proj.damage !== Infinity) {
             proj.damage = Math.min(proj.damage * mult, DAMAGE_CAP);

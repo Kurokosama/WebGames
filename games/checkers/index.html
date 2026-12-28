@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Checkers WebGame Single Player | WebGame | Bocaletto Luca</title>
+  <title>Checkers · Kids Game Land</title>
   <meta name="keywords" content="game, webgame, checkers, board game, strategy, single player, AI bot, challenge, king promotion, online gaming, Bocaletto Luca">
   <meta name="author" content="Bocaletto Luca">  
   <!-- Bootstrap CSS per un design moderno -->
@@ -20,14 +20,14 @@
 <body>
   <!-- HEADER -->
   <header>
-    <h1>Dama WebApp Single Player</h1>
-    <p>Gioca a Dama con tutte le regole ufficiali, orologi, undo/reset e bot intelligente (Facile, Medio, Difficile)!</p>
+    <h1>Checkers — Single Player</h1>
+    <p>Play checkers with the official rules, clocks, undo/reset and a smart bot (Easy, Medium, Hard)!</p>
     <div id="gameStatus"></div>
   </header>
   
   <!-- OROLOGI -->
   <div id="clocks">
-    <span id="clockWhite">Bianco: 05:00</span> | <span id="clockBlack">Nero: 05:00</span>
+    <span id="clockWhite">White: 05:00</span> | <span id="clockBlack">Black: 05:00</span>
   </div>
   
   <!-- SCACCHIERA -->
@@ -37,11 +37,11 @@
   <div id="infoPanels" class="container">
     <div class="row">
       <div class="col-md-6">
-        <h5>Catture</h5>
+        <h5>Captured</h5>
         <div id="capturedPieces"></div>
       </div>
       <div class="col-md-6">
-        <h5>Registro Mosse</h5>
+        <h5>Move Log</h5>
         <div id="moveHistory"></div>
       </div>
     </div>
@@ -50,38 +50,38 @@
   <!-- CONTROLLI -->
   <div id="controls" class="container">
     <div class="mb-3">
-      <label for="playerColor" class="form-label">Scegli il tuo colore:</label>
+      <label for="playerColor" class="form-label">Choose your colour:</label>
       <select id="playerColor" class="form-select w-50 mx-auto">
-        <option value="w" selected>Bianco</option>
-        <option value="b">Nero</option>
+        <option value="w" selected>White</option>
+        <option value="b">Black</option>
       </select>
     </div>
     <div class="mb-3">
-      <label for="botDifficulty" class="form-label">Difficoltà del Bot:</label>
+      <label for="botDifficulty" class="form-label">Bot difficulty:</label>
       <select id="botDifficulty" class="form-select w-50 mx-auto">
-        <option value="facile" selected>Facile</option>
-        <option value="medio">Medio</option>
-        <option value="difficile">Difficile</option>
+        <option value="facile" selected>Easy</option>
+        <option value="medio">Medium</option>
+        <option value="difficile">Hard</option>
       </select>
     </div>
     <div class="mb-3">
-      <label for="gameTime" class="form-label">Tempo di Partita per Lato:</label>
+      <label for="gameTime" class="form-label">Game clock per side:</label>
       <select id="gameTime" class="form-select w-50 mx-auto">
-        <option value="300" selected>5 minuti</option>
-        <option value="600">10 minuti</option>
-        <option value="900">15 minuti</option>
-        <option value="1200">20 minuti</option>
+        <option value="300" selected>5 minutes</option>
+        <option value="600">10 minutes</option>
+        <option value="900">15 minutes</option>
+        <option value="1200">20 minutes</option>
       </select>
     </div>
     <div class="mb-3">
-      <button id="undoMove" class="btn btn-warning me-2">Undo Mossa</button>
-      <button id="resetGame" class="btn btn-secondary">Reset Partita</button>
+      <button id="undoMove" class="btn btn-warning me-2">Undo Move</button>
+      <button id="resetGame" class="btn btn-secondary">Reset Game</button>
     </div>
   </div>
   
   <!-- FOOTER -->
   <footer>
-    <p>&copy; <?php echo date("Y"); ?> Bocaletto Luca | <a href="https://bocaletto-luca.github.io" target="_blank" style="color:#fff;">GitHub</a> • <a href="https://bocalettoluca.altervista.org" target="_blank" style="color:#fff;">Sito Ufficiale</a></p>
+    <p>&copy; Bocaletto Luca | <a href="https://bocaletto-luca.github.io" target="_blank" style="color:#fff;">GitHub</a> • <a href="https://bocalettoluca.altervista.org" target="_blank" style="color:#fff;">Official site</a></p>
   </footer>
   
   <!-- LIBRERIE JS -->
@@ -180,7 +180,7 @@
     function getWinner() {
       // Quando il gioco è terminato, currentTurn è il giocatore che NON può muovere.
       // Il vincitore sarà l'altro.
-      return (currentTurn === "w") ? "Nero" : "Bianco";
+      return (currentTurn === "w") ? "Black" : "White";
     }
     //#endregion
     
@@ -267,7 +267,7 @@
           stopClock();
           startClock();
           if (gameOver()) {
-            showToast("Partita terminata! Vittoria di " + getWinner() + "!");
+      showToast("Game over! " + getWinner() + " wins!");
           } else if (currentTurn !== playerColor) {
             setTimeout(function() { makeBotMove(); }, 500);
           }
@@ -347,7 +347,7 @@
     }
     
     function updateStatus() {
-      document.getElementById("gameStatus").textContent = "Turno: " + (currentTurn === "w" ? "Bianco" : "Nero");
+      document.getElementById("gameStatus").textContent = "Turn: " + (currentTurn === "w" ? "White" : "Black");
     }
     
     function gameOver() {
@@ -366,8 +366,8 @@
         var m = Math.floor(s / 60), sec = s % 60;
         return (m < 10 ? "0" + m : m) + ":" + (sec < 10 ? "0" + sec : sec);
       }
-      document.getElementById("clockWhite").textContent = "Bianco: " + formatTime(whiteTime);
-      document.getElementById("clockBlack").textContent = "Nero: " + formatTime(blackTime);
+      document.getElementById("clockWhite").textContent = "White: " + formatTime(whiteTime);
+      document.getElementById("clockBlack").textContent = "Black: " + formatTime(blackTime);
     }
     
     function startClock() {
@@ -376,10 +376,10 @@
         if (gameOver()) { stopClock(); return; }
         if (currentTurn === "w") {
           whiteTime--;
-          if (whiteTime < 0) { stopClock(); showToast("Tempo esaurito per Bianco! Bot vince!"); return; }
+          if (whiteTime < 0) { stopClock(); showToast("White ran out of time! Bot wins!"); return; }
         } else {
           blackTime--;
-          if (blackTime < 0) { stopClock(); showToast("Tempo esaurito per Nero! Tu vinci!"); return; }
+          if (blackTime < 0) { stopClock(); showToast("Black ran out of time! You win!"); return; }
         }
         updateClockDisplay();
       }, 1000);

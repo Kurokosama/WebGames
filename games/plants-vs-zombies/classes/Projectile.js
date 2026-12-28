@@ -7,7 +7,7 @@ import { DAMAGE_CAP } from './CombatManager.js';
 const ICE_BULLET_FREEZE_MS = 2000;
 
 // 弹道类型表：speed/damage/cssClass 是必填，其他字段按需附加。
-// piercing=true 表示命中后不消失（贯穿）。Infinity 用作「秒杀」哨兵伤害 ——
+// piercing=true 表示命中后不消失（贯穿）。Infinity 用作「s杀」哨兵伤害 ——
 // 打将王时会折算成 BOSS_SENTINEL_DAMAGE，见下面的 boss 结算。
 //
 // 这里是每种弹的原始伤害（曾经统一改成过 17000，后来又改回来了）。
@@ -37,8 +37,8 @@ const PROJECTILE_TYPES = {
     giantpea:     { speed: 5,  damage: 200, cssClass: 'projectile giantpea',
                     piercing: true, hitOnce: true, width: 80, height: 80 },
 
-    // 红叶素期间，植物打出来的一律换成小红樱桃，每颗 1000 点伤害。
-    // 长相直接用樱桃炸弹那颗 🍒 —— 两颗连梗的樱桃，不是一颗光秃秃的红球。
+    // Red叶素期间，植物打出来的一律换成小Red樱桃，每颗 1000 damage伤害。
+    // 长相直接用樱桃炸弹那颗 🍒 —— 两颗x-burst梗的樱桃，不是一颗光秃秃的Red球。
     redcherry:    { speed: 7,  damage: 1000, cssClass: 'projectile redcherry',
                     content: '🍒', width: 20, height: 20 },
 };
@@ -114,7 +114,7 @@ export class Projectile extends Entity {
 
         // 报纸将王：只有低头时才吃伤害，没低头就是够不着，子弹直接飞过去
         // 每颗子弹只能打将王一次。他有 190px 宽，穿透弹飞过去要几十帧，
-        // 不卡这一下的话一颗水滴能连打 40 多次。
+        // 不卡这一下的话一颗水滴能x-burst打 40 多次。
         const boss = game.boss;
 
         // 寒冰子弹只要碰到他就把他冻住 —— 不看他低没低头（没低头也照样停住不放僵尸）

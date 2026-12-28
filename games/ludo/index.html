@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ludo Webgame – By Bocaletto Luca</title>
+  <title>Ludo · Kids Game Land</title>
   <!-- Bootstrap 5 per layout responsive -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
   <!-- Google Fonts per un look moderno -->
@@ -20,17 +20,17 @@
 <body>
   <!-- HEADER -->
   <header>
-    <h1>Ludo Webgame</h1>
+    <h1>Ludo</h1>
   </header>
 
   <!-- SCHERMATA DI SETUP -->
   <div id="setupScreen" class="container">
-    <h2>Imposta la Partita</h2>
+    <h2>Set Up the Game</h2>
     <form id="setupForm">
       <div class="mb-3">
-        <label for="numPlayers" class="form-label">Numero di giocatori (2-4):</label>
+        <label for="numPlayers" class="form-label">Number of players (2-4):</label>
         <select id="numPlayers" class="form-select" required>
-          <option value="">Seleziona...</option>
+          <option value="">Select...</option>
           <option value="2">2</option>
           <option value="3">3</option>
           <option value="4">4</option>
@@ -38,7 +38,7 @@
       </div>
       <div id="playerSettings"></div>
       <div class="text-center">
-        <button type="submit" class="btn btn-primary">Avvia Partita</button>
+        <button type="submit" class="btn btn-primary">Start Game</button>
       </div>
     </form>
   </div>
@@ -53,12 +53,12 @@
       <!-- Colonna destra: Pannello di controllo -->
       <div class="col-lg-4">
         <div id="controlPanel" class="card shadow p-3">
-          <h5 id="turnIndicator">Turno: </h5>
-          <button id="rollDiceBtn" class="btn btn-success mb-2">Tira Dadi</button>
+          <h5 id="turnIndicator">Turn: </h5>
+          <button id="rollDiceBtn" class="btn btn-success mb-2">Roll Dice</button>
           <p id="diceResult" class="fs-4"></p>
-          <button id="nextTurnBtn" class="btn btn-secondary mt-2" style="display:none;">Passa Turno</button>
+          <button id="nextTurnBtn" class="btn btn-secondary mt-2" style="display:none;">Pass Turn</button>
           <div class="mt-3">
-            <button id="instructionsBtn" class="btn btn-info btn-sm">Istruzioni</button>
+            <button id="instructionsBtn" class="btn btn-info btn-sm">Instructions</button>
           </div>
           <div id="messagePanel" class="mt-3"></div>
         </div>
@@ -71,21 +71,21 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="rulesModalLabel">Regolamento – Ludo</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          <h5 class="modal-title" id="rulesModalLabel">Rules – Ludo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p>
-            • Ogni giocatore ha 4 gettoni che inizialmente risiedono nella propria area base.<br><br>
-            • Per uscire dalla base serve ottenere un 6: se esce 6, il gettone passa sul percorso.<br><br>
-            • I gettoni si spostano lungo il percorso comune (52 caselle) e poi nelle finishing lanes (6 caselle) fino al centro.<br><br>
-            • Se un gettone atterra sulla stessa casella di un avversario (eccetto le caselle sicure, ovvero gli spazi d’uscita) il gettone avversario torna in base.<br><br>
-            • Se si lancia il 6 si ottiene un turno extra.<br><br>
-            • La partita termina quando un giocatore porta tutti i suoi gettoni al centro.
+            • Each player has 4 tokens that start in their own home area.<br><br>
+            • To leave home you must roll a 6: on a 6 a token enters the track.<br><br>
+            • Tokens move along the common track (52 squares) and then through the finishing lanes (6 squares) to the centre.<br><br>
+            • If a token lands on the same square as an opponent (except on safe squares, the exit spaces) the opponent token goes back home.<br><br>
+            • Rolling a 6 gives you an extra turn.<br><br>
+            • The game ends when a player brings all their tokens to the centre.
           </p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Chiudi</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>
@@ -96,14 +96,14 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="winModalLabel">Complimenti!</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          <h5 class="modal-title" id="winModalLabel">Congratulations!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <p>Hai portato tutti i gettoni a casa!</p>
+          <p>You brought all your tokens home!</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Chiudi</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>

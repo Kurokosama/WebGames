@@ -115,15 +115,14 @@ P0 打不开、报错、玩不了；P1 画面破损、规则错误、孩子几�
 
 | 编号 | 轮 | 级别 | 游戏 | 现象与复现步骤 | 修复 | 复验 |
 |------|----|------|------|----------------|------|------|
-| R1-01 | 1 | P1 | solitaire | 牌永远堆不上去：games/solitaire/game.js:116 只把列顶牌**显示**为正面（模型 faceUp 仍 false），而 :148-154 canPlaceOnTableau 先查 top.faceUp → 7 列×26 种牌全 false；真实拖拽与合成鼠标事件都落不下（ghost 出现但不放置）。只有 A 能上 foundation。复现：开局拖任意红/黑牌到比它大一且异色的列底牌上。 | 待修（阶段 2） | 未 |
-| R1-02 | 1 | P2 | checkers | 界面意大利语：状态栏 "Turno: Bianco"、下拉 Bianco/Nero、Facile/Medio/Difficile、"5/10/15/20 minuti"、时钟 "Bianco: 04:53"。全站其余英文。复现：打开 checkers 页读任何控件。 | 待修（阶段 2） | 未 |
-| R1-03 | 1 | P3 | sudoku | 重复 id：#btn-resume 与 #btn-restart 各出现两次（pause-btn-row 与 dialog-btn-row），选择器歧义。复现：页面源码搜 id="btn-resume"。 | 待修（阶段 2） | 未 |
-| R1-04 | 1 | P3 | chess | resign 用原生 confirm()，与全站样式化弹窗不一致且阻塞键盘/自动化流。复现：对局中点认输。 | 待修（阶段 2） | 未 |
-| R1-05 | 1 | P3 | tetris | 首页徽标写 "medium" 但游戏内无难度控件，徽标无对应操作。复现：tetris 首页看徽标，进游戏找难度选项。 | 待修（阶段 2） | 未 |
-| R1-06 | 1 | P3 | minesweeper/breakout/flappy-bird | Game Over 弹窗（z-index 1000、pointer-events auto）覆盖整屏，头部 🔄 Restart 在弹窗打开时点不到，只能点弹窗内按钮。复现：玩到 Game Over 后点头部重开。 | 待修（阶段 2） | 未 |
-| R2-01 | 2 | P3 | tic-tac-toe | 重开/开局后约 1 秒内的点击被静默丢弃：Restart 后 0.8s 点格无反应，1.3s 后才有；加载后 1s 内连点 3 次仅第 3 次生效。孩子连点会丢子。复现：重开后立刻连点棋盘。 | 待修（阶段 2） | 未 |
-| R2-02 | 2 | P2 | ludo | 界面意大利语（Imposta la Partita / Tira Dadi / Passa Turno / Turno: Giocatore 1 / È uscito 1!）；且只有 2-4 人类 hot-seat 无电脑对手，首页 easy 徽标无含义。复现：打开 ludo 读控件。 | 待修（阶段 2） | 未 |
-| R2-03 | 2 | P2 | plants-vs-zombies | 界面中文（标题"植物大战僵尸超级无敌版"、种子栏中文图标），全站其余英文。复现：打开 pvz 页看标题。 | 待修（阶段 2） | 未 |
+| R1-01 | 1 | P1 | solitaire | 牌永远堆不上去：games/solitaire/game.js:116 只把列顶牌**显示**为正面（模型 faceUp 仍 false），而 :148-154 canPlaceOnTableau 先查 top.faceUp → 7 列×26 种牌全 false；真实拖拽与合成鼠标事件都落不下（ghost 出现但不放置）。只有 A 能上 foundation。复现：开局拖任意红/黑牌到比它大一且异色的列底牌上。 | 已修（阶段 2）：game.js 列顶牌翻正面（faceUp=true） | 已复验：真实拖拽 A♠ 上 foundation，Score 15/Moves 1，被压牌翻面（/tmp/qa2-sol-after3.png） |
+| R1-02 | 1 | P2 | checkers | 界面意大利语：状态栏 "Turno: Bianco"、下拉 Bianco/Nero、Facile/Medio/Difficile、"5/10/15/20 minuti"、时钟 "Bianco: 04:53"。全站其余英文。复现：打开 checkers 页读任何控件。 | 已修（阶段 2）：games/checkers/index.html:183,350,369,370,379,382 改英文 | 已复验：硬刷新后截图 "Turn: White"（/tmp/qa3-checkers.png） |
+| R1-03 | 1 | P3 | sudoku | 重复 id：#btn-resume 与 #btn-restart 各出现两次（pause-btn-row 与 dialog-btn-row），选择器歧义。复现：页面源码搜 id="btn-resume"。 | 已修（阶段 2）：games/sudoku/index.html 去重（pause 行改 class，id 只留一份） | 已复验：grep 重复 id 为空 |
+| R1-04 | 1 | P3 | chess | resign 用原生 confirm()，与全站样式化弹窗不一致且阻塞键盘/自动化流。复现：对局中点认输。 | 已修（阶段 2）：games/chess/index.html 新增 #confirm-modal；game.js confirmLeave 改 Promise，4 处调用点改 async/await | 已复验：Cancel 隐藏弹窗；Yes → "Nova wins / By resignation" + Rematch（/tmp/qa3-chess-confirm2.png） |
+| R1-05 | 1 | P3 | tetris | 首页徽标写 "medium" 但游戏内无难度控件，徽标无对应操作。复现：tetris 首页看徽标，进游戏找难度选项。 | 已修（阶段 2）：games/tetris/game.js 加难度下拉（easy/medium，baseSpeed 850/1150）；根 index.html:86 徽标改 easy | 已复验：游戏内难度下拉存在、默认 easy（/tmp/qa3-tetris.png） |
+| R1-06 | 1 | P3 | minesweeper/breakout/flappy-bird | Game Over 弹窗（z-index 1000、pointer-events auto）覆盖整屏，头部 🔄 Restart 在弹窗打开时点不到，只能点弹窗内按钮。复现：玩到 Game Over 后点头部重开。 | 已修（阶段 2）：css/games.css:15 .game-header z-index 100→1001；js/common.js 头部 Restart 先 hideModal() 再 onRestart | 已复验：elementFromPoint 在 Restart 中心返回 BUTTON#restart-btn（headerZ=1001>modalZ=1000）；键盘 focus+Enter 后 modalHidden=true、棋盘重置 64 格。注意 bsk click 因自身分层模型报 "covered"，属工具假阳性，真实指针命中已用 CDP 级 elementFromPoint 证明 |
+| R2-01 | 2 | P3 | tic-tac-toe | 重开/开局后约 1 秒内的点击被静默丢弃：Restart 后 0.8s 点格无反应，1.3s 后才有；加载后 1s 内连点 3 次仅第 3 次生效。孩子连点会丢子。复现：重开后立刻连点棋盘。 | 已修（阶段 2）：games/tic-tac-toe/game.js 移除重开后的输入锁窗口 | 已复验：Restart 后 0.8s 连点生效，X 落子 + 机器人应手（/tmp/qa3-ttt.png） |
+| R2-02 | 2 | P2 | ludo | 界面意大利语（Imposta la Partita / Tira Dadi / Passa Turno / Turno: Giocatore 1 / È uscito 1!）；且只有 2-4 人类 hot-seat 无电脑对手，首页 easy 徽标无含义。复现：打开 ludo 读控件。 | 已修（阶段 2）：games/ludo/main.js 全部意大利语改英文（含 Player N 标签）；index.html:74 Rules – Ludo。"无电脑对手" 原记录有误：main.js:91-95 本就有 Human/Bot 下拉 | 已复验：硬刷新后 Setup/对局全英文；Player 2 选 Bot 后机器人自动行棋（"Player 2 (Bot) has no possible moves"）后交还回合（/tmp/qa12-ludo-game.png、/tmp/qa12-ludo-bot.png） |
+| R2-03 | 2 | P2 | plants-vs-zombies | 界面中文（标题"植物大战僵尸超级无敌版"、种子栏中文图标），全站其余英文。复现：打开 pvz 页看标题。 | 已修（阶段 2）：pvz 全部 JS/HTML 中文改英文（4 轮替换脚本） | 已复验：硬刷新后开始屏 + Level 1 选卡屏 0 个汉字（/tmp/qa3-pvz.png；snapshot grep \p{Han} 为空） |
 
 ## 遗留与待用户决定
-

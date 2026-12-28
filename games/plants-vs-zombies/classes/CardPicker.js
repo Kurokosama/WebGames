@@ -1,7 +1,7 @@
 // 每一关开打之前的选卡界面。
 //
 // 场上有多少张种子卡，这里就列多少张，点一下选中 / 取消。想全选就全选，
-// 一张都不选也能开打（那一关就只能靠割草机和铲子了）。
+// 一张都不选也能开打（那一关就只能靠割草机和Shovel子了）。
 // 选完的结果记在 game.chosenCards 上，下一关默认沿用上一关的选择。
 
 import { PLANT_TIPS } from './Tooltip.js';
@@ -44,13 +44,13 @@ export function showCardPicker(game, onStart) {
     overlay.id = 'card-picker';
     overlay.className = 'overlay';
     overlay.innerHTML = `
-        <h2>第 ${game.level} 关 — 选择你的卡片</h2>
-        <p class="cp-hint">点一下选中 / 取消 · 可以全选，也可以一张都不选</p>
+        <h2>Level ${game.level} — choose your cards</h2>
+        <p class="cp-hint">Click to select or deselect · choose all or none</p>
         <div class="cp-grid"></div>
         <div class="cp-actions">
-            <button class="cp-btn" data-act="all">全选</button>
-            <button class="cp-btn" data-act="none">全不选</button>
-            <button class="cp-btn cp-go" data-act="go">开始</button>
+            <button class="cp-btn" data-act="all">Select all</button>
+            <button class="cp-btn" data-act="none">Select none</button>
+            <button class="cp-btn cp-go" data-act="go">Start</button>
         </div>`;
     document.getElementById('game-container').appendChild(overlay);
 
@@ -76,7 +76,7 @@ export function showCardPicker(game, onStart) {
         for (const card of grid.querySelectorAll('.cp-card')) {
             card.classList.toggle('picked', chosen.has(card.dataset.plant));
         }
-        go.textContent = `开始（已选 ${chosen.size} 张）`;
+        go.textContent = `Start (${chosen.size} selected)`;
     }
 
     overlay.querySelector('[data-act="all"]').addEventListener('click', () => {

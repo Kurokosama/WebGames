@@ -2,11 +2,11 @@
 //
 // 普通攻击：每 PULSE_MS 打出一次斥力脉冲，把场上所有僵尸（含游荡者）
 //           往右轰回去，然后持续把它们纵向吸到自己所在的这一行。
-// 绿叶素大招：一次超远距离击退，把全场僵尸推到右边，再吸成一条直线，
+// Green叶素大招：一次超远距离击退，把全场僵尸推到右边，再吸成一条直线，
 //           最后引爆磁场 —— 金属护甲（路障 / 铁桶 / 铁门 / 报纸）先被扒掉，
-//           每个僵尸吃满 17000 点伤害，正好是本作僵尸的满血值。
+//           每个僵尸吃满 17000 damage伤害，正好是本作僵尸的满血值。
 
-const PULL_PER_MS = 0.25;      // 吸附速度（px/ms），约 0.4 秒吸过一行
+const PULL_PER_MS = 0.25;      // 吸附速度（px/ms），约 0.4 s吸过一行
 const SNAP_PX = 4;             // 差距小于这个值直接吸附到位
 const WANDER_PULL = 0.12;      // 游荡者每帧向目标行收拢的比例
 const PULSE_MS = 1500;         // 普通攻击的斥力脉冲间隔
@@ -29,7 +29,7 @@ function wandererTargetY(rowY) {
 
 // 把所有僵尸往右轰。瞬移式击退，和原始豌豆 / 撑杆跳用的是同一套写法。
 // 这里刻意不给每只僵尸加 class + setTimeout：一波几百只的时候，
-// 每 1.5 秒几百次 DOM class 改写是白给的开销，冲击波环已经把动静表达出来了。
+// 每 1.5 s几百次 DOM class 改写是白给的开销，冲击波环已经把动静表达出来了。
 function knockback(game, plant, dist) {
     let hit = 0;
 
@@ -79,7 +79,7 @@ function gather(game, rowY, step) {
     const target = wandererTargetY(rowY);
     for (let i = 0; i < ws.count; i++) {
         // 阻尼掉纵向弹跳再往目标行收拢。磁力菇没了以后，
-        // WandererSystem 的随机换向计时会在几秒内把 vy 重新甩起来。
+        // WandererSystem 的随机换向计时会在几s内把 vy 重新甩起来。
         ws.vy[i] *= 0.8;
         ws.py[i] += (target - ws.py[i]) * WANDER_PULL;
     }
@@ -99,7 +99,7 @@ export function magnetPull(game, plant) {
     gather(game, rowY, (game.deltaTime || 16) * PULL_PER_MS);
 }
 
-// ---------- 绿叶素大招：远距离击退 → 吸成一线 → 引爆 ----------
+// ---------- Green叶素大招：远距离击退 → 吸成一线 → 引爆 ----------
 
 export function magnetUltimate(game, plant) {
     const rowY = magnetRowY(game, plant);
@@ -109,11 +109,11 @@ export function magnetUltimate(game, plant) {
 
     const boss = game.boss && !game.boss.markedForDeletion ? game.boss : null;
     if (targets.length === 0 && wCount === 0 && !boss) {
-        flash(game, '🧲 场上没有目标!');
+        flash(game, '🧲 No targets on the lawn!');
         return;
     }
 
-    // 第一段：一口气全部轰回右边
+    // 第一段：一口气All轰回右边
     knockback(game, plant, ULT_KNOCKBACK_PX);
 
     const field = document.createElement('div');
@@ -194,7 +194,7 @@ function detonate(game, rowY, targets) {
         }
     }
 
-    flash(game, `🧲 ${hits} 只僵尸吃满 ${ULT_DAMAGE} 点伤害!`);
+    flash(game, `🧲 ${hits}zombies took the full ${ULT_DAMAGE} damage!`);
 }
 
 // 磁力先把金属护甲扒掉，护甲就挡不住后面的 17000 了

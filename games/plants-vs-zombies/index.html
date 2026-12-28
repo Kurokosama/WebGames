@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#558b2f" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
-    <title>植物大战僵尸超级无敌版</title>
+    <title>Plants vs Zombies Super Edition</title>
     <link rel="stylesheet" href="style.css" />
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/plants-vs-zombies/">
 <meta name="description" content="Plant defenders vs the zombie waves!">
-<meta property="og:title" content="植物大战僵尸超级无敌版">
+<meta property="og:title" content="Plants vs Zombies Super Edition">
 <meta property="og:description" content="Plant defenders vs the zombie waves!">
 <meta property="og:url" content="https://web-fun-games.pages.dev/games/plants-vs-zombies/">
 <!--/seo:games-->
@@ -23,8 +23,8 @@
           <span id="sun-icon">☀️</span>
           <span id="sun-amount">∞</span>
         </div>
-        <button id="sound-toggle" data-tip="音效开关">🔊</button>
-        <button id="home-btn" data-tip="返回首页">🏠</button>
+        <button id="sound-toggle" data-tip="Sound on/off">🔊</button>
+        <button id="home-btn" data-tip="Back to home">🏠</button>
 
         <div id="seed-row">
           <div id="seed-bank">
@@ -205,7 +205,7 @@
           </div>
           <div id="shovel-btn" class="seed-packet">
             <div class="seed-icon">🪏</div>
-            <div class="seed-cost">铲</div>
+            <div class="seed-cost">Shovel</div>
           </div>
           <div id="plant-count-ctrl">
             <button id="plant-count-dec">−</button>
@@ -234,95 +234,95 @@
 
       <!-- Overlays -->
       <div id="start-screen" class="overlay">
-        <h1>植物大战僵尸超级无敌版</h1>
-        <p class="subtitle">僵尸大军等你来战!</p>
+        <h1>Plants vs Zombies Super Edition</h1>
+        <p class="subtitle">The zombie horde awaits!</p>
         <div class="start-tabs">
-          <button class="tab-btn active" data-tab="howto">怎么玩</button>
-          <button class="tab-btn" data-tab="settings">游戏设置</button>
+          <button class="tab-btn active" data-tab="howto">How to play</button>
+          <button class="tab-btn" data-tab="settings">Settings</button>
         </div>
 
         <div class="tab-content" id="tab-howto">
           <div class="how-to-play">
             <ul>
-              <li>☀️ 收集阳光（仅展示，植物全免费）</li>
-              <li>🃏 每关开打前先选卡：可以全选，也可以一张都不选</li>
-              <li>🌱 点种子卡 → 点草坪格种植（左边 3 列蓝草坪一样能种）</li>
-              <li>🪏 铲子可移除已种的植物</li>
-              <li>🧤 手套：点一下抓起植物（连它的升级一起），再点一格放下 · Esc 放回原处</li>
-              <li>📈 只有 ⚡ 超级电能机枪豌豆越打越狠：一发比一发强 15%（上限 18000）</li>
-              <li>🚜 每行一台割草机，突防自动清场</li>
-              <li>🤖 <b>报纸将王</b> — 普通模式唯一的敌人，血量 6400 万</li>
-              <li>　└ 每波放 20 只僵尸（从弱到强），每只 800 血、头顶显示血量</li>
-              <li>　└ 放僵尸时无敌够不着；放完会低头 8 秒，趁机打他</li>
-              <li>🌻 <b>向日葵</b> — 持续产阳光</li>
-              <li>🌱 <b>豌豆射手</b> — 同行直射</li>
-              <li>🌰 <b>坚果墙</b> — 高血量肉盾</li>
-              <li>❄️ <b>寒冰射手</b> — 命中减速 30%；打中报纸将王把他停住 2 秒</li>
-              <li>🌿 <b>双发射手</b> — 一次两颗豌豆</li>
-              <li>🍒 <b>樱桃炸弹</b> — 0.8 秒 3×3 秒杀</li>
-              <li>🥔 <b>土豆地雷</b> — 3 秒后踩中即炸</li>
-              <li>🧿 <b>黑胶神</b> — 穿行黑胶，近乎冻结</li>
-              <li>🗿 <b>黑曜石战神</b> — 上中下三行扫射</li>
-              <li>🥬🍉🌽 <b>超级投手</b> — 卷心菜 / 西瓜 / 玉米三个投手摞在一起</li>
-              <li>　└ 抛出三合一子弹 240 伤，砸中后在同一排里<b>一直弹</b>，把这排弹空了才落地</li>
-              <li>　└ 绿叶素：对全场每个目标各来一发巨大的三合一，2400 伤，穿越障碍物</li>
-              <li>💧 <b>水滴</b> — 每秒一发，无视护盾秒杀</li>
-              <li>🌽 <b>玉米炮</b> — 自动追踪连续轰炸</li>
-              <li>🔫 <b>机枪炮台</b> — 4 连射扫三行</li>
-              <li>🌟 <b>原始豌豆</b> — 70 伤 + 眩晕击退</li>
-              <li>🌳 <b>三重豌豆</b> — 三行各一颗</li>
-              <li>🥥 <b>坚果保龄</b> — 2 秒后沿行碾压</li>
-              <li>🥬 <b>卷心菜投手</b> — 每 0.8 秒抛一颗，越过障碍物砸头，40 伤</li>
-              <li>🧲 <b>磁力菇</b> — 每 1.5 秒击退全场僵尸，再吸到自己这一行</li>
-              <li>🪖 <b>超级机枪</b> — 0.5 秒 6 连发；喂绿叶素 +1 连，大招 2 秒里每点一下再 +1</li>
-              <li>⚡ <b>超级电能机枪豌豆</b> — 0.5 秒 6 连发青色电能弹，无限贯穿</li>
-              <li>　└ 对僵尸无限点伤害；打将王 1800 起步（随递增涨到 18000）</li>
-              <li>　└ 每 5 轮自动散射 150 颗，每散射一次连发数永久 +1</li>
-              <li>🍄 <b>寒冰菇</b> — 每 5 秒全场寒冰爆炸：2 点伤害 + 冻住 5 秒（含报纸将王）</li>
-              <li>　└ 绿叶素放冰暴：冻 10 秒，且这株的间隔永久 −1 秒（最低 1 秒）</li>
-              <li>　└ 将王被冻住时不放僵尸也不换阶段，站在原地随便打</li>
-              <li>☠️ <b>毁灭菇</b> — 每 5 秒紫色蘑菇云：全场 1800 点伤害</li>
-              <li>　└ 种下后自己会一直慢慢长大（每秒 +4%），没有上限</li>
-              <li>　└ 每喂一次绿叶素，伤害永久 +1800、个头再窜一截</li>
-              <li>👑 <b>阳光帝果</b> — 血量无限的黄坚果，头顶还顶一颗小坚果</li>
-              <li>　└ 空手点它花 500 阳光：回满血 + 在前面那一格攒一颗黄色保龄球</li>
-              <li>　└ 3 秒后滚出去；滚之前每点一下这颗球更大一圈，滚完下一颗从最小重来</li>
-              <li>　└ 绿叶素大招：五行一起滚出 40 颗最小号保龄球</li>
-              <li>🌿🌱 <b>豌豆炸弹</b> — 种下 3 秒后自爆，100 颗豌豆围两圈一起射出去</li>
-              <li>　└ 绿叶素：满地召唤会射豌豆的植物；红叶素：改射樱桃子弹</li>
-              <li>🔥 <b>火炬树桩</b> — 豌豆类子弹穿过它变红，伤害 ×2</li>
-              <li>　└ 每喂一次绿叶素换一种彩虹色、倍率翻倍：红2→蓝4→紫8→橙16→黄32→绿64→青128</li>
-              <li>🏠 <b>房子</b> — 只能盖在棋盘左边的蓝色区域，一格一栋</li>
-              <li>　└ 绿叶素：草坪上随机一格冒出 🎁 礼物盒，空手点开变成随机植物（房子除外）</li>
-              <li>💨 <b>大喷菇</b> — 本行前面三格有僵尸就喷紫雾，把这三格熏一遍，每只 70</li>
-              <li>　└ 绿叶素：连喷 3 秒，每 0.3 秒再熏一次，每次 100</li>
-              <li>🏆 <b>奖杯投手</b> — 每 5 秒往草坪抛一个奖杯，落地等你点</li>
-              <li>　└ 80% 金杯 = 点一下直接通关；20% <b>铜杯</b> = 点一下直接输</li>
-              <li>☢️ <b>核爆樱桃</b> — 种下 3 秒自爆：红色巨型蘑菇云 + 一圈扩散的红烟</li>
-              <li>　└ 红烟扫到的僵尸头上再炸一朵小蘑菇云，1800 点</li>
-              <li>　└ 体型越大甩出的二次烟越多：普通 1 · 路障 2 · 铁桶 3 · 铁门 4 · 将王 6</li>
-              <li>　└ 绿叶素：满地召唤会爆炸的植物（樱桃 / 土豆 / 毁灭菇 / 豌豆炸弹）</li>
-              <li>🍈 <b>倭瓜</b> — 血量无限；<b>前后</b> 3 格有僵尸就盯 3 秒 → 朝它跳一格 → 飞起来砸下去</li>
-              <li>　└ 低头的报纸将王也砸，一下一万点</li>
-              <li>　└ 压扁落点那一格的僵尸；砸完跳回原位，不会碎</li>
-              <li>　└ 绿叶素：满场乱跳，随机砸死 5 只僵尸再跳回原位</li>
-              <li>🌽 <b>玉米投手</b> — 抛越过障碍物的黄油：50 伤 + 把僵尸定住 5 秒</li>
-              <li>　└ 绿叶素：几只僵尸就几块巨型黄油（100 伤）；红叶素：红樱桃 1500 伤</li>
-              <li>🍉 <b>西瓜投手</b> — 每 1.2 秒抛一颗越过障碍物的西瓜，100 伤</li>
-              <li>　└ 绿叶素：变西瓜狙击炮，几只僵尸就几发巨型西瓜（700 伤）</li>
-              <li>　└ 红叶素：几只僵尸就几颗巨型红樱桃，落地一万伤</li>
-              <li>💚 <b>绿叶素</b> — 点植物开 2 秒大招（攻速 ×20）</li>
-              <li>❤️ <b>红叶素</b> — 点植物：它打 5 秒小红樱桃（每颗 1000），到点恢复</li>
+              <li>☀️ Collect sun (display only — every plant is free)</li>
+              <li>🃏 Pick your cards before each wave: choose all or none</li>
+              <li>🌱 Click a seed card, then click a lawn tile to plant (the 3 blue columns on the left work too)</li>
+              <li>🪏 The shovel removes a planted plant</li>
+              <li>🧤 Glove: click to pick a plant up (upgrades included), click a tile to drop it · Esc puts it back</li>
+              <li>📈 Only ⚡ Super Electric MG Pea grows stronger: +15% per shot (cap 18000)</li>
+              <li>🚜 One lawnmower per lane, clears the lane automatically</li>
+              <li>🤖 <b>Newspaper Boss</b> — the only enemy in normal mode, 64,000,000 HP</li>
+              <li>　└ Spawns 20 zombies per wave (weak to strong), 800 HP each with HP shown overhead</li>
+              <li>　└ Invulnerable while spawning; ducks for 8 seconds afterwards — hit it then</li>
+              <li>🌻 <b>Sunflower</b> — keeps producing sun</li>
+              <li>🌱 <b>Peashooter</b> — shoots straight down its lane</li>
+              <li>🌰 <b>Wall-nut</b> — high-HP shield</li>
+              <li>❄️ <b>Snow Pea</b> — slows by 30%; stops the Newspaper Boss for 2s</li>
+              <li>🌿 <b>Repeater</b> — fires two peas at once</li>
+              <li>🍒 <b>Cherry Bomb</b> — 3×3 blast after 0.8s</li>
+              <li>🥔 <b>Potato Mine</b> — arms in 3s, explodes on contact</li>
+              <li>🧿 <b>Vinyl God</b> — pierces vinyl, nearly freezes</li>
+              <li>🗿 <b>Obsidian War God</b> — sweeps three lanes</li>
+              <li>🥬🍉🌽 <b>Super Lobber</b> — cabbage, melon and kernel lobbers stacked</li>
+              <li>　└ Throws a triple shot for 240 damage that <b>bounces</b> along the row until the row is empty</li>
+              <li>　└ Fertilizer: one giant triple shot at every target on the lawn, 2400 damage, pierces obstacles</li>
+              <li>💧 <b>Water Drop</b> — one per second, ignores shields</li>
+              <li>🌽 <b>Corn Cannon</b> — auto-tracking continuous bombardment</li>
+              <li>🔫 <b>MG Turret</b> — 4-round bursts across three lanes</li>
+              <li>🌟 <b>Primal Pea</b> — 70 damage plus stun knockback</li>
+              <li>🌳 <b>Threepeater</b> — one pea per lane across three rows</li>
+              <li>🥥 <b>Nut Bowling</b> — rolls down the lane after 2s</li>
+              <li>🥬 <b>Cabbage-pult</b> — lobs over obstacles every 0.8s for 40 damage</li>
+              <li>🧲 <b>Magnet-shroom</b> — knocks back every zombie every 1.5s, then pulls them to its lane</li>
+              <li>🪖 <b>Super MG</b> — 6-round burst every 0.5s; fertilizer adds +1, each click during its ultimate adds +1</li>
+              <li>⚡ <b>Super Electric MG Pea</b> — 6 cyan electric rounds every 0.5s, infinite piercing</li>
+              <li>　└ Unlimited damage to zombies; starts at 1800 on the boss and climbs to 18000</li>
+              <li>　└ Auto-spreads 150 rounds every 5 volleys; each spread permanently adds +1 to the burst</li>
+              <li>🍄 <b>Ice-shroom</b> — ice blast every 5s: 2 damage plus 5s freeze (boss included)</li>
+              <li>　└ Fertilizer ice storm: 10s freeze and this plant's interval permanently -1s (min 1s)</li>
+              <li>　└ A frozen boss neither spawns nor changes phase — stand and hit it</li>
+              <li>☠️ <b>Doom-shroom</b> — purple mushroom cloud every 5s: 1800 damage lawn-wide</li>
+              <li>　└ Grows slowly after planting (+4% per second), no cap</li>
+              <li>　└ Each fertilizer: permanent +1800 damage and a size jump</li>
+              <li>👑 <b>Sun Emperor Fruit</b> — infinite-HP yellow nut with a small nut on top</li>
+              <li>　└ Empty-handed click costs 500 sun: full heal plus a yellow bowling ball on the tile ahead</li>
+              <li>　└ Rolls out after 3s; each click before it rolls makes the ball bigger, the next starts smallest</li>
+              <li>　└ Fertilizer ultimate: 40 smallest bowling balls roll down all five lanes</li>
+              <li>🌿🌱 <b>Pea Bomb</b> — self-detonates 3s after planting, firing 100 peas in two rings</li>
+              <li>　└ Fertilizer: summons pea-shooting plants everywhere; red fertilizer: fires cherry shots instead</li>
+              <li>🔥 <b>Torchwood</b> — pea shots passing through turn red for ×2 damage</li>
+              <li>　└ Each fertilizer changes rainbow colour and doubles the multiplier: red2→blue4→purple8→orange16→yellow32→green64→cyan128</li>
+              <li>🏠 <b>House</b> — can only be built on the blue area at the left, one per tile</li>
+              <li>　└ Fertilizer: a 🎁 gift box appears on a random lawn tile; empty-handed click turns it into a random plant (except houses)</li>
+              <li>💨 <b>Fume-shroom</b> — sprays purple mist at zombies in the next three tiles, 70 each</li>
+              <li>　└ Fertilizer: sprays for 3s, re-hitting every 0.3s for 100 each</li>
+              <li>🏆 <b>Trophy Lobber</b> — lobs a trophy onto the lawn every 5s for you to click</li>
+              <li>　└ 80% gold cup = click to win instantly; 20% <b>bronze cup</b> = click to lose instantly</li>
+              <li>☢️ <b>Nuke Cherry</b> — detonates 3s after planting: giant red mushroom cloud plus spreading red smoke</li>
+              <li>　└ Zombies caught by the red smoke take a second small cloud for 1800</li>
+              <li>　└ Bigger zombies throw more secondary smoke: normal 1 · conehead 2 · bucket 3 · door 4 · boss 6</li>
+              <li>　└ Fertilizer: summons exploding plants everywhere (cherry / potato / doom-shroom / pea bomb)</li>
+              <li>🍈 <b>Squash</b> — infinite HP; targets a zombie <b>ahead or behind</b> within 3 tiles for 3s, hops toward it, then smashes down</li>
+              <li>　└ Also smashes a ducking Newspaper Boss for 10,000 at a time</li>
+              <li>　└ Crushes the zombie on its landing tile, then hops back — it never breaks</li>
+              <li>　└ Fertilizer: hops everywhere, smashes 5 random zombies, then returns</li>
+              <li>🌽 <b>Kernel-pult</b> — lobs butter over obstacles: 50 damage plus a 5s stun</li>
+              <li>　└ Fertilizer: one giant butter per zombie (100 damage); red fertilizer: cherry for 1500</li>
+              <li>🍉 <b>Melon-pult</b> — lobs a melon over obstacles every 1.2s for 100 damage</li>
+              <li>　└ Fertilizer: becomes a melon sniper, one giant melon per zombie (700 damage)</li>
+              <li>　└ Red fertilizer: one giant red cherry per zombie, 10,000 on landing</li>
+              <li>💚 <b>Fertilizer</b> — click a plant for a 2s ultimate (×20 fire rate)</li>
+              <li>❤️ <b>Red Fertilizer</b> — click a plant: it fires small red cherries (1000 each) for 5s, then recovers</li>
             </ul>
             <div class="shortcuts">
-              <b>快捷键：</b>
-              <kbd>Space</kbd> 暂停
-              <kbd>F</kbd> 植物攻速 ×3
-              <kbd>G</kbd> 僵尸加速 ×3
-              <kbd>H</kbd> 僵尸减速 ×3（将王节奏也慢 ×3）
-              <kbd>J</kbd> 将王低头节奏 ×3
-              <kbd>Esc</kbd> 取消选择
-              <kbd>🏠</kbd> 返回首页
+              <b>Hotkeys:</b>
+              <kbd>Space</kbd> Pause
+              <kbd>F</kbd> Plant fire rate ×3
+              <kbd>G</kbd> Zombie speed ×3
+              <kbd>H</kbd> Zombie slow ×3 (boss rhythm ×3 too)
+              <kbd>J</kbd> Boss duck rhythm ×3
+              <kbd>Esc</kbd> Cancel selection
+              <kbd>🏠</kbd> Back to home
             </div>
           </div>
         </div>
@@ -330,63 +330,63 @@
         <div class="tab-content hidden" id="tab-settings">
           <div class="settings-panel">
             <div class="setting-row">
-              <span class="setting-label">初始阳光</span>
+              <span class="setting-label">Starting sun</span>
               <div class="btn-group" id="sun-setting">
                 <button class="opt-btn" data-value="50">50</button>
                 <button class="opt-btn" data-value="150">150</button>
                 <button class="opt-btn active" data-value="300">300</button>
-                <button class="opt-btn" data-value="Infinity">无限</button>
+                <button class="opt-btn" data-value="Infinity">Unlimited</button>
               </div>
             </div>
             <div class="setting-row">
-              <span class="setting-label">总波数</span>
+              <span class="setting-label">Total waves</span>
               <div class="btn-group" id="wave-setting">
-                <button class="opt-btn" data-value="3">3 波</button>
-                <button class="opt-btn active" data-value="6">6 波</button>
-                <button class="opt-btn" data-value="9">9 波</button>
+                <button class="opt-btn" data-value="3">3 waves</button>
+                <button class="opt-btn active" data-value="6">6 waves</button>
+                <button class="opt-btn" data-value="9">9 waves</button>
               </div>
             </div>
             <div class="setting-row">
-              <span class="setting-label">僵尸数量</span>
+              <span class="setting-label">Zombie count</span>
               <div class="btn-group" id="zombie-count-setting">
-                <button class="opt-btn" data-value="0.5">少</button>
-                <button class="opt-btn active" data-value="1">正常</button>
-                <button class="opt-btn" data-value="2">多</button>
-                <button class="opt-btn" data-value="4">超多</button>
+                <button class="opt-btn" data-value="0.5">Few</button>
+                <button class="opt-btn active" data-value="1">Normal</button>
+                <button class="opt-btn" data-value="2">Many</button>
+                <button class="opt-btn" data-value="4">Tons</button>
               </div>
             </div>
             <div class="setting-row">
-              <span class="setting-label">僵尸速度</span>
+              <span class="setting-label">Zombie speed</span>
               <div class="speed-inline">
                 <input type="range" id="zombie-speed" min="0.5" max="3" step="0.5" value="1" />
-                <span id="speed-label">正常</span>
+                <span id="speed-label">Normal</span>
               </div>
             </div>
             <div class="setting-row">
-              <span class="setting-label">全屏随机子弹</span>
+              <span class="setting-label">Random full-screen bullets</span>
               <div class="btn-group" id="random-bullets-setting">
-                <button class="opt-btn active" data-value="false">关</button>
-                <button class="opt-btn" data-value="true">开</button>
+                <button class="opt-btn active" data-value="false">Off</button>
+                <button class="opt-btn" data-value="true">On</button>
               </div>
             </div>
           </div>
         </div>
         <div class="mode-select">
-          <button id="start-btn" class="mode-btn normal-btn">🌿 普通版</button>
-          <button id="start-fusion-btn" class="mode-btn fusion-btn">⚗️ 融合版</button>
-          <button id="start-wanderer-btn" class="mode-btn wanderer-btn">👾 游荡者</button>
+          <button id="start-btn" class="mode-btn normal-btn">🌿 Normal</button>
+          <button id="start-fusion-btn" class="mode-btn fusion-btn">⚗️ Fusion</button>
+          <button id="start-wanderer-btn" class="mode-btn wanderer-btn">👾 Wanderer</button>
         </div>
       </div>
 
       <div id="game-over-screen" class="overlay hidden">
-        <h1>僵尸吃掉了你的脑子!</h1>
-        <button id="restart-btn">重新开始</button>
+        <h1>The zombies ate your brains!</h1>
+        <button id="restart-btn">Restart</button>
       </div>
 
       <div id="victory-screen" class="overlay hidden">
-        <h1>胜利!</h1>
-        <p class="subtitle">你成功击退了所有僵尸!</p>
-        <button id="play-again-btn">再来一局</button>
+        <h1>Victory!</h1>
+        <p class="subtitle">You repelled every zombie!</p>
+        <button id="play-again-btn">Play again</button>
       </div>
     </div>
 

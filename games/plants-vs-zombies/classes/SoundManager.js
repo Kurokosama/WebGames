@@ -2,7 +2,7 @@
  * SoundManager —— 用 Web Audio 现场合成的音效。
  *
  * 除了失败时那一声「No—！」用的是预先烘好的 sounds/no.wav（由
- * tools/make-no-wav.py 生成，配方和 playNoSynth 一致），其余全部程序化生成，
+ * tools/make-no-wav.py 生成，配方和 playNoSynth 一致），其余All程序化生成，
  * 不依赖任何外部素材。
  */
 export class SoundManager {
@@ -255,7 +255,7 @@ export class SoundManager {
         this.ensure();
         this.stopBGM();
         this.playNo();
-        // 音阶往后挪 0.9 秒：和那一嗓子同时响会把它糊住
+        // 音阶往后挪 0.9 s：和那一嗓子同时响会把它糊住
         const NO_LEN = 0.9;
         const notes = [392, 349, 330, 262];
         notes.forEach((freq, i) => {

@@ -1,8 +1,8 @@
-// 奖杯投手 🏆 —— 一块板子上摆着一个奖杯，每隔几秒往草坪上抛一个奖杯出去。
+// 奖杯投手 🏆 —— 一块板子上摆着一个奖杯，每隔几s往草坪上抛一个奖杯出去。
 //
 // 抛出来的奖杯有两种，落地就摆在那儿等你点：
-//   · 80% 是**胜利奖杯**（金的）—— 点一下，这一关直接通关
-//   · 20% 是**失败奖杯**（铜的）—— 点一下，直接输
+//   · 80% 是**胜利奖杯**（金的）—— damage一下，这一关直接通关
+//   · 20% 是**失败奖杯**（铜的）—— damage一下，直接输
 //
 // 也就是说：看清楚颜色再点。金的是好事，铜的点了就完。
 
@@ -32,7 +32,7 @@ function throwTrophy(game, plant) {
     const el = document.createElement('div');
     el.className = `pult-trophy ${win ? 'win' : 'fail'} flying`;
     el.innerHTML = '<span class="pt-cup">🏆</span>';
-    el.dataset.tip = win ? '胜利奖杯（金）— 点一下直接通关' : '失败奖杯（铜）— 点一下直接输';
+    el.dataset.tip = win ? 'Win cup (gold) — click to win instantly' : 'Lose cup (bronze) — click to lose instantly';
     el.style.left = `${plant.x + 20}px`;
     el.style.top = `${plant.y + 10}px`;
     game.board.appendChild(el);
@@ -62,11 +62,11 @@ function throwTrophy(game, plant) {
         el.remove();
 
         if (win) {
-            game.showNotEnoughFeedback('🏆 胜利奖杯! 这一关过了');
+            game.showNotEnoughFeedback('🏆 Win cup! Level cleared');
             game.won = true;
             game.victory();
         } else {
-            game.showNotEnoughFeedback('🥉 铜的…失败奖杯');
+            game.showNotEnoughFeedback('🥉 Bronze… lose cup');
             game.gameOver();
         }
     });

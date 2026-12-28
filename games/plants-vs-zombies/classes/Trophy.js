@@ -8,12 +8,12 @@
 const GROW_MS = 1400;   // 从点下去到进下一关
 
 export function dropTrophy(game, onNext) {
-    // 上一关的杯子如果还挂着（比如连点太快），先收掉
+    // 上一关的杯子如果还挂着（比如x-burst点太快），先收掉
     game.board.querySelector('.trophy')?.remove();
 
     const el = document.createElement('div');
     el.className = 'trophy dropping';
-    el.dataset.tip = '点我进入下一关';
+    el.dataset.tip = 'Click for the next level';
     el.innerHTML = '<span class="trophy-cup">🏆</span><span class="trophy-glow"></span>';
 
     const boardH = game.height * game.cellHeight;
@@ -23,7 +23,7 @@ export function dropTrophy(game, onNext) {
 
     const hint = document.createElement('div');
     hint.className = 'trophy-hint';
-    hint.textContent = `🏆 第 ${game.level} 关通关! 点奖杯进入下一关`;
+    hint.textContent = `🏆 Level ${game.level} cleared! Click the trophy for the next level`;
     hint.style.top = `${boardH / 2 + 70}px`;
     game.board.appendChild(hint);
 

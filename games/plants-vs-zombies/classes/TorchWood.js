@@ -1,24 +1,24 @@
 // 火炬树桩 🔥🪵 —— 一截树桩，上面顶着一团火焰。
 //
-// 豌豆类的子弹从它这一格飞过去时会被点着：子弹变成红色，伤害 ×2。
-// 绿叶素大招：火焰每喂一次换一种颜色，倍率跟着翻一倍。
-// 一共走完彩虹的七种颜色：红 ×2 → 蓝 ×4 → 紫 ×8 → 橙 ×16 → 黄 ×32 →
-// 绿 ×64 → 青 ×128。青火就是顶了，再喂绿叶素也不会更强。
+// 豌豆类的子弹从它这一格飞过去时会被点着：子弹变成Red色，伤害 ×2。
+// Green叶素大招：火焰每喂一次换一种颜色，倍率跟着翻一倍。
+// 一共走完彩虹的七种颜色：Red ×2 → Blue ×4 → Purple ×8 → Orange ×16 → Yellow ×32 →
+// Green ×64 → Cyan ×128。Cyan火就是顶了，再喂Green叶素也不会更强。
 //
-// 每颗子弹在同一根树桩上只点一次，但连着穿过几根树桩会一根一根叠上去。
+// 每颗子弹在同一根树桩上只点一次，但x-burst着穿过几根树桩会一根一根叠上去。
 
 // 会被点着的「豌豆类」子弹
 const PEA_TYPES = new Set(['normal', 'ice', 'gatling', 'primitivepea', 'mgpea', 'scatterpea']);
 
 // 火焰的七段颜色，把彩虹七色用满，每换一种颜色倍率翻一倍
 const LEVELS = [
-    { name: '红', cls: 'torch-red',    bullet: 'torched-red',    mult: 2 },
-    { name: '蓝', cls: 'torch-blue',   bullet: 'torched-blue',   mult: 4 },
-    { name: '紫', cls: 'torch-purple', bullet: 'torched-purple', mult: 8 },
-    { name: '橙', cls: 'torch-orange', bullet: 'torched-orange', mult: 16 },
-    { name: '黄', cls: 'torch-yellow', bullet: 'torched-yellow', mult: 32 },
-    { name: '绿', cls: 'torch-green',  bullet: 'torched-green',  mult: 64 },
-    { name: '青', cls: 'torch-cyan',   bullet: 'torched-cyan',   mult: 128 },
+    { name: 'Red', cls: 'torch-red',    bullet: 'torched-red',    mult: 2 },
+    { name: 'Blue', cls: 'torch-blue',   bullet: 'torched-blue',   mult: 4 },
+    { name: 'Purple', cls: 'torch-purple', bullet: 'torched-purple', mult: 8 },
+    { name: 'Orange', cls: 'torch-orange', bullet: 'torched-orange', mult: 16 },
+    { name: 'Yellow', cls: 'torch-yellow', bullet: 'torched-yellow', mult: 32 },
+    { name: 'Green', cls: 'torch-green',  bullet: 'torched-green',  mult: 64 },
+    { name: 'Cyan', cls: 'torch-cyan',   bullet: 'torched-cyan',   mult: 128 },
 ];
 
 let torchSeq = 0;
@@ -31,17 +31,17 @@ export function torchMult(plant) {
     return LEVELS[torchLevel(plant)].mult;
 }
 
-// 绿叶素：火焰升一档，红 → 蓝 → 紫，紫就到顶了
+// Green叶素：火焰升一档，Red → Blue → Purple，Purple就到顶了
 export function torchUpgrade(game, plant) {
     const lv = torchLevel(plant);
     if (lv >= LEVELS.length - 1) {
-        game.showNotEnoughFeedback(`🔥 已经是青火了，七色走完到顶（×${torchMult(plant)}）`);
+        game.showNotEnoughFeedback(`🔥 Already cyan fire — all seven colours done (x${torchMult(plant)}）`);
         return;
     }
     plant._torchLv = lv + 1;
     paint(plant);
     const now = LEVELS[plant._torchLv];
-    game.showNotEnoughFeedback(`🔥 火焰变${now.name}了! 伤害 ×${now.mult}`);
+    game.showNotEnoughFeedback(`🔥 Flame turned ${now.name}! Damage x${now.mult}`);
 }
 
 // 把当前档位画到植物身上：火焰颜色 + 右上角的倍率徽章
@@ -66,7 +66,7 @@ export function torchwoodTick(plant, game) {
         paint(plant);
     }
 
-    // 绿叶素：升一档。一次绿叶素只升一次
+    // Green叶素：升一档。一次Green叶素只升一次
     if (plant.ultimateMs > 0) {
         if (!plant._torchUlt) {
             plant._torchUlt = true;

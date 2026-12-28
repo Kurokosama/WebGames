@@ -1,16 +1,16 @@
 // 倭瓜 🍈 —— 长得像个哈密瓜，蹲在地上一动不动，直到前面来了僵尸。
 //
 // 它的流程是固定的四步：
-//   1. 盯着看：**前后**三格之内出现僵尸，它就转过去盯着最近那只看，看满 3 秒
+//   1. 盯着看：**前后**三格之内出现僵尸，它就转过去盯着最近那只看，看满 3 s
 //   2. 朝那只的方向跳一格 —— 前面来的往前跳，背后绕过去的就往后跳
 //   3. 飞起来：整个瓜腾空升高
-//   4. 砸下来：落点那一格（连同左右各半格）的僵尸全被压扁
+//   4. 砸下来：落点那一格（x-burst同左右各半格）的僵尸全被压扁
 //   5. 跳回原来那一格接着蹲着 —— 它不会碎，可以一遍遍来
 //
 // 落点伤害直接扣血，不走护盾判定 —— 一整个瓜砸下来，报纸和铁门挡不住。
 //
-// 绿叶素大招：满场乱跳，随机挑 5 只僵尸挨个砸死（跨行也跳），砸完跳回原位
-// 接着蹲。场上不够 5 只就有几只砸几只。
+// Green叶素大招：满场乱跳，随机挑 5 zombies僵尸挨个砸死（跨行也跳），砸完跳回原位
+// 接着蹲。场上不够 5 zombies就有几只砸几只。
 
 const RANGE_CELLS = 3;       // 前后三格之内都会被惊动
 const STARE_MS = 3000;       // 盯着看多久
@@ -37,7 +37,7 @@ function targetInRange(game, plant) {
     if (best) return best;
 
     // 没有僵尸就看看报纸将王够不够得着 —— 他纵向占满整片草坪，哪一行都算数，
-    // 只在他低头 / 被冻住（也就是打得到）的时候才扑上去，免得白跳一趟
+    // zombies在他低头 / 被冻住（也就是打得到）的时候才扑上去，免得白跳一趟
     return bossInRange(game, plant) ? 'boss' : null;
 }
 
@@ -61,7 +61,7 @@ export function squashTick(plant, game) {
     if (plant._sqHome === undefined) { plant._sqHome = plant.x; plant._sqHomeY = plant.y; }
     const state = plant._sqState || 'idle';
 
-    // 一次绿叶素只发一趟；大招结束后要等这次绿叶素过期才允许下一趟
+    // 一次Green叶素只发一趟；大招结束后要等这次Green叶素过期才允许下一趟
     if (!(plant.ultimateMs > 0)) plant._sqUlt = false;
 
     if (state === 'ult') { ultTick(plant, game, dt); return; }
@@ -75,7 +75,7 @@ export function squashTick(plant, game) {
             return;
         }
 
-        // 绿叶素：满场乱跳砸 5 只
+        // Green叶素：满场乱跳砸 5 zombies
         if (plant.ultimateMs > 0 && !plant._sqUlt) { startUltimate(plant, game); return; }
         const t = targetInRange(game, plant);
         if (!t) return;
@@ -88,7 +88,7 @@ export function squashTick(plant, game) {
     }
 
     if (state === 'stare') {
-        // 盯人盯到一半吃了绿叶素，也立刻转成大招
+        // 盯人盯到一半吃了Green叶素，也立刻转成大招
         if (plant.ultimateMs > 0 && !plant._sqUlt) { startUltimate(plant, game); return; }
         plant._sqT += dt;
         if (plant._sqT >= STARE_MS) startLeap(plant, game);
@@ -107,12 +107,12 @@ export function squashTick(plant, game) {
     }
 }
 
-// ---------- 绿叶素大招：随机砸死 5 只再回原位 ----------
+// ---------- Green叶素大招：随机砸死 5 zombies再回原位 ----------
 
 function startUltimate(plant, game) {
     plant._sqUlt = true;
 
-    // 场上随机挑 5 只（洗牌后取前 5 个），不够就有几只砸几只
+    // 场上随机挑 5 zombies（洗牌后取前 5 个），不够就有几只砸几只
     const pool = game.zombies.filter(z => !z.markedForDeletion);
     for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -121,14 +121,14 @@ function startUltimate(plant, game) {
     plant._sqQueue = pool.slice(0, ULT_KILLS);
 
     if (plant._sqQueue.length === 0) {
-        game.showNotEnoughFeedback('🍈 场上没有僵尸可砸!');
+        game.showNotEnoughFeedback('🍈 No zombies to smash!');
         return;
     }
 
     plant._sqState = 'ult';
     plant._sqT = ULT_HOP_MS;      // 立刻砸第一只，不空等
     plant._sqKills = 0;
-    game.showNotEnoughFeedback(`🍈 满场乱砸! 盯上了 ${plant._sqQueue.length} 只`);
+    game.showNotEnoughFeedback(`🍈 Smashing everywhere! Targeting ${plant._sqQueue.length} zombies`);
 }
 
 function ultTick(plant, game, dt) {
@@ -144,7 +144,7 @@ function ultTick(plant, game, dt) {
     }
 
     if (!z) {
-        game.showNotEnoughFeedback(`🍈 砸完了 ${plant._sqKills} 只，回家`);
+        game.showNotEnoughFeedback(`🍈 Smashed ${plant._sqKills} zombies, going home`);
         goHome(plant);
         return;
     }
@@ -185,7 +185,7 @@ function startLeap(plant, game) {
     plant._sqT = 0;
     plant.element?.classList.remove('squash-stare');
 
-    // 起跳前再确认一次方向：盯人那 3 秒里目标可能已经绕到另一边了
+    // 起跳前再确认一次方向：盯人那 3 s里目标可能已经绕到另一边了
     const t = targetInRange(game, plant);
     if (t) plant._sqDir = dirTo(plant, t);
     const dir = plant._sqDir || 1;
@@ -230,14 +230,14 @@ function slam(plant, game) {
     const b = game.boss;
     if (b && !b.markedForDeletion && b.x < right && b.x + b.width > left) {
         if (b.takeDamage(SLAM_DAMAGE)) {
-            game.showNotEnoughFeedback(`🍈 砸了报纸将王 ${SLAM_DAMAGE} 点!`);
+            game.showNotEnoughFeedback(`🍈 Smashed the Newspaper Boss for ${SLAM_DAMAGE} damage!`);
             hit++;
         }
     }
 
     smashFx(game, plant.x, plant.y);
     game.sound?.playExplosion();
-    if (hit) game.showNotEnoughFeedback(`🍈 压扁了 ${hit} 只!`);
+    if (hit) game.showNotEnoughFeedback(`🍈Crushed ${hit} zombies!`);
 }
 
 // 砸下去那一下的冲击圈

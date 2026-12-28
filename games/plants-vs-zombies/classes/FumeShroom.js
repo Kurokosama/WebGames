@@ -1,9 +1,9 @@
-// 大喷菇 🍄💨 —— 紫色的大烟壶，嘴上一根喷口朝右。
+// 大喷菇 🍄💨 —— Purple色的大烟壶，嘴上一根喷口朝右。
 //
-// 普通攻击：只要**自己这一行前方三格**里有僵尸，就朝前喷一股紫色烟雾，
-//           把这三格里的僵尸全部熏一遍，每只 70 点。
-// 绿叶素大招：连喷 3 秒，喷雾一直挂在前方那三格上，每 0.3 秒再熏一次，
-//           每次 100 点 —— 站在雾里的僵尸会被持续磨掉血。
+// 普通攻击：只要**自己这一行前方三格**里有僵尸，就朝前喷一股Purple色烟雾，
+//           把这三格里的僵尸All熏一遍，每只 70 damage。
+// Green叶素大招：x-burst喷 3 s，喷雾一直挂在前方那三格上，每 0.3 s再熏一次，
+//           每次 100 damage —— 站在雾里的僵尸会被持续磨掉血。
 //
 // 烟雾直接扣血，不走报纸 / 铁门那套护盾判定 —— 烟是钻进去的，挡不住。
 
@@ -12,7 +12,7 @@ const FUME_DAMAGE = 70;        // 普通一喷
 const ULT_MS = 3000;           // 大招喷多久
 const ULT_TICK_MS = 300;       // 大招每隔多久熏一次
 const ULT_DAMAGE = 100;        // 大招每次 100
-const RANGE_CELLS = 3;         // 只喷自己这一行前面三格
+const RANGE_CELLS = 3;         // zombies喷自己这一行前面三格
 
 // 喷雾罩住的范围：本行、从植物往前三格
 function fumeRange(game, plant) {
@@ -34,7 +34,7 @@ function targets(game, plant) {
     });
 }
 
-// 喷一股：本行前面三格铺一条紫雾
+// 喷一股：本行前面三格铺一条Purple雾
 function puff(game, plant, ms, cls = 'fume-cloud') {
     const { row, left, right } = fumeRange(game, plant);
 
@@ -71,7 +71,7 @@ export function fumeAttack(game, plant) {
     game.sound?.playShoot();
 }
 
-// 绿叶素：连喷 3 秒，每 0.3 秒熏一次
+// Green叶素：x-burst喷 3 s，每 0.3 s熏一次
 export function fumeUltimate(game, plant) {
     const els = puff(game, plant, ULT_MS, 'fume-cloud big');
     plant.element?.classList.add('fume-blasting');
@@ -88,7 +88,7 @@ export function fumeUltimate(game, plant) {
     }, ULT_TICK_MS);
 
     game.sound?.playExplosion();
-    game.showNotEnoughFeedback(`💨 大喷菇连喷 3 秒! 每次 ${ULT_DAMAGE} 点`);
+    game.showNotEnoughFeedback(`💨 Fume-shroom spraying for 3s!  ${ULT_DAMAGE} damage`);
 }
 
 export { FUME_INTERVAL };

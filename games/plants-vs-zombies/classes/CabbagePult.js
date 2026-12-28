@@ -1,4 +1,4 @@
-// 卷心菜投手：普通攻击每 0.8 秒抛一颗卷心菜（40 伤），绿叶素大招对场上
+// 卷心菜投手：普通攻击每 0.8 s抛一颗卷心菜（40 伤），Green叶素大招对场上
 // 每一个目标各抛一颗巨大的卷心菜。
 //
 // 两种都是抛物线：从高空越过一路上的所有障碍物，直接砸在目标头上。
@@ -15,7 +15,7 @@ export const CABBAGE_DAMAGE = 40;      // 普通那一颗
 
 const LOB_MS = 700;        // 单颗卷心菜的飞行时间
 const ARC_HEIGHT = 180;    // 抛物线弧顶高度（px）
-const STAGGER_MS = 40;     // 每颗之间的错开，打出连发感
+const STAGGER_MS = 40;     // 每颗之间的错开，打出x-burst发感
 const MAX_STAGGER = 400;
 
 // 普通攻击：朝同行最靠前那个目标抛一颗卷心菜。和大招一样走抛物线从高空过去，
@@ -43,13 +43,13 @@ export function cabbageBarrage(game, plant) {
     if (game.boss && !game.boss.markedForDeletion) targets.push({ boss: game.boss });
 
     if (targets.length === 0) {
-        flash(game, '🥬 场上没有目标!');
+        flash(game, '🥬 No targets on the lawn!');
         return;
     }
 
     game.sound.playExplosion();
     targets.forEach((t, i) => lobCabbage(game, plant, t, Math.min(i * STAGGER_MS, MAX_STAGGER)));
-    flash(game, `🥬 ${targets.length} 颗卷心菜齐发 — 无数点伤害!`);
+    flash(game, `🥬 ${targets.length} cabbages launched — huge damage!`);
 }
 
 // 目标当前位置（僵尸会一直走，飞行途中要跟着更新）。目标没了返回 null。

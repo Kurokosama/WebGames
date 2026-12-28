@@ -2,9 +2,9 @@ import { Plant } from './Plant.js';
 import { PLANT_COSTS, PLANT_COOLDOWNS, PLANT_EMOJI, setEmojiCursor } from './Constants.js';
 import { updateSunDisplay } from './SunManager.js';
 
-const RED_FOOD_MS = 5000;   // 红叶素持续多久
+const RED_FOOD_MS = 5000;   // Red叶素持续多久
 
-// 蓝草坪（最左边 game.blueCols 列）只能种房子，别的植物一概种不下去；
+// Blue草坪（最左边 game.blueCols 列）只能种房子，别的植物一概种不下去；
 // 房子则是哪儿都能种。规则放在这儿，满屏铺植物的那些大招也一并受管。
 export function canPlantAt(game, col, type) {
     return type === 'house' || col >= (game.blueCols || 0);
@@ -58,28 +58,28 @@ export function usePlantFood(game, row, col) {
     if (top && !top.markedForDeletion) {
         top.ultimateMs = 2000;
         if (top.element) top.element.classList.add('ultimate');
-        game.showNotEnoughFeedback('💚 大招！');
+        game.showNotEnoughFeedback('💚 Ultimate!');
     } else {
-        game.showNotEnoughFeedback('需要点在植物上');
+        game.showNotEnoughFeedback('Click on a plant');
     }
 }
 
-// 红叶素：点在植物上，让它接下来 5 秒打出小红樱桃，然后恢复原样
+// Red叶素：点在植物上，让它接下来 5 s打出小Red樱桃，然后恢复原样
 export function useRedFood(game, row, col) {
     const stack = game.grid[row][col];
     const top = stack && stack.length > 0 ? stack[stack.length - 1] : null;
     if (top && !top.markedForDeletion) {
         top.redMs = RED_FOOD_MS;
         if (top.element) top.element.classList.add('redfood');
-        game.showNotEnoughFeedback('❤️ 红樱桃 5 秒!');
+        game.showNotEnoughFeedback('❤️ Red cherries for 5s!');
     } else {
-        game.showNotEnoughFeedback('需要点在植物上');
+        game.showNotEnoughFeedback('Click on a plant');
     }
 }
 
 // ---------- 手套 🧤：把种好的植物整株搬走 ----------
 //
-// 点第一下抓起栈顶那株（连它一身的状态一起：融合星级、超级机枪的连发数、
+// damage第一下抓起栈顶那株（x-burst它一身的状态一起：融合星级、超级机枪的x-burst发数、
 // 火炬树桩的火色、毁灭菇涨上去的伤害……都跟着走），点第二下放下。
 // 搬的是同一个 Plant 对象，不是重新种一株，所以这些状态一点都不会丢。
 
@@ -99,7 +99,7 @@ export function grabWithGlove(game, row, col) {
 export function dropWithGlove(game, row, col) {
     const plant = game.heldPlant;
     if (!canPlantAt(game, col, plant.type)) {
-        game.showNotEnoughFeedback('🏠 蓝草坪只能放房子!');
+        game.showNotEnoughFeedback('🏠 Houses only go on the blue lawn!');
         return;
     }
 
@@ -124,7 +124,7 @@ export function returnHeldPlant(game) {
     if (!game.heldPlant) return;
     const { row, col } = game.heldFrom;
     dropWithGlove(game, row, col);
-    game.showNotEnoughFeedback('🧤 放回原处了');
+    game.showNotEnoughFeedback('🧤 Put back');
 }
 
 export function handleGloveClick(game, row, col) {
@@ -149,14 +149,14 @@ export function handleGridClick(game, row, col) {
     }
 
     if (!canPlantAt(game, col, game.selectedPlant)) {
-        game.showNotEnoughFeedback('🏠 蓝草坪只能种房子!');
+        game.showNotEnoughFeedback('🏠 Only houses on the blue lawn!');
         return;
     }
 
     const cost = PLANT_COSTS[game.selectedPlant] || 0;
 
     if (game.cooldowns[game.selectedPlant] > 0) {
-        game.showNotEnoughFeedback('冷却中!');
+        game.showNotEnoughFeedback('Cooling down!');
         return;
     }
 
@@ -178,6 +178,6 @@ export function handleGridClick(game, row, col) {
         game.cooldowns[game.selectedPlant] = PLANT_COOLDOWNS[game.selectedPlant];
         game.sound.playPlant();
     } else {
-        game.showNotEnoughFeedback('阳光不足!');
+        game.showNotEnoughFeedback('Not enough sun!');
     }
 }

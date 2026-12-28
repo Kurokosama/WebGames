@@ -1,15 +1,15 @@
-// 阳光帝果 👑🌰 —— 黄色的坚果，头上再顶一颗小一号的坚果，两颗的左右都长着
+// 阳光帝果 👑🌰 —— Yellow色的坚果，头上再顶一颗小一号的坚果，两颗的左右都长着
 // 向日葵的花瓣。血量无限，杵在那儿谁也啃不动。
 //
-// 点它一下（每点一下消耗 500 阳光）：
+// damage它一下（每点一下消耗 500 阳光）：
 //   · 自己回满血
-//   · 在它**前面那一格**攒出一颗坚果保龄球，3 秒后顺着这一行滚出去碾人
+//   · 在它**前面那一格**攒出一颗坚果保龄球，3 s后顺着这一行滚出去碾人
 //   · 球同时只攒一颗：滚出去之前继续点，是把这一颗越点越大
 //   · 滚出去之后清零 —— 下一颗从最小的重新开始长
 //
-// 绿叶素大招：一口气滚出一大片保龄球，全是最小号的，五行一起铺过去。
+// Green叶素大招：一口气滚出一大片保龄球，全是最小号的，五行一起铺过去。
 //
-// 保龄球本身也是阳光帝果那一套长相：黄色的球，两边各一片向日葵花瓣。
+// 保龄球本身也是阳光帝果那一套长相：Yellow色的球，两边各一片向日葵花瓣。
 
 import { spawnProjectile } from './CombatManager.js';
 import { updateSunDisplay } from './SunManager.js';
@@ -34,7 +34,7 @@ function ballCenterX(game, plant) {
     return Math.min(game.boardWidth - 20, plant.x + game.cellWidth + 40);
 }
 
-// 点了一下阳光帝果。不是这株就返回 false，让点击继续往下走。
+// damage了一下阳光帝果。不是这株就返回 false，让点击继续往下走。
 export function sunEmperorClick(game, row, col) {
     const stack = game.grid[row] && game.grid[row][col];
     if (!stack || stack.length === 0) return false;
@@ -42,7 +42,7 @@ export function sunEmperorClick(game, row, col) {
     if (top.type !== 'sunemperor' || top.markedForDeletion) return false;
 
     if (!(game.suns >= SUN_COST)) {
-        game.showNotEnoughFeedback(`👑 阳光不够 ${SUN_COST}`);
+        game.showNotEnoughFeedback(`👑Not enough sun (${SUN_COST}`);
         return true;
     }
     if (game.suns !== Infinity) {
@@ -69,13 +69,13 @@ export function sunEmperorClick(game, row, col) {
     sizeHeld(game, top);
 
     game.sound.playPlant();
-    game.showNotEnoughFeedback(`👑 −${SUN_COST} 阳光 · 保龄球 ${Math.round(ballSize(top))}px`);
+    game.showNotEnoughFeedback(`👑 −${SUN_COST} sun · bowling ball ${Math.round(ballSize(top))}px`);
     return true;
 }
 
 // 每帧推进倒计时，到点把攒着的那颗放出去
 export function sunEmperorTick(plant, game) {
-    // 绿叶素大招：一片最小号的保龄球铺满全场
+    // Green叶素大招：一片最小号的保龄球铺满全场
     if (plant.ultimateMs > 0) {
         if (!plant._seUlt) {
             plant._seUlt = true;
@@ -108,7 +108,7 @@ function ultimate(game, plant) {
             if (rollBall(game, plant, 1, r * game.cellHeight, x)) n++;
         }
     }
-    game.showNotEnoughFeedback(`👑 保龄球洪流! ${n} 颗滚出去了`);
+    game.showNotEnoughFeedback(`👑 Ball flood! ${n} peas rolled out`);
 }
 
 // 攒球期间摆在前面那一格的球
@@ -143,7 +143,7 @@ function rollBall(game, plant, scale, rowY, x = null) {
     if (ball.element) {
         ball.element.style.width = `${size}px`;
         ball.element.style.height = `${size}px`;
-        // 黄色球 + 两边花瓣，和阳光帝果一套长相
+        // Yellow色球 + 两边花瓣，和阳光帝果一套长相
         ball.element.classList.add('se-ball');
         ball.element.innerHTML = '<i class="se-ball-petal l"></i><i class="se-ball-petal r"></i>';
     }

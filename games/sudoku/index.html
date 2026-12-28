@@ -1277,10 +1277,10 @@ body {
     </div>
     <div class="dialog" id="dialog-pause">
         <h2>Pause</h2>
-        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-resume">Resume</button></div>
+        <div class="dialog-btn-row"><button class="dialog-btn primary" id="btn-dialog-resume">Resume</button></div>
         <div class="dialog-btn-row">
-            <button class="dialog-btn secondary" id="btn-restart">Restart</button>
-            <button class="dialog-btn secondary" id="btn-new-from-pause">Change Difficulty</button>
+            <button class="dialog-btn secondary" id="btn-dialog-restart">Restart</button>
+            <button class="dialog-btn secondary" id="btn-dialog-newgame">Change Difficulty</button>
         </div>
     </div>
     <div class="dialog" id="dialog-gameover">
@@ -4335,7 +4335,22 @@ class InputHandler {
                 this.game.restartGame();
             });
         });
+        // #dialog-pause used to reuse the #pause-overlay ids, so getElementById
+        // bound only the overlay buttons and this dialog's were dead.
+        document.getElementById('btn-dialog-resume')?.addEventListener('click', () => this.game.resume());
+        document.getElementById('btn-dialog-restart')?.addEventListener('click', () => {
+            this.game.dialogs.hide();
+            this.game.dialogs.showConfirm(
+                'Restart', 'Restart? Your progress will be lost.', () => {
+                this.game.restartGame();
+            });
+        });
         document.getElementById('btn-new-from-pause')?.addEventListener('click', () => {
+            this.game.dialogs.hide();
+            document.getElementById('dialog-difficulty').classList.add('active');
+            document.getElementById('dialog-overlay').classList.add('active');
+        });
+        document.getElementById('btn-dialog-newgame')?.addEventListener('click', () => {
             this.game.dialogs.hide();
             document.getElementById('dialog-difficulty').classList.add('active');
             document.getElementById('dialog-overlay').classList.add('active');

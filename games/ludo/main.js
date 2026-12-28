@@ -88,7 +88,7 @@
         let color = playerOrder[i];
         let div = document.createElement("div");
         div.className = "mb-3";
-        div.innerHTML = `<label class="form-label">Giocatore ${i+1} (${color.toUpperCase()})</label>
+        div.innerHTML = `<label class="form-label">Player ${i+1} (${color.toUpperCase()})</label>
               <select class="form-select playerType" required>
                 <option value="human">Human</option>
                 <option value="bot">Bot</option>
@@ -107,7 +107,7 @@
         let color = playerOrder[i];
         game.players.push({
           id: i,
-          name: "Giocatore " + (i+1),
+          name: "Player " + (i+1),
           color: color,
           type: type,
           startIndex: startIndexes[color],
@@ -119,7 +119,7 @@
       setupScreen.style.display = "none";
       gameScreen.style.display = "block";
       updateTurnDisplay();
-      addMessage("Partita avviata!");
+      addMessage("Game started!");
       // Se il primo giocatore è Bot, avvia il turno Bot
       if(currentPlayer().type === "bot"){
         setTimeout(botTurn, 1000);
@@ -133,7 +133,7 @@
 
     function updateTurnDisplay(){
       document.getElementById("turnIndicator").textContent =
-         "Turno: " + currentPlayer().name + " (" + currentPlayer().type + ")";
+         "Turn: " + currentPlayer().name + " (" + currentPlayer().type + ")";
     }
 
     function addMessage(msg){
@@ -153,8 +153,8 @@
       let value = Math.floor(Math.random() * 6) + 1;
       game.dice = value;
       game.diceRolled = true;
-      diceResultEl.textContent = "Dado: " + value;
-      addMessage("È uscito " + value + "!");
+      diceResultEl.textContent = "Dice: " + value;
+      addMessage("Rolled a " + value + "!");
     }
 
     // Ritorna un array degli indici dei gettoni che possono muovere
@@ -173,16 +173,16 @@
         rollDice();
         let moves = validTokens(currentPlayer());
         if(moves.length === 0){
-          diceResultEl.textContent += " - Nessuna mossa possibile.";
-          addMessage("Turno saltato: nessuna mossa possibile.");
+          diceResultEl.textContent += " - No possible move.";
+          addMessage("Turn skipped: no possible move.");
           setTimeout(endTurn, 1500);
         } else {
           game.awaitingMove = true;
-          addMessage("Scegli un gettone per muoverlo.");
+          addMessage("Choose a token to move.");
           // Se il giocatore non muove entro 15 secondi, salta il turno
           humanMoveTimeout = setTimeout(() => {
             if(game.awaitingMove && currentPlayer().type === "human"){
-              addMessage("Tempo scaduto, turno saltato.");
+              addMessage("Time's up, turn skipped.");
               endTurn();
             }
           }, 15000);
@@ -198,10 +198,10 @@
       let token = player.tokens[tokenIndex];
       if(token.progress === -1 && game.dice === 6){
         token.progress = 0;
-        addMessage(player.name + " esce dalla base.");
+        addMessage(player.name + " leaves the base.");
       } else {
         token.progress += game.dice;
-        addMessage(player.name + " muove il gettone " + (tokenIndex+1) + " di " + game.dice + " caselle.");
+        addMessage(player.name + " moves token " + (tokenIndex+1) + " by " + game.dice + " squares.");
       }
       // Se è sul percorso comune, verifica se atterra sopra un avversario (e non è in casella sicura)
       if(token.progress >= 0 && token.progress < 52){
@@ -213,7 +213,7 @@
                 let oppPos = getMainTrackCoord(p, t.progress);
                 if(oppPos.r === pos.r && oppPos.c === pos.c && !isSafeCell((p.startIndex + t.progress) % 52)){
                   t.progress = -1;
-                  addMessage(player.name + " cattura un gettone di " + p.name + "!");
+                  addMessage(player.name + " captures a token of " + p.name + "!");
                 }
               }
             });
@@ -231,8 +231,8 @@
       } else {
         // Turno extra: reset dice per permettere un nuovo tiro
         game.diceRolled = false;
-        diceResultEl.textContent = "Dado: (6) - Turno extra.";
-        addMessage(player.name + " ha ottenuto un turno extra.");
+        diceResultEl.textContent = "Dice: (6) - extra turn.";
+        addMessage(player.name + " got an extra turn.");
         // Se il giocatore è Bot, lancia automaticamente
         if(player.type === "bot"){
           setTimeout(botTurn, 1000);
@@ -252,7 +252,7 @@
       game.dice = 0;
       diceResultEl.textContent = "";
       updateTurnDisplay();
-      addMessage("Ora tocca a " + currentPlayer().name + ".");
+      addMessage(currentPlayer().name + "'s turn.");
       if(currentPlayer().type === "bot"){
         setTimeout(botTurn, 1000);
       }
@@ -271,8 +271,8 @@
       }
       let moves = validTokens(currentPlayer());
       if(moves.length === 0){
-        diceResultEl.textContent += " - Nessuna mossa possibile.";
-        addMessage(currentPlayer().name + " (Bot) non ha mosse possibili.");
+        diceResultEl.textContent += " - No possible move.";
+        addMessage(currentPlayer().name + " (Bot) has no possible moves.");
         setTimeout(endTurn, 1500);
         return;
       }
@@ -494,7 +494,7 @@
       let finished = player.tokens.filter(t => t.progress === 57).length;
       if(finished === 4){
         winModal.show();
-        addMessage(player.name + " ha vinto la partita!");
+        addMessage(player.name + " wins the game!");
       }
     }
 
@@ -513,7 +513,7 @@
       game.dice = 0;
       diceResultEl.textContent = "";
       updateTurnDisplay();
-      addMessage("Ora tocca a " + currentPlayer().name + ".");
+      addMessage(currentPlayer().name + "'s turn.");
       if(currentPlayer().type === "bot"){
         setTimeout(botTurn, 1000);
       }
@@ -532,8 +532,8 @@
       }
       let moves = validTokens(currentPlayer());
       if(moves.length === 0){
-        diceResultEl.textContent += " - Nessuna mossa possibile.";
-        addMessage(currentPlayer().name + " (Bot) non ha mosse possibili.");
+        diceResultEl.textContent += " - No possible move.";
+        addMessage(currentPlayer().name + " (Bot) has no possible moves.");
         setTimeout(endTurn, 1500);
         return;
       }
@@ -555,7 +555,7 @@
       if(currentPlayer().type === "human"){
         humanMoveTimeout = setTimeout(() => {
           if(game.awaitingMove && currentPlayer().type === "human"){
-            addMessage("Tempo scaduto, turno saltato.");
+            addMessage("Time's up, turn skipped.");
             endTurn();
           }
         },15000);

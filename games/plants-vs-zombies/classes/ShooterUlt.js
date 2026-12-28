@@ -1,9 +1,9 @@
-// 射手类植物的绿叶素大招 —— 一口气泼 60 颗出去。
+// 射手类植物的Green叶素大招 —— 一口气泼 60 peas出去。
 //
-// 豌豆射手：60 颗豌豆
-// 寒冰射手：60 颗寒冰子弹
-// 双重射手：60 颗豌豆 + 一枚和它自己一样大的**巨型豌豆**，无限贯穿，
-//           每穿过一只僵尸就打 200 点（同一只只算一次）。
+// 豌豆射手：60 peas豌豆
+// 寒冰射手：60 peas寒冰子弹
+// 双重射手：60 peas豌豆 + 一枚和它自己一样大的**巨型豌豆**，无限贯穿，
+//           每穿过一只僵尸就打 200 damage（同一只只算一次）。
 
 import { spawnProjectile } from './CombatManager.js';
 
@@ -11,7 +11,7 @@ const VOLLEY_COUNT = 60;       // 一次泼多少颗
 const SPREAD = 3.4;            // 散射的最大纵向速度（px/帧）
 const LANE = 10;               // 每排几颗，排满另起一排
 
-// 60 颗铺成一个正对前方的扇面
+// 60 peas铺成一个正对前方的扇面
 export function shooterVolley(game, plant, type, count = VOLLEY_COUNT) {
     const x0 = plant.x + 40;
     const y0 = plant.y + 20;

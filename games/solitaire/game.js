@@ -39,6 +39,10 @@ function newGame() {
       tableau[j].push(deck.pop());
     }
   }
+  // Klondike deals one face-up card per column; without this the model flag
+  // stays false and canPlaceOnTableau (which checks top.faceUp) rejects every
+  // tableau move, making the game unplayable.
+  for (let i = 0; i < 7; i++) tableau[i][tableau[i].length - 1].faceUp = true;
   stock = deck;
 
   renderAll();

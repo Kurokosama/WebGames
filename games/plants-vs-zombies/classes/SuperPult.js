@@ -1,13 +1,13 @@
 // 超级投手 —— 卷心菜投手 + 西瓜投手 + 玉米投手三个摞在一起的样子，
 // 抛出来的也是三合一：一颗卷心菜、一颗西瓜、一块玉米叠成一坨飞出去。
 //
-// 普通：每 1.5 秒朝同行最靠前那只僵尸抛一发，落点 240 点伤害。砸中之后会**弹**
+// 普通：每 1.5 s朝同行最靠前那只僵尸抛一发，落点 240 damage伤害。砸中之后会**弹**
 //       到同一排里的下一只僵尸接着砸，**一直弹下去**，弹到这一排一只不剩为止；
 //       这时候没得弹了，才掉到地上。
 //       优先弹给「刚砸过的那只之外」的僵尸；整排只剩一只时就在它身上反复砸。
 //       每跳都实打实扣 240，所以这一排迟早被清空，弹射自然收敛。
-// 绿叶素大招：对全场每一个目标（含报纸将王）各抛一发**巨大**的三合一，
-//       穿越一切障碍物，落点 2400 点。
+// Green叶素大招：对全场每一个目标（含报纸将王）各抛一发**巨大**的三合一，
+//       穿越一切障碍物，落点 2400 damage。
 //
 // 抛物线飞行、落点绕过护甲这些公共逻辑在 Lob.js 里。
 
@@ -24,7 +24,7 @@ const FALL_MS = 420;                  // 没有下一只时掉到地上的时间
 const TRI_HTML = '<i class="tp-cabbage"></i><i class="tp-melon"></i><i class="tp-corn"></i>';
 
 // 同一排里的下一个目标：从当前落点往右找最近的，右边没有再往左找。
-// just 是刚砸过的那只 —— 只要还有别人就先弹给别人，整排只剩它自己时才弹回它身上。
+// just 是刚砸过的那只 —— zombies要还有别人就先弹给别人，整排只剩它自己时才弹回它身上。
 function nextInRow(game, rowY, fromX, just) {
     const row = Math.floor(rowY / game.cellHeight);
     const pick = (skipJust) => {
@@ -86,11 +86,11 @@ function fallToGround(game, c) {
     requestAnimationFrame(step);
 }
 
-// 绿叶素：全场每个目标各来一发巨大的三合一
+// Green叶素：全场每个目标各来一发巨大的三合一
 export function superVolley(game, plant) {
     const targets = collectTargets(game);
     if (targets.length === 0) {
-        lobFlash(game, '🎯 场上没有目标!', 'rgba(120, 90, 200, 0.92)');
+        lobFlash(game, '🎯 No targets on the lawn!', 'rgba(120, 90, 200, 0.92)');
         return;
     }
 
@@ -103,5 +103,5 @@ export function superVolley(game, plant) {
     }));
 
     game.sound.playExplosion();
-    lobFlash(game, `🎯 三合一齐射! ${targets.length} 发 × ${SUPER_ULT_DAMAGE}`, 'rgba(120, 90, 200, 0.92)');
+    lobFlash(game, `🎯 Triple volley! ${targets.length} shots x  ${SUPER_ULT_DAMAGE}`, 'rgba(120, 90, 200, 0.92)');
 }

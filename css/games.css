@@ -12,7 +12,7 @@
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(4px);
   box-shadow: 0 2px 12px rgba(76, 111, 128, 0.1);
-  position: sticky; top: 0; z-index: 100;
+  position: sticky; top: 0; z-index: 1001;
 }
 .game-title {
   font-size: 1.6rem; font-weight: 800; text-align: center;

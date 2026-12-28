@@ -126,8 +126,8 @@ export function setEmojiCursor(emoji) {
     canvas.height = 40;
     const ctx = canvas.getContext('2d');
 
-    // 手套单独画：系统的 🧤 是棕的，和种子卡上那只绿手套对不上，
-    // 干脆按卡面的样子自己画一只绿的（绿掌 + 黄袖口）。
+    // 手套单独画：系统的 🧤 是棕的，和种子卡上那只Green手套对不上，
+    // 干脆按卡面的样子自己画一只Green的（Green掌 + Yellow袖口）。
     if (emoji === PLANT_EMOJI.glove) {
         drawGlove(ctx);
     } else {
@@ -139,7 +139,7 @@ export function setEmojiCursor(emoji) {
     document.body.style.cursor = `url(${canvas.toDataURL()}) 20 20, auto`;
 }
 
-// 一只绿色连指手套：掌 + 大拇指 + 黄袖口，和 .glove-tool 那张卡一个配色
+// 一只Green色x-burst指手套：掌 + 大拇指 + Yellow袖口，和 .glove-tool 那张卡一个配色
 function drawGlove(ctx) {
     const round = (x, y, w, h, r) => {
         ctx.beginPath();
@@ -180,7 +180,7 @@ function drawGlove(ctx) {
         ctx.stroke();
     }
 
-    // 黄袖口
+    // Yellow袖口
     ctx.fillStyle = '#f9a825';
     ctx.strokeStyle = '#b8860b';
     ctx.lineWidth = 2;

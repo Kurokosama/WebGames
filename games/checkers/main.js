@@ -77,7 +77,7 @@ z    //#region Variabili Globali e Setup
     function getWinner() {
       // Quando il gioco è terminato, currentTurn è il giocatore che NON può muovere.
       // Il vincitore sarà l'altro.
-      return (currentTurn === "w") ? "Nero" : "Bianco";
+      return (currentTurn === "w") ? "Black" : "White";
     }
     //#endregion
     
@@ -164,7 +164,7 @@ z    //#region Variabili Globali e Setup
           stopClock();
           startClock();
           if (gameOver()) {
-            alert("Partita terminata! Vittoria di " + getWinner() + "!");
+            alert("Game over! " + getWinner() + " wins!");
           } else if (currentTurn !== playerColor) {
             setTimeout(function() { makeBotMove(); }, 500);
           }
@@ -244,7 +244,7 @@ z    //#region Variabili Globali e Setup
     }
     
     function updateStatus() {
-      document.getElementById("gameStatus").textContent = "Turno: " + (currentTurn === "w" ? "Bianco" : "Nero");
+      document.getElementById("gameStatus").textContent = "Turn: " + (currentTurn === "w" ? "White" : "Black");
     }
     
     function gameOver() {
@@ -263,8 +263,8 @@ z    //#region Variabili Globali e Setup
         var m = Math.floor(s / 60), sec = s % 60;
         return (m < 10 ? "0" + m : m) + ":" + (sec < 10 ? "0" + sec : sec);
       }
-      document.getElementById("clockWhite").textContent = "Bianco: " + formatTime(whiteTime);
-      document.getElementById("clockBlack").textContent = "Nero: " + formatTime(blackTime);
+      document.getElementById("clockWhite").textContent = "White: " + formatTime(whiteTime);
+      document.getElementById("clockBlack").textContent = "Black: " + formatTime(blackTime);
     }
     
     function startClock() {
@@ -273,10 +273,10 @@ z    //#region Variabili Globali e Setup
         if (gameOver()) { stopClock(); return; }
         if (currentTurn === "w") {
           whiteTime--;
-          if (whiteTime < 0) { stopClock(); alert("Tempo esaurito per Bianco! Bot vince!"); return; }
+          if (whiteTime < 0) { stopClock(); alert("White ran out of time! Bot wins!"); return; }
         } else {
           blackTime--;
-          if (blackTime < 0) { stopClock(); alert("Tempo esaurito per Nero! Tu vinci!"); return; }
+          if (blackTime < 0) { stopClock(); alert("Black ran out of time! You win!"); return; }
         }
         updateClockDisplay();
       }, 1000);

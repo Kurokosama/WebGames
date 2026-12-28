@@ -1,16 +1,16 @@
 // 寒冰菇 🍄❄️ —— 头顶竖着一支冰锥的蘑菇。
 //
-// 普通攻击：种下之后每 5 秒寒冰爆炸一次，对全场僵尸（含游荡者）造成 2 点伤害，
-//           并把它们全部冻住 5 秒 —— 冻结期间不动也不啃，脚下结一圈冰锥。
+// 普通攻击：种下之后每 5 s寒冰爆炸一次，对全场僵尸（含游荡者）造成 2 damage伤害，
+//           并把它们All冻住 5 s —— 冻结期间不动也不啃，脚下结一圈冰锥。
 //           报纸将王也一起冻住：冻住时他既不放僵尸也不换阶段，站着挨打。
-// 绿叶素大招：冰暴。全屏冰雾，冻结时间翻倍，而且这一株的爆炸间隔永久缩短 1 秒
-//           （5 秒 → 4 秒 → 3 秒 …，最低 1 秒）。喂几次缩几次。
+// Green叶素大招：冰暴。全屏冰雾，冻结时间翻倍，而且这一株的爆炸间隔永久缩短 1 s
+//           （5 s → 4 s → 3 s …，最低 1 s）。喂几次缩几次。
 
 import { clearBossBalls } from './BossBall.js';
 
-const BASE_INTERVAL = 5000;    // 起步 5 秒一次
-const MIN_INTERVAL = 1000;     // 再快也不低于 1 秒
-const SHORTEN_MS = 1000;       // 每次冰暴缩短 1 秒
+const BASE_INTERVAL = 5000;    // 起步 5 s一次
+const MIN_INTERVAL = 1000;     // 再快也不低于 1 s
+const SHORTEN_MS = 1000;       // 每次冰暴缩短 1 s
 const BLAST_DAMAGE = 2;        // 每次爆炸的伤害
 const FREEZE_MS = 5000;         // 冻住多久
 const STORM_FREEZE_MS = 10000;  // 冰暴冻得更久
@@ -31,7 +31,7 @@ function freezeZombie(z, ms) {
     setTimeout(() => z.element?.classList.remove('iced'), ms);
 }
 
-// 一次寒冰爆炸：全场 2 点伤害 + 全场冻结
+// 一次寒冰爆炸：全场 2 damage伤害 + 全场冻结
 export function iceBlast(game, plant, freezeMs = FREEZE_MS) {
     let hits = 0;
 
@@ -65,14 +65,14 @@ export function iceBlast(game, plant, freezeMs = FREEZE_MS) {
 
     // 顺手把将王吐出来的熔岩球 / 寒冰球全消掉
     const popped = clearBossBalls(game);
-    if (popped) game.showNotEnoughFeedback(`❄️ 冻碎了 ${popped} 个球!`);
+    if (popped) game.showNotEnoughFeedback(`❄️Shattered ${popped} orbs!`);
 
     ring(game, plant);
     game.sound.playIceShoot();
     return hits;
 }
 
-// 绿叶素大招：冰暴。冻得更久，并且把这一株的爆炸间隔永久缩短 1 秒。
+// Green叶素大招：冰暴。冻得更久，并且把这一株的爆炸间隔永久缩短 1 s。
 export function iceStorm(game, plant) {
     const hits = iceBlast(game, plant, STORM_FREEZE_MS);
 
@@ -85,7 +85,7 @@ export function iceStorm(game, plant) {
     game.board.appendChild(fog);
     setTimeout(() => fog.remove(), 900);
 
-    // 植物右上角挂一个「N 秒」徽章，标明这株现在多久炸一次
+    // 植物右上角挂一个「N s」徽章，标明这株现在多久炸一次
     if (plant.element) {
         let badge = plant.element.querySelector('.ice-badge');
         if (!badge) {
@@ -93,10 +93,10 @@ export function iceStorm(game, plant) {
             badge.className = 'ice-badge';
             plant.element.appendChild(badge);
         }
-        badge.textContent = `${(plant._iceInterval / 1000).toFixed(0)}秒`;
+        badge.textContent = `${(plant._iceInterval / 1000).toFixed(0)}s`;
     }
 
-    flash(game, `❄️ 冰暴! 冻住 ${hits} 只 · 间隔 → ${(plant._iceInterval / 1000).toFixed(0)} 秒`);
+    flash(game, `❄️ Ice storm! Froze  ${hits} · interval → → ${(plant._iceInterval / 1000).toFixed(0)} s`);
     game.sound.playExplosion();
 }
 
