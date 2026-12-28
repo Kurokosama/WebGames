@@ -123,3 +123,41 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-cell, .cell-emoji, .sparkle, .scene-cell.wrong, .scene-cell.found .cell-emoji { animation: none; transition: none; }
 }
+
+/* Short, wide desktop windows: move the treasure list beside the picture so the
+   whole scene, the list and the feedback line stay inside the first screen. */
+@media (max-height: 760px) and (min-width: 760px) {
+  .hidden-page .game-area { max-width: 760px; }
+  .hunt-panel {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    grid-template-areas:
+      "head scene"
+      "list scene"
+      "feed scene";
+    align-items: start;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+  .hunt-head { grid-area: head; flex-direction: column; align-items: flex-start; }
+  .checklist { grid-area: list; flex-direction: column; align-items: flex-start; }
+  .scene { grid-area: scene; }
+  .feedback { grid-area: feed; text-align: left; }
+}
+
+/* On wide short windows, give the how-to-play text a side column so the
+   entire page fits in the first screen with no scrolling. */
+@media (max-height: 760px) and (min-width: 1200px) {
+  .game-main {
+    display: grid;
+    grid-template-columns: auto 280px;
+    grid-template-areas: "status help" "area help";
+    justify-content: center;
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 0;
+  }
+  .status-bar { grid-area: status; }
+  .game-area { grid-area: area; }
+  .how-to-play { grid-area: help; align-self: center; margin: 0; text-align: left; }
+}

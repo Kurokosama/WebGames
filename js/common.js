@@ -240,8 +240,10 @@ function fitGameArea() {
     const scale = Math.min(1.8, (window.innerWidth - 40) / width, (window.innerHeight - top - 24) / height);
     // Grow AND shrink: on short windows (kids' laptops ~720-840px tall) the
     // play area must fit inside the viewport instead of spilling below the fold.
-    // 0.6 floor (not 0.7) so 8x8 boards still fit on ~546px-tall viewports.
-    const clamped = Math.max(0.6, Math.min(1.8, scale));
+    // Allow a deeper shrink on very short viewports (~546px tall) so control pads
+    // and canvases never spill below the fold; keep the 0.6 floor elsewhere.
+    const floor = window.innerHeight < 620 ? 0.45 : 0.6;
+    const clamped = Math.max(floor, Math.min(1.8, scale));
     if (Math.abs(clamped - 1) > 0.04) parts.forEach((el) => { el.style.zoom = String(Math.floor(clamped * 20) / 20); });
   };
   let timer = 0;

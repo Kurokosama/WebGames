@@ -76,3 +76,27 @@
 }
 
 .modal-close:hover { filter: brightness(0.95); }
+
+/* Short, wide desktop windows: keep the how-to-play text beside the play column
+   so palette, tools, picture and instructions are all visible without scrolling. */
+@media (max-height: 760px) and (min-width: 760px) {
+  .game-main {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      "status help"
+      "palette help"
+      "tools help"
+      "area help";
+    justify-content: center;
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 8px;
+    padding-top: 8px;
+  }
+  .status-bar { grid-area: status; margin-bottom: 0; }
+  .palette { grid-area: palette; margin-bottom: 0; }
+  .tools { grid-area: tools; margin: 0; }
+  .game-area { grid-area: area; }
+  .how-to-play { grid-area: help; align-self: center; margin: 0; max-width: 300px; text-align: left; }
+}

@@ -56,3 +56,9 @@ Spec: /Users/arthur/Github/WebGames/QA-8H.md (supersedes QA-20-ROUNDS.md).
 - 补做 QA-8H.md 阶段 1 收尾（此前无人记录）：`.dsh/qa20/a*/anomalies.txt` 并集 63 页逐页重开实测 + 4 页活体输入实测。结论 63/63 误报、0 真问题；详见 docs/qa20/anomalies-review.md。
 - 线上抽验：首页 130 链接正常；asteroids 3s idle Lives:3（R3-01 线上生效）；crossword/drawing 渲染正常。
 - 静态门禁复跑全绿（01:25）；本地 no-cache server（PID 2233）收尾停掉；本复核提交后 push + CI 确认。
+
+## Phase 5 — 用户追加"全都做, 全都修复, 全都检查"（m00183/m00188）— DONE 13:50 CST
+- 残留 1/2 修复：games/crossword/style.css（短宽双栏棋盘/线索/字母键盘 + 右侧 how-to-play）、games/hidden-objects/style.css（短宽 210px 清单 + 8×8 图面 + 右侧 how-to-play）、games/coloring/style.css（短视口 .game-main 双栏，说明块置右）。1440×723（inner 546）实测三页 scrollHeight=546、playBottom 514/520/530、how-to-play 225–409 / 166–468 / 262–376，截图 /tmp/final-{crossword,hidden-objects}.png 与 /tmp/after-coloring.png 目视正常。
+- 全量 129 页短视口审计（/tmp/audit-scan.sh → /tmp/layout-audit.txt）：23 页 playBottom>550；逐页检测交互元素越界，17 页有按钮/画布越界。js/common.js fitGameArea 在 innerHeight<620 时 floor 0.6→0.45，复测 23 页 playBottom≤514、交互元素越界=0（截图 /tmp/final-robot-programming.png 确认 0.45 下按钮/棋盘仍完整可见）。其余页 scrollHeight>546 仅因 .how-to-play 说明块在首屏下，属页面正常滚动（QA-8H 既定行为）。
+- 门禁全绿：verify-games 129 ✅、verify-index 129 ✅、verify-deploy OK ✅、regression-tests 60/60 ✅、node --check OK。
+- 线上全量 129 页与首页抽验结果见 docs/qa20/live-full-check.md。

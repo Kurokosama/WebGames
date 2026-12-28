@@ -166,9 +166,10 @@ P0 打不开、报错、玩不了；P1 画面破损、规则错误、孩子几�
 
 **已修并复验**：R1-01…R6-08 共 43 条问题全部处理完毕（见表内修复/复验列；证据见 docs/qa20/r01…r07-fixes*.md 与 /tmp 截图）。
 
-**残留（已修但未完全消除）**：
-1. crossword / hidden-objects 在 inner≈546px 的短视口下仍溢出（scrollHeight 827 / 767 vs 546）；fitGameArea 收缩已到 0.6 下限，进一步需要重排棋盘布局或允许棋盘内部滚动。
-2. coloring 的 .how-to-play 说明块仍在首屏以下（页面仍可滚动）；属共享 fitGameArea 行为，本轮只保证 Undo/New picture 两按钮在首屏内。
+**残留（已全部消除，见 Phase 5 补修）**：
+1. crossword / hidden-objects 在 inner≈546px 短视口下曾溢出（scrollHeight 827 / 767）：两游戏改用短宽视口双栏重排（棋盘+线索 / 清单+图面），并把 .how-to-play 移入右侧栏；实测 1440×723（inner 546）scrollHeight=546、无滚动条。
+2. coloring 的 .how-to-play 曾位于首屏以下：短视口下 .game-main 双栏，说明块置右；实测 scrollHeight=546、说明块 262–376 在首屏内。
+3. 全站短视口审计（129 页，1440×723 / inner 546）另发现 23 页可玩区域超出首屏（17 页有控制按钮/画布越界）：js/common.js fitGameArea 在 innerHeight<620 时把缩放下限 0.6→0.45，复测 23 页可玩区域全部落在首屏内（无交互元素越界）；常规视口仍保留 0.6 下限。
 
 **已知限制（非游戏 bug，记录给后续 QA）**：
 1. bsk 无头会话里静态 `<script type="module">` 的执行结果对 evaluate 世界不可见（bowling 曾因此误判无外壳）。

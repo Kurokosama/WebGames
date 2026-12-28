@@ -149,3 +149,42 @@
   .letter-btn { width: 30px; height: 30px; font-size: 0.85rem; }
   .letter-btn.del { width: 40px; }
 }
+
+/* Short, wide desktop windows (e.g. inner height ~546px): the stacked layout
+   cannot fit even at fitGameArea's 0.6 zoom floor, so lay the board beside the
+   clues, letter pad and check button instead of above them. */
+@media (max-height: 760px) and (min-width: 900px) {
+  .crossword-wrap {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    grid-template-areas:
+      "board clues"
+      "board pad"
+      "board check";
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 12px;
+  }
+  .crossword-board { grid-area: board; }
+  .clues { grid-area: clues; }
+  .letter-pad { grid-area: pad; }
+  .check-btn { grid-area: check; justify-self: center; }
+}
+
+/* On wide short windows, also give the how-to-play text a side column so the
+   entire page fits in the first screen with no scrolling. */
+@media (max-height: 760px) and (min-width: 1200px) {
+  .game-main {
+    display: grid;
+    grid-template-columns: auto 260px;
+    grid-template-areas: "status help" "area help";
+    justify-content: center;
+    align-items: center;
+    column-gap: 28px;
+    row-gap: 0;
+  }
+  .status-bar { grid-area: status; }
+  .game-area { grid-area: area; }
+  .how-to-play { grid-area: help; align-self: center; margin: 0; text-align: left; }
+}
