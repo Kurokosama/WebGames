@@ -4,7 +4,13 @@ const canvas = $('#canvas');
 const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
 const GROUND = H - 70;
+const PERCH = GROUND - 66; // where the bird sits in the sling, high enough to pull down
 const KEY = 'best-angry-birds';
+// lower gravity and launch speed together: the same arc, flown more slowly
+const GRAVITY = 0.2;
+const POWER = 0.147;
+const BLAST = 62; // how far a hit reaches
+const PULL = 90; // the longest stretch of the sling
 
 const LEVELS = [
   { blocks: [[420, 0], [460, 0], [440, 1]], pigs: [[440, 2]] },
@@ -23,15 +29,15 @@ function loadLevel() {
   const L = LEVELS[level];
   blocks = L.blocks.map(([x, row]) => ({ x, y: GROUND - (row + 1) * 30, w: 40, h: 30, hp: 1, angle: 0 }));
   pigs = L.pigs.map(([x, row]) => ({ x, y: GROUND - (row + 1) * 30 - 14, r: 20, hp: 1 }));
-  birdsLeft = 6;
-  bird = { x: 110, y: GROUND - 22, vx: 0, vy: 0, r: 16, launched: false };
+  birdsLeft = 8;
+  bird = { x: 110, y: PERCH, vx: 0, vy: 0, r: 16, launched: false };
   dragging = false; trail = []; particles = []; done = false;
   updateHud();
 }
 
 // put the next bird back in the sling
 function reload() {
-  bird = { x: 110, y: GROUND - 22, vx: 0, vy: 0, r: 16, launched: false };
+  bird = { x: 110, y: PERCH, vx: 0, vy: 0, r: 16, launched: false };
   trail = [];
 }
 
@@ -64,12 +70,23 @@ function launch() {
   }
 }
 
+// a crash also knocks out pigs and blocks close by
+function blast(x, y) {
+  pigs.forEach((p) => {
+    if (p.hp > 0 && Math.hypot(p.x - x, p.y - y) < BLAST) { p.hp = 0; score += 50; burst(p.x, p.y, '#69db7c'); }
+  });
+  blocks.forEach((b) => {
+    if (b.hp > 0 && Math.hypot(b.x + b.w / 2 - x, b.y + b.h / 2 - y) < BLAST * 0.75) { b.hp = 0; score += 10; burst(b.x + b.w / 2, b.y + b.h / 2, '#8d6e63'); }
+  });
+  updateHud();
+}
+
 function update() {
   particles.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.life--; });
   particles = particles.filter((p) => p.life > 0);
 
   if (bird.launched) {
-    bird.vy += 0.45;
+    bird.vy += GRAVITY;
     bird.x += bird.vx; bird.y += bird.vy;
     trail.push({ x: bird.x, y: bird.y });
     if (trail.length > 6) trail.shift();
@@ -77,7 +94,7 @@ function update() {
     // ground
     if (bird.y + bird.r > GROUND) {
       bird.y = GROUND - bird.r; bird.vx *= 0.5; bird.vy *= -0.35;
-      if (Math.abs(bird.vy) < 1.2 && Math.abs(bird.vx) < 0.6) { bird.launched = false; if (birdsLeft > 0) reload(); }
+      if (Math.abs(bird.vy) < 0.8 && Math.abs(bird.vx) < 0.4) { bird.launched = false; if (birdsLeft > 0) reload(); }
     }
     if (bird.x < 0 || bird.x > W) { bird.launched = false; if (birdsLeft > 0) reload(); }
 
@@ -88,13 +105,14 @@ function update() {
         b.hp -= 1;
         bird.vy *= -0.35; bird.vx *= 0.6;
         burst(b.x + b.w / 2, b.y + b.h / 2, '#8d6e63');
+        blast(b.x + b.w / 2, b.y + b.h / 2);
         if (b.hp <= 0) { score += 10; updateHud(); }
       }
     });
     // pigs
     pigs.forEach((p) => {
       if (p.hp <= 0) return;
-      if (Math.hypot(bird.x - p.x, bird.y - p.y) < p.r + bird.r * 0.7) {
+      if (Math.hypot(bird.x - p.x, bird.y - p.y) < p.r + bird.r) {
         p.hp -= 1;
         burst(p.x, p.y, '#69db7c');
         bird.vy *= -0.3; bird.vx *= 0.5;
@@ -141,13 +159,19 @@ function draw() {
 
   // aiming guide: where the bird is about to fly
   if (dragging) {
-    let x = 110, y = GROUND - 22, vx = (110 - bird.x) * 0.22, vy = (GROUND - 22 - bird.y) * 0.22;
+    let x = 110, y = PERCH, vx = (110 - bird.x) * POWER, vy = (PERCH - bird.y) * POWER;
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    for (let i = 1; i <= 36; i++) {
-      vy += 0.45; x += vx; y += vy;
+    for (let i = 1; i <= 70; i++) {
+      vy += GRAVITY; x += vx; y += vy;
       if (y > GROUND) break;
       if (i % 3 === 0) { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill(); }
     }
+  }
+
+  // rubber bands stretched to the bird while aiming
+  if (dragging) {
+    ctx.strokeStyle = '#4e342e'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(90, GROUND - 70); ctx.lineTo(bird.x, bird.y); ctx.lineTo(124, GROUND - 70); ctx.stroke();
   }
 
   // trail
@@ -206,30 +230,31 @@ function pos(e) {
 let dragStart = null;
 canvas.addEventListener('mousedown', (e) => { if (!bird.launched) { dragStart = pos(e); dragging = true; } });
 canvas.addEventListener('touchstart', (e) => { e.preventDefault(); if (!bird.launched) { dragStart = pos(e); dragging = true; } }, { passive: false });
-canvas.addEventListener('mousemove', (e) => {
+// pull the bird any way, down and back for a high arc
+function pull(e) {
   if (!dragging) return;
   const p = pos(e);
-  const dx = p.x - dragStart.x, dy = p.y - dragStart.y;
-  bird.x = 110 + dx * 0.6; bird.y = GROUND - 22 + dy * 0.6;
-  bird.y = Math.min(bird.y, GROUND - 22);
-});
-canvas.addEventListener('touchmove', (e) => {
-  if (!dragging) return; e.preventDefault();
-  const p = pos(e);
-  bird.x = 110 + (p.x - dragStart.x) * 0.6; bird.y = Math.min(GROUND - 22, GROUND - 22 + (p.y - dragStart.y) * 0.6);
-}, { passive: false });
-canvas.addEventListener('mouseup', () => {
-  if (!dragging) return; dragging = false;
-  bird.vx = (110 - bird.x) * 0.22; bird.vy = (GROUND - 22 - bird.y) * 0.22;
-  bird.x = 110; bird.y = GROUND - 22;
+  let dx = (p.x - dragStart.x) * 0.8, dy = (p.y - dragStart.y) * 0.8;
+  const length = Math.hypot(dx, dy);
+  if (length > PULL) { dx *= PULL / length; dy *= PULL / length; }
+  bird.x = 110 + dx;
+  bird.y = Math.min(PERCH + dy, GROUND - bird.r);
+}
+function release() {
+  if (!dragging) return;
+  dragging = false;
+  const vx = (110 - bird.x) * POWER, vy = (PERCH - bird.y) * POWER;
+  bird.x = 110; bird.y = PERCH;
+  // a tiny nudge is not a shot
+  if (Math.hypot(vx, vy) < 1.5) return;
+  bird.vx = vx || 0.01; bird.vy = vy;
   launch();
-});
-canvas.addEventListener('touchend', (e) => {
-  if (!dragging) return; e.preventDefault(); dragging = false;
-  bird.vx = (110 - bird.x) * 0.22; bird.vy = (GROUND - 22 - bird.y) * 0.22;
-  bird.x = 110; bird.y = GROUND - 22;
-  launch();
-});
+}
+// listen on the window so letting go outside the picture still shoots
+window.addEventListener('mousemove', pull);
+window.addEventListener('mouseup', release);
+canvas.addEventListener('touchmove', (e) => { e.preventDefault(); pull(e); }, { passive: false });
+canvas.addEventListener('touchend', (e) => { e.preventDefault(); release(); });
 
 initGameFrame({ title: 'Slingshot Birds', emoji: '\uD83D\uDC21', onRestart: reset });
 

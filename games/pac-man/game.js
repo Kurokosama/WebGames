@@ -26,9 +26,9 @@ const H = ROWS * TILE;
 const GHOST_COLORS = ['#ff7e67', '#4cc9f0', '#f47ba1', '#06d6a0'];
 
 const DIFFS = {
-  easy: { pac: 4.4, ghost: 3.2, fright: 9 },
-  medium: { pac: 4.6, ghost: 3.8, fright: 7 },
-  hard: { pac: 4.8, ghost: 4.3, fright: 5 }
+  easy: { pac: 3.2, ghost: 1.7, fright: 12, lives: 5, wander: 0.6, start: 4, reach: 0.55 },
+  medium: { pac: 3.7, ghost: 2.6, fright: 9, lives: 4, wander: 0.3, start: 3, reach: 0.65 },
+  hard: { pac: 4.4, ghost: 3.6, fright: 6, lives: 3, wander: 0, start: 2.5, reach: 0.75 }
 };
 
 const canvas = $('#canvas');
@@ -69,13 +69,15 @@ function init(diff) {
       { r: 7, c: 11, dir: { ...DIRS.right }, progress: 0, speed: cfg.ghost, color: GHOST_COLORS[3], homeR: 7, homeC: 11, cooldown: 2.5, justLanded: true }
     ],
     score: 0,
-    lives: 3,
+    lives: cfg.lives,
     fright: 0,
     over: false,
     last: performance.now()
   };
   $('#score').textContent = '0';
-  $('#lives').textContent = '❤️❤️❤️';
+  // ghosts leave home one after another
+  state.ghosts.forEach((g, i) => { g.cooldown = cfg.start + i * 1.5; });
+  $('#lives').textContent = '❤️'.repeat(cfg.lives);
   $('#dots').textContent = state.dots;
   draw();
   raf = requestAnimationFrame(loop);
@@ -90,6 +92,13 @@ function eatTile(r, c) {
 
 function updatePac(dt) {
   const p = state.pac;
+  // turning back works at once, not only at the next tile
+  if (!p.justLanded && p.nextDir.dr === -p.dir.dr && p.nextDir.dc === -p.dir.dc) {
+    p.r += p.dir.dr;
+    p.c += p.dir.dc;
+    p.dir = { ...p.nextDir };
+    p.progress = 1 - p.progress;
+  }
   // Direction change happens at a tile centre. Because progress accumulates as a
   // float, it is never exactly 0, so we track "justLanded" (set right after a
   // step completes, and initially true at spawn) instead of comparing to 0.
@@ -134,7 +143,7 @@ function chooseDir(ghost, dirs) {
   if (dirs.length === 0) return null;
   const nonReverse = dirs.filter((d) => !(d.dr === -ghost.dir.dr && d.dc === -ghost.dir.dc));
   const pool = nonReverse.length ? nonReverse : dirs;
-  if (state.fright > 0) return pick(pool);
+  if (state.fright > 0 || Math.random() < state.cfg.wander) return pick(pool);
   // chase: minimize distance to pac
   let best = null;
   let bestD = Infinity;
@@ -190,7 +199,7 @@ function checkGhostHit() {
     // through them instead of instantly losing a life before play begins.
     if (ghost.cooldown > 0) continue;
     const gp = ghostPix(ghost);
-    if (Math.hypot(pp.x - gp.x, pp.y - gp.y) < TILE * 0.75) {
+    if (Math.hypot(pp.x - gp.x, pp.y - gp.y) < TILE * state.cfg.reach) {
       if (state.fright > 0) {
         // eat ghost
         state.score += 200;
@@ -211,7 +220,7 @@ function checkGhostHit() {
 
 function loseLife() {
   state.lives--;
-  $('#lives').textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🖤'.repeat(Math.max(0, 3 - state.lives));
+  $('#lives').textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🖤'.repeat(Math.max(0, state.cfg.lives - state.lives));
   if (state.lives <= 0) {
     state.over = true;
     cancelAnimationFrame(raf);
@@ -223,7 +232,7 @@ function loseLife() {
     state.ghosts.forEach((g, i) => {
       g.r = g.homeR; g.c = g.homeC; g.progress = 0;
       g.dir = { ...(i < 2 ? DIRS.left : DIRS.right) };
-      g.cooldown = 1.5;
+      g.cooldown = state.cfg.start + i * 1.5;
       g.justLanded = true;
     });
   }
@@ -322,6 +331,19 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); p.nextDir = { ...DIRS.left }; }
   else if (e.key === 'ArrowRight') { e.preventDefault(); p.nextDir = { ...DIRS.right }; }
 });
+
+let swipeFrom = null;
+canvas.addEventListener('pointerdown', (e) => { swipeFrom = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('pointermove', (e) => {
+  if (!swipeFrom || !state) return;
+  const dx = e.clientX - swipeFrom.x, dy = e.clientY - swipeFrom.y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+  const way = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+  state.pac.nextDir = { ...DIRS[way] };
+  swipeFrom = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('pointerup', () => { swipeFrom = null; });
+if (canvas.style) canvas.style.touchAction = 'none';
 
 initGameFrame({
   title: 'Pac-Man',

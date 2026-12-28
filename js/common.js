@@ -107,6 +107,44 @@ window.shuffle = shuffle;
 window.burstConfetti = burstConfetti;
 window.initGameFrame = initGameFrame;
 
+// ---------- Same speed on every screen ----------
+// Many games move a fixed step per animation frame, so on a 120Hz screen they
+// ran twice as fast. Hand out frames at 60 a second at most.
+(() => {
+  const native = window.requestAnimationFrame;
+  if (typeof native !== 'function') return;
+  const FRAME = 1000 / 60;
+  const waiting = new Map();
+  let nextId = 1;
+  let due = 0;
+  let scheduled = false;
+  const pump = () => {
+    if (scheduled) return;
+    scheduled = true;
+    native.call(window, tick);
+  };
+  const tick = (now) => {
+    scheduled = false;
+    if (now < due - 3) return pump(); // too early: skip this screen refresh
+    due = now - due > 100 ? now + FRAME : due + FRAME;
+    const batch = [...waiting.keys()];
+    batch.forEach((id) => {
+      const run = waiting.get(id);
+      if (!run) return;
+      waiting.delete(id);
+      try { run(now); } catch (error) { setTimeout(() => { throw error; }, 0); }
+    });
+    if (waiting.size) pump();
+  };
+  window.requestAnimationFrame = (callback) => {
+    const id = nextId++;
+    waiting.set(id, callback);
+    pump();
+    return id;
+  };
+  window.cancelAnimationFrame = (id) => { waiting.delete(id); };
+})();
+
 // ---------- Sounds, big-screen fit, frame extras ----------
 // Wrapped so these names never clash with a game's own.
 (() => {

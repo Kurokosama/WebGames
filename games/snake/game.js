@@ -9,9 +9,9 @@ canvas.width = COLS * CELL;
 canvas.height = ROWS * CELL;
 
 const DIFFS = {
-  easy: { speed: 170, lives: 4, wrap: true },
-  medium: { speed: 130, lives: 3 },
-  hard: { speed: 95, lives: 2 }
+  easy: { speed: 280, fastest: 200, step: 1.5, lives: 5, wrap: true, trim: true },
+  medium: { speed: 200, fastest: 130, step: 2.5, lives: 3 },
+  hard: { speed: 130, fastest: 80, step: 3, lives: 2 }
 };
 
 let state = null;
@@ -72,7 +72,11 @@ function tick() {
   // self collision (ignore tail if not growing)
   const eating = head.x === state.food.x && head.y === state.food.y;
   const body = eating ? state.snake : state.snake.slice(0, -1);
-  if (body.some((s) => s.x === head.x && s.y === head.y)) return loseLife();
+  const bite = body.findIndex((s) => s.x === head.x && s.y === head.y);
+  if (bite >= 0) {
+    if (!DIFFS[state.diff].trim) return loseLife();
+    state.snake.length = bite;
+  }
 
   state.from = state.snake.map((s) => ({ x: s.x, y: s.y }));
   lastStep = now();
@@ -95,7 +99,7 @@ function tick() {
       $('#best').textContent = sessionBest;
     }
     // speed up a little
-    state.speed = Math.max(60, state.speed - 4);
+    state.speed = Math.max(DIFFS[state.diff].fastest, state.speed - DIFFS[state.diff].step);
     spawnFood();
     if (state.eaten % 5 === 0) spawnBonus();
   } else {

@@ -149,6 +149,7 @@ function endGame() {
   const blackTotal = black + captured;
   const youWin = blackTotal >= white;
   if (youWin) { wins++; localStorage.setItem(bestKey(), String(wins)); burstConfetti(); }
+  render();
   showModal(
     youWin ? '🎉 You Win!' : '😢 Computer Wins',
     `You ${blackTotal} : ${white} Computer`,
