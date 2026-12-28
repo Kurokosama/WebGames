@@ -182,9 +182,12 @@ html, body {
 
 .main {
   display: grid;
-  grid-template-columns: 300px 1fr 300px;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) minmax(220px, 300px);
   gap: 16px;
   min-height: 0;
+}
+@media (max-width: 1400px) {
+  .main { grid-template-columns: 230px minmax(0, 1fr) 230px; }
 }
 
 .panel {
@@ -353,6 +356,8 @@ html, body {
 #tableCanvas {
   display: block;
   border-radius: 8px;
+  max-width: 100%;
+  height: auto;
 }
 .ai-thinking {
   position: absolute;
@@ -899,6 +904,7 @@ html, body {
       </div>
     </div>
     <div class="topbar-right">
+      <a class="icon-btn" href="/" title="Home" aria-label="Home">🏠</a>
       <button class="icon-btn active" id="soundBtn" title="Sound"><i class="fas fa-volume-up"></i></button>
       <button class="icon-btn" id="heatmapBtn" title="Heatmap"><i class="fas fa-fire"></i></button>
       <button class="icon-btn" id="helpBtn" title="How to Play"><i class="fas fa-question"></i></button>

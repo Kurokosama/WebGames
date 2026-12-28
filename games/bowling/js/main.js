@@ -99,13 +99,26 @@ setupInputHandlers(
   clampBallX
 );
 
+window.__m1 = 'm1';
 newRollBtn.addEventListener('click', resetGameHandler);
 
+window.__m2 = 'm2';
 gutterRange.addEventListener('input', (event) => {
   gutterWidth = parseInt(event.target.value, 10);
   gutterValue.textContent = gutterWidth;
   clampBallX();
 });
+
+window.__bowlingHooks = {
+  reset: resetGameHandler,
+  setGutter: (width) => {
+    gutterRange.value = String(width);
+    gutterWidth = width;
+    gutterValue.textContent = gutterWidth;
+    clampBallX();
+  },
+};
+if (typeof window.__bowlingFlush === 'function') window.__bowlingFlush();
 
 // Update loop
 function update(dt) {
@@ -176,5 +189,3 @@ resetGameHandler();
 ball.state = 'TITLE';
 visualTimers.titleFadeTimer = 0;
 requestAnimationFrame(loop);
-
-

@@ -35,3 +35,12 @@ Spec: /Users/arthur/Github/WebGames/QA-8H.md (supersedes QA-20-ROUNDS.md).
 - R1-06 closed: css/games.css .modal z-index 1000 -> 1100 so modals paint above the sticky header (1001). Verified: chess #confirm-modal and minesweeper #modal both above header (elementFromPoint + screenshots /tmp/qa2-chess-confirm.png, /tmp/qa2-ms-modal.png).
 - R2-02 closed: solitaire drag now pointer events (touch works) + empty-foundation suit gate (no unwinnable mis-ace). Verified: real bsk element-selector drag A(clubs) -> found-3, score 15 moves 1; synthetic touch-pointer drag of mismatched ace rejected.
 - Gates green: verify-games/verify-index/verify-deploy/regression-tests.
+
+## Phase 2c/2d — DONE 22:11 CST
+- P1 fixes verified in browser: asteroids grace (lives 3 after 3.2s idle), 8-ball-pool right panel fits 1440 viewport + Home link, bowling shared shell (inline classic-script initGameFrame + __bowlingHooks; style.css clears sticky header).
+- Bowling/bsk quirk recorded: static module scripts do not execute visibly in bsk sessions (markers/canvas blank from evaluate world) while DOM side effects of the module world appear; DOM-observable checks used instead. Shell verified: title "🎳 Bowling · Kids Game Land", difficulty select, Restart.
+- Agent-1's 34 problems (S3-01…S6-08) recorded in QA-8H.md 问题记录 as R3-01…R6-08.
+- Systemic fold fix: js/common.js fitGameArea now SHRINKS .game-main parts (zoom clamp 0.7) on short windows — fixes the 10-problem first-screen-crop cluster (R3-04, R4-05, R5-01, R5-02, R5-08, R6-01…R6-04). Verified scrollH drops on 7 games at 1440x723; drawing + hidden-objects screenshots intact.
+- Back-label unify: 15 games "← All Games" → "🏠 Home" (R5-04).
+- Targeted fixes: duck-hunt inverted "Ducks left" counter (R3-02), lunar-lander 2.5s slow-fall grace keeping regression semantics (R4-09), hangman end modal verified post z-index fix (R5-07).
+- Gates: verify-games 129 / verify-index 129 / verify-deploy OK / regression-tests 60/60. node --check OK on all modified JS.

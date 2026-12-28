@@ -115,6 +115,9 @@ function resetLevel() {
   state.holdingRight = false;
   state.flashText = '';
   state.flashLife = 0;
+  // Hover briefly after (re)start so a kid who is still looking at the screen
+  // does not lose the lander in the first seconds (same grace as asteroids).
+  state.graceUntil = performance.now() + 2500;
   updateStats();
 }
 
@@ -237,6 +240,10 @@ function update(dt) {
   if (state.holdingRight) state.angle += cfg.torque * dt;
   state.angle = clamp(state.angle, -1.15, 1.15);
 
+  // Grace: for the first seconds after (re)start the fall is capped at a slow
+  // drift so a kid who is still looking at the screen cannot crash instantly.
+  // Physics still integrate, so the regression test's free-fall step holds.
+  if (performance.now() < (state.graceUntil || 0) && state.vy < 60) state.vy = Math.min(state.vy, 25);
   state.vy += cfg.gravity * dt;
   state.x += state.vx * dt;
   state.y += state.vy * dt;

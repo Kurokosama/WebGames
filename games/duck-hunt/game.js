@@ -20,7 +20,8 @@ function reset() {
 function updateHud() {
   $('#score').textContent = score;
   $('#wave').textContent = wave;
-  $('#left').textContent = Math.max(0, DUCKS_PER_WAVE - ducks.filter((d) => !d.hit).length);
+  // "Ducks left" = ducks still to shoot (was inverted: showed hits instead).
+  $('#left').textContent = ducks.filter((d) => !d.hit).length;
   $('#lives').textContent = lives;
   $('#best').textContent = best;
 }
@@ -35,6 +36,7 @@ function spawnWave() {
       r: 30, alive: true, hit: false, bob: Math.random() * 6
     });
   }
+  updateHud();
 }
 
 function shoot(x, y) {

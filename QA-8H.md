@@ -125,4 +125,39 @@ P0 打不开、报错、玩不了；P1 画面破损、规则错误、孩子几�
 | R2-02 | 2 | P2 | ludo | 界面意大利语（Imposta la Partita / Tira Dadi / Passa Turno / Turno: Giocatore 1 / È uscito 1!）；且只有 2-4 人类 hot-seat 无电脑对手，首页 easy 徽标无含义。复现：打开 ludo 读控件。 | 已修（阶段 2）：games/ludo/main.js 全部意大利语改英文（含 Player N 标签）；index.html:74 Rules – Ludo。"无电脑对手" 原记录有误：main.js:91-95 本就有 Human/Bot 下拉 | 已复验：硬刷新后 Setup/对局全英文；Player 2 选 Bot 后机器人自动行棋（"Player 2 (Bot) has no possible moves"）后交还回合（/tmp/qa12-ludo-game.png、/tmp/qa12-ludo-bot.png） |
 | R2-03 | 2 | P2 | plants-vs-zombies | 界面中文（标题"植物大战僵尸超级无敌版"、种子栏中文图标），全站其余英文。复现：打开 pvz 页看标题。 | 已修（阶段 2）：pvz 全部 JS/HTML 中文改英文（4 轮替换脚本） | 已复验：硬刷新后开始屏 + Level 1 选卡屏 0 个汉字（/tmp/qa3-pvz.png；snapshot grep \p{Han} 为空） |
 
+| R3-01 | 3 | P1 | asteroids | 打开即在玩且约 1.5 秒掉光所有命（无宽限）。复现：打开页面静置 3 秒看命数。 | 已修（阶段 2c）：games/asteroids/game.js 加 2.5s 宽限 graceUntil + 重生后 2s + 宽限期内闪烁 | 已复验：静置 3.2 秒命仍为 3 |
+| R3-02 | 3 | P2 | duck-hunt | "Ducks left" 计数与画面不符。复现：打一只鸭子后比对计数与画面。 | 已修（阶段 2d）：games/duck-hunt/game.js:23 计数写反（显示已击落数）→ 改为未击落数；spawnWave 后调用 updateHud()  | 已复验：硬刷新后开局 left=3（bsk 实测）；regression 60 全过 |
+| R3-03 | 3 | P3 | burger-time | HUD 标签双冒号（"Score::"）。复现：打开看 HUD。 | 待修 |  |
+| R3-04 | 3 | P2 | frogger | 1440x723 下 HUD 被 sticky header 压住。复现：该视口打开看 HUD 位置。 | 已修（阶段 2d）：js/common.js fitGameArea 增加收缩分支（短窗口下整体 zoom 收缩，clamp 0.7）  | 部分复验：frogger scrollH 825→669@vh546；HUD 压住问题随收缩缓解，未在 723 单独截图复核 |
+| R3-05 | 3 | P3 | dig-dug/burger-time | 切难度后无任何可见反馈。复现：切难度观察界面。 | 待修 |  |
+| R3-06 | 3 | P3 | dino-runner/stack-tower | 返回按钮文案与他局不一致。复现：对比返回入口文案。 | 并入全局文案统一（见 R5-04 修复） |  |
+| R3-07 | 3 | P3 | balloon-pop | 气球不在可访问性树里，ref 点不到。复现：snapshot 找气球节点。 | 待修 |  |
+| R3-08 | 3 | P2 | piano-tiles | 误触惩罚重；重开后 "MISS" 残留。复现：误触一次后重开。 | 待修 |  |
+| R4-01 | 4 | P1 | 8-ball-pool | 右侧整列面板被裁且无法滚到。复现：1440x723 打开看右列。 | 已修（阶段 2c）：index.html .main 三列 minmax + @media 1400 收窄 + #tableCanvas max-width:100% | 已复验：右列 rect [1118,1418] 在视口内 |
+| R4-02 | 4 | P1 | bowling | 无站点外壳：无 Home/难度/声音/Restart。复现：打开看头部。 | 已修（阶段 2c）：index.html 内联经典脚本调 initGameFrame + main.js 发布 __bowlingHooks；style.css 让位 sticky header | 部分复验：标题/难度下拉/重开按钮存在；难度→gutter 联动因 bsk 模块世界怪癖未能活体复验（见遗留） |
+| R4-03 | 4 | P3 | 8-ball-pool | 视觉与词汇面向成人，与其余游戏脱节。复现：打开对比风格。 | 待用户决定（换皮范围大） |  |
+| R4-04 | 4 | P3 | doudizhu | 提示语语法错 "You is the Landlord!"。复现：开局读提示。 | 待修 |  |
+| R4-05 | 4 | P2 | doudizhu | 比分板落在首屏之下。复现：1440x723 打开不滚动。 | 已修（阶段 2d）：同 js/common.js 收缩分支  | 部分复验：doudizhu scrollH 842=vh842 已fit；723 视口未单独复测 |
+| R4-06 | 4 | P3 | basketball | Angle/Power 滑块无数字读数。复现：拖滑块看读数。 | 待修 |  |
+| R4-07 | 4 | P3 | centipede/lunar-lander | 返回按钮写成 "← All Games"。复现：对比返回入口。 | 并入全局文案统一 |  |
+| R4-08 | 4 | P3 | 4 个游戏 | 标签页标题格式不统一。复现：对比 document.title。 | 待修 |  |
+| R4-09 | 4 | P2 | lunar-lander | 打开即下落，不操作约 4 秒坠毁。复现：打开静置 4 秒。 | 已修（阶段 2d）：games/lunar-lander/game.js 开局 2.5s 慢落宽限（vy<60 时 cap 25），regression 测试语义保留  | 已复验：6 秒静置无坠毁；regression-tests 60/60 |
+| R4-10 | 4 | P3 | helicopter | "Hold to Lift" 普通点击测不出效果。复现：单次点击。 | 待修（需 hold 语义说明） |  |
+| R5-01 | 5 | P2 | ultimate-ttt | 棋盘底部一行被首屏裁掉。复现：1440x723 打开不滚动。 | 已修（阶段 2d）：js/common.js fitGameArea 收缩分支  | 已复验：ultimate-ttt scrollH 934→746@vh546 |
+| R5-02 | 5 | P3 | crossword | 屏幕键盘在首屏以下。复现：打开不滚动。 | 已修（阶段 2d）：同收缩分支  | 已复验：crossword scrollH 1165→906@vh546 |
+| R5-03 | 5 | P3 | word-scramble | 倒数+答错扣 5 秒偏紧。复现：答错一题看剩余时间。 | 待用户决定（数值调参） |  |
+| R5-04 | 5 | P3 | 全站 | 返回入口文案不统一（← All Games 15 / 🏠 Home 105 / 无 9）。复现：grep 返回链接。 | 已修（阶段 2d）：15 个 games/*/index.html 的 "← All Games" 统一为 "🏠 Home"  | 已复验：grep "All Games" games/*/index.html 为空 |
+| R5-05 | 5 | P3 | word-search | 选词靠点首字母再点尾字母，无说明、拖拽无效。复现：尝试拖拽选词。 | 待修 |  |
+| R5-06 | 5 | P3 | 多局 | 重开/转面按钮文案与图标不统一。复现：对比按钮。 | 待修 |  |
+| R5-07 | 5 | P2 | hangman | 6 命丢光后无终局画面，提示语停在开局那句。复现：玩到丢光命。 | 已修（阶段 2b 的 modal z-index 1100 覆盖此问题）  | 已复验：8 次错猜后 Game Over 弹窗可见、zIndex=1100（bsk 实测 modalText 含 'The word was "dog"'） |
+| R5-08 | 5 | P2 | flood-fill | 棋盘底部、调色板、提示都在首屏以下。复现：打开不滚动。 | 已修（阶段 2d）：同收缩分支  | 已复验：flood-fill scrollH 960→764@vh546 |
+| R6-01 | 6 | P2 | hidden-objects | 8x8 棋盘底部约 1.5 行在首屏外（board bottom 828 vs 723）。复现：量 rect。 | 已修（阶段 2d）：同收缩分支  | 已复验：hidden-objects scrollH 1036→831@vh546 + 截图布局完好 |
+| R6-02 | 6 | P2 | drawing | 画纸底部约 118px 在首屏外（canvas bottom 841 vs 723）。复现：量 rect。 | 已修（阶段 2d）：同收缩分支  | 已复验：drawing canvas bottom 636<723 + 截图 /tmp/qa4-drawing.png |
+| R6-03 | 6 | P2 | robot-programming | 命令面板 6/12 个按钮整块在首屏外（scrollH 1142）。复现：量 rect。 | 已修（阶段 2d）：同收缩分支  | 已复验：robot-programming scrollH 1142→920@vh546 |
+| R6-04 | 6 | P3 | coloring | Undo/New picture 在 y=727 恰差 4px，通关后又被胜利模态挡住。复现：量 rect + 通关。 | 已修（阶段 2b modal z-index 1100 解决通关后模态遮挡；收缩分支解决 4px 裁切）  | 部分复验：未单独截图复核 coloring |
+| R6-05 | 6 | P3 | tangram | 三档难度界面文字逐字节相同，小孩分辨不出。复现：切三档读文字。 | 待用户决定（是否做图形差异） |  |
+| R6-06 | 6 | P3 | traffic-jam/robot-programming | 返回文案与其余不一致。复现：对比。 | 并入全局文案统一 |  |
+| R6-07 | 6 | P3 | trivia-quiz | Easy 每题仅 15 秒读题+四选一。复现：开一局读计时。 | 待用户决定（数值调参） |  |
+| R6-08 | 6 | P3 | laser-maze/typing-race/virtual-pet | easy 档仍倒数且全站无暂停。复现：开 easy 看计时。 | 待用户决定（是否加暂停） |  |
+
 ## 遗留与待用户决定

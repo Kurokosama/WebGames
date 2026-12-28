@@ -5,7 +5,7 @@ const ctx = canvas.getContext('2d');
 const W = canvas.width, H = canvas.height;
 const KEY = 'best-asteroids';
 
-let ship, bullets, rocks, score, lives, best, level, playing, fireCooldown, keys;
+let ship, bullets, rocks, score, lives, best, level, playing, fireCooldown, keys, graceUntil = 0;
 
 function bestKey() { return KEY; }
 
@@ -17,6 +17,7 @@ function reset() {
   keys = {};
   fireCooldown = 0;
   playing = true;
+  graceUntil = performance.now() + 2500;
   spawnRocks();
   updateHud();
 }
@@ -108,10 +109,12 @@ function update() {
   }
 
   // ship vs rock
-  for (const r of rocks) {
-    if (Math.hypot(ship.x - r.x, ship.y - r.y) < r.size * 13 + ship.r - 4) {
-      hit();
-      break;
+  if (performance.now() >= graceUntil) {
+    for (const r of rocks) {
+      if (Math.hypot(ship.x - r.x, ship.y - r.y) < r.size * 13 + ship.r - 4) {
+        hit();
+        break;
+      }
     }
   }
 
@@ -133,6 +136,7 @@ function hit() {
   }
   ship = { x: W / 2, y: H / 2, vx: 0, vy: 0, a: -Math.PI / 2, r: 13 };
   rocks = rocks.filter((r) => Math.hypot(r.x - ship.x, r.y - ship.y) > 150);
+  graceUntil = performance.now() + 2000;
 }
 
 function burst() {
@@ -164,7 +168,8 @@ function draw() {
 
   ctx.strokeStyle = '#c9d6ff';
   ctx.lineWidth = 2;
-  if (playing) {
+  const blinking = performance.now() < graceUntil && Math.floor(performance.now() / 120) % 2 === 0;
+  if (playing && !blinking) {
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.a);

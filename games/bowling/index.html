@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bowling Practice</title>
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/games.css" />
     <link rel="stylesheet" href="style.css" />
 <!--seo:games-->
 <link rel="canonical" href="https://web-fun-games.pages.dev/games/bowling/">
@@ -14,6 +16,14 @@
 <!--/seo:games-->
 </head>
   <body>
+    <header class="game-header">
+      <a class="btn back-btn" href="/">🏠 Home</a>
+      <h1 class="game-title" id="game-title">🎳 Bowling</h1>
+      <div class="header-controls">
+        <div id="difficulty-wrap"></div>
+        <button class="btn restart-btn" id="restart-btn">🔄 Restart</button>
+      </div>
+    </header>
     <canvas id="game" width="1200" height="800"></canvas>
     <div id="hud"></div>
     <div class="ui">
@@ -24,6 +34,58 @@
       </label>
       <button id="newRollBtn">New Roll</button>
     </div>
+    <script>window.addEventListener("error", function (e) { window.__lastErr = (e.message || "") + " @" + (e.filename || "") + ":" + e.lineno; });</script>
+    <script src="/js/common.js"></script>
+    <script>
+      // Shell init runs in the page's classic-script world so the shared header
+      // (title, difficulty, sound, restart) exists even if the game module is
+      // still loading; the module publishes window.__bowlingHooks when ready and
+      // any calls made before that are queued here.
+      (function () {
+        var queued = [];
+        window.initGameFrame({
+          title: 'Bowling',
+          emoji: '🎳',
+          difficulties: [
+            { value: 'easy', label: 'Easy', default: true },
+            { value: 'medium', label: 'Medium' },
+          ],
+          onDifficulty: function (value) {
+            if (window.__bowlingHooks && window.__bowlingHooks.setGutter) {
+              window.__bowlingHooks.setGutter(value === 'medium' ? 38 : 70);
+            } else {
+              queued.push(['gutter', value]);
+            }
+          },
+          onRestart: function () {
+            if (window.__bowlingHooks && window.__bowlingHooks.reset) {
+              window.__bowlingHooks.reset();
+            } else {
+              queued.push(['reset']);
+            }
+          },
+        });
+        // Apply the shell's default difficulty immediately so the page's
+        // initial state matches what the select shows.
+        (function applyDefault() {
+          var sel = document.querySelector('.difficulty-select');
+          if (!sel) return;
+          var v = sel.value;
+          if (window.__bowlingHooks && window.__bowlingHooks.setGutter) {
+            window.__bowlingHooks.setGutter(v === 'medium' ? 38 : 70);
+          } else {
+            queued.push(['gutter', v]);
+          }
+        })();
+        window.__bowlingFlush = function () {
+          while (queued.length) {
+            var item = queued.shift();
+            if (item[0] === 'gutter' && window.__bowlingHooks.setGutter) window.__bowlingHooks.setGutter(item[1] === 'medium' ? 38 : 70);
+            if (item[0] === 'reset' && window.__bowlingHooks.reset) window.__bowlingHooks.reset();
+          }
+        };
+      })();
+    </script>
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

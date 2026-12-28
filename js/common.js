@@ -213,7 +213,10 @@ function fitGameArea() {
     const top = Math.min(...rects.map((r) => r.top)) + window.scrollY;
     const height = Math.max(...rects.map((r) => r.bottom)) + window.scrollY - top;
     const scale = Math.min(1.8, (window.innerWidth - 40) / width, (window.innerHeight - top - 24) / height);
-    if (scale > 1.06) parts.forEach((el) => { el.style.zoom = String(Math.floor(scale * 20) / 20); });
+    // Grow AND shrink: on short windows (kids' laptops ~720-840px tall) the
+    // play area must fit inside the viewport instead of spilling below the fold.
+    const clamped = Math.max(0.7, Math.min(1.8, scale));
+    if (Math.abs(clamped - 1) > 0.04) parts.forEach((el) => { el.style.zoom = String(Math.floor(clamped * 20) / 20); });
   };
   let timer = 0;
   const later = () => { clearTimeout(timer); timer = setTimeout(apply, 150); };
