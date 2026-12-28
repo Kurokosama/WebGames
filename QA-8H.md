@@ -115,6 +115,12 @@ P0 打不开、报错、玩不了；P1 画面破损、规则错误、孩子几�
 
 | 编号 | 轮 | 级别 | 游戏 | 现象与复现步骤 | 修复 | 复验 |
 |------|----|------|------|----------------|------|------|
+| R1-01 | 1 | P1 | solitaire | 牌永远堆不上去：games/solitaire/game.js:116 只把列顶牌**显示**为正面（模型 faceUp 仍 false），而 :148-154 canPlaceOnTableau 先查 top.faceUp → 7 列×26 种牌全 false；真实拖拽与合成鼠标事件都落不下（ghost 出现但不放置）。只有 A 能上 foundation。复现：开局拖任意红/黑牌到比它大一且异色的列底牌上。 | 待修（阶段 2） | 未 |
+| R1-02 | 1 | P2 | checkers | 界面意大利语：状态栏 "Turno: Bianco"、下拉 Bianco/Nero、Facile/Medio/Difficile、"5/10/15/20 minuti"、时钟 "Bianco: 04:53"。全站其余英文。复现：打开 checkers 页读任何控件。 | 待修（阶段 2） | 未 |
+| R1-03 | 1 | P3 | sudoku | 重复 id：#btn-resume 与 #btn-restart 各出现两次（pause-btn-row 与 dialog-btn-row），选择器歧义。复现：页面源码搜 id="btn-resume"。 | 待修（阶段 2） | 未 |
+| R1-04 | 1 | P3 | chess | resign 用原生 confirm()，与全站样式化弹窗不一致且阻塞键盘/自动化流。复现：对局中点认输。 | 待修（阶段 2） | 未 |
+| R1-05 | 1 | P3 | tetris | 首页徽标写 "medium" 但游戏内无难度控件，徽标无对应操作。复现：tetris 首页看徽标，进游戏找难度选项。 | 待修（阶段 2） | 未 |
+| R1-06 | 1 | P3 | minesweeper/breakout/flappy-bird | Game Over 弹窗（z-index 1000、pointer-events auto）覆盖整屏，头部 🔄 Restart 在弹窗打开时点不到，只能点弹窗内按钮。复现：玩到 Game Over 后点头部重开。 | 待修（阶段 2） | 未 |
 
 ## 遗留与待用户决定
 
