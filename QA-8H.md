@@ -121,6 +121,9 @@ P0 打不开、报错、玩不了；P1 画面破损、规则错误、孩子几�
 | R1-04 | 1 | P3 | chess | resign 用原生 confirm()，与全站样式化弹窗不一致且阻塞键盘/自动化流。复现：对局中点认输。 | 待修（阶段 2） | 未 |
 | R1-05 | 1 | P3 | tetris | 首页徽标写 "medium" 但游戏内无难度控件，徽标无对应操作。复现：tetris 首页看徽标，进游戏找难度选项。 | 待修（阶段 2） | 未 |
 | R1-06 | 1 | P3 | minesweeper/breakout/flappy-bird | Game Over 弹窗（z-index 1000、pointer-events auto）覆盖整屏，头部 🔄 Restart 在弹窗打开时点不到，只能点弹窗内按钮。复现：玩到 Game Over 后点头部重开。 | 待修（阶段 2） | 未 |
+| R2-01 | 2 | P3 | tic-tac-toe | 重开/开局后约 1 秒内的点击被静默丢弃：Restart 后 0.8s 点格无反应，1.3s 后才有；加载后 1s 内连点 3 次仅第 3 次生效。孩子连点会丢子。复现：重开后立刻连点棋盘。 | 待修（阶段 2） | 未 |
+| R2-02 | 2 | P2 | ludo | 界面意大利语（Imposta la Partita / Tira Dadi / Passa Turno / Turno: Giocatore 1 / È uscito 1!）；且只有 2-4 人类 hot-seat 无电脑对手，首页 easy 徽标无含义。复现：打开 ludo 读控件。 | 待修（阶段 2） | 未 |
+| R2-03 | 2 | P2 | plants-vs-zombies | 界面中文（标题"植物大战僵尸超级无敌版"、种子栏中文图标），全站其余英文。复现：打开 pvz 页看标题。 | 待修（阶段 2） | 未 |
 
 ## 遗留与待用户决定
 
