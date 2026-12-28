@@ -51,3 +51,8 @@ Spec: /Users/arthur/Github/WebGames/QA-8H.md (supersedes QA-20-ROUNDS.md).
 - lead：8-ball-pool 换儿童风+词汇儿童化+标题；tangram DIFF_SETS 3/5/7 块；asteroids 宽限 4.5s+首波减速+出石距离 180；burger-time 双冒号；balloon-pop 气球 role=button/aria/键盘；verify-games.mjs:144 放宽为允许 ?v= 缓存串；regression-tests.mjs:1065 trivia hard 常量 8→18。
 - 门禁：regression 60/60、verify-games 129 ✅、verify-index 129 ✅、verify-deploy ✅。QA-8H 43 行全部更新；残留：crossword/hidden-objects 短视口仍溢出、coloring how-to 在首屏下。
 - 工具教训：SimpleHTTP 无 Cache-Control → 复验前必须 bsk reload --hard；bsk 标签 visibilityState=hidden 抑制 rAF。
+
+## Phase 4 — anomalies.txt 逐页复核 + 收尾 — DONE 01:28 CST
+- 补做 QA-8H.md 阶段 1 收尾（此前无人记录）：`.dsh/qa20/a*/anomalies.txt` 并集 63 页逐页重开实测 + 4 页活体输入实测。结论 63/63 误报、0 真问题；详见 docs/qa20/anomalies-review.md。
+- 线上抽验：首页 130 链接正常；asteroids 3s idle Lives:3（R3-01 线上生效）；crossword/drawing 渲染正常。
+- 静态门禁复跑全绿（01:25）；本地 no-cache server（PID 2233）收尾停掉；本复核提交后 push + CI 确认。
