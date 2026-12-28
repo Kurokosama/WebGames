@@ -10,7 +10,9 @@ let score = { you: 0, draws: 0, computer: 0 };
 let aiTimer = null;
 let resultTimer = null;
 let aiThinking = false;
-let pendingMove = null;
+// Queue instead of a single slot: two taps inside one AI turn used to
+// overwrite each other, so the first tap was silently lost.
+let pendingMoves = [];
 
 const WIN_LINES = [
   [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -23,6 +25,7 @@ function init(d) {
   clearTimeout(aiTimer);
   clearTimeout(resultTimer);
   aiThinking = false;
+  pendingMoves = [];
   board = Array(9).fill(null);
   gameOver = false;
   $('#you').textContent = score.you;
@@ -45,10 +48,11 @@ function render() {
 }
 
 function humanMove(i) {
-  if (gameOver || board[i]) return;
+  if (gameOver) return;
+  if (board[i]) { drainPending(); return; }
   // Buffer a click that lands while the computer is thinking instead of
   // silently dropping it: rapid taps used to feel like a dead board.
-  if (aiThinking) { pendingMove = i; return; }
+  if (aiThinking) { pendingMoves.push(i); return; }
   board[i] = HUMAN;
   if (checkEnd()) return;
   aiThinking = true;
@@ -61,8 +65,15 @@ function humanMove(i) {
       board[move] = AI;
       checkEnd();
     }
-    if (!gameOver && pendingMove !== null) { const m = pendingMove; pendingMove = null; humanMove(m); }
+    drainPending();
   }, 450);
+}
+
+// Apply buffered taps one at a time; a tap on a cell the computer just took
+// must not strand the taps queued behind it.
+function drainPending() {
+  if (gameOver || pendingMoves.length === 0) return;
+  humanMove(pendingMoves.shift());
 }
 
 function aiMove() {

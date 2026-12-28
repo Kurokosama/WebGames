@@ -13,3 +13,20 @@ Spec: /Users/arthur/Github/WebGames/QA-8H.md (supersedes QA-20-ROUNDS.md).
 | round | start | end | notes |
 |-------|-------|-----|-------|
 | 0 prep | 20:31 | | |
+
+## Phase 2 (unified fixes) — DONE 21:23 CST, commit f3bb1f4
+- Fixed + browser-verified: R1-01 solitaire, R1-02 checkers, R1-03 sudoku, R1-04 chess, R1-05 tetris, R1-06 modal/header stacking, R2-01 ttt, R2-02 ludo, R2-03 pvz. See QA-8H.md table.
+- R1-06 note: bsk click "covered" is a tool false positive; proven via bsk evaluate elementFromPoint (returns BUTTON#restart-btn, headerZ 1001 > modalZ 1000) + keyboard focus/Enter closes modal and resets board.
+- Cache trap: subresources (main.js/games.css) stay stale in the bsk browser unless `bsk reload --hard`; several earlier "verified" results were re-checked after hard reload (ludo, pvz).
+- Local gates green: verify-games / verify-index / verify-deploy / regression-tests (60) / node --check on all modified JS.
+- Deploy target confirmed: Cloudflare Pages project web-fun-games → https://web-fun-games.pages.dev (live 200, title matches). GitHub Actions workflow "QA" (.github/workflows/ci.yml) runs on push.
+
+## Phase 3 (re-verify queued items) — IN PROGRESS 21:24 CST
+- verifier-a: space-invaders, fruit-ninja, tower-defense, battle-city, retro-racers.
+- verifier-b: spider-solitaire, pvz planting, crimson-tide, ttt rapid-click regression.
+- agent-1 still running QA rounds 5-6 (docs/qa20/r04.md untracked at time of writing).
+
+## Phase 3 — DONE 21:43 CST
+- r02 unverified queue all verified (verifier-a + verifier-b): space-invaders, fruit-ninja, tower-defense, battle-city, retro-racers, spider-solitaire, pvz planting, crimson-tide. Details: docs/qa20/phase3-verify.md.
+- R2-01 residual fixed (ttt pendingMove single-slot → queue + drainPending) and re-verified same-tick.
+- Local server replaced with no-cache variant (/tmp/nocache-server.py on 8765) after stale-subresource cache invalided several earlier checks.
