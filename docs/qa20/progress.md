@@ -44,3 +44,10 @@ Spec: /Users/arthur/Github/WebGames/QA-8H.md (supersedes QA-20-ROUNDS.md).
 - Back-label unify: 15 games "← All Games" → "🏠 Home" (R5-04).
 - Targeted fixes: duck-hunt inverted "Ducks left" counter (R3-02), lunar-lander 2.5s slow-fall grace keeping regression semantics (R4-09), hangman end modal verified post z-index fix (R5-07).
 - Gates: verify-games 129 / verify-index 129 / verify-deploy OK / regression-tests 60/60. node --check OK on all modified JS.
+
+## Phase 3 — 全修（用户授权 m02333："全修, 按照的建议, 全修, 别问我, 你自己按照最佳实践去做"）— DONE 23:22 CST
+- agent-1（r07-fixes.md）9/9：doudizhu 语法、dig-dug/burger-time 切档 toast、piano-tiles 惩罚冷却+残留、basketball 读数、helicopter hold 语义、word-search 拖选+说明、word-scramble −3s、trivia 25/21/18、7 个标题统一、5 处重开按钮统一（checkers 自决 Reset→Restart；chess/snap 转面 "🔄 Flip"）。
+- agent-2（r07-fixes-b.md）4/4：js/common.js opt-in ⏸ Pause（pausable）+ game-pause 事件，laser-maze/typing-race/virtual-pet 接入；bowling 内联 onDifficulty/onRestart 直写 #gutterRange/#newRollBtn（活体 70/38/70）；coloring 按钮行上移（bottom 265≤546）+ 模态可关；fitGameArea clamp 0.7→0.6。
+- lead：8-ball-pool 换儿童风+词汇儿童化+标题；tangram DIFF_SETS 3/5/7 块；asteroids 宽限 4.5s+首波减速+出石距离 180；burger-time 双冒号；balloon-pop 气球 role=button/aria/键盘；verify-games.mjs:144 放宽为允许 ?v= 缓存串；regression-tests.mjs:1065 trivia hard 常量 8→18。
+- 门禁：regression 60/60、verify-games 129 ✅、verify-index 129 ✅、verify-deploy ✅。QA-8H 43 行全部更新；残留：crossword/hidden-objects 短视口仍溢出、coloring how-to 在首屏下。
+- 工具教训：SimpleHTTP 无 Cache-Control → 复验前必须 bsk reload --hard；bsk 标签 visibilityState=hidden 抑制 rAF。

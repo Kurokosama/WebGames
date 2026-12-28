@@ -187,9 +187,9 @@ function judge() {
       newWord();
     }, 620);
   } else {
-    state.timeLeft = Math.max(0, state.timeLeft - 5);
+    state.timeLeft = Math.max(0, state.timeLeft - 3);
     state.streak = 0;
-    setFeedback('❌ Not quite! Try again (-5s)');
+    setFeedback('❌ Not quite! Try again (-3s)');
     els.scramble.classList.add('shake');
     updateHud();
     schedule(function () {

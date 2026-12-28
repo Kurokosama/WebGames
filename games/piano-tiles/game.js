@@ -40,6 +40,7 @@ const state = {
   laneFlash: [0, 0, 0, 0],
   laneFlashColor: ['', '', '', ''],
   shake: 0,
+  missCd: 0,
   best: 0,
   rafId: null,
   lastTs: 0
@@ -116,8 +117,11 @@ function hitLane(lane) {
     if (dist < bestDist) { bestDist = dist; bestTile = tile; }
   });
   if (!bestTile || bestDist > 92) {
-    // Tapped a lane with no tile in reach: break the combo.
-    state.combo = 0;
+    // Tapped a lane with no tile in reach: light penalty + cooldown
+    // so finger-spam cannot cascade into several punishments at once (QA R3-08).
+    if (state.missCd > 0) return;
+    state.missCd = 1.0;
+    state.combo = Math.floor(state.combo / 2);
     state.misses++;
     flashLane(lane, 'bad');
     popCombo('OOPS', 'bad');
@@ -145,9 +149,12 @@ function missTile(tile) {
   tile.hit = true;
   tile.missed = true;
   tile.fade = 0;
+  state.misses++;
+  // One mistake costs at most one life per 1s window (QA R3-08).
+  if (state.missCd > 0) { popCombo('MISS', 'bad'); updateHud(); return; }
+  state.missCd = 1.0;
   state.lives--;
   state.combo = 0;
-  state.misses++;
   state.shake = 12;
   popCombo('MISS', 'bad');
   updateHud();
@@ -165,6 +172,7 @@ function update(dt) {
     state.particles = state.particles.filter((p) => p.life > 0);
     return;
   }
+  if (state.missCd > 0) state.missCd -= dt;
 
   state.time += dt;
   state.speed = cfg().start + (cfg().max - cfg().start) * Math.min(1, state.time / 95);
@@ -407,6 +415,9 @@ function init(diff) {
   state.laneFlash = [0, 0, 0, 0];
   state.laneFlashColor = ['', '', '', ''];
   state.shake = 0;
+  state.missCd = 0;
+  clearTimeout(state.popTimer);
+  $('#combo-pop').className = 'combo-pop';
   state.lastLane = -1;
   state.best = readBest();
   state.lastTs = 0;

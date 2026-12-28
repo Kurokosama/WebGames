@@ -21,18 +21,30 @@ function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function readBest() { try { var v = parseInt(localStorage.getItem(BEST_KEY), 10); return isFinite(v) ? v : 0; } catch (e) { return 0; } }
 function setMessage(t) { var el = document.getElementById('message'); if (el) el.textContent = t; }
 function updateStats() {
-  var map = { pieces: state.placed + '/7', time: state.placed >= 7 ? '-' : Math.ceil(state.seconds), best: state.best || readBest() };
+  var map = { pieces: state.placed + '/' + state.pieces.length, time: state.placed >= state.pieces.length ? '-' : Math.ceil(state.seconds), best: state.best || readBest() };
   for (var k in map) { var el = document.getElementById(k); if (el) el.textContent = k === 'best' && !map[k] ? '—' : String(map[k]); }
 }
 
-function makePieces() {
+var DIFF_SETS = {
+  easy: { set: [0, 1, 3], targets: [[0.5, 0.35], [0.3, 0.72], [0.72, 0.72]] },
+  medium: { set: [0, 1, 2, 3, 4], targets: [[0.5, 0.5], [0.75, 0.5], [0.25, 0.25], [0.5, 0.25], [0.35, 0.75]] },
+  hard: { set: [0, 1, 2, 3, 4, 5, 6], targets: [[0.5, 0.5], [0.75, 0.5], [0.25, 0.25], [0.5, 0.25], [0.35, 0.75], [0.75, 0.75], [0.85, 0.4]] }
+};
+
+function makePieces(diff) {
+  var cfg = DIFF_SETS[diff] || DIFF_SETS.medium;
   var traySpots = [[100, 420], [230, 420], [100, 500], [230, 500], [360, 470], [470, 470], [540, 520]];
-  return PIECES.map(function (def, i) {
+  var spots = cfg.set.map(function (_, i) {
+    return [90 + i * (460 / Math.max(1, cfg.set.length - 1)), 460];
+  });
+  return cfg.set.map(function (pi, i) {
+    var def = PIECES[pi];
+    var t = cfg.targets[i];
     var scale = 130;
     return {
-      idx: i, name: def.name, color: def.color, poly: def.poly, rot: def.rot,
-      x: traySpots[i][0], y: traySpots[i][1], size: scale, placed: false,
-      target: [CX - CS / 2 + def.target[0] * CS, CY - CS / 2 + def.target[1] * CS]
+      idx: pi, name: def.name, color: def.color, poly: def.poly, rot: def.rot,
+      x: spots[i][0], y: spots[i][1], size: scale, placed: false,
+      target: [CX - CS / 2 + t[0] * CS, CY - CS / 2 + t[1] * CS]
     };
   });
 }
@@ -41,12 +53,12 @@ function init(diff) {
   if (raf) cancelAnimationFrame(raf);
   raf = null; lastTime = 0;
   state = {
-    diff: diff || 'medium', pieces: makePieces(), dragging: null, dragDX: 0, dragDY: 0,
+    diff: diff || 'medium', pieces: makePieces(diff), dragging: null, dragDX: 0, dragDY: 0,
     dragStartX: 0, dragStartY: 0, moved: false, placed: 0, seconds: 0,
     best: readBest(), status: 'playing', startTime: performance.now(), particles: []
   };
   updateStats();
-  setMessage('Drag the seven pieces into the square. Tap a piece to rotate it!');
+  setMessage('Drag the ' + state.pieces.length + ' pieces into the square. Tap a piece to rotate it!');
   raf = requestAnimationFrame(loop);
 }
 
@@ -116,7 +128,7 @@ function onUp(e) {
     updateStats();
     burst(p.x, p.y, p.color, 14);
     setMessage('Nice! ' + p.name + ' placed.');
-    if (state.placed >= 7) win();
+    if (state.placed >= state.pieces.length) win();
   } else {
     setMessage('Almost — drag ' + p.name + ' onto its matching outline.');
   }
@@ -128,7 +140,7 @@ function win() {
   try { localStorage.setItem(BEST_KEY, String(state.best)); } catch (e) { /* ignore */ }
   updateStats();
   burstConfetti(40);
-  showModal('🎉 Tangram Complete!', 'All seven pieces placed in ' + Math.ceil(state.seconds) + ' seconds. Best: ' + state.best + ' s.', 'Play Again', function () { init(state.diff); });
+  showModal('🎉 Tangram Complete!', 'All ' + state.pieces.length + ' pieces placed in ' + Math.ceil(state.seconds) + ' seconds. Best: ' + state.best + ' s.', 'Play Again', function () { init(state.diff); });
 }
 
 function burst(x, y, color, n) {

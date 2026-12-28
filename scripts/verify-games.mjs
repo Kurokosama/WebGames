@@ -141,7 +141,7 @@ for (const dir of gameDirs) {
     for (const asset of REQUIRED_ASSETS) {
       if (!html.includes(asset)) errors.push(`${dir}: missing reference to ${asset}`);
     }
-    if (!html.includes('src="game.js"')) errors.push(`${dir}: missing <script src="game.js">`);
+    if (!/src="game\.js(\?[^"]*)?"/.test(html)) errors.push(`${dir}: missing <script src="game.js">`);
     if (!html.includes('src="/js/common.js"')) errors.push(`${dir}: missing <script src="/js/common.js">`);
     for (const el of REQUIRED_ELEMENTS) {
       if (!html.includes(el)) errors.push(`${dir}: missing required element ${el}`);

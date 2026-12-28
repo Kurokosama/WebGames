@@ -55,7 +55,13 @@ function spawn(startY) {
   el.style.background = pick(COLORS);
   const y = startY === undefined ? state.areaH + 40 : startY;
   el.style.bottom = y + 'px';
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-label', 'Balloon — press Enter to pop');
   el.addEventListener('click', () => pop(el));
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); pop(el); }
+  });
   area.appendChild(el);
   state.balloons.push({ el, y, speed: state.cfg.speed * (0.8 + Math.random() * 0.7) });
 }

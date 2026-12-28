@@ -596,6 +596,13 @@
     if (!state.lastTs) state.lastTs = ts;
     let dt = (ts - state.lastTs) / 1000;
     state.lastTs = ts;
+    // Pause freezes the countdown instead of letting it run behind the header
+    // button: keep the frame clock aligned so resuming does not dump the whole
+    // paused stretch into a single tick.
+    if (document.body.dataset.paused === '1') {
+      state.raf = requestAnimationFrame(loop);
+      return;
+    }
     dt = clamp(dt, 0, 0.05);
     state.pulse += dt;
     update(dt);
@@ -628,7 +635,8 @@
       ],
       defaultDifficulty: 'easy',
       onDifficulty: (d) => init(d),
-      onRestart: () => init(state.difficulty)
+      onRestart: () => init(state.difficulty),
+      pausable: true
     });
     init('easy');
   }

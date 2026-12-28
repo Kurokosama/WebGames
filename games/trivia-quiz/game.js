@@ -6,9 +6,9 @@
 const BEST_KEY = 'best-trivia-quiz';
 
 const DIFFS = {
-  easy:   { label: 'Easy · 15s',   time: 15, levels: [1] },
-  medium: { label: 'Medium · 11s', time: 11, levels: [1, 2] },
-  hard:   { label: 'Hard · 8s',    time: 8,  levels: [1, 2, 3] }
+  easy:   { label: 'Easy · 25s',   time: 25, levels: [1] },
+  medium: { label: 'Medium · 21s', time: 21, levels: [1, 2] },
+  hard:   { label: 'Hard · 18s',   time: 18, levels: [1, 2, 3] }
 };
 
 // q = question, o = options, a = index of the right answer, lvl = 1 easy → 3 hard

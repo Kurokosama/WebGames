@@ -164,6 +164,16 @@ $('#new-btn').addEventListener('click', () => {
   if ($('#modal').classList.contains('hidden')) newPicture();
 });
 
+// The win modal is a full-viewport overlay, so with no way out it would hide the
+// Undo / New picture row for good. Give it a close affordance (button or backdrop).
+// window.hideModal is only installed by initGameFrame(), which runs below, so
+// resolve it lazily instead of referencing the bare identifier here.
+const closeModal = () => (typeof window.hideModal === 'function'
+  ? window.hideModal()
+  : $('#modal').classList.add('hidden'));
+$('#modal-close').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
 buildPalette();
 showBest();
 newPicture();

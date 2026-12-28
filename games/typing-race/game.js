@@ -38,6 +38,8 @@ function init(diff) {
   $('#lives').textContent = '❤️❤️❤️';
   $('#time').textContent = state.time + 's';
   countdown = setInterval(() => {
+    // Pause freezes the countdown: skip the tick rather than losing the second.
+    if (document.body.dataset.paused === '1') return;
     state.time--;
     $('#time').textContent = state.time + 's';
     if (state.time <= 0) endGame();
@@ -54,6 +56,12 @@ function spawnWord() {
 function loop(now) {
   const dt = Math.min(50, now - state.last);
   state.last = now;
+  // Pause also freezes the falling word; keep `state.last` aligned so the
+  // word does not teleport when the game is resumed.
+  if (document.body.dataset.paused === '1') {
+    if (!state.over) raf = requestAnimationFrame(loop);
+    return;
+  }
   if (!state.over) {
     state.y += (state.cfg.speed * dt) / 1000;
     if (state.y > AREA_H) {
@@ -114,7 +122,8 @@ initGameFrame({
   ],
   defaultDifficulty: 'easy',
   onDifficulty: (d) => init(d),
-  onRestart: () => init(state.diff)
+  onRestart: () => init(state.diff),
+  pausable: true
 });
 
 init('easy');

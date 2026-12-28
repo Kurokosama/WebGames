@@ -90,6 +90,31 @@ function initGameFrame(options = {}) {
     if (onRestart) onRestart();
   });
 
+  // Optional pause control (opt-in via `pausable: true`). It only flips
+  // `document.body.dataset.paused` and announces it; each game decides what
+  // its own countdown/animation timers do with that flag.
+  if (options.pausable) {
+    const controls = document.querySelector('.header-controls');
+    if (controls) {
+      const pauseBtn = document.createElement('button');
+      pauseBtn.type = 'button';
+      pauseBtn.className = 'btn pause-btn';
+      const paint = () => {
+        const paused = document.body.dataset.paused === '1';
+        pauseBtn.textContent = paused ? '▶ Resume' : '⏸ Pause';
+        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      };
+      pauseBtn.addEventListener('click', () => {
+        const paused = document.body.dataset.paused !== '1';
+        document.body.dataset.paused = paused ? '1' : '';
+        paint();
+        window.dispatchEvent(new CustomEvent('game-pause', { detail: { paused } }));
+      });
+      paint();
+      controls.appendChild(pauseBtn);
+    }
+  }
+
   // Modal helpers
   window.showModal = (title, text = '', btnText = 'Play Again', onPlayAgain) => {
     $('#modal-title').textContent = title;
@@ -215,7 +240,8 @@ function fitGameArea() {
     const scale = Math.min(1.8, (window.innerWidth - 40) / width, (window.innerHeight - top - 24) / height);
     // Grow AND shrink: on short windows (kids' laptops ~720-840px tall) the
     // play area must fit inside the viewport instead of spilling below the fold.
-    const clamped = Math.max(0.7, Math.min(1.8, scale));
+    // 0.6 floor (not 0.7) so 8x8 boards still fit on ~546px-tall viewports.
+    const clamped = Math.max(0.6, Math.min(1.8, scale));
     if (Math.abs(clamped - 1) > 0.04) parts.forEach((el) => { el.style.zoom = String(Math.floor(clamped * 20) / 20); });
   };
   let timer = 0;

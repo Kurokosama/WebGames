@@ -21,6 +21,26 @@ let rafId = 0;
 let lastTime = 0;
 let liftHeld = false;
 
+// Hold-to-lift made visible: the button and the hint line both report the
+// current state, so a quick tap and a sustained hold are distinguishable (QA R4-10).
+let liftStartAt = 0;
+function setLift(on) {
+  liftHeld = !!on;
+  if (on) liftStartAt = Date.now();
+  if (els && els.lift) {
+    els.lift.classList.toggle('held', !!on);
+    els.lift.textContent = on ? '🚀 Lifting… (let go to fall)' : '🚀 Hold to Lift';
+  }
+  if (els && els.hint) {
+    const heldFor = Date.now() - liftStartAt;
+    els.hint.textContent = on
+      ? 'LIFTING — keep holding to climb.'
+      : heldFor < 150
+        ? 'TAP — a quick press is not enough: press and KEEP holding to climb.'
+        : 'RELEASED — falling. Hold to climb again.';
+  }
+}
+
 function init(diff) {
   const cfg = DIFFS[diff] || DIFFS.medium;
   cancelAnimationFrame(rafId);
@@ -95,7 +115,8 @@ function buildStage() {
     distance: document.getElementById('distance'),
     hearts: document.getElementById('hearts'),
     best: document.getElementById('best'),
-    lift: document.getElementById('lift-btn')
+    lift: document.getElementById('lift-btn'),
+    hint: document.getElementById('lift-hint')
   };
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -108,13 +129,11 @@ function buildStage() {
   if (els.lift) {
     const down = function (e) {
       e.preventDefault();
-      liftHeld = true;
-      els.lift.classList.add('held');
+      setLift(true);
     };
     const up = function (e) {
       e.preventDefault();
-      liftHeld = false;
-      els.lift.classList.remove('held');
+      setLift(false);
     };
     els.lift.addEventListener('pointerdown', down);
     els.lift.addEventListener('pointerup', up);
@@ -124,11 +143,11 @@ function buildStage() {
 
   canvas.addEventListener('pointerdown', function (e) {
     e.preventDefault();
-    liftHeld = true;
+    setLift(true);
   });
-  canvas.addEventListener('pointerup', function () { liftHeld = false; });
-  canvas.addEventListener('pointercancel', function () { liftHeld = false; });
-  canvas.addEventListener('pointerleave', function () { liftHeld = false; });
+  canvas.addEventListener('pointerup', function () { setLift(false); });
+  canvas.addEventListener('pointercancel', function () { setLift(false); });
+  canvas.addEventListener('pointerleave', function () { setLift(false); });
 
   window.removeEventListener('keydown', onKeyDown);
   window.removeEventListener('keyup', onKeyUp);
@@ -139,14 +158,14 @@ function buildStage() {
 function onKeyDown(e) {
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
     e.preventDefault();
-    liftHeld = true;
+    setLift(true);
   }
 }
 
 function onKeyUp(e) {
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
     e.preventDefault();
-    liftHeld = false;
+    setLift(false);
   }
 }
 

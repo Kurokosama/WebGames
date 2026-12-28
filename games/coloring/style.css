@@ -4,8 +4,16 @@
   gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
+
+/* Keep the whole play column inside a ~546px-tall viewport: the tool row now
+   sits above the picture (fitGameArea pins .game-area to innerHeight-24, so
+   anything below it would always fall under the fold) and the gaps above it
+   are tightened so the buttons clear the fold with room to spare. */
+.game-main { padding: 12px 24px 24px; }
+
+.status-bar { margin-bottom: 10px; }
 
 .crayon {
   width: 46px;
@@ -43,7 +51,28 @@
 .tools {
   display: flex;
   gap: 12px;
-  margin-top: 18px;
+  margin: 10px 0 14px;
   flex-wrap: wrap;
   justify-content: center;
 }
+
+/* The win modal covers the full viewport, so give it an explicit way out —
+   otherwise Undo / New picture stay unreachable after a win. */
+.modal-box { position: relative; }
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover { filter: brightness(0.95); }

@@ -17,7 +17,7 @@ function reset() {
   keys = {};
   fireCooldown = 0;
   playing = true;
-  graceUntil = performance.now() + 2500;
+  graceUntil = performance.now() + 4500;
   spawnRocks();
   updateHud();
 }
@@ -31,7 +31,7 @@ function spawnRocks() {
       x = Math.random() * W;
       y = Math.random() * H;
       tries++;
-    } while (Math.hypot(x - ship.x, y - ship.y) < 130 && tries < 30);
+    } while (Math.hypot(x - ship.x, y - ship.y) < 180 && tries < 30);
     rocks.push(newRock(x, y, 3));
   }
 }
@@ -39,7 +39,7 @@ function spawnRocks() {
 function newRock(x, y, size) {
   const speeds = [0, 42, 68, 95];
   const ang = Math.random() * Math.PI * 2;
-  const s = speeds[size] + level * 3;
+  const s = (speeds[size] + level * 3) * (level === 1 ? 0.5 : 1);
   return { x, y, size, vx: Math.cos(ang) * s, vy: Math.sin(ang) * s, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 2.4 };
 }
 

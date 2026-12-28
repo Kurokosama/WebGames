@@ -10,6 +10,7 @@ const foundEl = $('#found-count');
 const bestEl = $('#best-count');
 
 let grid, placements, foundWords, firstPick, attempts;
+let dragStart = null, dragCells = [], justDragged = false;
 
 const idx = (r, c) => r * SIZE + c;
 const cellAt = (i) => boardEl.children[i];
@@ -158,8 +159,77 @@ function startGame() {
 boardEl.addEventListener('click', (e) => {
   const cell = e.target.closest('.cell');
   if (!cell) return;
+  if (justDragged) { justDragged = false; return; }
   onCellClick(Array.from(boardEl.children).indexOf(cell));
 });
+
+// --- Pointer drag selection (QA R5-05): press a letter, drag across the word,
+// release to score. Tap-then-tap still works via onCellClick above. ---
+function cellIndexFromPoint(x, y) {
+  const el = document.elementFromPoint(x, y);
+  const cell = el && el.closest ? el.closest('.cell') : null;
+  if (!cell) return null;
+  return Array.from(boardEl.children).indexOf(cell);
+}
+
+function paintDrag(a, b) {
+  dragCells.forEach((c) => cellAt(c).classList.remove('selected'));
+  dragCells = [];
+  if (a === null || b === null || a === b) return;
+  const ra = Math.floor(a / SIZE), ca = a % SIZE;
+  const rb = Math.floor(b / SIZE), cb = b % SIZE;
+  const dr = Math.sign(rb - ra), dc = Math.sign(cb - ca);
+  const span = Math.max(Math.abs(rb - ra), Math.abs(cb - ca));
+  if (dr !== 0 && dc !== 0 && Math.abs(rb - ra) !== Math.abs(cb - ca)) return;
+  for (let k = 0; k <= span; k++) dragCells.push(idx(ra + dr * k, ca + dc * k));
+  dragCells.forEach((c) => cellAt(c).classList.add('selected'));
+}
+
+function commitDrag(a, b) {
+  attempts++;
+  const match = checkLine(a, b);
+  if (match) {
+    match.cells.forEach((c) => cellAt(c).classList.add('found'));
+    foundWords.add(match.word);
+    const li = listEl.querySelector(`[data-word="${match.word}"]`);
+    if (li) li.classList.add('done');
+    updateStats();
+    if (foundWords.size >= WORDS.length) win();
+  } else {
+    flashWrong(a);
+    flashWrong(b);
+  }
+  firstPick = null;
+}
+
+boardEl.addEventListener('pointerdown', (e) => {
+  if (foundWords.size >= WORDS.length) return;
+  const cell = e.target.closest('.cell');
+  if (!cell) return;
+  dragStart = Array.from(boardEl.children).indexOf(cell);
+  paintDrag(dragStart, dragStart);
+});
+
+boardEl.addEventListener('pointermove', (e) => {
+  if (dragStart === null) return;
+  const j = cellIndexFromPoint(e.clientX, e.clientY);
+  if (j !== null) paintDrag(dragStart, j);
+});
+
+function endDrag(e) {
+  if (dragStart === null) return;
+  const a = dragStart;
+  const j = e && e.clientX !== undefined ? cellIndexFromPoint(e.clientX, e.clientY) : null;
+  dragStart = null;
+  dragCells.forEach((c) => cellAt(c).classList.remove('selected'));
+  dragCells = [];
+  if (j === null || j === a) return; // a tap: leave it to the click handler
+  justDragged = true;
+  commitDrag(a, j);
+}
+
+boardEl.addEventListener('pointerup', endDrag);
+boardEl.addEventListener('pointercancel', endDrag);
 
 initGameFrame({
   title: 'Word Search',

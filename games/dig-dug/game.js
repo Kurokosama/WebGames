@@ -301,11 +301,29 @@ window.addEventListener('keyup', function (e) {
   if (k === 'ArrowDown' || k === 's' || k === 'S') state.keys.down = false;
 });
 
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+// Visible confirmation that a difficulty change took effect (QA R3-05).
+function qaToast(text) {
+  var el = document.getElementById('qa-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'qa-toast';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:10px;font:600 14px system-ui,sans-serif;z-index:9999;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .18s';
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  el.style.opacity = '1';
+  clearTimeout(el._qaT);
+  el._qaT = setTimeout(function () { el.style.opacity = '0'; }, 1800);
+}
+
 initGameFrame({
   title: 'Dig Dug', emoji: '⛏️',
   difficulties: [{ value: 'easy', label: 'Easy' }, { value: 'medium', label: 'Medium' }, { value: 'hard', label: 'Hard' }],
   defaultDifficulty: 'easy',
-  onDifficulty: function (d) { init(d); },
+  onDifficulty: function (d) { init(d); qaToast('⛏️ Difficulty: ' + cap(d)); },
   onRestart: function () { init(state ? state.diff : 'medium'); }
 });
 

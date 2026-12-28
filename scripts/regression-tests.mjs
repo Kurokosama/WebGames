@@ -1062,7 +1062,7 @@ test('trivia quiz scores answers and stores the best score', () => {
   run(context, 'state.score = 1800; state.correct = 8; finish();');
   assert.equal(run(context, 'localStorage.getItem("best-trivia-quiz")'), '1800');
   run(context, 'init("hard")');
-  assert.equal(run(context, 'state.timeLeft'), 8);
+  assert.equal(run(context, 'state.timeLeft'), 18);
 });
 
 test('piano tiles scores perfect hits and ends after the last life', () => {

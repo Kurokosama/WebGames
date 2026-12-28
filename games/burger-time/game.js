@@ -543,6 +543,24 @@ function init(diff) {
   state.raf = requestAnimationFrame(loop);
 }
 
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+// Visible confirmation that a difficulty change took effect (QA R3-05).
+function qaToast(text) {
+  var el = document.getElementById('qa-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'qa-toast';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:8px 14px;border-radius:10px;font:600 14px system-ui,sans-serif;z-index:9999;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .18s';
+    document.body.appendChild(el);
+  }
+  el.textContent = text;
+  el.style.opacity = '1';
+  clearTimeout(el._qaT);
+  el._qaT = setTimeout(function () { el.style.opacity = '0'; }, 1800);
+}
+
 initGameFrame({
   title: 'Burger Time',
   emoji: '🍔',
@@ -552,7 +570,11 @@ initGameFrame({
     { value: 'hard', label: 'Hard · 3 chefs' }
   ],
   defaultDifficulty: 'easy',
-  onDifficulty: init,
+  onDifficulty: function (d) {
+    init(d);
+    const chefs = d === 'easy' ? 1 : d === 'medium' ? 2 : 3;
+    qaToast('🍔 Difficulty: ' + cap(d) + ' · ' + chefs + (chefs === 1 ? ' chef' : ' chefs'));
+  },
   onRestart: () => init(state ? state.diff : 'medium')
 });
 

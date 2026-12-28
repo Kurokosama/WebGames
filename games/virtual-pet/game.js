@@ -143,6 +143,9 @@ function checkNeglect() {
 
 function tick() {
   if (state.status !== 'playing') return;
+  // Pause freezes the day clock and the stat decay: skip the tick rather than
+  // letting 0.1s of care-time pass behind the header button.
+  if (document.body.dataset.paused === '1') return;
   state.time = Math.max(0, state.time - 0.1);
   if (state.sleeping > 0) state.sleeping = Math.max(0, state.sleeping - 0.1);
 
@@ -259,7 +262,8 @@ initGameFrame({
   ],
   defaultDifficulty: 'easy',
   onDifficulty: (value) => init(value),
-  onRestart: () => init(state.difficulty)
+  onRestart: () => init(state.difficulty),
+  pausable: true
 });
 
 init('easy');

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dou Dizhu - Card Game</title>
+    <title>🎴 Dou Dizhu · Kids Game Land</title>
     <style>
         * {
             margin: 0;
@@ -788,7 +788,7 @@
             renderHandCards();
             updateControls();
             
-            showMessage(`${landlord === 0 ? 'You' : landlord === 1 ? 'Bot 1' : 'Bot 2'} is the Landlord!`);
+            showMessage(landlord === 0 ? 'You are the Landlord!' : `${landlord === 1 ? 'Bot 1' : 'Bot 2'} is the Landlord!`);
         }
         
         // 更新控制按钮

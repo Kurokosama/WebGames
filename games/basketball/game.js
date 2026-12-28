@@ -140,6 +140,15 @@ function loop() { if (!$('#modal').classList.contains('hidden')) { draw(); reque
 
 $('#shoot-btn').addEventListener('click', shoot);
 
+// Live numeric readouts for the Angle / Power sliders (QA R4-06).
+function syncSliderReadouts() {
+  $('#angle-val').textContent = $('#angle').value + '\u00B0';
+  $('#power-val').textContent = $('#power').value;
+}
+$('#angle').addEventListener('input', syncSliderReadouts);
+$('#power').addEventListener('input', syncSliderReadouts);
+syncSliderReadouts();
+
 initGameFrame({ title: 'Basketball Shoot', emoji: '\uD83C\uDFC0', onRestart: reset });
 
 reset(); loop();
