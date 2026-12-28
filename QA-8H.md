@@ -161,3 +161,18 @@ P0 打不开、报错、玩不了；P1 画面破损、规则错误、孩子几�
 | R6-08 | 6 | P3 | laser-maze/typing-race/virtual-pet | easy 档仍倒数且全站无暂停。复现：开 easy 看计时。 | 待用户决定（是否加暂停） |  |
 
 ## 遗留与待用户决定
+
+阶段 4 结束时（22:11 CST）的状态：
+
+**已修并复验**：R1-01…R1-06、R2-01…R2-03（阶段 2/2b/3）、R3-01、R3-02、R4-01、R4-02（外壳部分复验）、R4-09、R5-04、R5-07、R6-02、R6-03（+R5-01/R5-02/R5-08/R6-01/R3-04/R4-05/R6-04 的系统性收缩修复，见上表复验列）。
+
+**待修（P2/P3，未在本时间盒内处理）**：R3-05（切难度无反馈）、R3-07（balloon-pop 无障碍树）、R3-08（piano-tiles 惩罚/残留）、R4-04（doudizhu 语法）、R4-06（basketball 读数）、R4-08（标签标题格式）、R4-10（helicopter hold 语义）、R5-05（word-search 选词说明）、R5-06（按钮文案图标不统一）。
+
+**待用户决定**：
+1. R4-03 8-ball-pool 换皮成儿童风（范围大，涉及整局视觉）。
+2. R5-03 word-scramble / R6-07 trivia-quiz 的数值放宽（答错扣时、每题秒数）。
+3. R6-05 tangram 三档难度是否做图形差异（当前仅文字相同）。
+4. R6-08 全站是否加暂停按钮（laser-maze / typing-race / virtual-pet easy 档仍倒数）。
+5. 返回入口已统一为「🏠 Home」；若你想改回「← All Games」或别的文案，告诉我一次性改。
+
+**已知限制（非游戏 bug）**：bsk 无头会话里静态 `<script type="module">` 的执行结果在 evaluate 世界不可见（bowling 曾因此误判无外壳）；bowling 的难度→gutter 联动只有代码审查 + DOM 级复验，未活体复验。极端短视口（inner height ≈546px）下 8×8 棋盘类仍会溢出，收缩 clamp 为 0.7。
